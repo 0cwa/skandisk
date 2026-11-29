@@ -50,11 +50,11 @@ class TranslationSiteTests(unittest.TestCase):
             self.assertEqual(manifest["capabilities"]["translation_modes"], ["lexical", "controlled"])
             self.assertTrue(manifest["capabilities"]["whole_sentence_abstention"])
             scope = manifest["controlled_clause_scope"]
-            self.assertEqual(scope["predicates"], ["usl02_core_sleep"])
+            self.assertEqual(scope["predicates"], ["usl02_core_eat", "usl02_core_sleep"])
             self.assertEqual(scope["finite_slots_by_language"], {
                 "sv": ["past", "present"], "da": ["past", "present"], "nb": ["past", "present"],
             })
-            self.assertEqual(scope["predicate_bindings"], 6)
+            self.assertEqual(scope["predicate_bindings"], 8)
             for name, payload in original.items():
                 self.assertEqual((base / name).read_bytes(), payload)
                 location = manifest["base"]["relocations"].get(name, name)

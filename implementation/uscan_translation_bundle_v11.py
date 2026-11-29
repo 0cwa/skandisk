@@ -635,14 +635,56 @@ def controlled_clause_metadata(grammar: dict, grammar_path: str, current: dict,
                     "scope_record_sha256": digest(encoded(related)), "frame_evidence_class": "model_proposed",
                     "input_refs": [refs[key] for key in sorted(refs)],
                 })
+    # UiO example 5 supplies an affirmative past declarative with a bare bread
+    # object; example 15 supplies an affirmative present yes/no question.
+    # Other tense/pattern combinations, temporal V2 and optional negation are
+    # model-proposed compositions with project grammar and time/function mappings.
+    # Bokmålsordboka senses bind the verb and object independently below.
+    eat = current.get("usl02_core_eat")
+    bread = current.get("usl02_core_bread")
+    if eat and bread and not readiness_problem(eat[0]) and not readiness_problem(bread[0]):
+        objects = [row for row in mappings if row["candidate_id"] == "usl02_core_bread"
+                   and row["source_language"] == "nb" and row["pos"] == "NOUN"
+                   and row["source_slot"] == row["target_slot"] == "citation"
+                   and row["source_text"] == row["target_text"] == "brød"
+                   and row["source_refs"] and all(ref["source_sense_id"] == "bmdef:7884:2" for ref in row["source_refs"])]
+        for slot, form in (("present", "spiser"), ("past", "spiste")):
+            verbs = [row for row in mappings if row["candidate_id"] == "usl02_core_eat"
+                     and row["source_language"] == "nb" and row["pos"] == "VERB"
+                     and row["source_slot"] == row["target_slot"] == slot
+                     and row["source_text"] == row["target_text"] == form
+                     and row["source_refs"] and all(ref["source_sense_id"] == "bmdef:56144:2" for ref in row["source_refs"])]
+            if len(objects) != 1 or len(verbs) != 1:
+                continue
+            scope_ref = {"path": eat[1], "sha256": hashes[eat[1]]}
+            refs = {encoded(ref): ref for ref in [grammar_ref, scope_ref, objects[0]["input_ref"],
+                                                    *verbs[0].get("supporting_input_refs", [])]}
+            temporal_ids = [row["id"] for row in mappings if row["source_language"] == "nb"
+                            and row["intent_id"] in ({"essential.time.today", "essential.time.yesterday"} if slot == "past" else {"essential.time.today"})
+                            and row["pos"] == "FUNCTION" and row["kind"] == "phrase"
+                            and row["source_slot"] == row["target_slot"] == "invariant_expression"]
+            predicates.append({"candidate_id": "usl02_core_eat", "intent_id": verbs[0]["intent_id"],
+                "source_language": "nb", "source_slot": slot, "target_slot": slot,
+                "frame": "selected_bread_object", "mapping_ids": [verbs[0]["id"]],
+                "object_mapping_ids": [objects[0]["id"]], "temporal_mapping_ids": sorted(temporal_ids),
+                "origin": "existing_selected_intent_scope", "scope_input_ref": scope_ref,
+                "frame_evidence_class": "model_proposed", "input_refs": [refs[key] for key in sorted(refs)],
+                "syntax_evidence": {"url": "https://www.hf.uio.no/ilos/tjenester/kunnskap/sprak/tsjekkisk/tsjekkisk2012/kapitler/leksjon02-1.html",
+                    "page_sha256": "98c9092f40f7405fe5ff16d72898d84dda99b6861c7d755f285a0ffe67204f4c",
+                    "page_bytes": 38984, "section": "2.1.1", "examples": [5, 15],
+                    "cell_sha256": ["346476f7b80443d8a9b43a56b18e0ffa554c78b797201eeb0cbefd7937e2f599", "76370bd09a24399be7de706c69320013c7744caa93f573e1d3561ec6b3897486"],
+                    "normalization": "HTMLParser cell text nodes concatenated; whitespace runs to ASCII space; UTF-8",
+                    "scope": "Example 5 supplies an affirmative past declarative with bare bread object; example 15 an affirmative present yes/no question. Other tense/pattern combinations, temporal V2, and optional negation are model-proposed compositions with accepted project grammar and time/function mappings. UiO does not attest Bokmål grammar or the independently selected Bokmålsordboka senses"}})
     return {
         "schema": "uscan_controlled_clauses_0_1", "evidence_class": "model_proposed",
         "grammar_input_refs": [grammar_ref],
         "patterns": [f"{pattern}_{slot}_intransitive" for slot in ("present", "past")
-                     for pattern in ("declarative", "question", "temporal_v2")],
+                     for pattern in ("declarative", "question", "temporal_v2")]
+                    + [f"{pattern}_{slot}_bread_object" for slot in ("present", "past")
+                       for pattern in ("declarative", "question", "temporal_v2")],
         "predicates": predicates,
         "limits": {"general_sentence_translation": False, "sense_in_context_verified": False,
-                   "object_frames": False, "subordinate_clauses": False, "compound_tenses": False},
+                   "object_frames": "selected_bread_only", "subordinate_clauses": False, "compound_tenses": False},
     }
 
 

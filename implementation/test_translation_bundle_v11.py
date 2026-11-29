@@ -307,6 +307,7 @@ class TranslationBundleTests(unittest.TestCase):
         contract = result["controlled_clauses"]
         predicates = contract["predicates"]
         self.assertEqual({(row["candidate_id"], row["source_language"], row["source_slot"]) for row in predicates},
+                         {("usl02_core_eat", "nb", slot) for slot in ("present", "past")} |
                          {("usl02_core_sleep", lang, slot) for lang, slot in (
                              ("sv", "present"), ("sv", "past"), ("da", "present"), ("da", "past"),
                              ("nb", "present"), ("nb", "past"))})
@@ -314,7 +315,7 @@ class TranslationBundleTests(unittest.TestCase):
         self.assertTrue(any(row["source_text"] == "gjør" and row["target_text"] == "gør"
                             for row in result["mappings"]))
         for predicate in predicates:
-            self.assertTrue(all(by_id[key]["candidate_id"] == "usl02_core_sleep" for key in predicate["mapping_ids"]))
+            self.assertTrue(all(by_id[key]["candidate_id"] == predicate["candidate_id"] for key in predicate["mapping_ids"]))
             temporal_intents = {by_id[key]["intent_id"] for key in predicate["temporal_mapping_ids"]}
             expected = set() if predicate["source_language"] == "sv" else {"essential.time.today"}
             if predicate["source_slot"] == "past" and predicate["source_language"] != "sv":
@@ -346,7 +347,7 @@ class TranslationBundleTests(unittest.TestCase):
         # Without that optional packet, the independent existing frame guard
         # must still reject a changed sleep intent instead of guessing a frame.
         without_sv_da_packet = [(path, payload) for path, payload in changed if path != SV_DA_PACKET]
-        self.assertEqual(build_bundle(without_sv_da_packet)["controlled_clauses"]["predicates"], [])
+        self.assertFalse(any(p["candidate_id"] == "usl02_core_sleep" for p in build_bundle(without_sv_da_packet)["controlled_clauses"]["predicates"]))
 
     def test_role_adapter_uses_declarations_not_phonetic_or_native_sense_claims(self):
         row = role_row(native_entries=[{"native_definition": "not-to-export"}],

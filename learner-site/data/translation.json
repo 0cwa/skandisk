@@ -23,7 +23,7 @@
     "limits": {
       "compound_tenses": false,
       "general_sentence_translation": false,
-      "object_frames": false,
+      "object_frames": "selected_bread_only",
       "sense_in_context_verified": false,
       "subordinate_clauses": false
     },
@@ -33,7 +33,13 @@
       "temporal_v2_present_intransitive",
       "declarative_past_intransitive",
       "question_past_intransitive",
-      "temporal_v2_past_intransitive"
+      "temporal_v2_past_intransitive",
+      "declarative_present_bread_object",
+      "question_present_bread_object",
+      "temporal_v2_present_bread_object",
+      "declarative_past_bread_object",
+      "question_past_bread_object",
+      "temporal_v2_past_bread_object"
     ],
     "predicates": [
       {
@@ -246,6 +252,121 @@
         "scope_record_sha256": "2e08afe1ed75143ae93fa1f5951e4d44d0125c200fae02f8e5d695b0c85cebe1",
         "source_language": "nb",
         "source_slot": "past",
+        "target_slot": "past",
+        "temporal_mapping_ids": [
+          "translation_6c337619ffbafd22a17f4496",
+          "translation_b97f9542ba0f993c10052a5f"
+        ]
+      },
+      {
+        "candidate_id": "usl02_core_eat",
+        "frame": "selected_bread_object",
+        "frame_evidence_class": "model_proposed",
+        "input_refs": [
+          {
+            "path": "artifacts/v11/learning/successor_expanded_preview_0_2/recommended-meanings.json",
+            "sha256": "869c7a2d28f2ff7f696b596e1907ba56268f31bf08e46059c4461d26f40fc6bc"
+          },
+          {
+            "path": "implementation/grammar_policy_t15.json",
+            "sha256": "4d94be4144aded76bbf8ae3dda8b145c57def634a75fd914e10032f62760244f"
+          },
+          {
+            "path": "implementation/learner_core_additions_v11_0_2.json",
+            "sha256": "96c02d97cd91adaeed5f7f24663b9a59776ed1dc687dfdfca1d7a73a51432478"
+          },
+          {
+            "path": "implementation/translation_native_morphology_v11_0_1.json",
+            "sha256": "5165af202574b857a6d39de4fd5e5965068ecffd0d2dcec8c2773b29ff3e4e52"
+          }
+        ],
+        "intent_id": null,
+        "mapping_ids": [
+          "translation_14fee2c53903661d4d3d5072"
+        ],
+        "object_mapping_ids": [
+          "translation_a553724d466a0f6e5aea11d8"
+        ],
+        "origin": "existing_selected_intent_scope",
+        "scope_input_ref": {
+          "path": "implementation/learner_core_additions_v11_0_2.json",
+          "sha256": "96c02d97cd91adaeed5f7f24663b9a59776ed1dc687dfdfca1d7a73a51432478"
+        },
+        "source_language": "nb",
+        "source_slot": "present",
+        "syntax_evidence": {
+          "cell_sha256": [
+            "346476f7b80443d8a9b43a56b18e0ffa554c78b797201eeb0cbefd7937e2f599",
+            "76370bd09a24399be7de706c69320013c7744caa93f573e1d3561ec6b3897486"
+          ],
+          "examples": [
+            5,
+            15
+          ],
+          "normalization": "HTMLParser cell text nodes concatenated; whitespace runs to ASCII space; UTF-8",
+          "page_bytes": 38984,
+          "page_sha256": "98c9092f40f7405fe5ff16d72898d84dda99b6861c7d755f285a0ffe67204f4c",
+          "scope": "Example 5 supplies an affirmative past declarative with bare bread object; example 15 an affirmative present yes/no question. Other tense/pattern combinations, temporal V2, and optional negation are model-proposed compositions with accepted project grammar and time/function mappings. UiO does not attest Bokmål grammar or the independently selected Bokmålsordboka senses",
+          "section": "2.1.1",
+          "url": "https://www.hf.uio.no/ilos/tjenester/kunnskap/sprak/tsjekkisk/tsjekkisk2012/kapitler/leksjon02-1.html"
+        },
+        "target_slot": "present",
+        "temporal_mapping_ids": [
+          "translation_b97f9542ba0f993c10052a5f"
+        ]
+      },
+      {
+        "candidate_id": "usl02_core_eat",
+        "frame": "selected_bread_object",
+        "frame_evidence_class": "model_proposed",
+        "input_refs": [
+          {
+            "path": "artifacts/v11/learning/successor_expanded_preview_0_2/recommended-meanings.json",
+            "sha256": "869c7a2d28f2ff7f696b596e1907ba56268f31bf08e46059c4461d26f40fc6bc"
+          },
+          {
+            "path": "implementation/grammar_policy_t15.json",
+            "sha256": "4d94be4144aded76bbf8ae3dda8b145c57def634a75fd914e10032f62760244f"
+          },
+          {
+            "path": "implementation/learner_core_additions_v11_0_2.json",
+            "sha256": "96c02d97cd91adaeed5f7f24663b9a59776ed1dc687dfdfca1d7a73a51432478"
+          },
+          {
+            "path": "implementation/translation_native_morphology_v11_0_1.json",
+            "sha256": "5165af202574b857a6d39de4fd5e5965068ecffd0d2dcec8c2773b29ff3e4e52"
+          }
+        ],
+        "intent_id": null,
+        "mapping_ids": [
+          "translation_cd2ad9d7d99ee8ce1fc520f1"
+        ],
+        "object_mapping_ids": [
+          "translation_a553724d466a0f6e5aea11d8"
+        ],
+        "origin": "existing_selected_intent_scope",
+        "scope_input_ref": {
+          "path": "implementation/learner_core_additions_v11_0_2.json",
+          "sha256": "96c02d97cd91adaeed5f7f24663b9a59776ed1dc687dfdfca1d7a73a51432478"
+        },
+        "source_language": "nb",
+        "source_slot": "past",
+        "syntax_evidence": {
+          "cell_sha256": [
+            "346476f7b80443d8a9b43a56b18e0ffa554c78b797201eeb0cbefd7937e2f599",
+            "76370bd09a24399be7de706c69320013c7744caa93f573e1d3561ec6b3897486"
+          ],
+          "examples": [
+            5,
+            15
+          ],
+          "normalization": "HTMLParser cell text nodes concatenated; whitespace runs to ASCII space; UTF-8",
+          "page_bytes": 38984,
+          "page_sha256": "98c9092f40f7405fe5ff16d72898d84dda99b6861c7d755f285a0ffe67204f4c",
+          "scope": "Example 5 supplies an affirmative past declarative with bare bread object; example 15 an affirmative present yes/no question. Other tense/pattern combinations, temporal V2, and optional negation are model-proposed compositions with accepted project grammar and time/function mappings. UiO does not attest Bokmål grammar or the independently selected Bokmålsordboka senses",
+          "section": "2.1.1",
+          "url": "https://www.hf.uio.no/ilos/tjenester/kunnskap/sprak/tsjekkisk/tsjekkisk2012/kapitler/leksjon02-1.html"
+        },
         "target_slot": "past",
         "temporal_mapping_ids": [
           "translation_6c337619ffbafd22a17f4496",

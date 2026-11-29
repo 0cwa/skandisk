@@ -19,7 +19,8 @@
   const CLAUSE_SCHEMA = 'uscan_controlled_clauses_0_1';
   const CLAUSE_RULES = Object.freeze(['declarative_present_intransitive',
     'question_present_intransitive', 'temporal_v2_present_intransitive',
-    'declarative_past_intransitive', 'question_past_intransitive', 'temporal_v2_past_intransitive']);
+    'declarative_past_intransitive', 'question_past_intransitive', 'temporal_v2_past_intransitive',
+    ...['present', 'past'].flatMap(tense => ['declarative', 'question', 'temporal_v2'].map(pattern => `${pattern}_${tense}_bread_object`))]);
   const SUBJECT_ROLE = /^pronoun\.(?:1sg|2sg|3sg_masc|3sg_fem|1pl|2pl|3pl)\.subject$/;
   const OBJECT_ROLE = /^pronoun\.(?:1sg|2sg|3sg_masc|3sg_fem|1pl|2pl|3pl)\.object$/;
   const HASH = /^[a-f0-9]{64}$/;
@@ -124,10 +125,10 @@
     const identities = new Set();
     const licensedIds = new Set();
     for (const predicate of contract.predicates) {
-      require(record(predicate) && nonempty(predicate.candidate_id, 256) && nonempty(predicate.intent_id, 256)
+      require(record(predicate) && nonempty(predicate.candidate_id, 256) && (predicate.intent_id === null || nonempty(predicate.intent_id, 256))
         && LANGUAGES.includes(predicate.source_language), 'Invalid controlled predicate identity.');
       require(['present', 'past'].includes(predicate.source_slot) && predicate.target_slot === predicate.source_slot
-        && predicate.frame === 'intransitive_no_complement' && predicate.origin === 'existing_selected_intent_scope',
+        && ['intransitive_no_complement', 'selected_bread_object'].includes(predicate.frame) && predicate.origin === 'existing_selected_intent_scope',
       'Controlled predicate must declare a selected intransitive tense slot.');
       const identity = [predicate.candidate_id, predicate.source_language, predicate.source_slot].join('|');
       require(!identities.has(identity), 'Duplicate controlled predicate declaration.');
@@ -147,7 +148,22 @@
           && mapping.intent_id === predicate.intent_id && mapping.source_language === predicate.source_language
           && mapping.pos === 'VERB' && mapping.source_slot === predicate.source_slot
           && mapping.target_slot === predicate.target_slot, 'Controlled finite mapping binding mismatch.');
+        if (predicate.frame === 'selected_bread_object') require(mapping.source_refs.length > 0
+          && mapping.source_refs.every(ref => ref.source_sense_id === 'bmdef:56144:2')
+          && mapping.source_text === (predicate.source_slot === 'present' ? 'spiser' : 'spiste')
+          && mapping.target_text === mapping.source_text, 'Controlled eating sense binding mismatch.');
         licensedIds.add(id);
+      }
+      if (predicate.frame === 'selected_bread_object') {
+        require(predicate.candidate_id === 'usl02_core_eat' && predicate.source_language === 'nb'
+          && Array.isArray(predicate.object_mapping_ids) && predicate.object_mapping_ids.length === 1,
+        'Invalid bounded object frame.');
+        const object = byId.get(predicate.object_mapping_ids[0]);
+        require(object && object.candidate_id === 'usl02_core_bread' && object.source_language === 'nb'
+          && object.pos === 'NOUN' && object.source_slot === 'citation' && object.target_slot === 'citation'
+          && object.source_text === 'brød' && object.target_text === 'brød'
+          && object.source_refs.length > 0 && object.source_refs.every(ref => ref.source_sense_id === 'bmdef:7884:2'),
+        'Controlled object binding mismatch.');
       }
       require(Array.isArray(predicate.temporal_mapping_ids)
         && new Set(predicate.temporal_mapping_ids).size === predicate.temporal_mapping_ids.length,
@@ -375,7 +391,7 @@
       }
       if (nonspace.some(segment => segment.status === 'preserved')) return abstain('unsupported_punctuation');
       if (nonspace.some(segment => !segment.candidates.length)) return abstain('unknown_source_word');
-      if (nonspace.length < 2 || nonspace.length > 4) return abstain('unsupported_clause_shape');
+      if (nonspace.length < 2 || nonspace.length > 5) return abstain('unsupported_clause_shape');
 
       const analyses = [];
       let ambiguous = false;
@@ -385,10 +401,9 @@
         const tense = ruleId.includes('_past_') ? 'past' : 'present';
         if (question ? punctuation !== '?' : punctuation === '?') continue;
         const minimum = temporal ? 3 : 2;
-        if (nonspace.length !== minimum && nonspace.length !== minimum + 1) continue;
+        if (nonspace.length < minimum) continue;
         const positions = temporal ? {temporal: 0, predicate: 1, subject: 2}
           : question ? {predicate: 0, subject: 1} : {subject: 0, predicate: 1};
-        if (nonspace.length === minimum + 1) positions.negation = minimum;
         const subject = nonspace[positions.subject];
         const subjects = subject.candidates.filter(mapping => role(mapping, SUBJECT_ROLE));
         if (!subjects.length) continue;
@@ -404,7 +419,20 @@
         if (!finite.length) continue;
         if (finite.length !== 1 || verb.candidates.length !== 1) { ambiguous = true; continue; }
         const predicate = predicateByMapping.get(finite[0].id);
+        const objectFrame = predicate.frame === 'selected_bread_object';
+        if (objectFrame !== ruleId.endsWith('_bread_object')) continue;
+        const requiredLength = minimum + (objectFrame ? 1 : 0);
+        if (nonspace.length !== requiredLength && nonspace.length !== requiredLength + 1) continue;
+        if (nonspace.length === requiredLength + 1) positions.negation = minimum;
+        if (objectFrame) positions.object = nonspace.length - 1;
         const selected = {subject: subjects[0], predicate: finite[0]};
+        if (objectFrame) {
+          const object = nonspace[positions.object];
+          const choices = object.candidates.filter(mapping => predicate.object_mapping_ids.includes(mapping.id));
+          if (!choices.length) continue;
+          if (choices.length !== 1 || object.candidates.length !== 1) { ambiguous = true; continue; }
+          selected.object = choices[0];
+        }
         if (own(positions, 'negation')) {
           const negation = nonspace[positions.negation];
           const choices = negation.candidates.filter(mapping => role(mapping, /^negation$/));

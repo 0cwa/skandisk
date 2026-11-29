@@ -480,6 +480,50 @@ const unknown='x'.repeat(api.MAX_TEXT_LENGTH);
 assert.equal(controlled(unknown).text,unknown);
 ''')
 
+    def test_bokmal_selected_bread_object(self):
+        self.node(r'''
+const data=JSON.parse(require('node:fs').readFileSync('./learner-site/data/translation.json','utf8'));
+for (const verb of ['spiser','spiste']) for (const negation of ['', ' ikke']) {
+  for (const [source,target] of [
+    [`Dere ${verb}${negation} brød.`,`Ni ${verb}${negation} brød.`],
+    [`${verb[0].toUpperCase()+verb.slice(1)} dere${negation} brød?`,`${verb[0].toUpperCase()+verb.slice(1)} ni${negation} brød?`],
+    [`${verb==='spiser'?'I dag':'I går'} ${verb} dere${negation} brød.`,`${verb==='spiser'?'I dag':'I går'} ${verb} ni${negation} brød.`],
+  ]) {
+    const result=controlled(source,'nb',data);
+    assert.equal(result.status,'draft',source); assert.equal(result.text,target);
+    for (const decision of result.sentences[0].decisions)
+      assert.equal(source.slice(decision.sourceStart,decision.sourceEnd),decision.sourceText);
+  }
+}
+for (const [text,target] of [['Dere spiser brød.','Ni spiser brød.'],
+  ['Spiser dere ikke brød?','Spiser ni ikke brød?'], ['I går spiste dere brød.','I går spiste ni brød.'],
+  ['Jeg spiste ikke brød.','Jeg spiste ikke brød.']]) {
+  const result=controlled(text,'nb',data);
+  assert.equal(result.status,'draft',text); assert.equal(result.text,target);
+  for (const decision of result.sentences[0].decisions)
+    assert.equal(text.slice(decision.sourceStart,decision.sourceEnd),decision.sourceText);
+}
+for (const candidate of ['usl02_core_eat','usl02_core_bread']) {
+  const changed=structuredClone(data);
+  const predicate=changed.controlled_clauses.predicates.find(p=>p.candidate_id==='usl02_core_eat');
+  const id=candidate==='usl02_core_eat'?predicate.mapping_ids[0]:predicate.object_mapping_ids[0];
+  changed.mappings.find(row=>row.id===id).source_refs[0].source_sense_id='different-sense';
+  assert.throws(()=>api.createTranslator(changed),error=>error.code==='invalid_bundle');
+}
+const mixed='💤 Jeg spiser brød! Jeg spiser fisk. I går spiste dere ikke brød.';
+const held=controlled(mixed,'nb',data);
+assert.equal(held.text,mixed);
+assert(held.sentences.every(sentence => sentence.status === 'abstained'));
+assert.equal(controlled('I går spiste dere ikke brød.','nb',data).text,'I går spiste ni ikke brød.');
+for (const [language,text] of [['nb','Jeg spiser fisk.'],['nb','Jeg spiser.'],
+  ['nb','Jeg spise brød.'],['nb','Spis brød!'],['nb','Jeg spiser brød og fisk.'],
+  ['nb','Jeg spiser `brød`.'],['nb','Jeg spiser brød ikke.'],
+  ['sv','Jag spiser brød.'],['da','Jeg spiser brød.']]) {
+  const result=controlled(text,language,data);
+  assert.equal(result.status,'unsupported',text); assert.equal(result.text,text);
+}
+''')
+
     def test_controlled_bundle_contract_fails_closed_on_drift(self):
         self.node(r'''
 const changes=[
@@ -570,7 +614,8 @@ for (const predicate of data.controlled_clauses.predicates) {
   const subject=predicate.source_language==='sv'?'Jag':'Jeg';
   for (const id of predicate.mapping_ids) {
     const mapping=data.mappings.find(row=>row.id===id);
-    const result=controlled(subject+' '+mapping.source_text+'.',predicate.source_language,data);
+    const object=predicate.frame==='selected_bread_object'?' brød':'';
+    const result=controlled(subject+' '+mapping.source_text+object+'.',predicate.source_language,data);
     assert.equal(result.status,'draft',id);
     assert(result.sentences[0].decisions.some(decision=>decision.selectedMappingId===id),id);
   }
