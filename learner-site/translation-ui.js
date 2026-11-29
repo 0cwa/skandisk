@@ -18,6 +18,7 @@
   const MAX = window.UscanTranslation?.MAX_TEXT_LENGTH || 20000;
   const EVIDENCE_PAGE_SIZE = 60;
   let translator = null;
+  let examples = {};
   let currentResult = null;
   let resultSource = source.value;
   let evidenceLimit = EVIDENCE_PAGE_SIZE;
@@ -175,8 +176,10 @@
     label(document.querySelector('#translation-legend'), controlled ? 'controlled.legend' : 'result.legend');
     label(document.querySelector('#evidence-description'), controlled ? 'controlled.evidenceDescription' : 'evidence.description');
     const example = document.querySelector('#translation-example');
-    example.textContent = source.value === 'sv' ? 'Jag sover inte.' : 'Jeg sover ikke.';
+    example.textContent = examples[source.value] || '';
     example.lang = source.value;
+    document.querySelector('#use-example').disabled = !examples[source.value];
+    example.parentElement.hidden = !examples[source.value];
   }
 
   function renderSentenceEvidence() {
@@ -348,7 +351,8 @@
     input.focus();
   });
   document.querySelector('#use-example').addEventListener('click', () => {
-    input.value = source.value === 'sv' ? 'Jag sover inte.' : 'Jeg sover ikke.';
+    if (!examples[source.value]) return;
+    input.value = examples[source.value];
     clearResult(loadFailed ? 'error.bundle' : translator ? 'status.changed' : 'status.loading');
     input.focus();
   });
@@ -394,6 +398,53 @@
     renderResult();
   });
 
+  function discoverExamples(bundle, engine) {
+    const found = {};
+    const contract = bundle.controlled_clauses;
+    if (!contract || !Array.isArray(contract.predicates) || !Array.isArray(bundle.mappings)) return found;
+    const byId = new Map(bundle.mappings.map(mapping => [mapping.id, mapping]));
+    // Reserve a share for each language so one cannot exhaust startup work.
+    const MAX_CANDIDATES_PER_LANGUAGE = 100;
+    for (const language of ['sv', 'da', 'nb']) {
+      let attempted = 0;
+      const subjects = bundle.mappings.filter(m => m.source_language === language &&
+        m.origin === 'function_role_declaration' && /^pronoun\.(?:1sg|2sg|3sg_masc|3sg_fem|1pl|2pl|3pl)\.subject$/.test(m.role_id));
+      const predicates = contract.predicates.filter(p => p.source_language === language);
+      // Bound work even if a future validated bundle contains many mappings.
+      outer: for (const predicate of predicates.slice(0, 100)) {
+        const objectFrame = predicate.frame === 'selected_bread_object';
+        const suffix = objectFrame ? 'bread_object' : predicate.frame === 'intransitive_no_complement' ? 'intransitive' : null;
+        if (!suffix || !contract.patterns.includes(`declarative_${predicate.source_slot}_${suffix}`)) continue;
+        const objects = objectFrame && Array.isArray(predicate.object_mapping_ids)
+          ? predicate.object_mapping_ids.slice(0, 20).map(id => byId.get(id)).filter(Boolean) : objectFrame ? [] : [null];
+        for (const id of predicate.mapping_ids.slice(0, 20)) {
+          const verb = byId.get(id);
+          if (!verb || typeof verb.source_text !== 'string') continue;
+          for (const subject of subjects.slice(0, 30)) for (const object of objects) {
+            if (attempted >= MAX_CANDIDATES_PER_LANGUAGE) break outer;
+            attempted += 1;
+            if (typeof subject.source_text !== 'string') continue;
+            if (object && typeof object.source_text !== 'string') continue;
+            const text = subject.source_text.charAt(0).toLocaleUpperCase(language) + subject.source_text.slice(1) + ' ' + verb.source_text + (object ? ' ' + object.source_text : '') + '.';
+            try {
+              const result = engine.translate({sourceLanguage: language, text, mode: 'controlled'});
+              const sentence = result.sentences?.[0];
+              if (result.sentences?.length === 1 && sentence.status === 'draft' &&
+                  sentence.decisions.length === (object ? 3 : 2) &&
+                  (!object || sentence.decisions.some(d => d.slot === 'object' && d.selectedMappingId === object.id)) &&
+                  sentence.decisions.some(d => d.slot === 'subject' && d.selectedMappingId === subject.id) &&
+                  sentence.decisions.some(d => d.slot === 'predicate' && d.selectedMappingId === id)) {
+                found[language] = text;
+                break outer;
+              }
+            } catch { /* A candidate that cannot be translated is not an example. */ }
+          }
+        }
+      }
+    }
+    return found;
+  }
+
   async function initialize() {
     const results = await Promise.allSettled([
       window.UscanLocalization ? window.UscanLocalization.ready() : Promise.reject(new Error('Localization unavailable')),
@@ -408,6 +459,8 @@
     try {
       if (results[1].status !== 'fulfilled' || !window.UscanTranslation) throw new Error('Translation data unavailable');
       translator = window.UscanTranslation.createTranslator(results[1].value);
+      examples = discoverExamples(results[1].value, translator);
+      renderMode();
       submit.disabled = false;
       showStatus('status.ready');
     } catch {
