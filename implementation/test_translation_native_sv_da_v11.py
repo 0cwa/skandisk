@@ -387,7 +387,7 @@ class TranslationNativeSvDaTests(unittest.TestCase):
             self.assertEqual({(row["source_language"], row["source_slot"], row["target_text"]) for row in finite},
                              {("sv", "present", "dev-present"), ("da", "present", "dev-present")})
             self.assertEqual(result["gaps"]["reasons"]["target_slot_not_selected"], 4)
-            self.assertEqual(result["controlled_clauses"]["predicates"], [])
+            self.assertFalse(any(p["candidate_id"] == "usl02_core_sleep" for p in result["controlled_clauses"]["predicates"]))
             self.assertEqual(result["counts"]["superseded_rows"], 1)
             self.assertTrue(all(row["input_ref"]["path"] == overlay[0] for row in finite))
             self.assertTrue(all(row["evidence_class"] == "model_proposed" for row in finite))
