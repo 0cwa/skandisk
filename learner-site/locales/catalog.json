@@ -48,9 +48,9 @@
         },
         "controlled.example": {
           "evidence_class": "model_proposed",
-          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "source_sha256": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
           "status": "draft",
-          "text": "Eksempel om søvn"
+          "text": "Eksempel"
         },
         "controlled.heading": {
           "evidence_class": "model_proposed",
@@ -72,9 +72,9 @@
         },
         "controlled.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "source_sha256": "f4cf54b0ead2f6a3b3f8656e92bbe3854f63f101bc29c6adb0ba7bc56d69278a",
           "status": "draft",
-          "text": "Sætningsreglerne dækker i øjeblikket udvalgte sætninger om søvn. Andre verber kan have tidsformer på ordniveau uden et understøttet sætningsmønster."
+          "text": "Sætningsreglerne dækker i øjeblikket udvalgte understøttede sætninger. Andre verber kan have tidsformer på ordniveau uden et understøttet sætningsmønster."
         },
         "controlled.sentenceAbstained": {
           "evidence_class": "model_proposed",
@@ -690,9 +690,9 @@
         },
         "controlled.example": {
           "evidence_class": "model_proposed",
-          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "source_sha256": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
           "status": "source",
-          "text": "Sleep example"
+          "text": "Example"
         },
         "controlled.heading": {
           "evidence_class": "model_proposed",
@@ -714,9 +714,9 @@
         },
         "controlled.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "source_sha256": "f4cf54b0ead2f6a3b3f8656e92bbe3854f63f101bc29c6adb0ba7bc56d69278a",
           "status": "source",
-          "text": "Sentence rules currently cover selected sleep clauses. Other verbs can have word-level tense matches without a supported sentence pattern."
+          "text": "Sentence rules currently cover selected supported clauses. Other verbs can have word-level tense matches without a supported sentence pattern."
         },
         "controlled.sentenceAbstained": {
           "evidence_class": "model_proposed",
@@ -1332,9 +1332,9 @@
         },
         "controlled.example": {
           "evidence_class": "model_proposed",
-          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "source_sha256": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
           "status": "draft",
-          "text": "Eksempel om søvn"
+          "text": "Eksempel"
         },
         "controlled.heading": {
           "evidence_class": "model_proposed",
@@ -1356,9 +1356,9 @@
         },
         "controlled.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "source_sha256": "f4cf54b0ead2f6a3b3f8656e92bbe3854f63f101bc29c6adb0ba7bc56d69278a",
           "status": "draft",
-          "text": "Setningsreglene dekker foreløpig utvalgte setninger om søvn. Andre verb kan ha tidsformer på ordnivå uten et støttet setningsmønster."
+          "text": "Setningsreglene dekker foreløpig utvalgte støttede setninger. Andre verb kan ha tidsformer på ordnivå uten et støttet setningsmønster."
         },
         "controlled.sentenceAbstained": {
           "evidence_class": "model_proposed",
@@ -1979,9 +1979,9 @@
         },
         "controlled.example": {
           "evidence_class": "model_proposed",
-          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "source_sha256": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
           "status": "draft",
-          "text": "Exempel om sömn"
+          "text": "Exempel"
         },
         "controlled.heading": {
           "evidence_class": "model_proposed",
@@ -2003,9 +2003,9 @@
         },
         "controlled.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "source_sha256": "f4cf54b0ead2f6a3b3f8656e92bbe3854f63f101bc29c6adb0ba7bc56d69278a",
           "status": "draft",
-          "text": "Satsreglerna täcker för närvarande utvalda satser om sömn. Andra verb kan ha tempusmotsvarigheter på ordnivå utan ett stött satsmönster."
+          "text": "Satsreglerna täcker för närvarande utvalda satser som stöds. Andra verb kan ha tempusmotsvarigheter på ordnivå utan ett stött satsmönster."
         },
         "controlled.sentenceAbstained": {
           "evidence_class": "model_proposed",
