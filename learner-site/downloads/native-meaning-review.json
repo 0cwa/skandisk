@@ -1,0 +1,2119 @@
+{
+  "title": "Native-source resolution of semantic-review quarantine cases",
+  "created_from": "FULLnative SALDO, DanNet and Bokmålsordboka source records",
+  "scope": "20 quarantined candidate records from independent-review.json plus three separately flagged correction cases from batch review notes",
+  "interpretation_limit": "This is a source-bound family review of selected native entries, not external semantic adjudication or comprehension evidence. Historical v1 English glosses remain machine proposals only. Source prose is paraphrased; no long definitions are reproduced.",
+  "source_members": {
+    "SALDO": {
+      "file": "saldo.xml",
+      "sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a"
+    },
+    "DanNet": {
+      "file": "dannet-wn-lmf.xml.gz",
+      "sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6"
+    },
+    "Bokmålsordboka": {
+      "file": "article.json.gz",
+      "sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840"
+    }
+  },
+  "records": [
+    {
+      "candidate_id": "usc4_744f6a22b132d11c7b75",
+      "form": "forholla",
+      "pos": "VERB",
+      "selected_native_ids": {
+        "sv": "förhålla..1",
+        "da": "sense-21022139",
+        "no": "bmdef:16348:2"
+      },
+      "finding": "SV selected SALDO sense points to restrain/control; DA definition describes withholding or concealing; NB selected article is the subarticle “forholde seg”, with the exact node represented by a cross-reference. Full article structure includes “behave” and “be related/connected” senses. Reflexive construction is material.",
+      "machine_proposal_or_disposition": "Selected source IDs do not establish a shared transitive “withhold” meaning. Keep unresolved; a separate reflexive “behave / relate” concept may be considered if the intended form includes the reflexive construction.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "förhålla..1"
+          },
+          "member_sha256": "57ebdd211625d94b21e7983394c1cceabea4d999291662d129505971c700182d",
+          "native_id": "förhålla..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "förhålla",
+              "pos": "vb",
+              "lemgram": "förhålla..vb.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "tygla..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11014594",
+            "sense_id": "sense-21022139",
+            "synset_id": "synset-63759"
+          },
+          "member_sha256": "e3852dccc448993f6ca42bfbcb552394ba995e42651669b9f1e818573204f1fa",
+          "synset_member_sha256": "5c1162f88d51c591c91b20cc1b0128f9b3c7486c7b0d9b61fc4d33403d61a0ed",
+          "native_id": "sense-21022139",
+          "native_form_pos": {
+            "form": "forholde",
+            "pos": "v"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "f0d4a42b4bebfcaee4a8203abc2225c80edc5b75229d0b1023f3e9a5090e6e97"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "16348",
+            "sense_id": "bmdef:16348:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "ce577ea63e08dfc8a1c803dde5ebbadf81e59a92496ebbc73348d241efebc952",
+          "native_id": "bmdef:16348:2",
+          "native_lemmas": [
+            {
+              "lemma": "forholde",
+              "lexeme_id": "18964"
+            }
+          ],
+          "direct_definition_character_count": 0,
+          "direct_definition_has_cross_reference_placeholder": false,
+          "article_ref_targets": []
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_612605f250ff72c30523",
+      "form": "minimere",
+      "pos": "VERB",
+      "selected_native_ids": {
+        "sv": "minimera..1",
+        "da": "sense-21053103",
+        "no": "bmdef:38504:2"
+      },
+      "finding": "SV selected SALDO sense points to “minimum”; DA says to set a lower limit; NB selected node cross-refers to minimalisere. These are related but actions differ: establishing a floor versus reducing/minimizing.",
+      "machine_proposal_or_disposition": "Keep unresolved as selected. The source links clarify why English “minimize” alone is too broad, but do not unify the chosen senses.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "minimera..1"
+          },
+          "member_sha256": "e6dc0a25ef4f5f76fae937cefe0ba504d3cc12afe47a40104ffadcd445d389ac",
+          "native_id": "minimera..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "minimera",
+              "pos": "vb",
+              "lemgram": "minimera..vb.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "minimum..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11033802",
+            "sense_id": "sense-21053103",
+            "synset_id": "synset-45740"
+          },
+          "member_sha256": "8106361ac5dc588b95fe009a3061062d6bdfc9012ddaff4fafaf3d068915ce54",
+          "synset_member_sha256": "8496112cc516e3acece64cd126d0b55af5904e27896365bf862969cf30677506",
+          "native_id": "sense-21053103",
+          "native_form_pos": {
+            "form": "minimere",
+            "pos": "v"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "78b6fafb478bcc7b557c1e1164b9072d09bf94f745b1d03ebecd7cc68f0fae88"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "38504",
+            "sense_id": "bmdef:38504:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "a649d264af9bf6b730ec2f22d8ed7e6bbae62ee1ee3b76a8c42ae2ed2579aa59",
+          "native_id": "bmdef:38504:2",
+          "native_lemmas": [
+            {
+              "lemma": "minimere",
+              "lexeme_id": "45161"
+            }
+          ],
+          "direct_definition_character_count": 1,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "38503",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "minimalisere"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_b36029903838b8756909",
+      "form": "mispel",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "mispel..1",
+        "da": "sense-21053239",
+        "no": "bmdef:38668:2"
+      },
+      "finding": "SV selected sense is linked to fruit and apple-like; DA describes a small tree with large leaves and flowers (the species context is medlar); NB explicitly identifies Cotoneaster, a low shrub in the rose family.",
+      "machine_proposal_or_disposition": "Keep unresolved. The exact Norwegian genus resolves the earlier hidden-genus ambiguity; selected meanings are different plants. Future concepts: medlar fruit/tree versus cotoneaster shrub.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "mispel..1"
+          },
+          "member_sha256": "43a3d3d4b8a5594c505dc2be80efdc302ca182e2e3c7f707d79c4aee3149e462",
+          "native_id": "mispel..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "mispel",
+              "pos": "nn",
+              "lemgram": "mispel..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "frukt..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "äppleliknande..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11033903",
+            "sense_id": "sense-21053239",
+            "synset_id": "synset-1077"
+          },
+          "member_sha256": "ec78fe352605ba574a1aefaec05f85fd6e26f256a87ccf5597ed814ed9a45a6e",
+          "synset_member_sha256": "8f3ceceb8b9201195439f8b4cfc78e167959ad606cbfb26ced13a49d2e61dfc8",
+          "native_id": "sense-21053239",
+          "native_form_pos": {
+            "form": "mispel",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "09d427808aac9d6c7cbb7e52e598e166c814b8985ab9d09535c3660d494e52b3"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "38668",
+            "sense_id": "bmdef:38668:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "04eb93b8ab97f5622c691a8d3fcafa216557461d6898daf903a97bae88195aac",
+          "native_id": "bmdef:38668:2",
+          "native_lemmas": [
+            {
+              "lemma": "mispel",
+              "lexeme_id": "45339"
+            }
+          ],
+          "direct_definition_character_count": 24,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "48884",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "rosefamilie"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_0bc00ccb891776e47274",
+      "form": "suspension",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "suspension..1",
+        "da": "sense-21082262",
+        "no": "bmdef:58497:2"
+      },
+      "finding": "SV selected SALDO sense points to the verb suspend; DA is a mixture of liquid and solid particles; NB definition is “the act of” plus a cross-reference to suspendere.",
+      "machine_proposal_or_disposition": "Keep unresolved: the Danish chemical mixture is distinct from the Norwegian action; selected Swedish relation is verbal/process oriented.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "suspension..1"
+          },
+          "member_sha256": "5475eb7420d90b9b01c59ddc1295fde431fa067f40b853cc1112b09afe06b256",
+          "native_id": "suspension..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "suspension",
+              "pos": "nn",
+              "lemgram": "suspension..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "suspendera..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11051552",
+            "sense_id": "sense-21082262",
+            "synset_id": "synset-37852"
+          },
+          "member_sha256": "71beb218d5513097f51629e1c504ec069d36fe3109b5e951b4808202fd748dca",
+          "synset_member_sha256": "90694d2c40fed07aabd6e246878d9fa4846a9fa3222c86962685c9ff6484d0ea",
+          "native_id": "sense-21082262",
+          "native_form_pos": {
+            "form": "suspension",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 36,
+          "source_definition_sha256": "d016045c01eda0d6b38826ee4aaa57e7787605f69d82b1debd802888350d5245"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "58497",
+            "sense_id": "bmdef:58497:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "7a24af3dbbbae03515206a2e11d0c58d374cc7691c9761abad7a215ca8d3691d",
+          "native_id": "bmdef:58497:2",
+          "native_lemmas": [
+            {
+              "lemma": "suspensjon",
+              "lexeme_id": "66967"
+            }
+          ],
+          "direct_definition_character_count": 7,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "58495",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "suspendere"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_7808322c79c1c7128a3e",
+      "form": "dørhandtak",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "låsvred..1",
+        "da": "sense-21015622",
+        "no": "bmdef:11563:2"
+      },
+      "finding": "SV selected SALDO sense is låsvred, with a primary relation to dörrhandtag; DA defines a pressable door handle used to open the door; NB defines a handle on a door used to open and close it.",
+      "machine_proposal_or_disposition": "Machine proposal: door handle / door lever used to open or close a door. Full SALDO relation makes the Swedish anchor more compatible than the prior excerpt suggested. This is a source-bound proposal, not cross-language verification.",
+      "disposition": "proposal_only",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "låsvred..1"
+          },
+          "member_sha256": "021b27560e308bc724a9b15cd5d8fa69fb6172ffec2408f7554f6e0fcc999ddf",
+          "native_id": "låsvred..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "låsvred",
+              "pos": "nn",
+              "lemgram": "låsvred..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "dörrhandtag..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11010377",
+            "sense_id": "sense-21015622",
+            "synset_id": "synset-48377"
+          },
+          "member_sha256": "013dfb3718d19b886057fee72d1ae288de4683c97e332a5e01ec28f6bb747933",
+          "synset_member_sha256": "f25f64ba8f13693604252a03a5d929d964d3db7a16f3ad04b052d2b52f9cf095",
+          "native_id": "sense-21015622",
+          "native_form_pos": {
+            "form": "dørhåndtag",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "6abcb9ef5725e287da694e649f9099440cf91582a739e3b71a7e148a5ca51441"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "11563",
+            "sense_id": "bmdef:11563:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "ace97d3fd8a60482db61dc1016329ce5a474e50dec8c508180878b0f912fb515",
+          "native_id": "bmdef:11563:2",
+          "native_lemmas": [
+            {
+              "lemma": "dørhandtak",
+              "lexeme_id": "13531"
+            }
+          ],
+          "direct_definition_character_count": 37,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "25460",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "håndtak",
+                "handtak"
+              ]
+            },
+            {
+              "article_id": "11557",
+              "definition_id": 2,
+              "referenced_lemmas": [
+                "dør"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_bf6c88cf00c64f8e59f8",
+      "form": "faun",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "faun..1",
+        "da": "sense-21018900",
+        "no": "bmdef:14061:2"
+      },
+      "finding": "SV SALDO links the selected sense to a forest god and erotic; NB identifies the Roman mythological figure, often depicted with goat legs; DA describes a human being credited with demonic traits, especially about sexual conduct.",
+      "machine_proposal_or_disposition": "Keep unresolved. NB/SV support mythology, while selected DA is a pejorative human description.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "faun..1"
+          },
+          "member_sha256": "66a7bc7ecf39e80afecd094ee7b36228eac0fcb77817fa6b3a056933d724101a",
+          "native_id": "faun..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "faun",
+              "pos": "nn",
+              "lemgram": "faun..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "skogsgud..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "erotisk..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11012522",
+            "sense_id": "sense-21018900",
+            "synset_id": "synset-19044"
+          },
+          "member_sha256": "803364f670d0897fd2eea6606995535f1603ecb49ed9688bac94f9e3ae502b4c",
+          "synset_member_sha256": "290a06c5701262adc664810105096120ea591819d4f3e394d75cfc5a56f6c4bd",
+          "native_id": "sense-21018900",
+          "native_form_pos": {
+            "form": "faun",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "05163c445fae65224f36b081cbae11fc514419f466df84c062116c5aa102b30c"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "14061",
+            "sense_id": "bmdef:14061:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "99617050285fb9234246238a4238f6c1c4738b178be01b2c237ce5c1d4eb8d8c",
+          "native_id": "bmdef:14061:2",
+          "native_lemmas": [
+            {
+              "lemma": "faun",
+              "lexeme_id": "16299"
+            }
+          ],
+          "direct_definition_character_count": 39,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "112741",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "skoggud",
+                "skaugud"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_760052c6bca100614e0a",
+      "form": "dimission",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "dimission..1",
+        "da": "sense-21013598",
+        "no": "bmdef:10160:2"
+      },
+      "finding": "SV selected SALDO sense links to examen; DA explicitly describes a school-leaving ceremony or arrangement; NB definition cross-refers to dimittere, with an example about unemployment after dismissal.",
+      "machine_proposal_or_disposition": "Keep unresolved. Full NB context supports dismissal/being discharged, not the school ceremony.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "dimission..1"
+          },
+          "member_sha256": "4ede37469aedb2a23311b9814dfec946b860a13fe70d021e2a2867113ca5c0f3",
+          "native_id": "dimission..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "dimission",
+              "pos": "nn",
+              "lemgram": "dimission..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "examen..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11009105",
+            "sense_id": "sense-21013598",
+            "synset_id": "synset-25768"
+          },
+          "member_sha256": "9bca5cf5db85d4ef536c6bcc9e9e4cc069f5b149347c8aea28c1e249b5e3c91d",
+          "synset_member_sha256": "cdc7a9f240f2fb07739336122b325a73f7ccc87164cb58806dd897e31b65d3e3",
+          "native_id": "sense-21013598",
+          "native_form_pos": {
+            "form": "dimission",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "0a4d1d2a89a6b0d88120bc69afc5360bd05b447d1f81d36451c9d5ed9523e6d6"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "10160",
+            "sense_id": "bmdef:10160:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "5cfb30d4792a6249a681b47df31c703e98ce6facbcffe379457318d465855d6f",
+          "native_id": "bmdef:10160:2",
+          "native_lemmas": [
+            {
+              "lemma": "dimisjon",
+              "lexeme_id": "11896"
+            }
+          ],
+          "direct_definition_character_count": 27,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "10162",
+              "definition_id": 2,
+              "referenced_lemmas": [
+                "dimittere"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_b72b3a1b992fdd2c763c",
+      "form": "salut",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "salut..1",
+        "da": "sense-21069952",
+        "no": "bmdef:49807:2"
+      },
+      "finding": "SV SALDO links the selected sense to gunfire and an honor; NB defines a greeting or honor performed by firing guns; DA describes a forceful stream of words expressing displeasure or anger.",
+      "machine_proposal_or_disposition": "Keep unresolved: ceremonial gun salute and angry tirade are distinct.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "salut..1"
+          },
+          "member_sha256": "ae640ee3ae0a22a565534c98515588809c2ae8a5d615fa07417fecaaca1533b4",
+          "native_id": "salut..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "salut",
+              "pos": "nn",
+              "lemgram": "salut..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "skott..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "hedersbetygelse..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11044552",
+            "sense_id": "sense-21069952",
+            "synset_id": "synset-37774"
+          },
+          "member_sha256": "cb2dba097dd2b3367ae4d6484f008f7fbf07eb35de711fb03133b736bdd87cff",
+          "synset_member_sha256": "6dc2055efc616accdc40a84b90479e15ba5666081546f28d51f264b199e97e1a",
+          "native_id": "sense-21069952",
+          "native_form_pos": {
+            "form": "salut",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "754cba28ba46c86629b53b54488e1ea2abe5b031856738a01c99462b23e8610f"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "49807",
+            "sense_id": "bmdef:49807:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "5e747e54db05cf504ad46549b4327788643104b8d827fba8a2c18beac8a34000",
+          "native_id": "bmdef:49807:2",
+          "native_lemmas": [
+            {
+              "lemma": "salutt",
+              "lexeme_id": "57146"
+            }
+          ],
+          "direct_definition_character_count": 64,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": []
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_2477d1390965f19e3ffa",
+      "form": "makulatur",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "makulatur..1",
+        "da": "sense-21050699",
+        "no": "bmdef:36698:2"
+      },
+      "finding": "SV SALDO points to waste and printed matter; NB says paper intended for destruction; DA says worthless literature.",
+      "machine_proposal_or_disposition": "The source distinction is material but supports related waste/discarded print senses. Propose “waste paper / discarded printed matter” only with Danish figurative-literature reading retained as a separate sense; no single exact shared definition.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "makulatur..1"
+          },
+          "member_sha256": "b0b106f51fa404621152293124e3f2cef470ab673265fd8b352a4f78f5f0e1f2",
+          "native_id": "makulatur..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "makulatur",
+              "pos": "nn",
+              "lemgram": "makulatur..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "avfall..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "trycksak..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11032170",
+            "sense_id": "sense-21050699",
+            "synset_id": "synset-35667"
+          },
+          "member_sha256": "9ba1897de3a12679b29452f6024d8202aad44fab5c644d9123adc81b1f10546f",
+          "synset_member_sha256": "97708656e12973946a5ae67fee3f880f4d64890d452cd9358fa9e59626440ddb",
+          "native_id": "sense-21050699",
+          "native_form_pos": {
+            "form": "makulatur",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 19,
+          "source_definition_sha256": "0df285aa7f05ae022973b85d4644e20b7d5ca4e2c190227fe8fb39a9f3034871"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "36698",
+            "sense_id": "bmdef:36698:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "b140e4161cfc035b4f2cbac1bd20e6ac1c6c2ec73c5b24179df66d3763bcf4ea",
+          "native_id": "bmdef:36698:2",
+          "native_lemmas": [
+            {
+              "lemma": "makulatur",
+              "lexeme_id": "43087"
+            }
+          ],
+          "direct_definition_character_count": 16,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "36699",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "makulere"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_f1f2c756e591e6c5374c",
+      "form": "bisätte",
+      "pos": "VERB",
+      "selected_native_ids": {
+        "sv": "bisätta..1",
+        "da": "sense-21007460",
+        "no": "bmdef:6088:3"
+      },
+      "finding": "SV SALDO points to bisättning (burial/interment); DA describes placing a deceased person’s coffin in a permanent resting place; NB selected node describes carrying out a ceremony before cremation.",
+      "machine_proposal_or_disposition": "Keep unresolved at procedural level: burial/interment and pre-cremation ceremony do not guarantee the same action. Future concept could be broader funeral disposition only if sources support it.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "bisätta..1"
+          },
+          "member_sha256": "0c839d63e26a9de04c76e9eec538f750f2f2081b2139d51b78ff71edbc1be7bb",
+          "native_id": "bisätta..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "bisätta",
+              "pos": "vb",
+              "lemgram": "bisätta..vb.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "bisättning..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11004914",
+            "sense_id": "sense-21007460",
+            "synset_id": "synset-27503"
+          },
+          "member_sha256": "89d2022c6bfbc7f4bb574448578b95fcbf4cf075904b8b584937d11d7f3430ca",
+          "synset_member_sha256": "ed0a9d6bf73efe30ae492c58354fcbc171982e992200bc0c8c607e3e0293f01f",
+          "native_id": "sense-21007460",
+          "native_form_pos": {
+            "form": "bisætte",
+            "pos": "v"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "b5b80b86ff7bba453fb7983a228d31a8fcd76117069e414b29a6058e901c8e21"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "6088",
+            "sense_id": "bmdef:6088:3",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "5e19f628f4bb4f8694fbff617b5d817ae2d55180d0fd8e8d03a8dd50a6960ac5",
+          "native_id": "bmdef:6088:3",
+          "native_lemmas": [
+            {
+              "lemma": "bisette",
+              "lexeme_id": "7165"
+            }
+          ],
+          "direct_definition_character_count": 17,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "51054",
+              "definition_id": 3,
+              "referenced_lemmas": [
+                "seremoni"
+              ]
+            },
+            {
+              "article_id": "32021",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "kremasjon"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_f376623349e7ba339893",
+      "form": "karpfisk",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "karpfisk..1",
+        "da": "sense-21039689",
+        "no": "bmdef:28809:2"
+      },
+      "finding": "SV SALDO links to carp; DA describes an individual freshwater fish of carp-like form; NB explicitly says the plural denotes the Cypriniformes order.",
+      "machine_proposal_or_disposition": "Keep unresolved: species/individual fish versus a broader taxonomic order. Separate taxonomic concepts are appropriate.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "karpfisk..1"
+          },
+          "member_sha256": "0a6edca9a0f4a873e1585f8478be8151a6eca277909ab184d3b2b14315b2bb6b",
+          "native_id": "karpfisk..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "karpfisk",
+              "pos": "nn",
+              "lemgram": "karpfisk..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "karp..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11025488",
+            "sense_id": "sense-21039689",
+            "synset_id": "synset-3741"
+          },
+          "member_sha256": "b4a4b854173281309f227dac675d0b81fbd17744bf5eba5a94a74aedbf9d3b73",
+          "synset_member_sha256": "a15fbcb5b7048bb14b6ad5edca6a7cf3e8cff3ece6bd750771e4ad6072d11738",
+          "native_id": "sense-21039689",
+          "native_form_pos": {
+            "form": "karpefisk",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "0b558a8e2a3b1dda31e44ec264d4b3ae9175cd1e23d77a7f3bed60c0824d2837"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "28809",
+            "sense_id": "bmdef:28809:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "f79e6015f04751d20b883a5d4b5d6d620524949dce3b4c2bc8f9ff727100592a",
+          "native_id": "bmdef:28809:2",
+          "native_lemmas": [
+            {
+              "lemma": "karpefisk",
+              "lexeme_id": "34049"
+            }
+          ],
+          "direct_definition_character_count": 71,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "43220",
+              "definition_id": 6,
+              "referenced_lemmas": [
+                "orden"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_2e8a93bc411d2bb64d44",
+      "form": "bilmärke",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "bilmärke..1",
+        "da": "sense-21007242",
+        "no": "bmdef:5991:2"
+      },
+      "finding": "SV SALDO links to mark and car; DA defines a name for cars produced in different models; NB definition is a mark that indicates a car, with cross-references.",
+      "machine_proposal_or_disposition": "Machine proposal: car make / car brand has direct DA support; the NB “identifying mark” reading is distinct and SV SALDO relation is underspecified. Keep current shared candidate unresolved.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "bilmärke..1"
+          },
+          "member_sha256": "06488e81b8ae9c6af93608d2772f75b293fbeffd1126edb5bd100a487a5a5491",
+          "native_id": "bilmärke..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "bilmärke",
+              "pos": "nn",
+              "lemgram": "bilmärke..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "märke..2"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "bil..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11004747",
+            "sense_id": "sense-21007242",
+            "synset_id": "synset-7999"
+          },
+          "member_sha256": "293f1fb88026e31f3ea5d96a3b4dfa5bc55cdd9db196545926efcb567cfd838b",
+          "synset_member_sha256": "6036affb042b60d67068955b8a339f4e4e40ea2e4624d2d74d225cc17a3156fb",
+          "native_id": "sense-21007242",
+          "native_form_pos": {
+            "form": "bilmærke",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "194c459ea01ba5b66b175bee498e7779b9cfdaa98ebde4631207057eda967eea"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "5991",
+            "sense_id": "bmdef:5991:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "939316e0c3ac709aa62c30ed003790941427fad73abaf5c9ebef7760d47e4400",
+          "native_id": "bmdef:5991:2",
+          "native_lemmas": [
+            {
+              "lemma": "bilmerke",
+              "lexeme_id": "7065"
+            }
+          ],
+          "direct_definition_character_count": 13,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "38003",
+              "definition_id": 7,
+              "referenced_lemmas": [
+                "merke"
+              ]
+            },
+            {
+              "article_id": "109428",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "bilfabrikant"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_47e5802a38c10506dde5",
+      "form": "antagonist",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "antagonist..1",
+        "da": "sense-21003048",
+        "no": "bmdef:2162:2"
+      },
+      "finding": "SV selected SALDO sense links to antagonism; DA explicitly defines an opposing muscle; NB selected definition consists of cross-references to opponent and antagonism, with no anatomical specification in its direct node.",
+      "machine_proposal_or_disposition": "Anatomical reading is DA-only among the explicit definitions; retain unresolved for this selected cross-language sense.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "antagonist..1"
+          },
+          "member_sha256": "d50d1a5ce37b533739042db600901a8972af20ade4f8d0fdff9f2e0687682c06",
+          "native_id": "antagonist..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "antagonist",
+              "pos": "nn",
+              "lemgram": "antagonist..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "antagonism..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11002026",
+            "sense_id": "sense-21003048",
+            "synset_id": "synset-12215"
+          },
+          "member_sha256": "3ed248d202cabbab1611b779ef308a244b0568d1e8322c2b5ae0552150004287",
+          "synset_member_sha256": "1b0e9bb2b5d4f7a83f1e73ba816dbf0880712da9e505ba4f986f78017bea0ee3",
+          "native_id": "sense-21003048",
+          "native_form_pos": {
+            "form": "antagonist",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "33e14db8a6ddcca10e60b835bcb4d7f111ec9f6359854a89f904e2073829a510"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "2162",
+            "sense_id": "bmdef:2162:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "db98a463e206a3475fa2f5481ec1ec6f26f078807011515f9d7da1d18c3d4d50",
+          "native_id": "bmdef:2162:2",
+          "native_lemmas": [
+            {
+              "lemma": "antagonist",
+              "lexeme_id": "2688"
+            }
+          ],
+          "direct_definition_character_count": 5,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "39321",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "motstander"
+              ]
+            },
+            {
+              "article_id": "2161",
+              "definition_id": 2,
+              "referenced_lemmas": [
+                "antagonisme"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_8d5e0650c250bbd69729",
+      "form": "doktorsdisputation",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "doktorsdisputation..1",
+        "da": "sense-91001163",
+        "no": "bmdef:10542:2"
+      },
+      "finding": "SV SALDO links to disputation; DA selected DanNet synset defines a major scientific dissertation/work; NB selected node cross-refers to disputas and the example identifies an opponent at a doctoral disputation.",
+      "machine_proposal_or_disposition": "Keep unresolved: dissertation and oral defense/disputation are related but distinct.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "doktorsdisputation..1"
+          },
+          "member_sha256": "6348852c745d7b51251f1c4f7373ea3c68dc98d96a834d0569312592f3feea7b",
+          "native_id": "doktorsdisputation..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "doktorsdisputation",
+              "pos": "nn",
+              "lemgram": "doktorsdisputation..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "disputation..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11009434",
+            "sense_id": "sense-91001163",
+            "synset_id": "synset-49314"
+          },
+          "member_sha256": "ac8cb30fa15ec8905f1aa8cbd1cc9dfb5391712027783510f0c0031704c2af05",
+          "synset_member_sha256": "c821d9c679a6ed2d9f8b56cd2dbc02d40d00c6c185dc355442f1bc7b7f2564aa",
+          "native_id": "sense-91001163",
+          "native_form_pos": {
+            "form": "doktordisputats",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "30ba97147aab66862b16d43e2b0e80c6fea713b7e1bf524fb5bc77034975cafc"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "10542",
+            "sense_id": "bmdef:10542:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "7d03c5b8707e6c11489fcb4d4713d9a4c1c9c698221b95159c6e44df5b296bc7",
+          "native_id": "bmdef:10542:2",
+          "native_lemmas": [
+            {
+              "lemma": "doktordisputas",
+              "lexeme_id": "12334"
+            }
+          ],
+          "direct_definition_character_count": 1,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "10314",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "disputas"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_471b777e439631c209dc",
+      "form": "prostituera",
+      "pos": "VERB",
+      "selected_native_ids": {
+        "sv": "prostituera..1",
+        "da": "sense-21064474",
+        "no": "bmdef:46602:6"
+      },
+      "finding": "SV SALDO links to prostituted/degraded; DA says to provide sexual services for payment; NB direct selected sense says expose/bring into disrepute and demean, while the subarticle “prostituere seg” separately has paid-sex sense.",
+      "machine_proposal_or_disposition": "Keep unresolved for the selected transitive sense: DA and NB/SV conflict. NB article hierarchy confirms the paid-sex sense is a distinct reflexive subarticle.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "prostituera..1"
+          },
+          "member_sha256": "a47e2e261e18a015cf9db7df5b01288c1516e781e350aaffef52368f69cbdbdd",
+          "native_id": "prostituera..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "prostituera",
+              "pos": "vb",
+              "lemgram": "prostituera..vb.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "prostituerad..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11041150",
+            "sense_id": "sense-21064474",
+            "synset_id": "synset-49189"
+          },
+          "member_sha256": "6dce21e5f2cdbae80ad024e2981881735ad8ed764164c62b610e0de872883b6b",
+          "synset_member_sha256": "73c6a413736a4cbf63435a933c03a683025968df758ebc1f67965441e16a2e86",
+          "native_id": "sense-21064474",
+          "native_form_pos": {
+            "form": "prostituere",
+            "pos": "v"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "9a04b72490ebfd38bb7ff2abbdd91d764004e14b39b9e49cf8bff659318f86b3"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "46602",
+            "sense_id": "bmdef:46602:6",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "5d4bd1bf2ef7191df6f47a3cde659e9042ad26cace6c7431a55f6b6aef9afb1d",
+          "native_id": "bmdef:46602:6",
+          "native_lemmas": [
+            {
+              "lemma": "prostituere",
+              "lexeme_id": "53632"
+            }
+          ],
+          "direct_definition_character_count": 28,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "6592",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "blottstille"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_e7e1862da65c2d90add0",
+      "form": "magistrat",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "magistrat..1",
+        "da": "sense-21050524",
+        "no": "bmdef:36544:2"
+      },
+      "finding": "SV SALDO links to authority and town; DA is the organ handling municipal administration; NB is explicitly a state authority in towns until 1922.",
+      "machine_proposal_or_disposition": "Keep unresolved: institutional definitions differ historically and geographically; a generic “city authority” would erase the distinction.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "magistrat..1"
+          },
+          "member_sha256": "cc93f3c645ae1584ac57b4de50f233062af5b8fb90ce7d11d741a4638203ebcc",
+          "native_id": "magistrat..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "magistrat",
+              "pos": "nn",
+              "lemgram": "magistrat..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "myndighet..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "stad..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11032043",
+            "sense_id": "sense-21050524",
+            "synset_id": "synset-41861"
+          },
+          "member_sha256": "5fe3840a311a85c636687e1a0bcbdbffc83e633752af030a9c8c33736275a49e",
+          "synset_member_sha256": "c514ea95a298319f70ec1981a52c37c271afef89f08474e17f8e1f5de3cbf59a",
+          "native_id": "sense-21050524",
+          "native_form_pos": {
+            "form": "magistrat",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "5b9389845917ca837f01489777b535a289c0a87710a084abb85bf3d4d94b2516"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "36544",
+            "sense_id": "bmdef:36544:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "33a9a54d900fd83c686b0e2cc2a2814e0f11352602ac251c0ab041752637558b",
+          "native_id": "bmdef:36544:2",
+          "native_lemmas": [
+            {
+              "lemma": "magistrat",
+              "lexeme_id": "42914"
+            }
+          ],
+          "direct_definition_character_count": 35,
+          "direct_definition_has_cross_reference_placeholder": false,
+          "article_ref_targets": []
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_b27869c0c56511c63be2",
+      "form": "skalpera",
+      "pos": "VERB",
+      "selected_native_ids": {
+        "sv": "skalpera..1",
+        "da": "sense-21072820",
+        "no": "bmdef:52443:2"
+      },
+      "finding": "SV SALDO links to cut and scalp; DA means cut or trim very close; NB means cut off the scalp with hair.",
+      "machine_proposal_or_disposition": "Keep unresolved: close hair-cutting and removing scalp are different actions.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "skalpera..1"
+          },
+          "member_sha256": "ec406dc38cdbd387e52e3e06b25c7fe7c7978e1a028d2f7d5d4f4327e3eebd5e",
+          "native_id": "skalpera..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "skalpera",
+              "pos": "vb",
+              "lemgram": "skalpera..vb.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "skära..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "skalp..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11046288",
+            "sense_id": "sense-21072820",
+            "synset_id": "synset-44840"
+          },
+          "member_sha256": "75e894fcb5d51620c4318da1dfd1aadc4b2a52e4a44da0b3e28bf6c8d08b40bd",
+          "synset_member_sha256": "e9abd4d503fde4b6b32f7b4a703509ab6771935137643b43c98fff2d947403e0",
+          "native_id": "sense-21072820",
+          "native_form_pos": {
+            "form": "skalpere",
+            "pos": "v"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 28,
+          "source_definition_sha256": "e6dc41027a4359a34cc9a1540eaf098ff8946b0d18ed18bb1dbd760eca9bc063"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "52443",
+            "sense_id": "bmdef:52443:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "4ad74feef4dc698b478fd4c7c4821faa35ff035bf607b03c00b62da41cd09c7e",
+          "native_id": "bmdef:52443:2",
+          "native_lemmas": [
+            {
+              "lemma": "skalpere",
+              "lexeme_id": "60493"
+            }
+          ],
+          "direct_definition_character_count": 27,
+          "direct_definition_has_cross_reference_placeholder": false,
+          "article_ref_targets": []
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_ee4078aa28c4e69c1cca",
+      "form": "provisorium",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "provisorium..1",
+        "da": "sense-21064553",
+        "no": "bmdef:46675:2"
+      },
+      "finding": "SV SALDO points to provisional; DA selected synset is a postage stamp whose value is changed by overprinting; NB gives temporary arrangement, something applicable for the time being, or temporary premises.",
+      "machine_proposal_or_disposition": "Keep unresolved: stamp sense conflicts with temporary arrangement.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "provisorium..1"
+          },
+          "member_sha256": "dffe3776472ad6832116f2b4f09c8c71d885338be51e01a40254b2ca3a29644a",
+          "native_id": "provisorium..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "provisorium",
+              "pos": "nn",
+              "lemgram": "provisorium..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "provisorisk..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11041205",
+            "sense_id": "sense-21064553",
+            "synset_id": "synset-40928"
+          },
+          "member_sha256": "5560d81a91507dcd4fda96b87df0f24777eedff37b0018e6f0e762b729364636",
+          "synset_member_sha256": "d8c14ec6bcadddd67872a8ac69cd90c19a28c1665e05891a773a2e13db0c70d3",
+          "native_id": "sense-21064553",
+          "native_form_pos": {
+            "form": "provisorium",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "26b5c4911e92bd59d2dfe4e985f939a63e517b520b9e0339a14c12f45eff6f50"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "46675",
+            "sense_id": "bmdef:46675:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "31d38815046bd1a11fc6e138281b95ae925c7faead861ff7158e668f7ecc2a1a",
+          "native_id": "bmdef:46675:2",
+          "native_lemmas": [
+            {
+              "lemma": "provisorium",
+              "lexeme_id": "53705"
+            }
+          ],
+          "direct_definition_character_count": 101,
+          "direct_definition_has_cross_reference_placeholder": false,
+          "article_ref_targets": []
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_d68d1d48ab05e4e2331a",
+      "form": "massakrere",
+      "pos": "VERB",
+      "selected_native_ids": {
+        "sv": "massakrera..1",
+        "da": "sense-21051461",
+        "no": "bmdef:37278:2"
+      },
+      "finding": "SV SALDO links to massacre; NB is carrying out mass killing of defenseless people; DA means destroy completely or mistreat.",
+      "machine_proposal_or_disposition": "Keep unresolved: literal mass killing and figurative destruction/mistreatment are not the same selected sense.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "massakrera..1"
+          },
+          "member_sha256": "d9211feb6d0a60b7517b355573708557040dad6efc4d43e8c2ba9f6685fb6a07",
+          "native_id": "massakrera..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "massakrera",
+              "pos": "vb",
+              "lemgram": "massakrera..vb.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "massaker..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11032648",
+            "sense_id": "sense-21051461",
+            "synset_id": "synset-29690"
+          },
+          "member_sha256": "dbd27471ebe85f448e070df940264f1b6dc17ca0157ae8739cd03a2ccc349cba",
+          "synset_member_sha256": "8835b85d34079444019869c17b5ba63cca520a68f50ac2345b2b09f078fa67d3",
+          "native_id": "sense-21051461",
+          "native_form_pos": {
+            "form": "massakrere",
+            "pos": "v"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 31,
+          "source_definition_sha256": "acffdde2115880a347eac54944395cd08608ec5ce021d021dcf397a079afc1a2"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "37278",
+            "sense_id": "bmdef:37278:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "a97435256924b35c9ab4eb8c49100e76b0a754e445e666b64f08006b007a513d",
+          "native_id": "bmdef:37278:2",
+          "native_lemmas": [
+            {
+              "lemma": "massakrere",
+              "lexeme_id": "43703"
+            }
+          ],
+          "direct_definition_character_count": 48,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "54217",
+              "definition_id": 4,
+              "referenced_lemmas": [
+                "slakte"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_e6782d7e47636a23997b",
+      "form": "automatisere",
+      "pos": "VERB",
+      "selected_native_ids": {
+        "sv": "automatisera..1",
+        "da": "sense-21004265",
+        "no": "bmdef:3314:2"
+      },
+      "finding": "SV SALDO links to automatic; NB means convert work from human performance to automatic performance; DA means train a skill until it no longer requires conscious effort.",
+      "machine_proposal_or_disposition": "Keep unresolved: make a process automatic versus automatize a learned skill differ in action and object.",
+      "disposition": "retain_unresolved",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "automatisera..1"
+          },
+          "member_sha256": "722d4eb33e8a6e649e2168f4caeece443c297c69ab911e176467506dacbb893c",
+          "native_id": "automatisera..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "automatisera",
+              "pos": "vb",
+              "lemgram": "automatisera..vb.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "automatisk..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11002911",
+            "sense_id": "sense-21004265",
+            "synset_id": "synset-71023"
+          },
+          "member_sha256": "ee3c94fde53dbcedce1b95022fb4fa9f0561c27e11da6040e39825da1fee5ae6",
+          "synset_member_sha256": "6490cc34d17c18d131b27f22eba1c1430e4e77ab8ce27edbf8cf39fabb401f1d",
+          "native_id": "sense-21004265",
+          "native_form_pos": {
+            "form": "automatisere",
+            "pos": "v"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "502cc1035a14db35c11e418c2e5a6ec6c8f364d3c3a1b64cb63a05a4160ef7d2"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "3314",
+            "sense_id": "bmdef:3314:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "2a521845f2d6073532e5e8e7a90110d283c5aaf1c1931bb0a6dbadb148909a43",
+          "native_id": "bmdef:3314:2",
+          "native_lemmas": [
+            {
+              "lemma": "automatisere",
+              "lexeme_id": "3938"
+            }
+          ],
+          "direct_definition_character_count": 67,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "3316",
+              "definition_id": 5,
+              "referenced_lemmas": [
+                "automatisk"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "additional_correction_cases": [
+    {
+      "candidate_id": "usc4_bf91aebd8b134f034f8b",
+      "form": "eksamination",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "examination..1",
+        "da": "sense-21016230",
+        "no": "bmdef:11948:2"
+      },
+      "finding": "SV SALDO links examination to a formal examination/test; DA explicitly narrows the selected sense to a thorough medical examination; NB direct definition says the act of examining or being examined and uses a cross-reference.",
+      "machine_proposal_or_disposition": "Keep the shared candidate unresolved at this specificity. The full DA source confirms “medical” is source-native; NB selected sense is broader or examination/assessment oriented. Future concepts: medical examination versus examination/assessment.",
+      "disposition": "proposal_only",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "examination..1"
+          },
+          "member_sha256": "1b2ca9ffeaab4b07e2525f0a1df5870b0534fcbf20e0463d6187634355270c5a",
+          "native_id": "examination..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "examination",
+              "pos": "nn",
+              "lemgram": "examination..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "examen..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11010808",
+            "sense_id": "sense-21016230",
+            "synset_id": "synset-27364"
+          },
+          "member_sha256": "a3d55acd8c479200b1667c2442b7beb28950fc84365f12fcd018bc5279cae30a",
+          "synset_member_sha256": "e3a3d8b4420de271114a0abb7bcbe5253563c2c1191c666691daa64e4628e29f",
+          "native_id": "sense-21016230",
+          "native_form_pos": {
+            "form": "eksamination",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 30,
+          "source_definition_sha256": "c34335daf5ef3282b879803180e545f6f041e1a48505a3e1ecf31bad84fa2b7a"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "11948",
+            "sense_id": "bmdef:11948:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "da5c5d7208be745b7ebcb98f194913f0f9d0510f250f3c02e58824d59fe06203",
+          "native_id": "bmdef:11948:2",
+          "native_lemmas": [],
+          "direct_definition_character_count": 30,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": [
+            {
+              "article_id": "11951",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "eksaminere"
+              ]
+            },
+            {
+              "article_id": "65821",
+              "definition_id": null,
+              "referenced_lemmas": [
+                "utspørring"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_3c604244b7b395270ee7",
+      "form": "mammografi",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "mammografi..1",
+        "da": "sense-21050804",
+        "no": "bmdef:36790:2"
+      },
+      "finding": "SV SALDO sense is mammography; DA defines medical examination for tumors in the breast; NB defines breast cancer examination using X-rays.",
+      "machine_proposal_or_disposition": "Machine proposal: mammography / breast X-ray examination. The full native records support a concrete medical procedure, not only a general breast check; still proposal-only.",
+      "disposition": "proposal_only",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "mammografi..1"
+          },
+          "member_sha256": "3db68c5669147152327716380e5edb64aa4db916b2272b595f1a19ae48583ced",
+          "native_id": "mammografi..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "mammografi",
+              "pos": "nn",
+              "lemgram": "mammografi..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "röntgen..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "bröst..2"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11032244",
+            "sense_id": "sense-21050804",
+            "synset_id": "synset-27371"
+          },
+          "member_sha256": "24b3d66123cc72577583ae7d36f91042634a8eceb7404047053af727ee90b753",
+          "synset_member_sha256": "b4905f59a75253b785a40d4712f9f908bc91efdd3638a52b5a41a5e346aaa426",
+          "native_id": "sense-21050804",
+          "native_form_pos": {
+            "form": "mammografi",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "824381e7a09cb0cc309bbb266b65580bda471a81f4080a02b8383802772a5e1e"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "36790",
+            "sense_id": "bmdef:36790:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "4d55768676fde5368e55502e7cc8e0f0995aaed933238c8ea4327ec41d7b905e",
+          "native_id": "bmdef:36790:2",
+          "native_lemmas": [],
+          "direct_definition_character_count": 43,
+          "direct_definition_has_cross_reference_placeholder": false,
+          "article_ref_targets": []
+        }
+      }
+    },
+    {
+      "candidate_id": "usc4_cf0a73278f2538b2f0cc",
+      "form": "psykopati",
+      "pos": "NOUN",
+      "selected_native_ids": {
+        "sv": "psykopati..1",
+        "da": "sense-21064897",
+        "no": "bmdef:46780:2"
+      },
+      "finding": "SV and DA selected sources treat psychopathy as a severe personality/mental condition; NB explicitly labels the term as an older medical designation and describes disinhibition and impaired social relationships.",
+      "machine_proposal_or_disposition": "Machine proposal: psychopathy (historical psychiatric term; do not map to a current diagnostic category). Preserve the historical label and avoid asserting equivalence to current diagnostic systems.",
+      "disposition": "proposal_only",
+      "cross_language_verified": false,
+      "source_records": {
+        "sv": {
+          "resource": "SALDO",
+          "resource_file": "saldo.xml",
+          "resource_sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+          "member_locator": {
+            "record": "LexicalEntry",
+            "sense_id": "psykopati..1"
+          },
+          "member_sha256": "c26335248f692cd50b84a7d95203f6314233e397b6962538ef5db682bd5110cd",
+          "native_id": "psykopati..1",
+          "native_form_pos_lemgram": [
+            {
+              "form": "psykopati",
+              "pos": "nn",
+              "lemgram": "psykopati..nn.1"
+            }
+          ],
+          "selected_sense_relations": [
+            {
+              "label": "primary",
+              "target_sense_id": "defekt..1"
+            },
+            {
+              "label": "secondary",
+              "target_sense_id": "psykisk..1"
+            }
+          ]
+        },
+        "da": {
+          "resource": "DanNet",
+          "resource_file": "dannet-wn-lmf.xml.gz",
+          "resource_sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6",
+          "member_locator": {
+            "lexical_entry_id": "word-11041442",
+            "sense_id": "sense-21064897",
+            "synset_id": "synset-73215"
+          },
+          "member_sha256": "be6720b40d020654d6cc8d4eee14dcea5eebf31095084ca6d925d5aff09bde0f",
+          "synset_member_sha256": "6e0e9eac9095da79b316e44fadba65f87bd23790264967750d0b424e7ea3af3c",
+          "native_id": "sense-21064897",
+          "native_form_pos": {
+            "form": "psykopati",
+            "pos": "n"
+          },
+          "full_definition_paraphrase": null,
+          "definition_character_count": 51,
+          "source_definition_sha256": "c6a465c717427979d0bdaacfc79c49cc5f55e285734b8996af14f95e11a77e04"
+        },
+        "no": {
+          "resource": "Bokmålsordboka",
+          "resource_file": "article.json.gz",
+          "resource_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "member_locator": {
+            "article_id": "46780",
+            "sense_id": "bmdef:46780:2",
+            "definition_path": [
+              0
+            ]
+          },
+          "member_sha256": "c304b2d52235c8ab537f43045f7e9abc29c9ebbd3e9b6331e884a0487e90e42f",
+          "native_id": "bmdef:46780:2",
+          "native_lemmas": [],
+          "direct_definition_character_count": 172,
+          "direct_definition_has_cross_reference_placeholder": true,
+          "article_ref_targets": []
+        }
+      }
+    }
+  ]
+}

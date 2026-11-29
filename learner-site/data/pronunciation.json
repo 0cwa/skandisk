@@ -1,0 +1,314 @@
+{
+  "examples": [
+    {
+      "audio_url": "./media/01-sv-dd704b1e.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "dygn",
+      "ipa": "",
+      "language": "sv",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "dag.polysemy",
+          "witness_ids": [
+            "sw_43bb6b682fe3f2ec5d6baf28"
+          ]
+        }
+      ],
+      "status": "Swedish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/02-sv-5e988b47.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "rak",
+      "ipa": "",
+      "language": "sv",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "rätt.polysemy",
+          "witness_ids": [
+            "sw_5c4200bf57f75291defb6f87"
+          ]
+        }
+      ],
+      "status": "Swedish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/03-sv-14436515.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "få",
+      "ipa": "",
+      "language": "sv",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "få.polysemy",
+          "witness_ids": [
+            "sw_28f57c9e1c6faaa1f90ce67e"
+          ]
+        }
+      ],
+      "status": "Swedish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/04-sv-59cf1dbc.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "gångbana",
+      "ipa": "",
+      "language": "sv",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "wayfinding.footpath",
+          "witness_ids": [
+            "sw_9a0202059ff76ed7e6644bc6"
+          ]
+        }
+      ],
+      "status": "Swedish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/05-da-8f987f73.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "døgn",
+      "ipa": "",
+      "language": "da",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "dag.polysemy",
+          "witness_ids": [
+            "sw_838d4561ea5fad7b5bc3d1c2"
+          ]
+        }
+      ],
+      "status": "Danish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/06-da-14436515.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "få",
+      "ipa": "",
+      "language": "da",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "få.polysemy",
+          "witness_ids": [
+            "sw_c06ff85d30b4d5f103cfeb49"
+          ]
+        }
+      ],
+      "status": "Danish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/07-da-fbf6aba3.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "indgang",
+      "ipa": "",
+      "language": "da",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "entryway.access",
+          "witness_ids": [
+            "sw_00c998045b0d2af4ee971ba7"
+          ]
+        }
+      ],
+      "status": "Danish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/08-da-fc06552b.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "gå",
+      "ipa": "",
+      "language": "da",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "gå.polysemy",
+          "witness_ids": [
+            "sw_224fc20afac3fed8f3cbdec5"
+          ]
+        }
+      ],
+      "status": "Danish · synthetic reference"
+    },
+    {
+      "audio_url": "./media/09-no-8f987f73.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "døgn",
+      "ipa": "",
+      "language": "no",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "dag.polysemy",
+          "witness_ids": [
+            "sw_a9438c50bba5230e37ded4be"
+          ]
+        }
+      ],
+      "status": "Norwegian · synthetic reference"
+    },
+    {
+      "audio_url": "./media/10-no-14436515.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "få",
+      "ipa": "",
+      "language": "no",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "få.polysemy",
+          "witness_ids": [
+            "sw_cab6b635318b143026f49729"
+          ]
+        }
+      ],
+      "status": "Norwegian · synthetic reference"
+    },
+    {
+      "audio_url": "./media/11-no-80c3f12d.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "inngang",
+      "ipa": "",
+      "language": "no",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "entryway.access",
+          "witness_ids": [
+            "sw_8d3043e2a771606b5fc20c53"
+          ]
+        }
+      ],
+      "status": "Norwegian · synthetic reference"
+    },
+    {
+      "audio_url": "./media/12-no-24af9551.wav",
+      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "form": "rett",
+      "ipa": "",
+      "language": "no",
+      "scope": "native_reference_control",
+      "source_witnesses": [
+        {
+          "intent_family": "rätt.polysemy",
+          "witness_ids": [
+            "sw_09a8f247da70ec212ac34c3e"
+          ]
+        },
+        {
+          "intent_family": "rätt.polysemy",
+          "witness_ids": [
+            "sw_09a8f247da70ec212ac34c3e"
+          ]
+        }
+      ],
+      "status": "Norwegian · synthetic reference"
+    },
+    {
+      "audio_url": "./media/proposal-01-jeg.wav",
+      "candidate_id": "pronoun.1sg.subject:jeg",
+      "description": "Choose an open-mid front vowel plus /j/ offglide as a teachable bridge toward the Norwegian/Danish diphthong-shaped source strings. Spelling /jɛɡ/ preserves a written g but adds a final stop absent from those strings; /jæj/ keeps a lower vowel category. No numeric medoid is available. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "jeg",
+      "ipa": "",
+      "ipa_proposal": "jɛj",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-02-du.wav",
+      "candidate_id": "pronoun.2sg.subject:du",
+      "description": "Choose back rounded /uː/ for an English-speaker recipe with explicit length. This resembles the Danish plain-u spelling of its available raw notation, but its capitalized row lacks POS and is not licensed as a pronoun anchor. The source-oriented /dʉː/ keeps a central rounded category suggested by Norwegian/Swedish raw }:. These are different hypotheses, with no recognition ranking. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "du",
+      "ipa": "",
+      "ipa_proposal": "duː",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-03-han.wav",
+      "candidate_id": "pronoun.3sg_masc.subject:han",
+      "description": "All three bounded policies converge on /han/: keep /h/ and /n/ with an open unrounded /a/. Source raw a/A differences do not establish identical native vowel qualities. The /a/ category is a model choice, not a converted Norwegian A. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "han",
+      "ipa": "",
+      "ipa_proposal": "han",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-04-hun.wav",
+      "candidate_id": "pronoun.3sg_fem.subject:hun",
+      "description": "Choose back rounded /u/ to reuse the learner vowel category in du. Source-oriented central /hʉn/ may better resemble a Norwegian reading, while Swedish hon supplies a different U-coded witness. No claim that the three countries pronounce hun alike. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "hun",
+      "ipa": "",
+      "ipa_proposal": "hun",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-05-vi.wav",
+      "candidate_id": "pronoun.1pl.subject:vi",
+      "description": "All three policies converge on /viː/: a labiodental /v/ plus a long close front unrounded vowel. Norwegian/Swedish raw i: versus Danish i retain source length uncertainty; the proposal chooses length instead of silently converting Danish notation. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "vi",
+      "ipa": "",
+      "ipa_proposal": "viː",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-06-ni.wav",
+      "candidate_id": "pronoun.2pl.subject:ni",
+      "description": "Choose /niː/ for the target spelling ni and Swedish-role anchor. Norwegian dere and Danish I are role alternatives with different whole forms; averaging them would erase the target. All three bounded ni teaching policies converge, without claiming cross-country pronunciation identity. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "ni",
+      "ipa": "",
+      "ipa_proposal": "niː",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-07-de.wav",
+      "candidate_id": "pronoun.3pl.subject:de",
+      "description": "Choose spelling-transparent /deː/ to teach de versus den as distinct vowel-length/quality and final-n recipes. The source-oriented /diː/ is a serious rival supported by DA/NO raw di/dI/di: shapes. Swedish retrieved De is a surname and is rejected. Spelling regularity wins this provisional teaching decision only; comprehension is unmeasured. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "de",
+      "ipa": "",
+      "ipa_proposal": "deː",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-08-den.wav",
+      "candidate_id": "demonstrative.common:den",
+      "description": "All three bounded policies converge on /dɛn/, a short open-mid front vowel before /n/. Danish DT dEn is the eligible pronunciation anchor; Norwegian untagged den is retained as ambiguous evidence and Swedish has no retrieved row. This does not prove shared country pronunciation. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "den",
+      "ipa": "",
+      "ipa_proposal": "dɛn",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-09-ikke.wav",
+      "candidate_id": "negation:ikke",
+      "description": "Choose /ˈɪkə/: a short near-close front vowel and reduced final vowel. The source-oriented reading agrees provisionally; spelling /ˈikːe/ would teach full vowels and a long consonant but adds a gemination choice not established by the raw anchor. Danish eg@ and Swedish inte remain distinct native alternatives. This word teaches an explicit exception to full-vowel spelling. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "ikke",
+      "ipa": "",
+      "ipa_proposal": "ˈɪkə",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    },
+    {
+      "audio_url": "./media/proposal-10-vare.wav",
+      "candidate_id": "copula.infinitive:väre",
+      "description": "Choose /ˈvɛːrə/ with open-mid front long vowel, alveolar trill and schwa. The source-oriented /ˈvæːrə/ uses a lower front vowel; spelling /ˈvɛːre/ keeps full final e. A single reduced-ending recipe with ikke is chosen for this lesson. Danish raw 6 is preserved without guessed interpretation; Swedish vara and Norwegian regional endings are different alternatives. Synthetic proposal audio from the Swedish eSpeak NG sv voice; realized timing, pitch/tone and prosody uncontrolled as target-language properties. Physical realization, native equivalence and comprehension unverified.",
+      "form": "väre",
+      "ipa": "",
+      "ipa_proposal": "ˈvɛːrə",
+      "scope": "project_candidate",
+      "status": "model_proposed_synthetic_teaching_sample"
+    }
+  ]
+}

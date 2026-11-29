@@ -1,0 +1,2587 @@
+{
+  "locales": {
+    "da": {
+      "html_lang": "da",
+      "label": "Dansk",
+      "messages": {
+        "action.clear": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0470df90ef4eb9c735fbb52aaad1c74d5cfd749f169eeec4710f28327559727",
+          "status": "draft",
+          "text": "Ryd tekst"
+        },
+        "action.copy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42af91ff5ced9ca01f07c6daca59e947ed2cf2bc140c124860f6a853f2592ab8",
+          "status": "draft",
+          "text": "Kopiér udkast"
+        },
+        "action.reload": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "437d0d63bfbd97326878414b17d443b5cf971bb426262793732682a828c0a442",
+          "status": "draft",
+          "text": "Genindlæs siden"
+        },
+        "action.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07d07af207607fd083498abc929abaebc73825db5f3a2b3e02783dee6c0c2d8e",
+          "status": "draft",
+          "text": "Opret udkast"
+        },
+        "controlled.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4b9981b178c2f17be2951c49f6d59646f80309e49ad0fee7df6ea2970fbd1c0e",
+          "status": "draft",
+          "text": "Udkast inden for understøttede sætningsmønstre"
+        },
+        "controlled.evidenceCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b8bb5b44da5d2c06f96b1905937856efb8acb8a0530ab96060a111ba77c0aee0",
+          "status": "draft",
+          "text": "Viser {shown} af {total} sætninger."
+        },
+        "controlled.evidenceDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e09c8600662054ff904ad2c4a4e73f5fa00016edd685efadaeed846efdd55c03",
+          "status": "draft",
+          "text": "Disse kontroller vælger grammatiske roller og eksisterende former inden for et lille sæt mønstre. De fastslår ikke generel betydningsafklaring. Leksikalsk grundlag og alternativer følger med hvert valg."
+        },
+        "controlled.example": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "status": "draft",
+          "text": "Eksempel om søvn"
+        },
+        "controlled.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f407c0bf55a5af2f8afe082eafd198ae1bf04afd91403e1c65424388cf282d2",
+          "status": "draft",
+          "text": "Udkast med afgrænsede sætningsmønstre"
+        },
+        "controlled.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b9c7dc69e657c42ccd4ccec90568af0ad46b3b5c63943cbc7f9ba05bf79617ca",
+          "status": "draft",
+          "text": "Markerede sætninger forblev uændrede. Sætningskontrollerne forklarer det matchende mønster, eller hvorfor værktøjet afstod."
+        },
+        "controlled.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3d531ad4a493887685e0d7a0ddc976f0d6eeba117d90a3ddc1b7a57f938514c",
+          "status": "draft",
+          "text": "Delvist sætningsudkast — gennemgå uændrede sætninger"
+        },
+        "controlled.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "status": "draft",
+          "text": "Sætningsreglerne dækker i øjeblikket udvalgte sætninger om søvn. Andre verber kan have tidsformer på ordniveau uden et understøttet sætningsmønster."
+        },
+        "controlled.sentenceAbstained": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "43436840ad5af56022cacb65a53c9b7d06df1281085ab6f05c02696cbd82d575",
+          "status": "draft",
+          "text": "Sætningen er uændret"
+        },
+        "controlled.sentenceDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8f7b4a0153080d3fd94046027e76b974999e9d579b14a77c6c27b319827d4c61",
+          "status": "draft",
+          "text": "Matchede et understøttet sætningsmønster"
+        },
+        "controlled.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e787e41fcf5c0e1fc28eeeaa7b17797afc2c00705ae5dc0431f9347ba6472517",
+          "status": "draft",
+          "text": "Sætninger med udkast: {drafted}. Uændrede sætninger: {abstained}."
+        },
+        "controlled.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e9aaec9e8da7f2500a44b4a9089191b6db0abe2fc0b915568e012b8976e67d82",
+          "status": "draft",
+          "text": "Ingen sætning matchede et understøttet mønster"
+        },
+        "controlled.useExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68623191a26dab07c7acedb36efb8ae1cacd13e3fabd0fe23f1f7d026bfe8424",
+          "status": "draft",
+          "text": "Brug eksemplet"
+        },
+        "controlled.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "44b1713ce09330d5cc6d96ef36995ac0a0438a0e313ed467d0712d34e1dfaa26",
+          "status": "draft",
+          "text": "Kun udtrykkeligt understøttede sætningsmønstre omskrives. Andre sætninger forbliver helt uændrede. Et matchende mønster giver et maskinelt udkast, ikke en påstand om fuldstændig oversættelse eller generel forståelse."
+        },
+        "copy.failure": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c3017fe6b64fc1cc2a70dd219073b4ef2b20c34417514c54e476f8dc150fb62e",
+          "status": "draft",
+          "text": "Kopiering er ikke tilgængelig. Markér og kopiér udkastet manuelt."
+        },
+        "copy.success": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b52f94927167b93c12dd3e10c545d04b94a9cc7321aa3a2dd824c86ccfbe604d",
+          "status": "draft",
+          "text": "Udkast kopieret. Gennemgå uafklaret tekst før brug."
+        },
+        "error.bundle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "417e6a19e957d91c9a6a7d34d5ea8cf2d2d58dca6edee20360743cde164689c0",
+          "status": "draft",
+          "text": "Oversættelsesdata kunne ikke indlæses eller valideres. Genindlæs siden for at prøve igen. Din tekst er stadig tilgængelig."
+        },
+        "error.request": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3d2f46202328660018783b09431661cbb9d2f08f8f5091460bae497cab0b4e89",
+          "status": "draft",
+          "text": "Anmodningen kunne ikke behandles. Kontrollér kildesproget og tekstens længde."
+        },
+        "error.tooLong": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d54bdc1ebdcef57e4d0f88edfc0fd1dbb72144394bc32c5d3f4e50f1ef032aa2",
+          "status": "draft",
+          "text": "Teksten er for lang. Brug højst {max} tegn."
+        },
+        "error.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7500c56dd2c0ffece898673439a08ea0bd0d7d4c012d43b4627f439f600b50c",
+          "status": "draft",
+          "text": "Vælg svensk, dansk eller norsk bokmål. Andre kildesprog understøttes ikke."
+        },
+        "evidence.alternatives": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef3b4d67862b1b45b16000b93c34e0a7957c62a717ef46ee35963f01e2590e7",
+          "status": "draft",
+          "text": "Bevarede leksikalske alternativer"
+        },
+        "evidence.clauseDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b35eb8e193dad4c95a19eda34830324e208baa35dd0cd190bb3bdf2a97c5acf2",
+          "status": "draft",
+          "text": "Mønsterregler og beslutningsdetaljer"
+        },
+        "evidence.contextDecisions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e5c7f22e22abdfe02ebfc9c3c291abbe097146bfda1b0a3de81828b25acef61a",
+          "status": "draft",
+          "text": "Kontekstvalg"
+        },
+        "evidence.count": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9e95e19336f1b27915e2ee6ebc21e8eaeb6ed671c3819c742aa3ccb6c639730d",
+          "status": "draft",
+          "text": "Viser {shown} af {total} tekststykker."
+        },
+        "evidence.description": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "531668d2f4d79cc679a12b7b41f1568e21536e8b433477e366b9486ad218ed0e",
+          "status": "draft",
+          "text": "Ækvivalenterne er maskinelt foreslået og knyttet til versionsbundne kildeposter. Et alternativ vist her er ikke valgt ud fra sætningens kontekst. Betydningsbeskrivelserne nedenfor er på engelsk."
+        },
+        "evidence.entry": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Opslags-ID"
+        },
+        "evidence.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "964723d9d102c68a893292dc5758cb28f55d5c3dc2fa837d4b1ec9420749bb8f",
+          "status": "draft",
+          "text": "Valg og grundlag"
+        },
+        "evidence.intent": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9dc875c1c3e5cdb8395d7438d4380b13541fe690944c2e6ab1c920de7248b6f6",
+          "status": "draft",
+          "text": "Betydnings-ID"
+        },
+        "evidence.lexicalNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "227c0b6e776491b344a56b71309efa29d1f772e8393f8706d8f8f0e6b5427522",
+          "status": "draft",
+          "text": "Disse leksikalske forslag retter eller erstatter ikke nogen sætning, der er uændret ovenfor. Brug tilstanden for ord og udtryk til at undersøge de enkelte alternativer."
+        },
+        "evidence.lexicalSuggestions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42bd335b13a74133dba5eafd0e62e5034a2dcc99fe737d213c3adc0dabc03904",
+          "status": "draft",
+          "text": "Separate forslag på ordniveau"
+        },
+        "evidence.machine": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "40d49591d6d8a83ba57d372b17e52effa5ab51e58fc0a6676494d8fcf49fca99",
+          "status": "draft",
+          "text": "Maskinelt foreslået ækvivalent"
+        },
+        "evidence.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "11393fdf2fbe5f86b0912a3a93f0b523eaf7229c0b342486a00c3fa2b3e7f86f",
+          "status": "draft",
+          "text": "Betydningsomfang"
+        },
+        "evidence.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "604f9ef7b337e17bb38071cb6c52bf84fa97d3e862bddc24906732abf8f15a06",
+          "status": "draft",
+          "text": "Vis flere valg"
+        },
+        "evidence.none": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a36c4f49e7b0769fce2e40559a8c35ae9bd5f965b86be7b087c16d282fa473c0",
+          "status": "draft",
+          "text": "Ingen kandidat er tilgængelig for dette tekststykke."
+        },
+        "evidence.pos": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2584e4aa49060c27647d02309874ed475209c5687ee126d70e79cb304e2e8caf",
+          "status": "draft",
+          "text": "Ordklasse"
+        },
+        "evidence.provenance": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "037dfcc84a6799da2a615d9accffd50b2892730290074181549d0242212a12b8",
+          "status": "draft",
+          "text": "Kildeposter og kontrolsummer"
+        },
+        "evidence.selected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "94beb094167920739c71a21e9215a4d0bed5b589b2588ad5b59e2289dc038316",
+          "status": "draft",
+          "text": "Valgt til dette sætningsmønster"
+        },
+        "evidence.source": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
+          "status": "draft",
+          "text": "Kildetekst"
+        },
+        "evidence.sourceSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9d47612f63158e8c3c73bca91bd1e0175a81e9f818923af4fecf31210f8eda06",
+          "status": "draft",
+          "text": "Kildeformens plads"
+        },
+        "evidence.target": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e62b95cc17abceea463234312f6aabd561a8f9f79d42e91d8050557ec80a9e49",
+          "status": "draft",
+          "text": "Foreslået form"
+        },
+        "evidence.targetSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e95f8cd664f5b5e4939802c5c43e9105cf9f439ad987273f1c6737136b8ee56d",
+          "status": "draft",
+          "text": "Målformens plads"
+        },
+        "footer.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5f121083444bc11d642fb4590c071f31afd319d752f0a239748e7df706918431",
+          "status": "draft",
+          "text": "Eksperimentelle oversættelsesværktøjer til skandisk."
+        },
+        "locale.coverage": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9895fa3ca219707dc030de896bb031dd87ab2aed86a23f6a72a94f649326c05a",
+          "status": "draft",
+          "text": "Grænsefladetekster: {available}/{total}. Engelske reservetekster: {missing}."
+        },
+        "locale.draftNotice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "460f8c822d82ee89e4f654a82f2495160ca0ef3c3ed07b2e26f51ec0fdcbc6e1",
+          "status": "draft",
+          "text": "Grænsefladens oversættelser er maskinelle udkast. Tekster på skandisk bruger i øjeblikket en tydeligt markeret engelsk reservetekst."
+        },
+        "locale.invalid": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62c2131580f8741461153a5efa1a6058e3ddd31c21cfd55ea68bd4c9392a7e3f",
+          "status": "draft",
+          "text": "Det grænsefladesprog understøttes ikke. Engelsk vises."
+        },
+        "locale.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8027f432a7fb7c273a1a0fde87de4212b6738673e1d06213c02b5a191eaf8ab4",
+          "status": "draft",
+          "text": "Grænsefladesprog"
+        },
+        "locale.legacyFallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3b53806547a740b7137ea98c46a32afeee5df3968533bd0dd9ff5551f876057c",
+          "status": "draft",
+          "text": "Lektioner, ordforklaringer og webstedets eksisterende indhold er stadig på engelsk. Sprogvalget gælder fælles navigation og oversættelsessiden."
+        },
+        "mode.controlled": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad55a5fc3d5de32f5b5adaa7cf2a1cf9e0fb75c633bf52d2ae6f9b9852c66cf7",
+          "status": "draft",
+          "text": "Afgrænsede sætningsmønstre"
+        },
+        "mode.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "907b28418e5f3a5eb775df85be5d9d23a1add76844403e82930c598a9032f3ef",
+          "status": "draft",
+          "text": "Udkaststype"
+        },
+        "mode.lexical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "41e3506dc73fe083e1481de3c9fb6046d8b5a9878edfd39cbf402212da4aa3e0",
+          "status": "draft",
+          "text": "Ord og udtryk"
+        },
+        "nav.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
+          "status": "draft",
+          "text": "Om denne udgave"
+        },
+        "nav.back": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8db718d79e8be4611f15c2592c3ac128a55a9d083524913bb6399c4caee3018e",
+          "status": "draft",
+          "text": "Tilbage til læringssiden"
+        },
+        "nav.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Downloads"
+        },
+        "nav.grammar": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1325f21d338c7796beb256d78668ae04e2f8f0c6e0a1093a9d2b75d74a9bda7c",
+          "status": "draft",
+          "text": "Grammatik"
+        },
+        "nav.overview": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+          "status": "draft",
+          "text": "Oversigt"
+        },
+        "nav.pronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Udtale"
+        },
+        "nav.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8fe147696fbf47f30d37aeb7ba669ce027c1a598e0d260cbbf0532c64f88a57e",
+          "status": "draft",
+          "text": "Oversæt"
+        },
+        "nav.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
+          "status": "draft",
+          "text": "Ordliste"
+        },
+        "page.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "391930615a6a7b4dab9db5a6cad0c3ab9fa92d9ac43d120806c2379d50a37a24",
+          "status": "draft",
+          "text": "Udforsk et udkast på skandisk."
+        },
+        "page.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6616b4358b884a95baea87af6e23ee55fea514fb862e9aa2c52cbd5a904f06bc",
+          "status": "draft",
+          "text": "Opret udkast til understøttede korte sætninger, eller undersøg foreslåede ækvivalenter til ord og udtryk på svensk, dansk eller norsk bokmål. Gennemgå resultatet før brug."
+        },
+        "page.kicker": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf806415a471c7ef8e29ae911e2d111a317652ad369e944f40978adbb4749e4d",
+          "status": "draft",
+          "text": "Oversættelseseksperiment"
+        },
+        "page.title": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "69d002a2976918c17e959ea5a32562c39305d938db08645c0712993ac76f12b9",
+          "status": "draft",
+          "text": "Oversættelse · Skandisk"
+        },
+        "reason.ambiguity": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "88a7d17313166488c8435216fbf077a7ea48fd585ce147bc7d1de3cd38c24712",
+          "status": "draft",
+          "text": "Mere end én sætningsanalyse er stadig mulig."
+        },
+        "reason.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "db753bac34b093f4d64c7fb082ae975cb5925c648f6158259dfa23b226e29728",
+          "status": "draft",
+          "text": "Sætningen ligger uden for de understøttede overførselsregler."
+        },
+        "reason.grammarContract": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a5c3960bbcc5bbf3b11a8660a58ab4d2dda18a2f17a247cf5d7c1c41b2b46d27",
+          "status": "draft",
+          "text": "De nødvendige grammatikregler er ikke tilgængelige i denne dataversion."
+        },
+        "reason.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9a59a4214f4b059aa9f0986d7b4e91cd60d6b4ded7af55adabad2943756866f6",
+          "status": "draft",
+          "text": "Dette verbum eller argumentmønster er ikke godkendt til sætningsoverførsel."
+        },
+        "reason.protected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3ccd8cf5a27987a83784608c9be08ce943b724e7f656cde9b44255884891d15",
+          "status": "draft",
+          "text": "Sætningen indeholder beskyttet indhold, for eksempel et link eller kode."
+        },
+        "reason.punctuation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e614bd887d82c885d659339edecee3d5dff41141f3f343963e9d745ee5eadd1",
+          "status": "draft",
+          "text": "Tegnsætningen eller sætningstypen ligger uden for de understøttede mønstre."
+        },
+        "reason.shape": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f897cf362127891e461278c1600488554e59e73e083e7d677f638070f7a22543",
+          "status": "draft",
+          "text": "Ordstillingen eller sætningsstrukturen ligger uden for de understøttede mønstre."
+        },
+        "reason.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07b16e5f63bbc311840c6d4afa49472d87c68e3a55a0e2e1ae92289df1ef9b4d",
+          "status": "draft",
+          "text": "Mindst ét ord i kildeteksten mangler en understøttet analyse."
+        },
+        "result.ambiguous": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "57f0e453ec49c4d98c0d0339ef11a8e7d435e8a0a4488609bf01d0c78b618581",
+          "status": "draft",
+          "text": "Alternative betydninger skal gennemgås"
+        },
+        "result.ambiguousSpan": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "574cc2c0a1932d2b503da664ab4fa7edeae926c2ec99e92be5b64262ea40b800",
+          "status": "draft",
+          "text": "Tvetydigt — uændret"
+        },
+        "result.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c9b307340dcc9cdc52794ac505facbdba5bb2803e4f5b93e284f55b13ca8bf20",
+          "status": "draft",
+          "text": "Forslag til udkast er tilgængelige"
+        },
+        "result.empty": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c77523bec9e34e02b3ee237f09de0013dba1133f5c369441c2a5a535de9022a4",
+          "status": "draft",
+          "text": "Ingen tekst indtastet"
+        },
+        "result.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39183f59351f8d3ee782f3fc96e274dfb35bbfe200ce1ebbb704eb52e019b913",
+          "status": "draft",
+          "text": "Markerede tekststykker skal gennemgås. Se valgene nedenfor for betydninger og kildegrundlag."
+        },
+        "result.mapped": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cab581a143253b9d73a2bfc7e1fce3b59d442f5e1e776f3b22acb51b355967e1",
+          "status": "draft",
+          "text": "Foreslået ækvivalent"
+        },
+        "result.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c49a3133591596dfcfa620cae37f4535934c44c12c121d7a3df4ff1e5732f729",
+          "status": "draft",
+          "text": "Delvist udkast — gennemgå uafklaret tekst"
+        },
+        "result.preserved": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4ddc9e20f0982d408e898a64e4db50e2badff7e5b61d3ea63ef1b3c629510e12",
+          "status": "draft",
+          "text": "Bevaret tekst"
+        },
+        "result.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52ee151bb4f828160bcfec98c5905284bc952af85e88d904043a2367690b51b6",
+          "status": "draft",
+          "text": "Foreslåede erstatninger: {mapped}. Uafklarede tekststykker: {unresolved}."
+        },
+        "result.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "30a8e993b804df22219ad0e69bdb061f17f6b0ba852fc2ead3dfda48010099a6",
+          "status": "draft",
+          "text": "Ikke understøttet — uændret"
+        },
+        "result.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a823e1ab971d01546e4b1cbbe09c42fcdbc74b74355df3fed20639406244e136",
+          "status": "draft",
+          "text": "Ingen understøttet erstatning fundet"
+        },
+        "skip.content": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ac576a66d4563e600314a2ce6e731725e9826fd88baf2399e05f60bfb177dbc0",
+          "status": "draft",
+          "text": "Spring til indhold"
+        },
+        "slot.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b2263b99ad65117875d64f6d235a4aa784960a67650b19e42e31020432f0e9db",
+          "status": "draft",
+          "text": "Grammatisk rolle"
+        },
+        "slot.negation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "849bc3ea2c32e0402fb2170b412c0a3f790b1559846551c6bd921345a4fda1cc",
+          "status": "draft",
+          "text": "Nægtelse"
+        },
+        "slot.object": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62a6da8735c18e2d66fe5de3dc5440252a1da49e3cbaa7c1d2d5068ad73ffba0",
+          "status": "draft",
+          "text": "Objekt"
+        },
+        "slot.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4405911001ce921421527486758e45e9213792d21f84ec1cbf075f2327eca2de",
+          "status": "draft",
+          "text": "Verbum"
+        },
+        "slot.subject": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+          "status": "draft",
+          "text": "Subjekt"
+        },
+        "slot.time": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f717b7911a0ce807e97d5aef04bd80b69d23ba7b3c2dc5a7c3a55c0a3d707f56",
+          "status": "draft",
+          "text": "Tidsudtryk"
+        },
+        "source.bokmal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f0b866955dca9404c8ec2548ea3dc42c8da48f2aaea708ec9ad86ef5acfdc7aa",
+          "status": "draft",
+          "text": "Norsk bokmål"
+        },
+        "source.danish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fe4338ad620c8d7c4905e0b4b350ca7d8b9d84cc9fc9055574f2d16362fdbc6a",
+          "status": "draft",
+          "text": "Dansk"
+        },
+        "source.inputLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e8371a35dbd2f8ab2fc544335a97586af4b8701aef3a54c99f2ba29210160aa3",
+          "status": "draft",
+          "text": "Tekst til oversættelse"
+        },
+        "source.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "088b23e3327d5658099678d18df2614248d0341a0478e9e1f9469803b21f0842",
+          "status": "draft",
+          "text": "Kildesprog"
+        },
+        "source.limit": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a59424d1884f86963fafde2452ce1c71fec3f2b3e5cceeb6e0bf436b941eff16",
+          "status": "draft",
+          "text": "Højst {max} tegn. Vælg kildesproget udtrykkeligt; nynorsk understøttes ikke i denne version."
+        },
+        "source.placeholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9587e720b287c475786d5e472c126c8bc50ce945dc8b0488ba35981a9f931d8",
+          "status": "draft",
+          "text": "Skriv eller indsæt din tekst her…"
+        },
+        "source.privacy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ed99aa35d4ca00dc43f99860dd90540cd1524c5bbb54c3501917e7da1ef5b51c",
+          "status": "draft",
+          "text": "Din tekst bliver i denne browser. Den sendes ikke til en oversættelsestjeneste og gemmes ikke af denne grænseflade."
+        },
+        "source.swedish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a89a9329d3d41ad2a7a622a7018bb94175d5e9003ada3a903b124e859c27c9bd",
+          "status": "draft",
+          "text": "Svensk"
+        },
+        "status.changed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eb10f5ec02bed6e80c3d97b05dd11aed17bb2d45db55059faf0c1a2bfef07e3a",
+          "status": "draft",
+          "text": "Teksten blev ændret. Opret et nyt udkast for at se det aktuelle resultat."
+        },
+        "status.loading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7d4835a31a47d091782f28f0d46279cbf014bdec0f55d5b3aeeab0e0d1a2537e",
+          "status": "draft",
+          "text": "Indlæser oversættelsesdata…"
+        },
+        "status.ready": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bed25da91e6fcc542af1b86c22e929d02547791c09cb7e95f69608795dfd1033",
+          "status": "draft",
+          "text": "Vælg et kildesprog, og skriv tekst for at begynde."
+        },
+        "target.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b40f3094592d06aa08728fd30284fed8aa5cfcb2e67029848defb295fd990529",
+          "status": "draft",
+          "text": "Leksikalsk udkast"
+        },
+        "target.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4a95eec5769e1b7ba4af61223a4a1121544dd2b79c64669668ed7287c1d06662",
+          "status": "draft",
+          "text": "Målsprog: skandisk"
+        },
+        "target.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "49ae9dc42bb9bba0f7deb7a303855b35faa9eb4e0423642cf04c26fc620c5df0",
+          "status": "draft",
+          "text": "Dette er et værktøj til leksikalske udkast. Et matchende ord fastslår ikke den tilsigtede betydning, sætningens grammatik eller en fuldstændig oversættelse. Uafklaret tekst forbliver uændret."
+        }
+      }
+    },
+    "en": {
+      "html_lang": "en",
+      "label": "English",
+      "messages": {
+        "action.clear": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0470df90ef4eb9c735fbb52aaad1c74d5cfd749f169eeec4710f28327559727",
+          "status": "source",
+          "text": "Clear text"
+        },
+        "action.copy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42af91ff5ced9ca01f07c6daca59e947ed2cf2bc140c124860f6a853f2592ab8",
+          "status": "source",
+          "text": "Copy draft"
+        },
+        "action.reload": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "437d0d63bfbd97326878414b17d443b5cf971bb426262793732682a828c0a442",
+          "status": "source",
+          "text": "Reload page"
+        },
+        "action.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07d07af207607fd083498abc929abaebc73825db5f3a2b3e02783dee6c0c2d8e",
+          "status": "source",
+          "text": "Create draft"
+        },
+        "controlled.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4b9981b178c2f17be2951c49f6d59646f80309e49ad0fee7df6ea2970fbd1c0e",
+          "status": "source",
+          "text": "Drafted within supported clause patterns"
+        },
+        "controlled.evidenceCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b8bb5b44da5d2c06f96b1905937856efb8acb8a0530ab96060a111ba77c0aee0",
+          "status": "source",
+          "text": "Showing {shown} of {total} sentences."
+        },
+        "controlled.evidenceDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e09c8600662054ff904ad2c4a4e73f5fa00016edd685efadaeed846efdd55c03",
+          "status": "source",
+          "text": "These checks select grammatical roles and existing forms within a small set of patterns. They do not establish general sense disambiguation. Lexical evidence and alternatives remain attached to each choice."
+        },
+        "controlled.example": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "status": "source",
+          "text": "Sleep example"
+        },
+        "controlled.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f407c0bf55a5af2f8afe082eafd198ae1bf04afd91403e1c65424388cf282d2",
+          "status": "source",
+          "text": "Controlled sentence draft"
+        },
+        "controlled.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b9c7dc69e657c42ccd4ccec90568af0ad46b3b5c63943cbc7f9ba05bf79617ca",
+          "status": "source",
+          "text": "Highlighted sentences were left unchanged. Sentence checks explain the matched pattern or why the tool abstained."
+        },
+        "controlled.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3d531ad4a493887685e0d7a0ddc976f0d6eeba117d90a3ddc1b7a57f938514c",
+          "status": "source",
+          "text": "Partial sentence draft — review unchanged sentences"
+        },
+        "controlled.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "status": "source",
+          "text": "Sentence rules currently cover selected sleep clauses. Other verbs can have word-level tense matches without a supported sentence pattern."
+        },
+        "controlled.sentenceAbstained": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "43436840ad5af56022cacb65a53c9b7d06df1281085ab6f05c02696cbd82d575",
+          "status": "source",
+          "text": "Sentence left unchanged"
+        },
+        "controlled.sentenceDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8f7b4a0153080d3fd94046027e76b974999e9d579b14a77c6c27b319827d4c61",
+          "status": "source",
+          "text": "Matched a supported clause pattern"
+        },
+        "controlled.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e787e41fcf5c0e1fc28eeeaa7b17797afc2c00705ae5dc0431f9347ba6472517",
+          "status": "source",
+          "text": "Drafted sentences: {drafted}. Sentences left unchanged: {abstained}."
+        },
+        "controlled.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e9aaec9e8da7f2500a44b4a9089191b6db0abe2fc0b915568e012b8976e67d82",
+          "status": "source",
+          "text": "No sentence matched a supported pattern"
+        },
+        "controlled.useExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68623191a26dab07c7acedb36efb8ae1cacd13e3fabd0fe23f1f7d026bfe8424",
+          "status": "source",
+          "text": "Use this example"
+        },
+        "controlled.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "44b1713ce09330d5cc6d96ef36995ac0a0438a0e313ed467d0712d34e1dfaa26",
+          "status": "source",
+          "text": "Only explicitly supported clause patterns are rewritten. Other sentences stay wholly unchanged. A matched pattern is a machine draft, not a claim of complete translation or general understanding."
+        },
+        "copy.failure": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c3017fe6b64fc1cc2a70dd219073b4ef2b20c34417514c54e476f8dc150fb62e",
+          "status": "source",
+          "text": "Copying is unavailable. Select and copy the draft manually."
+        },
+        "copy.success": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b52f94927167b93c12dd3e10c545d04b94a9cc7321aa3a2dd824c86ccfbe604d",
+          "status": "source",
+          "text": "Draft copied. Review unresolved text before use."
+        },
+        "error.bundle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "417e6a19e957d91c9a6a7d34d5ea8cf2d2d58dca6edee20360743cde164689c0",
+          "status": "source",
+          "text": "Translation data could not be loaded or validated. Reload the page to try again. Your input is still available."
+        },
+        "error.request": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3d2f46202328660018783b09431661cbb9d2f08f8f5091460bae497cab0b4e89",
+          "status": "source",
+          "text": "This request could not be processed. Check the source language and text length."
+        },
+        "error.tooLong": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d54bdc1ebdcef57e4d0f88edfc0fd1dbb72144394bc32c5d3f4e50f1ef032aa2",
+          "status": "source",
+          "text": "The input is too long. Use at most {max} characters."
+        },
+        "error.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7500c56dd2c0ffece898673439a08ea0bd0d7d4c012d43b4627f439f600b50c",
+          "status": "source",
+          "text": "Choose Swedish, Danish, or Norwegian Bokmål. Other source languages are not supported."
+        },
+        "evidence.alternatives": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef3b4d67862b1b45b16000b93c34e0a7957c62a717ef46ee35963f01e2590e7",
+          "status": "source",
+          "text": "Retained lexical alternatives"
+        },
+        "evidence.clauseDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b35eb8e193dad4c95a19eda34830324e208baa35dd0cd190bb3bdf2a97c5acf2",
+          "status": "source",
+          "text": "Pattern rules and decision details"
+        },
+        "evidence.contextDecisions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e5c7f22e22abdfe02ebfc9c3c291abbe097146bfda1b0a3de81828b25acef61a",
+          "status": "source",
+          "text": "Context choices"
+        },
+        "evidence.count": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9e95e19336f1b27915e2ee6ebc21e8eaeb6ed671c3819c742aa3ccb6c639730d",
+          "status": "source",
+          "text": "Showing {shown} of {total} text spans."
+        },
+        "evidence.description": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "531668d2f4d79cc679a12b7b41f1568e21536e8b433477e366b9486ad218ed0e",
+          "status": "source",
+          "text": "Mappings are machine-proposed and tied to versioned source records. An alternative shown here has not been selected from sentence context. Meaning descriptions below are in English."
+        },
+        "evidence.entry": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "source",
+          "text": "Entry ID"
+        },
+        "evidence.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "964723d9d102c68a893292dc5758cb28f55d5c3dc2fa837d4b1ec9420749bb8f",
+          "status": "source",
+          "text": "Choices and evidence"
+        },
+        "evidence.intent": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9dc875c1c3e5cdb8395d7438d4380b13541fe690944c2e6ab1c920de7248b6f6",
+          "status": "source",
+          "text": "Intent ID"
+        },
+        "evidence.lexicalNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "227c0b6e776491b344a56b71309efa29d1f772e8393f8706d8f8f0e6b5427522",
+          "status": "source",
+          "text": "These lexical suggestions do not repair or replace any sentence left unchanged above. Use the words-and-phrases mode to inspect their individual alternatives."
+        },
+        "evidence.lexicalSuggestions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42bd335b13a74133dba5eafd0e62e5034a2dcc99fe737d213c3adc0dabc03904",
+          "status": "source",
+          "text": "Separate word-level suggestions"
+        },
+        "evidence.machine": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "40d49591d6d8a83ba57d372b17e52effa5ab51e58fc0a6676494d8fcf49fca99",
+          "status": "source",
+          "text": "Machine-proposed mapping"
+        },
+        "evidence.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "11393fdf2fbe5f86b0912a3a93f0b523eaf7229c0b342486a00c3fa2b3e7f86f",
+          "status": "source",
+          "text": "Meaning scope"
+        },
+        "evidence.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "604f9ef7b337e17bb38071cb6c52bf84fa97d3e862bddc24906732abf8f15a06",
+          "status": "source",
+          "text": "Show more choices"
+        },
+        "evidence.none": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a36c4f49e7b0769fce2e40559a8c35ae9bd5f965b86be7b087c16d282fa473c0",
+          "status": "source",
+          "text": "No candidate is available for this span."
+        },
+        "evidence.pos": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2584e4aa49060c27647d02309874ed475209c5687ee126d70e79cb304e2e8caf",
+          "status": "source",
+          "text": "Part of speech"
+        },
+        "evidence.provenance": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "037dfcc84a6799da2a615d9accffd50b2892730290074181549d0242212a12b8",
+          "status": "source",
+          "text": "Source records and hashes"
+        },
+        "evidence.selected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "94beb094167920739c71a21e9215a4d0bed5b589b2588ad5b59e2289dc038316",
+          "status": "source",
+          "text": "Selected for this clause pattern"
+        },
+        "evidence.source": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
+          "status": "source",
+          "text": "Source text"
+        },
+        "evidence.sourceSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9d47612f63158e8c3c73bca91bd1e0175a81e9f818923af4fecf31210f8eda06",
+          "status": "source",
+          "text": "Source form slot"
+        },
+        "evidence.target": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e62b95cc17abceea463234312f6aabd561a8f9f79d42e91d8050557ec80a9e49",
+          "status": "source",
+          "text": "Proposed form"
+        },
+        "evidence.targetSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e95f8cd664f5b5e4939802c5c43e9105cf9f439ad987273f1c6737136b8ee56d",
+          "status": "source",
+          "text": "Target form slot"
+        },
+        "footer.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5f121083444bc11d642fb4590c071f31afd319d752f0a239748e7df706918431",
+          "status": "source",
+          "text": "Experimental translation tools for Skandisk."
+        },
+        "locale.coverage": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9895fa3ca219707dc030de896bb031dd87ab2aed86a23f6a72a94f649326c05a",
+          "status": "source",
+          "text": "Interface messages: {available}/{total}. English fallbacks: {missing}."
+        },
+        "locale.draftNotice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "460f8c822d82ee89e4f654a82f2495160ca0ef3c3ed07b2e26f51ec0fdcbc6e1",
+          "status": "source",
+          "text": "Interface translations are machine drafts. Skandisk messages currently use an explicit English fallback."
+        },
+        "locale.invalid": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62c2131580f8741461153a5efa1a6058e3ddd31c21cfd55ea68bd4c9392a7e3f",
+          "status": "source",
+          "text": "That interface language is not supported. English is shown."
+        },
+        "locale.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8027f432a7fb7c273a1a0fde87de4212b6738673e1d06213c02b5a191eaf8ab4",
+          "status": "source",
+          "text": "Interface language"
+        },
+        "locale.legacyFallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3b53806547a740b7137ea98c46a32afeee5df3968533bd0dd9ff5551f876057c",
+          "status": "source",
+          "text": "Lessons, dictionary explanations, and the existing site content remain in English. This language choice covers shared navigation and the translation page."
+        },
+        "mode.controlled": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad55a5fc3d5de32f5b5adaa7cf2a1cf9e0fb75c633bf52d2ae6f9b9852c66cf7",
+          "status": "source",
+          "text": "Controlled sentences"
+        },
+        "mode.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "907b28418e5f3a5eb775df85be5d9d23a1add76844403e82930c598a9032f3ef",
+          "status": "source",
+          "text": "Draft type"
+        },
+        "mode.lexical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "41e3506dc73fe083e1481de3c9fb6046d8b5a9878edfd39cbf402212da4aa3e0",
+          "status": "source",
+          "text": "Words and phrases"
+        },
+        "nav.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
+          "status": "source",
+          "text": "About this edition"
+        },
+        "nav.back": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8db718d79e8be4611f15c2592c3ac128a55a9d083524913bb6399c4caee3018e",
+          "status": "source",
+          "text": "Back to the learning studio"
+        },
+        "nav.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "source",
+          "text": "Downloads"
+        },
+        "nav.grammar": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1325f21d338c7796beb256d78668ae04e2f8f0c6e0a1093a9d2b75d74a9bda7c",
+          "status": "source",
+          "text": "Grammar"
+        },
+        "nav.overview": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+          "status": "source",
+          "text": "Overview"
+        },
+        "nav.pronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "source",
+          "text": "Pronunciation"
+        },
+        "nav.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8fe147696fbf47f30d37aeb7ba669ce027c1a598e0d260cbbf0532c64f88a57e",
+          "status": "source",
+          "text": "Translate"
+        },
+        "nav.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
+          "status": "source",
+          "text": "Wordlist"
+        },
+        "page.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "391930615a6a7b4dab9db5a6cad0c3ab9fa92d9ac43d120806c2379d50a37a24",
+          "status": "source",
+          "text": "Explore a draft in Skandisk."
+        },
+        "page.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6616b4358b884a95baea87af6e23ee55fea514fb862e9aa2c52cbd5a904f06bc",
+          "status": "source",
+          "text": "Draft supported short clauses, or inspect proposed word and phrase equivalents in Swedish, Danish, or Norwegian Bokmål. Review the result before using it."
+        },
+        "page.kicker": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf806415a471c7ef8e29ae911e2d111a317652ad369e944f40978adbb4749e4d",
+          "status": "source",
+          "text": "Translation experiment"
+        },
+        "page.title": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "69d002a2976918c17e959ea5a32562c39305d938db08645c0712993ac76f12b9",
+          "status": "source",
+          "text": "Translation workspace · Skandisk"
+        },
+        "reason.ambiguity": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "88a7d17313166488c8435216fbf077a7ea48fd585ce147bc7d1de3cd38c24712",
+          "status": "source",
+          "text": "More than one clause analysis remains possible."
+        },
+        "reason.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "db753bac34b093f4d64c7fb082ae975cb5925c648f6158259dfa23b226e29728",
+          "status": "source",
+          "text": "This sentence is outside the supported transfer rules."
+        },
+        "reason.grammarContract": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a5c3960bbcc5bbf3b11a8660a58ab4d2dda18a2f17a247cf5d7c1c41b2b46d27",
+          "status": "source",
+          "text": "The required grammar rules are unavailable in this data version."
+        },
+        "reason.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9a59a4214f4b059aa9f0986d7b4e91cd60d6b4ded7af55adabad2943756866f6",
+          "status": "source",
+          "text": "This verb or argument pattern is not licensed for sentence transfer."
+        },
+        "reason.protected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3ccd8cf5a27987a83784608c9be08ce943b724e7f656cde9b44255884891d15",
+          "status": "source",
+          "text": "This sentence contains protected content, such as a link or code."
+        },
+        "reason.punctuation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e614bd887d82c885d659339edecee3d5dff41141f3f343963e9d745ee5eadd1",
+          "status": "source",
+          "text": "The punctuation or sentence type is outside the supported patterns."
+        },
+        "reason.shape": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f897cf362127891e461278c1600488554e59e73e083e7d677f638070f7a22543",
+          "status": "source",
+          "text": "The word order or clause structure is outside the supported patterns."
+        },
+        "reason.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07b16e5f63bbc311840c6d4afa49472d87c68e3a55a0e2e1ae92289df1ef9b4d",
+          "status": "source",
+          "text": "At least one source word has no supported analysis."
+        },
+        "result.ambiguous": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "57f0e453ec49c4d98c0d0339ef11a8e7d435e8a0a4488609bf01d0c78b618581",
+          "status": "source",
+          "text": "Alternative meanings need review"
+        },
+        "result.ambiguousSpan": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "574cc2c0a1932d2b503da664ab4fa7edeae926c2ec99e92be5b64262ea40b800",
+          "status": "source",
+          "text": "Ambiguous — kept unchanged"
+        },
+        "result.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c9b307340dcc9cdc52794ac505facbdba5bb2803e4f5b93e284f55b13ca8bf20",
+          "status": "source",
+          "text": "Draft suggestions available"
+        },
+        "result.empty": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c77523bec9e34e02b3ee237f09de0013dba1133f5c369441c2a5a535de9022a4",
+          "status": "source",
+          "text": "No text entered"
+        },
+        "result.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39183f59351f8d3ee782f3fc96e274dfb35bbfe200ce1ebbb704eb52e019b913",
+          "status": "source",
+          "text": "Highlighted spans need review. See the choices below for meanings and provenance."
+        },
+        "result.mapped": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cab581a143253b9d73a2bfc7e1fce3b59d442f5e1e776f3b22acb51b355967e1",
+          "status": "source",
+          "text": "Proposed mapping"
+        },
+        "result.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c49a3133591596dfcfa620cae37f4535934c44c12c121d7a3df4ff1e5732f729",
+          "status": "source",
+          "text": "Partial draft — review unresolved text"
+        },
+        "result.preserved": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4ddc9e20f0982d408e898a64e4db50e2badff7e5b61d3ea63ef1b3c629510e12",
+          "status": "source",
+          "text": "Preserved text"
+        },
+        "result.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52ee151bb4f828160bcfec98c5905284bc952af85e88d904043a2367690b51b6",
+          "status": "source",
+          "text": "Suggested replacements: {mapped}. Unresolved spans: {unresolved}."
+        },
+        "result.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "30a8e993b804df22219ad0e69bdb061f17f6b0ba852fc2ead3dfda48010099a6",
+          "status": "source",
+          "text": "Unsupported — kept unchanged"
+        },
+        "result.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a823e1ab971d01546e4b1cbbe09c42fcdbc74b74355df3fed20639406244e136",
+          "status": "source",
+          "text": "No supported replacement found"
+        },
+        "skip.content": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ac576a66d4563e600314a2ce6e731725e9826fd88baf2399e05f60bfb177dbc0",
+          "status": "source",
+          "text": "Skip to content"
+        },
+        "slot.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b2263b99ad65117875d64f6d235a4aa784960a67650b19e42e31020432f0e9db",
+          "status": "source",
+          "text": "Grammatical role"
+        },
+        "slot.negation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "849bc3ea2c32e0402fb2170b412c0a3f790b1559846551c6bd921345a4fda1cc",
+          "status": "source",
+          "text": "Negation"
+        },
+        "slot.object": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62a6da8735c18e2d66fe5de3dc5440252a1da49e3cbaa7c1d2d5068ad73ffba0",
+          "status": "source",
+          "text": "Object"
+        },
+        "slot.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4405911001ce921421527486758e45e9213792d21f84ec1cbf075f2327eca2de",
+          "status": "source",
+          "text": "Verb"
+        },
+        "slot.subject": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+          "status": "source",
+          "text": "Subject"
+        },
+        "slot.time": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f717b7911a0ce807e97d5aef04bd80b69d23ba7b3c2dc5a7c3a55c0a3d707f56",
+          "status": "source",
+          "text": "Time expression"
+        },
+        "source.bokmal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f0b866955dca9404c8ec2548ea3dc42c8da48f2aaea708ec9ad86ef5acfdc7aa",
+          "status": "source",
+          "text": "Norwegian Bokmål"
+        },
+        "source.danish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fe4338ad620c8d7c4905e0b4b350ca7d8b9d84cc9fc9055574f2d16362fdbc6a",
+          "status": "source",
+          "text": "Danish"
+        },
+        "source.inputLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e8371a35dbd2f8ab2fc544335a97586af4b8701aef3a54c99f2ba29210160aa3",
+          "status": "source",
+          "text": "Text to translate"
+        },
+        "source.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "088b23e3327d5658099678d18df2614248d0341a0478e9e1f9469803b21f0842",
+          "status": "source",
+          "text": "Source language"
+        },
+        "source.limit": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a59424d1884f86963fafde2452ce1c71fec3f2b3e5cceeb6e0bf436b941eff16",
+          "status": "source",
+          "text": "Up to {max} characters. Choose the source language explicitly; Nynorsk is not supported in this version."
+        },
+        "source.placeholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9587e720b287c475786d5e472c126c8bc50ce945dc8b0488ba35981a9f931d8",
+          "status": "source",
+          "text": "Write or paste your text here…"
+        },
+        "source.privacy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ed99aa35d4ca00dc43f99860dd90540cd1524c5bbb54c3501917e7da1ef5b51c",
+          "status": "source",
+          "text": "Your input stays in this browser. It is not sent to a translation service or saved by this interface."
+        },
+        "source.swedish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a89a9329d3d41ad2a7a622a7018bb94175d5e9003ada3a903b124e859c27c9bd",
+          "status": "source",
+          "text": "Swedish"
+        },
+        "status.changed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eb10f5ec02bed6e80c3d97b05dd11aed17bb2d45db55059faf0c1a2bfef07e3a",
+          "status": "source",
+          "text": "The input changed. Create a new draft to see the current result."
+        },
+        "status.loading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7d4835a31a47d091782f28f0d46279cbf014bdec0f55d5b3aeeab0e0d1a2537e",
+          "status": "source",
+          "text": "Loading translation data…"
+        },
+        "status.ready": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bed25da91e6fcc542af1b86c22e929d02547791c09cb7e95f69608795dfd1033",
+          "status": "source",
+          "text": "Choose a source language and enter text to begin."
+        },
+        "target.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b40f3094592d06aa08728fd30284fed8aa5cfcb2e67029848defb295fd990529",
+          "status": "source",
+          "text": "Lexical draft"
+        },
+        "target.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4a95eec5769e1b7ba4af61223a4a1121544dd2b79c64669668ed7287c1d06662",
+          "status": "source",
+          "text": "Target language: Skandisk"
+        },
+        "target.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "49ae9dc42bb9bba0f7deb7a303855b35faa9eb4e0423642cf04c26fc620c5df0",
+          "status": "source",
+          "text": "This is a lexical drafting tool. A matched word does not establish the intended sense, sentence grammar, or a complete translation. Unresolved text stays unchanged."
+        }
+      }
+    },
+    "nb": {
+      "html_lang": "nb",
+      "label": "Norsk (bokmål)",
+      "messages": {
+        "action.clear": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0470df90ef4eb9c735fbb52aaad1c74d5cfd749f169eeec4710f28327559727",
+          "status": "draft",
+          "text": "Tøm tekst"
+        },
+        "action.copy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42af91ff5ced9ca01f07c6daca59e947ed2cf2bc140c124860f6a853f2592ab8",
+          "status": "draft",
+          "text": "Kopier utkast"
+        },
+        "action.reload": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "437d0d63bfbd97326878414b17d443b5cf971bb426262793732682a828c0a442",
+          "status": "draft",
+          "text": "Last inn siden på nytt"
+        },
+        "action.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07d07af207607fd083498abc929abaebc73825db5f3a2b3e02783dee6c0c2d8e",
+          "status": "draft",
+          "text": "Lag utkast"
+        },
+        "controlled.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4b9981b178c2f17be2951c49f6d59646f80309e49ad0fee7df6ea2970fbd1c0e",
+          "status": "draft",
+          "text": "Utkast innenfor støttede setningsmønstre"
+        },
+        "controlled.evidenceCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b8bb5b44da5d2c06f96b1905937856efb8acb8a0530ab96060a111ba77c0aee0",
+          "status": "draft",
+          "text": "Viser {shown} av {total} setninger."
+        },
+        "controlled.evidenceDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e09c8600662054ff904ad2c4a4e73f5fa00016edd685efadaeed846efdd55c03",
+          "status": "draft",
+          "text": "Disse kontrollene velger grammatiske roller og eksisterende former innenfor et lite sett med mønstre. De fastslår ikke generell betydningsavklaring. Leksikalsk grunnlag og alternativer følger hvert valg."
+        },
+        "controlled.example": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "status": "draft",
+          "text": "Eksempel om søvn"
+        },
+        "controlled.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f407c0bf55a5af2f8afe082eafd198ae1bf04afd91403e1c65424388cf282d2",
+          "status": "draft",
+          "text": "Utkast med avgrensede setningsmønstre"
+        },
+        "controlled.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b9c7dc69e657c42ccd4ccec90568af0ad46b3b5c63943cbc7f9ba05bf79617ca",
+          "status": "draft",
+          "text": "Markerte setninger ble stående uendret. Setningskontrollene forklarer mønsteret som passet, eller hvorfor verktøyet avsto."
+        },
+        "controlled.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3d531ad4a493887685e0d7a0ddc976f0d6eeba117d90a3ddc1b7a57f938514c",
+          "status": "draft",
+          "text": "Delvis setningsutkast — se gjennom uendrede setninger"
+        },
+        "controlled.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "status": "draft",
+          "text": "Setningsreglene dekker foreløpig utvalgte setninger om søvn. Andre verb kan ha tidsformer på ordnivå uten et støttet setningsmønster."
+        },
+        "controlled.sentenceAbstained": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "43436840ad5af56022cacb65a53c9b7d06df1281085ab6f05c02696cbd82d575",
+          "status": "draft",
+          "text": "Setningen er uendret"
+        },
+        "controlled.sentenceDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8f7b4a0153080d3fd94046027e76b974999e9d579b14a77c6c27b319827d4c61",
+          "status": "draft",
+          "text": "Passet et støttet setningsmønster"
+        },
+        "controlled.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e787e41fcf5c0e1fc28eeeaa7b17797afc2c00705ae5dc0431f9347ba6472517",
+          "status": "draft",
+          "text": "Setninger med utkast: {drafted}. Uendrede setninger: {abstained}."
+        },
+        "controlled.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e9aaec9e8da7f2500a44b4a9089191b6db0abe2fc0b915568e012b8976e67d82",
+          "status": "draft",
+          "text": "Ingen setning passet et støttet mønster"
+        },
+        "controlled.useExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68623191a26dab07c7acedb36efb8ae1cacd13e3fabd0fe23f1f7d026bfe8424",
+          "status": "draft",
+          "text": "Bruk eksemplet"
+        },
+        "controlled.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "44b1713ce09330d5cc6d96ef36995ac0a0438a0e313ed467d0712d34e1dfaa26",
+          "status": "draft",
+          "text": "Bare uttrykkelig støttede setningsmønstre omskrives. Andre setninger forblir helt uendret. Et mønster som passer, gir et maskinelt utkast, ikke en påstand om fullstendig oversettelse eller generell forståelse."
+        },
+        "copy.failure": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c3017fe6b64fc1cc2a70dd219073b4ef2b20c34417514c54e476f8dc150fb62e",
+          "status": "draft",
+          "text": "Kopiering er ikke tilgjengelig. Merk og kopier utkastet manuelt."
+        },
+        "copy.success": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b52f94927167b93c12dd3e10c545d04b94a9cc7321aa3a2dd824c86ccfbe604d",
+          "status": "draft",
+          "text": "Utkast kopiert. Vurder uavklart tekst før bruk."
+        },
+        "error.bundle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "417e6a19e957d91c9a6a7d34d5ea8cf2d2d58dca6edee20360743cde164689c0",
+          "status": "draft",
+          "text": "Oversettelsesdata kunne ikke lastes eller valideres. Last inn siden på nytt for å prøve igjen. Teksten din er fortsatt tilgjengelig."
+        },
+        "error.request": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3d2f46202328660018783b09431661cbb9d2f08f8f5091460bae497cab0b4e89",
+          "status": "draft",
+          "text": "Forespørselen kunne ikke behandles. Kontroller kildespråket og tekstlengden."
+        },
+        "error.tooLong": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d54bdc1ebdcef57e4d0f88edfc0fd1dbb72144394bc32c5d3f4e50f1ef032aa2",
+          "status": "draft",
+          "text": "Teksten er for lang. Bruk høyst {max} tegn."
+        },
+        "error.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7500c56dd2c0ffece898673439a08ea0bd0d7d4c012d43b4627f439f600b50c",
+          "status": "draft",
+          "text": "Velg svensk, dansk eller norsk bokmål. Andre kildespråk støttes ikke."
+        },
+        "evidence.alternatives": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef3b4d67862b1b45b16000b93c34e0a7957c62a717ef46ee35963f01e2590e7",
+          "status": "draft",
+          "text": "Bevarte leksikalske alternativer"
+        },
+        "evidence.clauseDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b35eb8e193dad4c95a19eda34830324e208baa35dd0cd190bb3bdf2a97c5acf2",
+          "status": "draft",
+          "text": "Mønsterregler og beslutningsdetaljer"
+        },
+        "evidence.contextDecisions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e5c7f22e22abdfe02ebfc9c3c291abbe097146bfda1b0a3de81828b25acef61a",
+          "status": "draft",
+          "text": "Kontekstvalg"
+        },
+        "evidence.count": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9e95e19336f1b27915e2ee6ebc21e8eaeb6ed671c3819c742aa3ccb6c639730d",
+          "status": "draft",
+          "text": "Viser {shown} av {total} tekstbiter."
+        },
+        "evidence.description": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "531668d2f4d79cc679a12b7b41f1568e21536e8b433477e366b9486ad218ed0e",
+          "status": "draft",
+          "text": "Ekvivalentene er maskinelt foreslått og knyttet til versjonsbundne kildeoppføringer. Et alternativ som vises her, er ikke valgt ut fra setningens kontekst. Betydningsbeskrivelsene nedenfor er på engelsk."
+        },
+        "evidence.entry": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Oppførings-ID"
+        },
+        "evidence.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "964723d9d102c68a893292dc5758cb28f55d5c3dc2fa837d4b1ec9420749bb8f",
+          "status": "draft",
+          "text": "Valg og grunnlag"
+        },
+        "evidence.intent": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9dc875c1c3e5cdb8395d7438d4380b13541fe690944c2e6ab1c920de7248b6f6",
+          "status": "draft",
+          "text": "Betydnings-ID"
+        },
+        "evidence.lexicalNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "227c0b6e776491b344a56b71309efa29d1f772e8393f8706d8f8f0e6b5427522",
+          "status": "draft",
+          "text": "Disse leksikalske forslagene retter eller erstatter ikke noen setning som er uendret ovenfor. Bruk modusen for ord og uttrykk for å undersøke de enkelte alternativene."
+        },
+        "evidence.lexicalSuggestions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42bd335b13a74133dba5eafd0e62e5034a2dcc99fe737d213c3adc0dabc03904",
+          "status": "draft",
+          "text": "Separate forslag på ordnivå"
+        },
+        "evidence.machine": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "40d49591d6d8a83ba57d372b17e52effa5ab51e58fc0a6676494d8fcf49fca99",
+          "status": "draft",
+          "text": "Maskinelt foreslått ekvivalent"
+        },
+        "evidence.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "11393fdf2fbe5f86b0912a3a93f0b523eaf7229c0b342486a00c3fa2b3e7f86f",
+          "status": "draft",
+          "text": "Betydningsomfang"
+        },
+        "evidence.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "604f9ef7b337e17bb38071cb6c52bf84fa97d3e862bddc24906732abf8f15a06",
+          "status": "draft",
+          "text": "Vis flere valg"
+        },
+        "evidence.none": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a36c4f49e7b0769fce2e40559a8c35ae9bd5f965b86be7b087c16d282fa473c0",
+          "status": "draft",
+          "text": "Ingen kandidat er tilgjengelig for denne tekstbiten."
+        },
+        "evidence.pos": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2584e4aa49060c27647d02309874ed475209c5687ee126d70e79cb304e2e8caf",
+          "status": "draft",
+          "text": "Ordklasse"
+        },
+        "evidence.provenance": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "037dfcc84a6799da2a615d9accffd50b2892730290074181549d0242212a12b8",
+          "status": "draft",
+          "text": "Kildeoppføringer og kontrollsummer"
+        },
+        "evidence.selected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "94beb094167920739c71a21e9215a4d0bed5b589b2588ad5b59e2289dc038316",
+          "status": "draft",
+          "text": "Valgt for dette setningsmønster"
+        },
+        "evidence.source": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
+          "status": "draft",
+          "text": "Kildetekst"
+        },
+        "evidence.sourceSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9d47612f63158e8c3c73bca91bd1e0175a81e9f818923af4fecf31210f8eda06",
+          "status": "draft",
+          "text": "Kildeformens plass"
+        },
+        "evidence.target": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e62b95cc17abceea463234312f6aabd561a8f9f79d42e91d8050557ec80a9e49",
+          "status": "draft",
+          "text": "Foreslått form"
+        },
+        "evidence.targetSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e95f8cd664f5b5e4939802c5c43e9105cf9f439ad987273f1c6737136b8ee56d",
+          "status": "draft",
+          "text": "Målformens plass"
+        },
+        "footer.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5f121083444bc11d642fb4590c071f31afd319d752f0a239748e7df706918431",
+          "status": "draft",
+          "text": "Eksperimentelle oversettelsesverktøy for skandisk."
+        },
+        "locale.coverage": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9895fa3ca219707dc030de896bb031dd87ab2aed86a23f6a72a94f649326c05a",
+          "status": "draft",
+          "text": "Grensesnittstekster: {available}/{total}. Engelske reservetekster: {missing}."
+        },
+        "locale.draftNotice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "460f8c822d82ee89e4f654a82f2495160ca0ef3c3ed07b2e26f51ec0fdcbc6e1",
+          "status": "draft",
+          "text": "Oversettelsene av grensesnittet er maskinelle utkast. Tekster på skandisk bruker foreløpig en tydelig merket engelsk reservetekst."
+        },
+        "locale.invalid": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62c2131580f8741461153a5efa1a6058e3ddd31c21cfd55ea68bd4c9392a7e3f",
+          "status": "draft",
+          "text": "Det grensesnittspråket støttes ikke. Engelsk vises."
+        },
+        "locale.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8027f432a7fb7c273a1a0fde87de4212b6738673e1d06213c02b5a191eaf8ab4",
+          "status": "draft",
+          "text": "Grensesnittspråk"
+        },
+        "locale.legacyFallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3b53806547a740b7137ea98c46a32afeee5df3968533bd0dd9ff5551f876057c",
+          "status": "draft",
+          "text": "Leksjoner, ordforklaringer og nettstedets eksisterende innhold er fortsatt på engelsk. Språkvalget gjelder felles navigasjon og oversettelsessiden."
+        },
+        "mode.controlled": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad55a5fc3d5de32f5b5adaa7cf2a1cf9e0fb75c633bf52d2ae6f9b9852c66cf7",
+          "status": "draft",
+          "text": "Avgrensede setningsmønstre"
+        },
+        "mode.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "907b28418e5f3a5eb775df85be5d9d23a1add76844403e82930c598a9032f3ef",
+          "status": "draft",
+          "text": "Type utkast"
+        },
+        "mode.lexical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "41e3506dc73fe083e1481de3c9fb6046d8b5a9878edfd39cbf402212da4aa3e0",
+          "status": "draft",
+          "text": "Ord og uttrykk"
+        },
+        "nav.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
+          "status": "draft",
+          "text": "Om denne utgaven"
+        },
+        "nav.back": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8db718d79e8be4611f15c2592c3ac128a55a9d083524913bb6399c4caee3018e",
+          "status": "draft",
+          "text": "Tilbake til læringssiden"
+        },
+        "nav.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Nedlastinger"
+        },
+        "nav.grammar": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1325f21d338c7796beb256d78668ae04e2f8f0c6e0a1093a9d2b75d74a9bda7c",
+          "status": "draft",
+          "text": "Grammatikk"
+        },
+        "nav.overview": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+          "status": "draft",
+          "text": "Oversikt"
+        },
+        "nav.pronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Uttale"
+        },
+        "nav.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8fe147696fbf47f30d37aeb7ba669ce027c1a598e0d260cbbf0532c64f88a57e",
+          "status": "draft",
+          "text": "Oversett"
+        },
+        "nav.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
+          "status": "draft",
+          "text": "Ordliste"
+        },
+        "page.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "391930615a6a7b4dab9db5a6cad0c3ab9fa92d9ac43d120806c2379d50a37a24",
+          "status": "draft",
+          "text": "Utforsk et utkast på skandisk."
+        },
+        "page.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6616b4358b884a95baea87af6e23ee55fea514fb862e9aa2c52cbd5a904f06bc",
+          "status": "draft",
+          "text": "Lag utkast for støttede korte setninger, eller undersøk foreslåtte ekvivalenter til ord og uttrykk på svensk, dansk eller norsk bokmål. Se gjennom resultatet før bruk."
+        },
+        "page.kicker": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf806415a471c7ef8e29ae911e2d111a317652ad369e944f40978adbb4749e4d",
+          "status": "draft",
+          "text": "Oversettelseseksperiment"
+        },
+        "page.title": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "69d002a2976918c17e959ea5a32562c39305d938db08645c0712993ac76f12b9",
+          "status": "draft",
+          "text": "Oversettelse · Skandisk"
+        },
+        "reason.ambiguity": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "88a7d17313166488c8435216fbf077a7ea48fd585ce147bc7d1de3cd38c24712",
+          "status": "draft",
+          "text": "Mer enn én setningsanalyse er fortsatt mulig."
+        },
+        "reason.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "db753bac34b093f4d64c7fb082ae975cb5925c648f6158259dfa23b226e29728",
+          "status": "draft",
+          "text": "Setningen er utenfor de støttede overføringsreglene."
+        },
+        "reason.grammarContract": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a5c3960bbcc5bbf3b11a8660a58ab4d2dda18a2f17a247cf5d7c1c41b2b46d27",
+          "status": "draft",
+          "text": "De nødvendige grammatikkreglene er ikke tilgjengelige i denne dataversjonen."
+        },
+        "reason.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9a59a4214f4b059aa9f0986d7b4e91cd60d6b4ded7af55adabad2943756866f6",
+          "status": "draft",
+          "text": "Dette verbet eller argumentmønsteret er ikke godkjent for setningsoverføring."
+        },
+        "reason.protected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3ccd8cf5a27987a83784608c9be08ce943b724e7f656cde9b44255884891d15",
+          "status": "draft",
+          "text": "Setningen inneholder beskyttet innhold, for eksempel en lenke eller kode."
+        },
+        "reason.punctuation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e614bd887d82c885d659339edecee3d5dff41141f3f343963e9d745ee5eadd1",
+          "status": "draft",
+          "text": "Tegnsettingen eller setningstypen er utenfor de støttede mønstrene."
+        },
+        "reason.shape": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f897cf362127891e461278c1600488554e59e73e083e7d677f638070f7a22543",
+          "status": "draft",
+          "text": "Ordstillingen eller setningsstrukturen er utenfor de støttede mønstrene."
+        },
+        "reason.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07b16e5f63bbc311840c6d4afa49472d87c68e3a55a0e2e1ae92289df1ef9b4d",
+          "status": "draft",
+          "text": "Minst ett ord i kildeteksten mangler en støttet analyse."
+        },
+        "result.ambiguous": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "57f0e453ec49c4d98c0d0339ef11a8e7d435e8a0a4488609bf01d0c78b618581",
+          "status": "draft",
+          "text": "Alternative betydninger må vurderes"
+        },
+        "result.ambiguousSpan": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "574cc2c0a1932d2b503da664ab4fa7edeae926c2ec99e92be5b64262ea40b800",
+          "status": "draft",
+          "text": "Tvetydig — uendret"
+        },
+        "result.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c9b307340dcc9cdc52794ac505facbdba5bb2803e4f5b93e284f55b13ca8bf20",
+          "status": "draft",
+          "text": "Forslag til utkast er tilgjengelige"
+        },
+        "result.empty": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c77523bec9e34e02b3ee237f09de0013dba1133f5c369441c2a5a535de9022a4",
+          "status": "draft",
+          "text": "Ingen tekst skrevet inn"
+        },
+        "result.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39183f59351f8d3ee782f3fc96e274dfb35bbfe200ce1ebbb704eb52e019b913",
+          "status": "draft",
+          "text": "Markerte tekstbiter må vurderes. Se valgene nedenfor for betydninger og kildegrunnlag."
+        },
+        "result.mapped": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cab581a143253b9d73a2bfc7e1fce3b59d442f5e1e776f3b22acb51b355967e1",
+          "status": "draft",
+          "text": "Foreslått ekvivalent"
+        },
+        "result.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c49a3133591596dfcfa620cae37f4535934c44c12c121d7a3df4ff1e5732f729",
+          "status": "draft",
+          "text": "Delvis utkast — se gjennom uavklart tekst"
+        },
+        "result.preserved": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4ddc9e20f0982d408e898a64e4db50e2badff7e5b61d3ea63ef1b3c629510e12",
+          "status": "draft",
+          "text": "Bevart tekst"
+        },
+        "result.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52ee151bb4f828160bcfec98c5905284bc952af85e88d904043a2367690b51b6",
+          "status": "draft",
+          "text": "Foreslåtte erstatninger: {mapped}. Uavklarte tekstbiter: {unresolved}."
+        },
+        "result.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "30a8e993b804df22219ad0e69bdb061f17f6b0ba852fc2ead3dfda48010099a6",
+          "status": "draft",
+          "text": "Ikke støttet — uendret"
+        },
+        "result.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a823e1ab971d01546e4b1cbbe09c42fcdbc74b74355df3fed20639406244e136",
+          "status": "draft",
+          "text": "Ingen støttet erstatning funnet"
+        },
+        "skip.content": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ac576a66d4563e600314a2ce6e731725e9826fd88baf2399e05f60bfb177dbc0",
+          "status": "draft",
+          "text": "Hopp til innholdet"
+        },
+        "slot.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b2263b99ad65117875d64f6d235a4aa784960a67650b19e42e31020432f0e9db",
+          "status": "draft",
+          "text": "Grammatisk rolle"
+        },
+        "slot.negation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "849bc3ea2c32e0402fb2170b412c0a3f790b1559846551c6bd921345a4fda1cc",
+          "status": "draft",
+          "text": "Nektelse"
+        },
+        "slot.object": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62a6da8735c18e2d66fe5de3dc5440252a1da49e3cbaa7c1d2d5068ad73ffba0",
+          "status": "draft",
+          "text": "Objekt"
+        },
+        "slot.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4405911001ce921421527486758e45e9213792d21f84ec1cbf075f2327eca2de",
+          "status": "draft",
+          "text": "Verb"
+        },
+        "slot.subject": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+          "status": "draft",
+          "text": "Subjekt"
+        },
+        "slot.time": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f717b7911a0ce807e97d5aef04bd80b69d23ba7b3c2dc5a7c3a55c0a3d707f56",
+          "status": "draft",
+          "text": "Tidsuttrykk"
+        },
+        "source.bokmal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f0b866955dca9404c8ec2548ea3dc42c8da48f2aaea708ec9ad86ef5acfdc7aa",
+          "status": "draft",
+          "text": "Norsk bokmål"
+        },
+        "source.danish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fe4338ad620c8d7c4905e0b4b350ca7d8b9d84cc9fc9055574f2d16362fdbc6a",
+          "status": "draft",
+          "text": "Dansk"
+        },
+        "source.inputLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e8371a35dbd2f8ab2fc544335a97586af4b8701aef3a54c99f2ba29210160aa3",
+          "status": "draft",
+          "text": "Tekst som skal oversettes"
+        },
+        "source.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "088b23e3327d5658099678d18df2614248d0341a0478e9e1f9469803b21f0842",
+          "status": "draft",
+          "text": "Kildespråk"
+        },
+        "source.limit": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a59424d1884f86963fafde2452ce1c71fec3f2b3e5cceeb6e0bf436b941eff16",
+          "status": "draft",
+          "text": "Opptil {max} tegn. Velg kildespråket uttrykkelig; nynorsk støttes ikke i denne versjonen."
+        },
+        "source.placeholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9587e720b287c475786d5e472c126c8bc50ce945dc8b0488ba35981a9f931d8",
+          "status": "draft",
+          "text": "Skriv eller lim inn teksten din her…"
+        },
+        "source.privacy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ed99aa35d4ca00dc43f99860dd90540cd1524c5bbb54c3501917e7da1ef5b51c",
+          "status": "draft",
+          "text": "Teksten din blir i denne nettleseren. Den sendes ikke til en oversettelsestjeneste og lagres ikke av dette grensesnittet."
+        },
+        "source.swedish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a89a9329d3d41ad2a7a622a7018bb94175d5e9003ada3a903b124e859c27c9bd",
+          "status": "draft",
+          "text": "Svensk"
+        },
+        "status.changed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eb10f5ec02bed6e80c3d97b05dd11aed17bb2d45db55059faf0c1a2bfef07e3a",
+          "status": "draft",
+          "text": "Teksten ble endret. Lag et nytt utkast for å se det gjeldende resultatet."
+        },
+        "status.loading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7d4835a31a47d091782f28f0d46279cbf014bdec0f55d5b3aeeab0e0d1a2537e",
+          "status": "draft",
+          "text": "Laster oversettelsesdata…"
+        },
+        "status.ready": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bed25da91e6fcc542af1b86c22e929d02547791c09cb7e95f69608795dfd1033",
+          "status": "draft",
+          "text": "Velg et kildespråk, og skriv inn tekst for å begynne."
+        },
+        "target.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b40f3094592d06aa08728fd30284fed8aa5cfcb2e67029848defb295fd990529",
+          "status": "draft",
+          "text": "Leksikalsk utkast"
+        },
+        "target.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4a95eec5769e1b7ba4af61223a4a1121544dd2b79c64669668ed7287c1d06662",
+          "status": "draft",
+          "text": "Målspråk: skandisk"
+        },
+        "target.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "49ae9dc42bb9bba0f7deb7a303855b35faa9eb4e0423642cf04c26fc620c5df0",
+          "status": "draft",
+          "text": "Dette er et verktøy for leksikalske utkast. Et treff på et ord fastslår ikke den tilsiktede betydningen, setningens grammatikk eller en fullstendig oversettelse. Uavklart tekst forblir uendret."
+        }
+      }
+    },
+    "project": {
+      "html_lang": "x-skandisk",
+      "label": "Skandisk",
+      "messages": {}
+    },
+    "sv": {
+      "html_lang": "sv",
+      "label": "Svenska",
+      "messages": {
+        "action.clear": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0470df90ef4eb9c735fbb52aaad1c74d5cfd749f169eeec4710f28327559727",
+          "status": "draft",
+          "text": "Rensa text"
+        },
+        "action.copy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42af91ff5ced9ca01f07c6daca59e947ed2cf2bc140c124860f6a853f2592ab8",
+          "status": "draft",
+          "text": "Kopiera utkast"
+        },
+        "action.reload": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "437d0d63bfbd97326878414b17d443b5cf971bb426262793732682a828c0a442",
+          "status": "draft",
+          "text": "Ladda om sidan"
+        },
+        "action.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07d07af207607fd083498abc929abaebc73825db5f3a2b3e02783dee6c0c2d8e",
+          "status": "draft",
+          "text": "Skapa utkast"
+        },
+        "controlled.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4b9981b178c2f17be2951c49f6d59646f80309e49ad0fee7df6ea2970fbd1c0e",
+          "status": "draft",
+          "text": "Utkast inom stödda satsmönster"
+        },
+        "controlled.evidenceCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b8bb5b44da5d2c06f96b1905937856efb8acb8a0530ab96060a111ba77c0aee0",
+          "status": "draft",
+          "text": "Visar {shown} av {total} meningar."
+        },
+        "controlled.evidenceDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e09c8600662054ff904ad2c4a4e73f5fa00016edd685efadaeed846efdd55c03",
+          "status": "draft",
+          "text": "Dessa kontroller väljer grammatiska roller och befintliga former inom en liten uppsättning mönster. De fastställer inte allmän betydelseavgränsning. Lexikalt underlag och alternativ följer med varje val."
+        },
+        "controlled.example": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "899d49b59c9cf90ab9a0a8cb1b2b2000a8f93d3a733731aa8c21276ae63af5a7",
+          "status": "draft",
+          "text": "Exempel om sömn"
+        },
+        "controlled.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f407c0bf55a5af2f8afe082eafd198ae1bf04afd91403e1c65424388cf282d2",
+          "status": "draft",
+          "text": "Utkast med avgränsade satsmönster"
+        },
+        "controlled.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b9c7dc69e657c42ccd4ccec90568af0ad46b3b5c63943cbc7f9ba05bf79617ca",
+          "status": "draft",
+          "text": "Markerade meningar lämnades oförändrade. Meningskontrollerna förklarar det matchande mönstret eller varför verktyget avstod."
+        },
+        "controlled.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3d531ad4a493887685e0d7a0ddc976f0d6eeba117d90a3ddc1b7a57f938514c",
+          "status": "draft",
+          "text": "Delvis meningsutkast — granska oförändrade meningar"
+        },
+        "controlled.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5e41be568c199411f0415acd0ab22717d25ea649f4625ce37481f4439656685",
+          "status": "draft",
+          "text": "Satsreglerna täcker för närvarande utvalda satser om sömn. Andra verb kan ha tempusmotsvarigheter på ordnivå utan ett stött satsmönster."
+        },
+        "controlled.sentenceAbstained": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "43436840ad5af56022cacb65a53c9b7d06df1281085ab6f05c02696cbd82d575",
+          "status": "draft",
+          "text": "Meningen lämnades oförändrad"
+        },
+        "controlled.sentenceDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8f7b4a0153080d3fd94046027e76b974999e9d579b14a77c6c27b319827d4c61",
+          "status": "draft",
+          "text": "Matchade ett stött satsmönster"
+        },
+        "controlled.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e787e41fcf5c0e1fc28eeeaa7b17797afc2c00705ae5dc0431f9347ba6472517",
+          "status": "draft",
+          "text": "Meningar med utkast: {drafted}. Oförändrade meningar: {abstained}."
+        },
+        "controlled.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e9aaec9e8da7f2500a44b4a9089191b6db0abe2fc0b915568e012b8976e67d82",
+          "status": "draft",
+          "text": "Ingen mening matchade ett stött mönster"
+        },
+        "controlled.useExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68623191a26dab07c7acedb36efb8ae1cacd13e3fabd0fe23f1f7d026bfe8424",
+          "status": "draft",
+          "text": "Använd exemplet"
+        },
+        "controlled.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "44b1713ce09330d5cc6d96ef36995ac0a0438a0e313ed467d0712d34e1dfaa26",
+          "status": "draft",
+          "text": "Endast uttryckligen stödda satsmönster skrivs om. Andra meningar lämnas helt oförändrade. Ett matchande mönster ger ett maskinellt utkast, inte ett påstående om fullständig översättning eller allmän förståelse."
+        },
+        "copy.failure": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c3017fe6b64fc1cc2a70dd219073b4ef2b20c34417514c54e476f8dc150fb62e",
+          "status": "draft",
+          "text": "Kopiering är inte tillgänglig. Markera och kopiera utkastet manuellt."
+        },
+        "copy.success": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b52f94927167b93c12dd3e10c545d04b94a9cc7321aa3a2dd824c86ccfbe604d",
+          "status": "draft",
+          "text": "Utkast kopierat. Granska olösta delar innan du använder det."
+        },
+        "error.bundle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "417e6a19e957d91c9a6a7d34d5ea8cf2d2d58dca6edee20360743cde164689c0",
+          "status": "draft",
+          "text": "Översättningsdata kunde inte läsas in eller valideras. Ladda om sidan för att försöka igen. Din text finns kvar."
+        },
+        "error.request": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3d2f46202328660018783b09431661cbb9d2f08f8f5091460bae497cab0b4e89",
+          "status": "draft",
+          "text": "Begäran kunde inte behandlas. Kontrollera källspråk och textlängd."
+        },
+        "error.tooLong": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d54bdc1ebdcef57e4d0f88edfc0fd1dbb72144394bc32c5d3f4e50f1ef032aa2",
+          "status": "draft",
+          "text": "Texten är för lång. Använd högst {max} tecken."
+        },
+        "error.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7500c56dd2c0ffece898673439a08ea0bd0d7d4c012d43b4627f439f600b50c",
+          "status": "draft",
+          "text": "Välj svenska, danska eller norskt bokmål. Andra källspråk stöds inte."
+        },
+        "evidence.alternatives": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef3b4d67862b1b45b16000b93c34e0a7957c62a717ef46ee35963f01e2590e7",
+          "status": "draft",
+          "text": "Bevarade lexikala alternativ"
+        },
+        "evidence.clauseDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b35eb8e193dad4c95a19eda34830324e208baa35dd0cd190bb3bdf2a97c5acf2",
+          "status": "draft",
+          "text": "Mönsterregler och beslutsdetaljer"
+        },
+        "evidence.contextDecisions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e5c7f22e22abdfe02ebfc9c3c291abbe097146bfda1b0a3de81828b25acef61a",
+          "status": "draft",
+          "text": "Kontextval"
+        },
+        "evidence.count": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9e95e19336f1b27915e2ee6ebc21e8eaeb6ed671c3819c742aa3ccb6c639730d",
+          "status": "draft",
+          "text": "Visar {shown} av {total} textavsnitt."
+        },
+        "evidence.description": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "531668d2f4d79cc679a12b7b41f1568e21536e8b433477e366b9486ad218ed0e",
+          "status": "draft",
+          "text": "Motsvarigheterna är maskinellt föreslagna och kopplade till versionsbundna källposter. Ett alternativ som visas här har inte valts utifrån meningens sammanhang. Betydelsebeskrivningarna nedan är på engelska."
+        },
+        "evidence.entry": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Post-ID"
+        },
+        "evidence.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "964723d9d102c68a893292dc5758cb28f55d5c3dc2fa837d4b1ec9420749bb8f",
+          "status": "draft",
+          "text": "Val och underlag"
+        },
+        "evidence.intent": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9dc875c1c3e5cdb8395d7438d4380b13541fe690944c2e6ab1c920de7248b6f6",
+          "status": "draft",
+          "text": "Betydelse-ID"
+        },
+        "evidence.lexicalNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "227c0b6e776491b344a56b71309efa29d1f772e8393f8706d8f8f0e6b5427522",
+          "status": "draft",
+          "text": "Dessa lexikala förslag rättar eller ersätter inte någon mening som lämnats oförändrad ovan. Använd läget för ord och fraser för att granska de enskilda alternativen."
+        },
+        "evidence.lexicalSuggestions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "42bd335b13a74133dba5eafd0e62e5034a2dcc99fe737d213c3adc0dabc03904",
+          "status": "draft",
+          "text": "Separata förslag på ordnivå"
+        },
+        "evidence.machine": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "40d49591d6d8a83ba57d372b17e52effa5ab51e58fc0a6676494d8fcf49fca99",
+          "status": "draft",
+          "text": "Maskinellt föreslagen motsvarighet"
+        },
+        "evidence.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "11393fdf2fbe5f86b0912a3a93f0b523eaf7229c0b342486a00c3fa2b3e7f86f",
+          "status": "draft",
+          "text": "Betydelseomfång"
+        },
+        "evidence.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "604f9ef7b337e17bb38071cb6c52bf84fa97d3e862bddc24906732abf8f15a06",
+          "status": "draft",
+          "text": "Visa fler val"
+        },
+        "evidence.none": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a36c4f49e7b0769fce2e40559a8c35ae9bd5f965b86be7b087c16d282fa473c0",
+          "status": "draft",
+          "text": "Ingen kandidat finns för detta textavsnitt."
+        },
+        "evidence.pos": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2584e4aa49060c27647d02309874ed475209c5687ee126d70e79cb304e2e8caf",
+          "status": "draft",
+          "text": "Ordklass"
+        },
+        "evidence.provenance": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "037dfcc84a6799da2a615d9accffd50b2892730290074181549d0242212a12b8",
+          "status": "draft",
+          "text": "Källposter och kontrollsummor"
+        },
+        "evidence.selected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "94beb094167920739c71a21e9215a4d0bed5b589b2588ad5b59e2289dc038316",
+          "status": "draft",
+          "text": "Vald för detta satsmönster"
+        },
+        "evidence.source": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
+          "status": "draft",
+          "text": "Källtext"
+        },
+        "evidence.sourceSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9d47612f63158e8c3c73bca91bd1e0175a81e9f818923af4fecf31210f8eda06",
+          "status": "draft",
+          "text": "Källformens position"
+        },
+        "evidence.target": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e62b95cc17abceea463234312f6aabd561a8f9f79d42e91d8050557ec80a9e49",
+          "status": "draft",
+          "text": "Föreslagen form"
+        },
+        "evidence.targetSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e95f8cd664f5b5e4939802c5c43e9105cf9f439ad987273f1c6737136b8ee56d",
+          "status": "draft",
+          "text": "Målformens position"
+        },
+        "footer.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5f121083444bc11d642fb4590c071f31afd319d752f0a239748e7df706918431",
+          "status": "draft",
+          "text": "Experimentella översättningsverktyg för skandisk."
+        },
+        "locale.coverage": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9895fa3ca219707dc030de896bb031dd87ab2aed86a23f6a72a94f649326c05a",
+          "status": "draft",
+          "text": "Gränssnittstexter: {available}/{total}. Engelska reservtexter: {missing}."
+        },
+        "locale.draftNotice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "460f8c822d82ee89e4f654a82f2495160ca0ef3c3ed07b2e26f51ec0fdcbc6e1",
+          "status": "draft",
+          "text": "Gränssnittets översättningar är maskinella utkast. Texter på skandisk använder för närvarande en tydligt markerad engelsk reservtext."
+        },
+        "locale.invalid": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62c2131580f8741461153a5efa1a6058e3ddd31c21cfd55ea68bd4c9392a7e3f",
+          "status": "draft",
+          "text": "Det gränssnittsspråket stöds inte. Engelska visas."
+        },
+        "locale.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8027f432a7fb7c273a1a0fde87de4212b6738673e1d06213c02b5a191eaf8ab4",
+          "status": "draft",
+          "text": "Gränssnittsspråk"
+        },
+        "locale.legacyFallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3b53806547a740b7137ea98c46a32afeee5df3968533bd0dd9ff5551f876057c",
+          "status": "draft",
+          "text": "Lektioner, ordförklaringar och webbplatsens befintliga innehåll är fortfarande på engelska. Språkvalet gäller gemensam navigering och översättningssidan."
+        },
+        "mode.controlled": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad55a5fc3d5de32f5b5adaa7cf2a1cf9e0fb75c633bf52d2ae6f9b9852c66cf7",
+          "status": "draft",
+          "text": "Avgränsade satsmönster"
+        },
+        "mode.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "907b28418e5f3a5eb775df85be5d9d23a1add76844403e82930c598a9032f3ef",
+          "status": "draft",
+          "text": "Typ av utkast"
+        },
+        "mode.lexical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "41e3506dc73fe083e1481de3c9fb6046d8b5a9878edfd39cbf402212da4aa3e0",
+          "status": "draft",
+          "text": "Ord och fraser"
+        },
+        "nav.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
+          "status": "draft",
+          "text": "Om denna utgåva"
+        },
+        "nav.back": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8db718d79e8be4611f15c2592c3ac128a55a9d083524913bb6399c4caee3018e",
+          "status": "draft",
+          "text": "Tillbaka till lärsidan"
+        },
+        "nav.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Nedladdningar"
+        },
+        "nav.grammar": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1325f21d338c7796beb256d78668ae04e2f8f0c6e0a1093a9d2b75d74a9bda7c",
+          "status": "draft",
+          "text": "Grammatik"
+        },
+        "nav.overview": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+          "status": "draft",
+          "text": "Översikt"
+        },
+        "nav.pronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Uttal"
+        },
+        "nav.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8fe147696fbf47f30d37aeb7ba669ce027c1a598e0d260cbbf0532c64f88a57e",
+          "status": "draft",
+          "text": "Översätt"
+        },
+        "nav.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
+          "status": "draft",
+          "text": "Ordlista"
+        },
+        "page.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "391930615a6a7b4dab9db5a6cad0c3ab9fa92d9ac43d120806c2379d50a37a24",
+          "status": "draft",
+          "text": "Utforska ett utkast på skandisk."
+        },
+        "page.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6616b4358b884a95baea87af6e23ee55fea514fb862e9aa2c52cbd5a904f06bc",
+          "status": "draft",
+          "text": "Skapa utkast för korta satser som stöds, eller granska föreslagna motsvarigheter till ord och fraser på svenska, danska eller norskt bokmål. Granska resultatet innan du använder det."
+        },
+        "page.kicker": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf806415a471c7ef8e29ae911e2d111a317652ad369e944f40978adbb4749e4d",
+          "status": "draft",
+          "text": "Översättningsexperiment"
+        },
+        "page.title": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "69d002a2976918c17e959ea5a32562c39305d938db08645c0712993ac76f12b9",
+          "status": "draft",
+          "text": "Översättning · Skandisk"
+        },
+        "reason.ambiguity": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "88a7d17313166488c8435216fbf077a7ea48fd585ce147bc7d1de3cd38c24712",
+          "status": "draft",
+          "text": "Mer än en satsanalys är fortfarande möjlig."
+        },
+        "reason.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "db753bac34b093f4d64c7fb082ae975cb5925c648f6158259dfa23b226e29728",
+          "status": "draft",
+          "text": "Meningen ligger utanför de stödda överföringsreglerna."
+        },
+        "reason.grammarContract": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a5c3960bbcc5bbf3b11a8660a58ab4d2dda18a2f17a247cf5d7c1c41b2b46d27",
+          "status": "draft",
+          "text": "De grammatikregler som krävs saknas i denna dataversion."
+        },
+        "reason.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9a59a4214f4b059aa9f0986d7b4e91cd60d6b4ded7af55adabad2943756866f6",
+          "status": "draft",
+          "text": "Detta verb eller argumentmönster är inte godkänt för satsöverföring."
+        },
+        "reason.protected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3ccd8cf5a27987a83784608c9be08ce943b724e7f656cde9b44255884891d15",
+          "status": "draft",
+          "text": "Meningen innehåller skyddat innehåll, till exempel en länk eller kod."
+        },
+        "reason.punctuation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e614bd887d82c885d659339edecee3d5dff41141f3f343963e9d745ee5eadd1",
+          "status": "draft",
+          "text": "Interpunktionen eller meningstypen ligger utanför de stödda mönstren."
+        },
+        "reason.shape": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f897cf362127891e461278c1600488554e59e73e083e7d677f638070f7a22543",
+          "status": "draft",
+          "text": "Ordföljden eller satsstrukturen ligger utanför de stödda mönstren."
+        },
+        "reason.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07b16e5f63bbc311840c6d4afa49472d87c68e3a55a0e2e1ae92289df1ef9b4d",
+          "status": "draft",
+          "text": "Minst ett ord i källtexten saknar en analys som stöds."
+        },
+        "result.ambiguous": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "57f0e453ec49c4d98c0d0339ef11a8e7d435e8a0a4488609bf01d0c78b618581",
+          "status": "draft",
+          "text": "Alternativa betydelser behöver granskas"
+        },
+        "result.ambiguousSpan": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "574cc2c0a1932d2b503da664ab4fa7edeae926c2ec99e92be5b64262ea40b800",
+          "status": "draft",
+          "text": "Tvetydigt — oförändrat"
+        },
+        "result.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c9b307340dcc9cdc52794ac505facbdba5bb2803e4f5b93e284f55b13ca8bf20",
+          "status": "draft",
+          "text": "Förslag till utkast finns"
+        },
+        "result.empty": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c77523bec9e34e02b3ee237f09de0013dba1133f5c369441c2a5a535de9022a4",
+          "status": "draft",
+          "text": "Ingen text angiven"
+        },
+        "result.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39183f59351f8d3ee782f3fc96e274dfb35bbfe200ce1ebbb704eb52e019b913",
+          "status": "draft",
+          "text": "Markerade textavsnitt behöver granskas. Se valen nedan för betydelser och källunderlag."
+        },
+        "result.mapped": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cab581a143253b9d73a2bfc7e1fce3b59d442f5e1e776f3b22acb51b355967e1",
+          "status": "draft",
+          "text": "Föreslagen motsvarighet"
+        },
+        "result.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c49a3133591596dfcfa620cae37f4535934c44c12c121d7a3df4ff1e5732f729",
+          "status": "draft",
+          "text": "Delvis utkast — granska olösta delar"
+        },
+        "result.preserved": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4ddc9e20f0982d408e898a64e4db50e2badff7e5b61d3ea63ef1b3c629510e12",
+          "status": "draft",
+          "text": "Bevarad text"
+        },
+        "result.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52ee151bb4f828160bcfec98c5905284bc952af85e88d904043a2367690b51b6",
+          "status": "draft",
+          "text": "Föreslagna ersättningar: {mapped}. Olösta textavsnitt: {unresolved}."
+        },
+        "result.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "30a8e993b804df22219ad0e69bdb061f17f6b0ba852fc2ead3dfda48010099a6",
+          "status": "draft",
+          "text": "Stöds inte — oförändrat"
+        },
+        "result.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a823e1ab971d01546e4b1cbbe09c42fcdbc74b74355df3fed20639406244e136",
+          "status": "draft",
+          "text": "Ingen motsvarighet som stöds hittades"
+        },
+        "skip.content": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ac576a66d4563e600314a2ce6e731725e9826fd88baf2399e05f60bfb177dbc0",
+          "status": "draft",
+          "text": "Hoppa till innehållet"
+        },
+        "slot.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b2263b99ad65117875d64f6d235a4aa784960a67650b19e42e31020432f0e9db",
+          "status": "draft",
+          "text": "Grammatisk roll"
+        },
+        "slot.negation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "849bc3ea2c32e0402fb2170b412c0a3f790b1559846551c6bd921345a4fda1cc",
+          "status": "draft",
+          "text": "Negation"
+        },
+        "slot.object": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62a6da8735c18e2d66fe5de3dc5440252a1da49e3cbaa7c1d2d5068ad73ffba0",
+          "status": "draft",
+          "text": "Objekt"
+        },
+        "slot.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4405911001ce921421527486758e45e9213792d21f84ec1cbf075f2327eca2de",
+          "status": "draft",
+          "text": "Verb"
+        },
+        "slot.subject": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+          "status": "draft",
+          "text": "Subjekt"
+        },
+        "slot.time": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f717b7911a0ce807e97d5aef04bd80b69d23ba7b3c2dc5a7c3a55c0a3d707f56",
+          "status": "draft",
+          "text": "Tidsuttryck"
+        },
+        "source.bokmal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f0b866955dca9404c8ec2548ea3dc42c8da48f2aaea708ec9ad86ef5acfdc7aa",
+          "status": "draft",
+          "text": "Norskt bokmål"
+        },
+        "source.danish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fe4338ad620c8d7c4905e0b4b350ca7d8b9d84cc9fc9055574f2d16362fdbc6a",
+          "status": "draft",
+          "text": "Danska"
+        },
+        "source.inputLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e8371a35dbd2f8ab2fc544335a97586af4b8701aef3a54c99f2ba29210160aa3",
+          "status": "draft",
+          "text": "Text att översätta"
+        },
+        "source.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "088b23e3327d5658099678d18df2614248d0341a0478e9e1f9469803b21f0842",
+          "status": "draft",
+          "text": "Källspråk"
+        },
+        "source.limit": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a59424d1884f86963fafde2452ce1c71fec3f2b3e5cceeb6e0bf436b941eff16",
+          "status": "draft",
+          "text": "Högst {max} tecken. Välj källspråk uttryckligen; nynorska stöds inte i denna version."
+        },
+        "source.placeholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9587e720b287c475786d5e472c126c8bc50ce945dc8b0488ba35981a9f931d8",
+          "status": "draft",
+          "text": "Skriv eller klistra in din text här…"
+        },
+        "source.privacy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ed99aa35d4ca00dc43f99860dd90540cd1524c5bbb54c3501917e7da1ef5b51c",
+          "status": "draft",
+          "text": "Din text stannar i den här webbläsaren. Den skickas inte till någon översättningstjänst och sparas inte av detta gränssnitt."
+        },
+        "source.swedish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a89a9329d3d41ad2a7a622a7018bb94175d5e9003ada3a903b124e859c27c9bd",
+          "status": "draft",
+          "text": "Svenska"
+        },
+        "status.changed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eb10f5ec02bed6e80c3d97b05dd11aed17bb2d45db55059faf0c1a2bfef07e3a",
+          "status": "draft",
+          "text": "Texten ändrades. Skapa ett nytt utkast för att se det aktuella resultatet."
+        },
+        "status.loading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7d4835a31a47d091782f28f0d46279cbf014bdec0f55d5b3aeeab0e0d1a2537e",
+          "status": "draft",
+          "text": "Läser in översättningsdata…"
+        },
+        "status.ready": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bed25da91e6fcc542af1b86c22e929d02547791c09cb7e95f69608795dfd1033",
+          "status": "draft",
+          "text": "Välj källspråk och skriv in text för att börja."
+        },
+        "target.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b40f3094592d06aa08728fd30284fed8aa5cfcb2e67029848defb295fd990529",
+          "status": "draft",
+          "text": "Lexikalt utkast"
+        },
+        "target.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4a95eec5769e1b7ba4af61223a4a1121544dd2b79c64669668ed7287c1d06662",
+          "status": "draft",
+          "text": "Målspråk: skandisk"
+        },
+        "target.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "49ae9dc42bb9bba0f7deb7a303855b35faa9eb4e0423642cf04c26fc620c5df0",
+          "status": "draft",
+          "text": "Detta är ett verktyg för lexikala utkast. Ett matchande ord fastställer inte den avsedda betydelsen, meningens grammatik eller en fullständig översättning. Olösta delar lämnas oförändrade."
+        }
+      }
+    }
+  },
+  "schema": "uscan_site_localization_v1",
+  "scope": {
+    "full_site_content": false,
+    "legacy_content_locale": "en",
+    "legacy_content_status": "not_localized",
+    "project_content_status": "english_fallback",
+    "shared_navigation": true,
+    "translation_page": true
+  },
+  "source_locale": "en"
+}

@@ -1,0 +1,550 @@
+{
+  "adjectives": {
+    "comparison_policy": "Use synthetic -ere/-est only with slot-specific whole-word support. Unshared degree remains null; analytic mer + adjective / mest + adjective are operational fallback proposals. No degree for inherently non-gradable senses.",
+    "emission_guard": "Emit inherited neuter -t and plural-definite -e as rule_derived; native irregular evidence blocks blind regularization and a shared native override takes precedence. Degree still needs shared slot-specific whole-word support.",
+    "examples_status": "source comparison only; canonical lexical overrides must pass row evidence guard",
+    "lexical_examples": {
+      "god": [
+        "godt",
+        "gode",
+        "bedre",
+        "best/bedst"
+      ],
+      "liten": [
+        "lite/litet",
+        "små",
+        "mindre",
+        "minst"
+      ],
+      "stor": [
+        "stort",
+        "store",
+        "større",
+        "størst"
+      ]
+    },
+    "native_basis": "Danish/Bokmål -ere vs Swedish -are; superlative -est vs Swedish -ast. Native irregulars must override defaults.",
+    "proposals": {
+      "common": "base",
+      "comparative": "stem+ere",
+      "neuter": "base+t",
+      "plural_definite": "stem+e",
+      "superlative": "stem+est"
+    }
+  },
+  "evidence_boundary": "Native morphology and owner constraints support operational choices; recognizability remains an uncalibrated engineering hypothesis. No listener acceptance claim. All non-owner policy selections are model_proposed unless a per-row native whole-word guard supplies rule_derived evidence.",
+  "function_native_role_allowlist": {
+    "article.indefinite.common": {
+      "entry_ids": [
+        "bm:12571:2008701"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Article12571 native explanation brukt til å nevne et enkelt individ/eksemplar; exclude12570 grunntallet1."
+    },
+    "article.indefinite.neuter": {
+      "entry_ids": [
+        "bm:12571:2008701"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Article12571 native explanation brukt til å nevne et enkelt individ/eksemplar; exclude12570 grunntallet1."
+    },
+    "cardinal.1": {
+      "entry_ids": [
+        "bm:12570:14655"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Article12570 definition grunntallet1 and det første tallet i tallrekken; exclude12571 indefinite article."
+    },
+    "comparison.analytic.comparative": {
+      "entry_ids": [
+        "bm:37972:44571"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Article37972 mer ADV with explicit i større mengde ...; exclude39680 mye adjective paradigm as a separate lexical entry."
+    },
+    "comparison.analytic.superlative": {
+      "entry_ids": [
+        "bm:38079:44686"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Article38079 mest ADV explicit størst i mengde ...; exclude39680 mye adjective paradigm."
+    },
+    "copula.infinitive": {
+      "entry_ids": [
+        "bm:69211:80034"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Bokmål article69211 være2 includes existence/copular senses. Exclude69212 være3 få teften av and unrelated var imperatives; pronunciation anchor must also be role/POS filtered."
+    },
+    "copula.past": {
+      "entry_ids": [
+        "bm:69211:80034"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Bokmål article69211 være2 includes existence/copular senses. Exclude69212 være3 få teften av and unrelated var imperatives; pronunciation anchor must also be role/POS filtered."
+    },
+    "copula.present": {
+      "entry_ids": [
+        "bm:69211:80034"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Bokmål article69211 være2 includes existence/copular senses. Exclude69212 være3 få teften av and unrelated var imperatives; pronunciation anchor must also be role/POS filtered."
+    },
+    "demonstrative.common": {
+      "entry_ids": [
+        "bm:9729:11450"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "DET Dem Masc Sing article9729; exclude adjacent article9730 as a distinct native lexical entry rather than flatten den."
+    },
+    "demonstrative.neuter": {
+      "entry_ids": [
+        "bm:9918:11645"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "DET Dem article9918 trykksterkt; exclude9919 som formelt subjekt/predikativ and9920 foranstilt bestemt art."
+    },
+    "demonstrative.plural": {
+      "entry_ids": [
+        "bm:9412:83603"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "DET Dem Plur article9412; exclude9413 indefinite people/folk use."
+    },
+    "ordinal.2.proposal": {
+      "entry_ids": [
+        "bm:107465:161792",
+        "bm:107465:2180"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Native ordinal article107465 explicitly ordenstall til to(2.); preserve both linked lemma IDs and exclude1973 other/additional sense."
+    },
+    "passive.change.auxiliary.infinitive": {
+      "entry_ids": [
+        "bm:6390:7528"
+      ],
+      "evidence_class": "model_proposed",
+      "rationale": "Article6390 includes native definition8 hjelpeverb ... danner passiv and definition6 utvikle seg til. Exclude6460 lexical synonym entry lacking resolved passive explanation."
+    }
+  },
+  "genitive": {
+    "final_s_x_z": {
+      "bounded_input": [
+        "unchanged after final s (Swedish)",
+        "apostrophe after final s/x/z (Danish/Norwegian)"
+      ],
+      "production": "analytic possessor construction (noun + til + possessor) for unsupported lexical genitive",
+      "rationale": "Native written conventions diverge; analytic production avoids silent zero-vs-apostrophe selection. This is an operational resolution, not evidence of universal preference."
+    },
+    "ordinary": "append s without apostrophe",
+    "sensitivity": [
+      "ordinary_s",
+      "native_apostrophe",
+      "analytic_til"
+    ]
+  },
+  "native_grammar_retrieval": [
+    "være",
+    "ta",
+    "gi",
+    "tjue",
+    "vår",
+    "deres",
+    "god",
+    "stor",
+    "liten",
+    "mer",
+    "mest",
+    "første",
+    "andre",
+    "tredje",
+    "fjerde",
+    "femte",
+    "sjette",
+    "sjuende",
+    "åttende",
+    "niende",
+    "tiende",
+    "bli",
+    "til"
+  ],
+  "native_morphology_sources": {
+    "saldom": {
+      "doi": "10.23695/agcm-ny22",
+      "join": "selected SALDO lemgram + lemma writtenForm + paradigm",
+      "license": "CC-BY-4.0",
+      "native_form_id": "saldom:<lemgram>:WordForm:<zero-based position> (local source locator)",
+      "resource_url": "https://spraakbanken.gu.se/resurser/saldom",
+      "source_url": "https://svn.spraakbanken.gu.se/sb-arkiv/pub/lmf/saldom/saldom.xml",
+      "verbal_perfect_slot": "Swedish sup aktiv is the verbal perfect-complement form; pret_part adjective agreement forms are retained but cannot enter this slot",
+      "whole_word_guard": "MSD segment-numbered multiword pieces and genitives excluded from ordinary slots"
+    }
+  },
+  "nouns": {
+    "definite_plural": {
+      "after_er": "-erne is Danish-supported; not universally canonical without whole-word evidence",
+      "bound": "only per-lexeme source forms remain evidence; no free suffix interchange",
+      "fallback": "de + adjective-e + bare plural when plural supported; otherwise use numeral + bare noun only as explicitly simplified proposal",
+      "variants": [
+        "-erne",
+        "-ene",
+        "-en",
+        "-na",
+        "-a",
+        "-ena"
+      ],
+      "zero_neuter": "-ena is inherited machine proposal, not blanket suffix; Swedish -en/-na, Danish/Norwegian -ene/-a differ"
+    },
+    "demonstratives": {
+      "common": "den",
+      "neuter": "det",
+      "plural": "de"
+    },
+    "emission_guard": "Settled productive singular/plural rules remain rule_derived machine morphology, even if novel whole words. Native irregular stem evidence blocks blind regularization; exact slot-specific whole-word agreement in at least two countries licenses lexical override. Unresolved gender stays null. Provisional definite-plural suffix needs shared whole-word evidence.",
+    "gender_assignment": "at least two native countries agree, no conflicting observed country or within-country gender split; otherwise null",
+    "indefinite_articles": {
+      "common": "en",
+      "neuter": "et"
+    },
+    "productive_proposals": {
+      "common_plural": "-er; -r after e",
+      "common_singular_definite": "-en; -n after e",
+      "neuter_plural": "zero",
+      "neuter_singular_definite": "-et; -t after e"
+    }
+  },
+  "numbers": {
+    "cardinal": [
+      "null",
+      "en/et",
+      "to",
+      "tre",
+      "fire",
+      "fem",
+      "seks",
+      "sju",
+      "åtte",
+      "nio",
+      "ti",
+      "elleve",
+      "tolv",
+      "tretten",
+      "fjorten",
+      "femten",
+      "seksten",
+      "sytten",
+      "atten",
+      "nitten",
+      "tjue"
+    ],
+    "composition": "tens first, e.g. tjue to; no Danish vigesimal inversion",
+    "date": {
+      "ambiguity": "avoid slash date",
+      "human": "15.10.2026",
+      "machine": "YYYY-MM-DD"
+    },
+    "decimal": {
+      "display": "comma decimal separator",
+      "grouping": "space (12 345,67); no grouping below 1000",
+      "machine": "JSON decimal numbers use dot per JSON standard"
+    },
+    "higher": [
+      "hundre",
+      "tusen"
+    ],
+    "ordinal": {
+      "lexical_working": [
+        "første",
+        "andre",
+        "tredje",
+        "fjerde",
+        "femte",
+        "sjette",
+        "sjuende",
+        "åttende",
+        "niende",
+        "tiende"
+      ],
+      "production": "digits plus period, e.g. 1., 2., 21.; expand lexical ordinal only with source support",
+      "productive_word_suffix": null,
+      "reason": "Danish/Swedish/Norwegian suffix and irregular-stem differences prevent universal suffix from spelling alone"
+    },
+    "price": {
+      "currency": "always explicit ISO currency; never assume Scandinavian kr identifies currency",
+      "display": "12,50 SEK / DKK / NOK"
+    },
+    "tens": [
+      "tretti",
+      "fyrti",
+      "femti",
+      "seksti",
+      "sytti",
+      "åtti",
+      "nitti"
+    ],
+    "time": {
+      "format": "HH:MM, 24-hour clock",
+      "timezone": "explicit offset or IANA zone for scheduled times"
+    }
+  },
+  "orthography": {
+    "alphabet": "abcdefghijklmnopqrstuvwxyzåäø",
+    "mapping_scope": "Only morphology proposals and this closed-class grammar use æ->ä, ö->ø; preserve all native evidence and proper names. T9 spelling is authoritative for lexical rows. Historical være is source notation; grammar example väre is the declared alphabet-compatible proposal, not an attested majority spelling.",
+    "source_aliases": [
+      "æ",
+      "ö"
+    ],
+    "special_lexical_mapping": {
+      "være": "väre"
+    }
+  },
+  "owner_constraints": {
+    "gender": [
+      "common",
+      "neuter"
+    ],
+    "nine": "nio",
+    "plural_subject_construction": "ni",
+    "subject_2pl": "ni",
+    "target_groups": [
+      "sv",
+      "da",
+      "nb"
+    ]
+  },
+  "passive": {
+    "event_change": "bli + supported participle",
+    "fallback": "active SVO with explicit agent when participle/passive frame unsupported",
+    "generic_process": "-s only for attested passive-capable lexical verb; this includes instruction/habit/general process",
+    "overlap": "Generic and eventive are defaults, not categorical semantic exclusions; lexical -s deponents are lexical entries and not generated passive.",
+    "result_state": "väre + adjectival participle only when source sense supports result state"
+  },
+  "phonology": {
+    "SJ": {
+      "bounded": [
+        "ʃ",
+        "ɕ",
+        "ʂ",
+        "ɧ"
+      ],
+      "operational_reference": {
+        "implementation": "implementation/uscan_lexical_phonology_t15.py",
+        "method": "lexically_aligned_SJ_constrained_realizations_v1",
+        "pronunciation_artifact": "pronunciation_realizations_t15.jsonl",
+        "proof_artifact": "lexical_phonology_t15.jsonl",
+        "report": "reports/T15_LEXICAL_PHONOLOGY_REPORT.md",
+        "source_evidence": "protected aligned columns carry exact source witnesses; canonical SJ token S; bounded S/s'/s`/x\\; unadmitted rows stay unresolved"
+      },
+      "scope": "lexical class only",
+      "target": "ʃ"
+    },
+    "TJ_KJ": {
+      "bounded_native": [
+        "Swedish tj [ɕ]",
+        "Norwegian kj [ç ~ ɕ]",
+        "Danish context-specific stop/affricate realizations"
+      ],
+      "choice": "separate lexical classes; use per-entry pronunciation targets/variants from T8E/T9",
+      "operational_reference": {
+        "artifact": "lexical_phonology_t15.jsonl",
+        "method": "lexically_aligned_SJ_constrained_realizations_v1",
+        "scope": "source-family-aware aligned Swedish raw s' plus Norwegian C correspondence; mixed-only correspondences retain cautions; per-entry pronunciation target/variants remain explicit"
+      },
+      "prohibited": [
+        "global k->ç",
+        "global sk->ʃ",
+        "TJ/KJ->SJ unconditionally"
+      ],
+      "reason": "Native TJ/KJ realizations differ by source lexical class and entry. Each released entry retains its measured machine target and bounded native variants; no single universal TJ/KJ acoustic target is asserted.",
+      "target": null
+    },
+    "tjue": {
+      "bounded_variants_reference": {
+        "field": "pronunciation_bounded_variants",
+        "semantic_role": "cardinal.20"
+      },
+      "evidence_class": "rule_derived_from_model_proposed_role_alignment",
+      "human_listener_validated": false,
+      "production": "Use the exact frozen cardinal.20 role target and bounded variants, requiring typed numeral context. Function-role native fallback remains separate from open-class working-band admission.",
+      "reason": "Three native numeral anchors are available. Strict/working/broad open-class bands do not admit a common target; operational native-role fallback is guarded and explicitly machine-only.",
+      "target": {
+        "artifact": "function_pronunciation_t15.json",
+        "field": "pronunciation_target",
+        "kind": "versioned_function_role_reference",
+        "semantic_role": "cardinal.20"
+      },
+      "written": "tjue"
+    }
+  },
+  "pronouns": {
+    "decisions": [
+      {
+        "choice": "bounded object 2pl working form",
+        "evidence_class": "model_proposed",
+        "item": "jer",
+        "native_basis": "Danish jer; Swedish er and Norwegian dere differ. Do not reinterpret jer as possessive.",
+        "sensitivity": [
+          "jer",
+          "er",
+          "dere"
+        ]
+      },
+      {
+        "choice": "retain explicitly novel invariant working possessive exception",
+        "evidence_class": "model_proposed",
+        "fallback": "explicit named possessor when ambiguity matters",
+        "item": "eres",
+        "native_basis": "Danish jeres and Swedish er/ert/era; Norwegian deres. eres is inherited compromise, not falsely source_attested.",
+        "sensitivity": [
+          "eres",
+          "jeres",
+          "er/ert/era",
+          "deres"
+        ]
+      },
+      {
+        "choice": "working agreeing paradigm",
+        "evidence_class": "model_proposed",
+        "item": "vår/vårt/våre",
+        "native_basis": "Bokmål vår DET Poss (article 69350 lemma 79943); Swedish vår/vårt/våra differs only plural; Danish vores differs throughout"
+      },
+      {
+        "ambiguity": "native Norwegian deres also addresses plural; reserve 2pl eres explicitly",
+        "choice": "invariant third plural; avoid polite-second-person reading in production",
+        "evidence_class": "model_proposed",
+        "item": "deres",
+        "native_basis": "Bokmål deres DET Poss (article 9796 lemma 11523), Danish deres; Swedish deras"
+      }
+    ],
+    "np_construction": "possessive + adjective-e + bare noun; avoid obligatory double definiteness in production",
+    "object": [
+      "mig",
+      "dig",
+      "ham",
+      "henne",
+      "oss",
+      "jer",
+      "dem"
+    ],
+    "possessive": {
+      "1pl": [
+        "vår",
+        "vårt",
+        "våre"
+      ],
+      "1sg": [
+        "min",
+        "mitt",
+        "mine"
+      ],
+      "2pl": [
+        "eres"
+      ],
+      "2sg": [
+        "din",
+        "ditt",
+        "dine"
+      ],
+      "3pl": [
+        "deres"
+      ],
+      "reflexive": [
+        "sin",
+        "sitt",
+        "sine"
+      ]
+    },
+    "reflexive": "sig",
+    "subject": [
+      "jeg",
+      "du",
+      "han",
+      "hun",
+      "vi",
+      "ni",
+      "de"
+    ]
+  },
+  "schema": "uscan_operational_grammar_t15_v1",
+  "sensitivity": {
+    "country_weights": "native morphology decisions use country evidence count, not population; inherited population weights remain pronunciation objective",
+    "promotion_threshold": "grammar proposal is usable with explicit bounded gaps, not automatically listener_measured or source_attested",
+    "variants": "Compare canonical inherited rule, exact Danish/Bokmål shared whole-word, and analytic fallback; no comprehension percentages"
+  },
+  "source_sha256": {
+    "article.json.gz": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+    "cor.zip": "f8ae11385bdb384490d03af004d3b5b721bffc21d9d71a3d0e4649170598c64f",
+    "da_leksikon.tar.gz": "c54a27fa45ea0773bc05ecdfd362044f59e7a9538d142e71b245b81e1bd40102",
+    "nb_uttale_leksika.zip": "6e87e9e99a6081a5fc4164077750652880f4a663c860f50c3d45b18ba003bc80",
+    "saldo.xml": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a",
+    "saldom.xml": "8e484c61722e6ac1b40812aa09d9bea56852c178a95754d7406e752943ea05b2",
+    "sv.leksikon.tar.gz": "4cfd9d86891a9f057f28ead716a1e0c08faefc754aaaae23db615360a561848b"
+  },
+  "status": "machine_only_operational_proposal_not_language_release",
+  "syntax": {
+    "infinitive_marker": "at",
+    "main_clause": "finite verb second constituent (V2)",
+    "main_negation": "ikke after finite; weak object pronoun before ikke",
+    "modal_complement": "bare infinitive",
+    "order": "SVO",
+    "relative": "som",
+    "subordinate_negation": "ikke before finite verb",
+    "yes_no_question": "finite verb before subject"
+  },
+  "verbs": {
+    "emission_guard": "Inherited present -r and present-participle -ende emitted rule_derived unless native irregular evidence; weak perfect-participle remains whole-word guarded. Unsettled past/passive/strong participle needs native slot evidence or explicit fallback.",
+    "perfect": "har + supported perfect participle",
+    "regular_proposals": {
+      "infinitive": "usually -e",
+      "present": "infinitive+r",
+      "present_participle": "stem+ende",
+      "weak_participle": "stem+et"
+    },
+    "strong_scope": "Bounded competing forms resolve operational production by a finite fallback; no phonological winner is declared from spelling or one native homograph. Exact lexical sense IDs required before any strong lexeme enters lexicon.",
+    "strong_verbs": {
+      "ge": {
+        "bounded_proposals": [
+          "gitt",
+          "givet",
+          "givit"
+        ],
+        "fallback": "simple past gav where row evidence supports it",
+        "native_da": "give-giver-gav-givet",
+        "native_nb": "gi-gir-ga/gav-gitt (article 19580 lemma 22858)",
+        "native_sv": "ge-ger-gav-givit",
+        "target_participle": null
+      },
+      "ta": {
+        "bounded_proposals": [
+          "tatt",
+          "taget",
+          "tagit"
+        ],
+        "fallback": "supported simple past; otherwise explicit temporal expression plus supported finite form",
+        "native_da": "tage-tager-tog-taget",
+        "native_nb": "ta-tar-tok-tatt (article 59502 lemma 68128)",
+        "native_sv": "ta-tar-tog-tagit",
+        "target_participle": null
+      },
+      "väre": {
+        "bounded_proposals": [
+          "värt",
+          "väret",
+          "varit"
+        ],
+        "fallback": "simple past var when perfect participle is unsupported",
+        "native_da": "være-er-var-været",
+        "native_nb": "være-er-var-vært (article 69211 lemma 80034)",
+        "native_sv": "vara-är-var-varit",
+        "target_participle": null
+      }
+    },
+    "tense": "use row-native supported finite form; no mandatory invented regular past"
+  },
+  "word_formation": {
+    "compounds": "preserve attested source-entry compound or juxtapose lexical words; do not auto-insert linking -s/-e",
+    "derivation": "productive proposals only when base sense and whole derived word have native aligned evidence; transparent affix alone is not semantic proof",
+    "promotion": "new compounds/derivatives require separate semantic/collision gate",
+    "word_boundaries": "hyphen for new pedagogical compound proposal; names preserved"
+  }
+}

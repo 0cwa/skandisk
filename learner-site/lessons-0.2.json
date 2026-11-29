@@ -1,0 +1,902 @@
+{
+  "edition": "machine-recommended-0.2",
+  "description": "Fourteen bounded operational lessons for machine-recommended learner edition 0.2. Example clauses are model compositions; labels distinguish lexical/source forms from project rule applications.",
+  "lessons": [
+    {
+      "id": "first-words",
+      "title": "Start with people",
+      "summary": "Meet the subject pronouns and a useful distinction: ni is “you” in the plural, while nio is the number nine.",
+      "duration": "4–6 min",
+      "rules": [
+        "Subject pronouns are jeg (I), du (you, singular), han (he), hun (she), vi (we), ni (you, plural), and de (they).",
+        "This edition chooses ni for addressing more than one person. There is no additional canonical plural-address construction.",
+        "Nio means nine. Keep this numeral separate from ni in both writing and its entry-specific pronunciation."
+      ],
+      "examples": [
+        {
+          "form": "Hej! Jeg er Anna.",
+          "translation": "Hello! I am Anna.",
+          "note": "Hej greets someone. Jeg names the speaker; er links the subject to a name.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Du er Anna.",
+          "translation": "You are Anna.",
+          "note": "Du addresses one person. The finite copula stays er.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Ni er Anna og Lars.",
+          "translation": "You are Anna and Lars.",
+          "note": "Ni addresses more than one person; er does not change for the plural subject.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "ni / nio",
+          "translation": "you (plural subject) / nine",
+          "note": "Keep the subject pronoun and numeral separate.",
+          "pattern": false,
+          "evidence_label": "Selected grammatical roles"
+        }
+      ],
+      "quiz": {
+        "question": "Which form addresses several people as the subject?",
+        "options": [
+          "ni",
+          "nio",
+          "jer"
+        ],
+        "answer": 0,
+        "explanation": "Ni is the plural subject; jer is the plural object and nio is nine."
+      },
+      "source": [
+        "inherited operational grammar · pronouns.subject",
+        "inherited operational grammar · owner_constraints",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "spelling",
+      "title": "Read the alphabet",
+      "summary": "The teaching edition uses a small, explicit spelling system. Keep dictionary spellings and names attached to their entries.",
+      "duration": "4–6 min",
+      "rules": [
+        "The declared alphabet is a–z plus å, ä, and ø.",
+        "Æ and ö occur as native input aliases. In the closed-class grammar and morphology proposals, æ maps to ä and ö maps to ø; do not globally rewrite native evidence or proper names.",
+        "Keep -tion and -sion. A -sjon spelling is an input alias only where it is listed.",
+        "Dictionary spellings are authoritative for their own lexical entries. A spelling pattern does not establish a pronunciation."
+      ],
+      "examples": [
+        {
+          "form": "å · ä · ø",
+          "translation": "The three additional letters in the declared alphabet.",
+          "note": "",
+          "pattern": false
+        },
+        {
+          "form": "forholla sig",
+          "translation": "behave, conduct oneself",
+          "note": "Learn the complete dictionary spelling, including sig. Native Swedish/Danish/Norwegian witness forms remain visible in the entry.",
+          "pattern": false,
+          "evidence_label": "Selected edition 0.2 lexical construction"
+        }
+      ],
+      "quiz": {
+        "question": "What should happen to a proper name containing æ?",
+        "options": [
+          "Always replace æ with ä",
+          "Preserve the native proper name",
+          "Remove the letter"
+        ],
+        "answer": 1,
+        "explanation": "Proper names retain their native form."
+      },
+      "source": [
+        "inherited operational grammar · orthography",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "simple-clauses",
+      "title": "Build a simple clause",
+      "summary": "Start with everyday statements about home, possession and food, then compare receiving, giving and needing.",
+      "duration": "10–12 min",
+      "rules": [
+        "Begin with subject–finite verb–object or another complement required by the verb. A finite verb carries tense or mood.",
+        "For an earlier completed handover, this edition selects fikk (received) and gav (gave). They describe the event from recipient and giver perspectives; they do not imply continued ownership.",
+        "Learn a verb’s frame with its meaning. Trenger takes the thing needed directly; har behov for introduces it with for.",
+        "The target clauses are model compositions from selected project forms. Source evidence supports the listed senses, forms and frames; it does not independently establish every sentence or cross-country interpretation."
+      ],
+      "examples": [
+        {
+          "form": "Jeg bor i et hus.",
+          "translation": "I live in a house.",
+          "note": "Jeg = subject; bor = finite present of bo; i et hus = a spatial complement. Hus is neuter.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg har en bok.",
+          "translation": "I have a book.",
+          "note": "Har is the selected present of ha. En bok is the thing possessed.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg spiser mat. / Jeg drikker vann.",
+          "translation": "I eat food. / I drink water.",
+          "note": "Spiser and drikker are selected present forms. Mat and vann are mass nouns here, so use no indefinite article.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg fikk en bok fra Anna.",
+          "translation": "I received a book from Anna.",
+          "note": "Earlier today Anna handed over the book. Jeg = recipient; en bok = theme; fra Anna = source.",
+          "pattern": false,
+          "evidence_label": "Source-backed past form; model-composed clause"
+        },
+        {
+          "form": "Anna gav mig en bok.",
+          "translation": "Anna gave me a book.",
+          "note": "The same earlier handover: Anna = giver; mig = recipient; en bok = theme. Gav and mig are edition choices, composed into this clause.",
+          "pattern": false,
+          "evidence_label": "Source-backed gav; project object mig; composed clause"
+        },
+        {
+          "form": "Jeg trenger vann.",
+          "translation": "I need water.",
+          "note": "Trenger + noun phrase: vann names the thing needed. Norwegian need-sense and bare-noun complement evidence support the frame.",
+          "pattern": false,
+          "evidence_label": "Norwegian frame evidence; composed clause"
+        },
+        {
+          "form": "Jeg har behov for vann.",
+          "translation": "I have a need for water.",
+          "note": "Har + behov + for + noun phrase. Keep for; the noun behov alone does not supply the complete frame.",
+          "pattern": false,
+          "evidence_label": "Norwegian/Danish frame evidence; composed clause"
+        },
+        {
+          "form": "Jeg ser en bok på et bord.",
+          "translation": "I see a book on a table.",
+          "note": "På names the spatial relation on. Bord is neuter, so use et.",
+          "pattern": false,
+          "evidence_label": "Selected spatial meanings; model-composed clause"
+        },
+        {
+          "form": "Jeg kommer fra et hus. / Jeg kommer til et hus med Anna.",
+          "translation": "I come from a house. / I come to a house with Anna.",
+          "note": "Fra names the spatial source; til names the destination; med expresses accompaniment.",
+          "pattern": false,
+          "evidence_label": "Selected spatial meanings; model-composed clause"
+        }
+      ],
+      "quiz": {
+        "question": "In Anna gav mig en bok, who receives the book?",
+        "options": [
+          "Anna",
+          "mig (the speaker)",
+          "en bok"
+        ],
+        "answer": 1,
+        "explanation": "Mig is the recipient; Anna is the giver and en bok is the thing handed over."
+      },
+      "source": [
+        "inherited operational grammar · syntax.order",
+        "inherited operational grammar · function_native_role_allowlist.copula.present",
+        "inherited operational grammar · verbs.strong_verbs.väre",
+        "Lean DEV 0.2 · transfer and need frames; Bokmålsordboka articles 18820, 19580, 62120, 5015; DanNet need evidence",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "verb-second",
+      "title": "Keep the finite verb second",
+      "summary": "A main clause can begin with an adverbial or another constituent. The finite verb still occupies the second constituent position.",
+      "duration": "4–6 min",
+      "rules": [
+        "V2 means “verb second constituent,” not necessarily “second word.” A multiword opening phrase can be one constituent.",
+        "When an adverbial is fronted, use adverbial + finite verb + subject.",
+        "Do not leave the subject before the finite verb after a fronted adverbial in this operational main-clause pattern."
+      ],
+      "examples": [
+        {
+          "form": "Jeg bor i et hus.",
+          "translation": "I live in a house.",
+          "note": "The subject jeg is first; finite bor follows.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "I et hus bor jeg.",
+          "translation": "In a house I live.",
+          "note": "I et hus is one fronted spatial phrase. Bor comes before jeg. This order puts attention on where the speaker lives.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg fikk en bok i dag.",
+          "translation": "I received a book today.",
+          "note": "The subject is first. The scene is an earlier completed handover today.",
+          "pattern": false,
+          "evidence_label": "Model-composed clause; selected forms"
+        },
+        {
+          "form": "I dag fikk jeg en bok.",
+          "translation": "Today I received a book.",
+          "note": "I dag is one fronted phrase. Fikk stays in the second constituent position and comes before jeg.",
+          "pattern": false,
+          "evidence_label": "Model-composed clause; selected forms"
+        }
+      ],
+      "quiz": {
+        "question": "Which order puts the finite verb second after a fronted time phrase?",
+        "options": [
+          "I dag jeg fikk en bok.",
+          "I dag fikk jeg en bok.",
+          "I fikk dag jeg en bok."
+        ],
+        "answer": 1,
+        "explanation": "I dag is one constituent, so fikk follows the whole phrase and precedes jeg. This is a composed illustration of the edition’s V2 rule."
+      },
+      "source": [
+        "inherited operational grammar · syntax.main_clause",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "questions-negation",
+      "title": "Ask & say no",
+      "summary": "Ask yes/no and simple information questions, then place ikke in a complete clause.",
+      "duration": "4–6 min",
+      "rules": [
+        "A yes/no question begins with the finite verb, followed by its subject.",
+        "In a main clause, ikke follows the finite verb. A weak object pronoun comes before ikke.",
+        "In a subordinate clause introduced by at or som, ikke precedes the finite verb. The word at can also mark an infinitive, a different role.",
+        "For these information questions, hvor asks for a place, hva for a thing and hvem for a person. A fronted question word precedes the finite verb; if hvem itself is the subject, it occupies the subject position."
+      ],
+      "examples": [
+        {
+          "form": "Bor du i et hus? — Ja.",
+          "translation": "Do you live in a house? — Yes.",
+          "note": "Finite bor precedes du. Ja answers the question.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Har du en bok? — Nej.",
+          "translation": "Do you have a book? — No.",
+          "note": "Nej is an answer word; ikke negates a clause.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Hvor bor du? — Jeg bor i et hus.",
+          "translation": "Where do you live? — I live in a house.",
+          "note": "Hvor asks for the place; bor comes before du.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Hva spiser du? — Jeg spiser brød.",
+          "translation": "What do you eat? — I eat bread.",
+          "note": "Hva asks for the object. Brød is a mass noun in this example.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Hvem har en bok? — Anna har en bok.",
+          "translation": "Who has a book? — Anna has a book.",
+          "note": "Hvem is the subject here, so it stands directly before har.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg har ikke en bok.",
+          "translation": "I do not have a book.",
+          "note": "Main-clause ikke follows har.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg ser dig ikke.",
+          "translation": "I do not see you.",
+          "note": "The weak object dig comes before ikke. Ser is the selected present of se.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "at jeg ikke har en bok",
+          "translation": "that I do not have a book",
+          "note": "A subordinate-clause fragment: ikke precedes har.",
+          "pattern": false,
+          "evidence_label": "Operational subordinate-clause pattern"
+        }
+      ],
+      "quiz": {
+        "question": "Which asks where someone lives?",
+        "options": [
+          "Hvor bor du?",
+          "Hvem bor du?",
+          "Hva bor du?"
+        ],
+        "answer": 0,
+        "explanation": "Hvor asks for a place. Bor is the finite verb and comes before du in this question."
+      },
+      "source": [
+        "inherited operational grammar · syntax.yes_no_question",
+        "inherited operational grammar · syntax.main_negation",
+        "inherited operational grammar · syntax.subordinate_negation",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "object-pronouns",
+      "title": "Choose the object form",
+      "summary": "The person doing something and the person affected by it may use different pronoun forms.",
+      "duration": "4–6 min",
+      "rules": [
+        "The object forms are mig (me), dig (you, singular), ham (him), henne (her), oss (us), jer (you, plural) and dem (them).",
+        "Ni is the plural subject; jer is the plural object. Eres is a possessive. Subject and object roles are not interchangeable.",
+        "The reflexive form is sig. In forholla sig, it is part of the selected lexical construction meaning behave or conduct oneself. This is not the historical bare verb’s disputed meaning.",
+        "Valency means the participants or complements an entry requires. Reflexive sig is licensed by particular entries; do not freely add it or translate it mechanically as English himself."
+      ],
+      "examples": [
+        {
+          "form": "Anna gav mig en bok.",
+          "translation": "Anna gave me a book.",
+          "note": "Here mig is the recipient object; Anna remains the subject.",
+          "pattern": false,
+          "evidence_label": "Project transfer composition"
+        },
+        {
+          "form": "Jeg ser dig. / Du ser mig.",
+          "translation": "I see you. / You see me.",
+          "note": "The subject and object forms change with the role; ser stays the same.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "ni / jer",
+          "translation": "you (plural subject) / you (plural object)",
+          "note": "Compare the role, not the English spelling.",
+          "pattern": false,
+          "evidence_label": "Selected grammatical roles"
+        },
+        {
+          "form": "at forholla sig",
+          "translation": "to behave; to conduct oneself",
+          "note": "Valency: reflexive lexical construction. The whole construction names how a person acts in a situation.",
+          "pattern": false,
+          "evidence_label": "Machine-selected reflexive construction"
+        }
+      ],
+      "quiz": {
+        "question": "What licenses sig in at forholla sig?",
+        "options": [
+          "It is part of that selected lexical construction.",
+          "Every verb can take sig.",
+          "Sig is always a plural object."
+        ],
+        "answer": 0,
+        "explanation": "Learn the construction as an entry. Its reflexive valency does not make sig available after every verb."
+      },
+      "source": [
+        "inherited operational grammar · pronouns.object",
+        "inherited operational grammar · pronouns.reflexive",
+        "Meaning overlay 0.2 · usl02_744f6a22b132d11c7b75; edition 0.2 · inherited object mig and selected past gav",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "nouns",
+      "title": "Meet common & neuter nouns",
+      "summary": "Learn en or et with a count noun, keep mass nouns bare in ordinary use, and use each entry’s selected number forms.",
+      "duration": "4–6 min",
+      "rules": [
+        "Common-gender singular nouns take en; neuter singular nouns take et. The numeral “one” also agrees as en or et.",
+        "Definite singular is postposed: common -en (-n after e), neuter -et (-t after e), subject to the entry’s lexical override.",
+        "The productive proposal is common plural -er (-r after e) and neuter plural with no added ending. Native irregular stems block blind regularization.",
+        "An unknown gender stays unknown. Use a licensed construction or another entry instead of inventing an article.",
+        "The core mass readings vann, mat, melk, frukt and brød use no indefinite article in the examples. A mass reading is not a countable item merely because its noun has a gender.",
+        "Penger is selected as a plural-only entry meaning money. Do not add en or et to this selected plural form.",
+        "Bok has a selected irregular plural: en bok, boken, bøker, bøkene. Learn this lexical paradigm rather than generating boker."
+      ],
+      "examples": [
+        {
+          "form": "Jeg har en bok. / Jeg bor i et hus.",
+          "translation": "I have a book. / I live in a house.",
+          "note": "Bok is common gender (en); hus is neuter (et).",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "en bok → boken → to bøker → bøkene",
+          "translation": "a book → the book → two books → the books",
+          "note": "This edition selects one recorded Bokmål pattern. These are project choices, not a claim that all three national languages share the paradigm.",
+          "pattern": false,
+          "evidence_label": "Selected lexical noun paradigm"
+        },
+        {
+          "form": "Jeg drikker vann. / Jeg spiser frukt.",
+          "translation": "I drink water. / I eat fruit.",
+          "note": "These mass readings have no indefinite article here.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg har penger.",
+          "translation": "I have money.",
+          "note": "Penger is a plural-only selected entry; its empty singular gender is not a reason to invent en penger.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "et hus → huset → to hus",
+          "translation": "a house → the house → two houses",
+          "note": "The selected neuter noun illustrates the project singular-definite and zero-plural rules.",
+          "pattern": false,
+          "evidence_label": "Project noun rules applied to a selected core entry"
+        }
+      ],
+      "quiz": {
+        "question": "Which is the selected plural of bok in this edition?",
+        "options": [
+          "boker",
+          "bøker",
+          "bokt"
+        ],
+        "answer": 1,
+        "explanation": "The entry’s selected lexical plural is bøker. Its definite plural is bøkene."
+      },
+      "source": [
+        "inherited operational grammar · nouns.indefinite_articles",
+        "inherited operational grammar · nouns.productive_proposals",
+        "inherited operational grammar · nouns.emission_guard",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "adjectives",
+      "title": "Make adjectives agree",
+      "summary": "Use a selected common, neuter or plural form. Learn irregular patterns as whole forms.",
+      "duration": "4–6 min",
+      "rules": [
+        "Use the adjective’s base form with a common singular noun. The productive neuter proposal adds -t.",
+        "The plural/definite proposal uses stem + -e. Check the entry for irregular forms before constructing one.",
+        "Demonstratives are den (common), det (neuter), and de (plural). Definite-plural noun endings are not freely interchangeable.",
+        "When a plural noun is supported but its definite-plural suffix is not, the operational fallback is de + adjective-e + bare plural noun.",
+        "The selected core paradigms include stor / stort / store, god / godt / gode and liten / lite / små. Lexical liten uses lite in the neuter and små in the plural; do not generate litent or litene."
+      ],
+      "examples": [
+        {
+          "form": "Jeg har en stor bok.",
+          "translation": "I have a big book.",
+          "note": "Common singular bok takes stor.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg bor i et stort hus.",
+          "translation": "I live in a big house.",
+          "note": "Neuter singular hus takes stort.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Jeg har to store bøker.",
+          "translation": "I have two big books.",
+          "note": "Plural bøker takes store.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "en god bok / et godt hus / to gode bøker",
+          "translation": "a good book / a good house / two good books",
+          "note": "God, godt and gode are selected entry forms.",
+          "pattern": false,
+          "evidence_label": "Selected adjective agreement phrases"
+        },
+        {
+          "form": "en liten bok / et lite hus / to små bøker",
+          "translation": "a small book / a small house / two small books",
+          "note": "Liten → lite → små is irregular. Choose the listed slot instead of blindly adding t or e.",
+          "pattern": false,
+          "evidence_label": "Selected irregular adjective paradigm"
+        }
+      ],
+      "quiz": {
+        "question": "Which phrase uses the selected neuter form of liten?",
+        "options": [
+          "et litent hus",
+          "et lite hus",
+          "et små hus"
+        ],
+        "answer": 1,
+        "explanation": "The selected neuter is lite. Små is the plural form."
+      },
+      "source": [
+        "inherited operational grammar · adjectives.proposals",
+        "inherited operational grammar · adjectives.emission_guard",
+        "inherited operational grammar · nouns.definite_plural",
+        "inherited operational grammar · nouns.demonstratives",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "possession",
+      "title": "Say whose it is",
+      "summary": "Possessives distinguish people and agree where the edition’s paradigm requires it.",
+      "duration": "4–6 min",
+      "rules": [
+        "Common/neuter/plural possessives are min/mitt/mine, din/ditt/dine, vår/vårt/våre, and reflexive sin/sitt/sine.",
+        "Eres is the explicitly novel invariant plural “your.” Deres is invariant “their” in this system.",
+        "A possessive phrase uses possessive + adjective-e + bare noun. It does not require an added definite noun ending.",
+        "Ordinary genitive adds -s. For a possessor ending in s, x, or z, use noun + til + possessor. Use an explicit named possessor when reference would be ambiguous."
+      ],
+      "examples": [
+        {
+          "form": "Det er min bok. / Det er mitt hus.",
+          "translation": "That is my book. / That is my house.",
+          "note": "Choose min with common bok and mitt with neuter hus.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Det er mine bøker.",
+          "translation": "Those are my books.",
+          "note": "Mine is plural, matching bøker.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "Det er Annas bok.",
+          "translation": "That is Anna’s book.",
+          "note": "Ordinary genitive: the proper name Anna takes -s.",
+          "pattern": false,
+          "evidence_label": "Project genitive rule; composed clause"
+        },
+        {
+          "form": "Det er en bok til Lars.",
+          "translation": "That is a book belonging to Lars.",
+          "note": "In this explicitly possessive reading, the operational fallback for a name ending in s uses til + Lars.",
+          "pattern": false,
+          "evidence_label": "Project possessive fallback; composed clause"
+        }
+      ],
+      "quiz": {
+        "question": "Which form is invariant plural “your” in this edition?",
+        "options": [
+          "jer",
+          "eres",
+          "deres"
+        ],
+        "answer": 1,
+        "explanation": "Eres is the model-proposed possessive; jer is the object, deres is third-person plural possession."
+      },
+      "source": [
+        "inherited operational grammar · pronouns.possessive",
+        "inherited operational grammar · pronouns.np_construction",
+        "inherited operational grammar · genitive",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "verbs-time",
+      "title": "Use the available verb forms",
+      "summary": "Use a listed finite form, a modal plus bare infinitive, or a supported lexical past. Keep those choices separate.",
+      "duration": "4–6 min",
+      "rules": [
+        "A marked infinitive uses at. A modal such as kan takes the bare infinitive, without at.",
+        "The inherited regular present proposal adds -r to the infinitive, unless an irregular entry overrides it. Er is the listed present copula; it is not generated from väre.",
+        "Past forms are lexical. This course teaches supported past forms such as fikk and gav, not a universal past suffix. The entry ge explicitly selects the project paradigm ge / ger / gav.",
+        "Perfect uses har + a supported perfect participle. An adjective or a present participle does not automatically fill that slot.",
+        "The inherited present-participle proposal uses stem + -ende (remove final e for a regular stem). Unsupported past, perfect and passive slots stay unfilled."
+      ],
+      "examples": [
+        {
+          "form": "Jeg kan lese en bok.",
+          "translation": "I can read a book.",
+          "note": "Kan + bare infinitive lese; do not insert at between them.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "at lese / jeg leser",
+          "translation": "to read / I read",
+          "note": "Lese is the selected infinitive, leser its present.",
+          "pattern": false,
+          "evidence_label": "Selected lexical verb slots"
+        },
+        {
+          "form": "at ge / jeg ger / Anna gav mig en bok.",
+          "translation": "to give / I give / Anna gave me a book.",
+          "note": "Ge / ger / gav is the edition’s explicit mixed project paradigm. Mig follows the project object paradigm.",
+          "pattern": false,
+          "evidence_label": "Selected project verb paradigm; composed clause"
+        },
+        {
+          "form": "at få / jeg får / jeg fikk en bok.",
+          "translation": "to receive / I receive / I received a book.",
+          "note": "Få / får / fikk is the selected receive paradigm.",
+          "pattern": false,
+          "evidence_label": "Selected source-backed lexical slots"
+        },
+        {
+          "form": "at trenge / jeg trenger vann.",
+          "translation": "to need / I need water.",
+          "note": "Trenge / trenger takes the directly named thing needed in this selected frame.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "har + [supported perfect participle]",
+          "translation": "have / has + [supported perfect participle]",
+          "note": "This structural pattern does not supply a missing lexical participle.",
+          "pattern": true,
+          "evidence_label": "Bounded perfect pattern"
+        }
+      ],
+      "quiz": {
+        "question": "Why is fikk used in Jeg fikk en bok?",
+        "options": [
+          "It is a selected source-supported past form for this lexeme.",
+          "Every verb makes the past by adding -ikk.",
+          "A past tense always guarantees continued ownership."
+        ],
+        "answer": 0,
+        "explanation": "The lexical past slot and completed handover scene license the example; there is no universal -ikk or -t past rule."
+      },
+      "source": [
+        "inherited operational grammar · verbs",
+        "inherited operational grammar · syntax.infinitive_marker",
+        "inherited operational grammar · syntax.modal_complement",
+        "Lean DEV 0.2 · Bokmålsordboka Past slot fikk; Swedish/Danish/Norwegian ge/give/gi past gav",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare with care",
+      "summary": "Use an analytic comparison when a synthetic comparative or superlative has no supported whole form.",
+      "duration": "4–6 min",
+      "rules": [
+        "For a gradable sense, mer + adjective and mest + adjective are the operational analytic routes.",
+        "Synthetic -ere and -est require slot-specific native whole-word support. A plausible-looking suffix is insufficient.",
+        "The core entries now explicitly select lexical degree forms: god → bedre → best, stor → større → størst and liten → mindre → minst. These are bounded entry choices, not a rule for all adjectives.",
+        "An inherently non-gradable sense has no degree merely because it is an adjective."
+      ],
+      "examples": [
+        {
+          "form": "en god bok → en bedre bok",
+          "translation": "a good book → a better book",
+          "note": "Bedre is the selected comparative of god; do not generate godere.",
+          "pattern": false,
+          "evidence_label": "Selected lexical comparative"
+        },
+        {
+          "form": "et stort hus → et større hus",
+          "translation": "a big house → a bigger house",
+          "note": "Større is the selected comparative of stor.",
+          "pattern": false,
+          "evidence_label": "Selected lexical comparative"
+        },
+        {
+          "form": "et lite hus → et mindre hus",
+          "translation": "a small house → a smaller house",
+          "note": "Mindre is the selected comparative; the ordinary neuter adjective is lite.",
+          "pattern": false,
+          "evidence_label": "Selected lexical comparative"
+        },
+        {
+          "form": "god / bedre / best",
+          "translation": "good / better / best",
+          "note": "This entry has all three selected degree slots. Best is the chosen project superlative.",
+          "pattern": false,
+          "evidence_label": "Selected lexical degree paradigm"
+        },
+        {
+          "form": "mer attraktiv / mest attraktiv",
+          "translation": "more attractive / most attractive",
+          "note": "For the released gradable adjective attraktiv, analytic mer/mest remains an available project route.",
+          "pattern": false,
+          "evidence_label": "Project analytic comparison"
+        }
+      ],
+      "quiz": {
+        "question": "The comparative slot is unavailable, but the sense is gradable. Which route is proposed?",
+        "options": [
+          "Invent stem + -ere",
+          "Use mer + the adjective",
+          "Choose any native irregular"
+        ],
+        "answer": 1,
+        "explanation": "Mer is the analytic fallback; it does not create a synthetic form."
+      },
+      "source": [
+        "inherited operational grammar · adjectives.comparison_policy",
+        "inherited operational grammar · adjectives.lexical_examples",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "passive-wordbuilding",
+      "title": "Prefer supported constructions",
+      "summary": "Passive frames and new word formations require more than a familiar-looking ending.",
+      "duration": "4–6 min",
+      "rules": [
+        "A generic or process -s passive is available only for an attested passive-capable lexical verb. Lexical deponents are separate entries, not generated passives.",
+        "An event/change passive uses bli + a supported participle; a result-state frame uses väre + a supported adjectival participle. Use the listed finite auxiliary in a clause.",
+        "When a passive frame is unavailable, use active SVO with an explicit agent and a supported argument frame.",
+        "A compound or derivative needs native evidence for its complete meaning. Do not insert a linking -s/-e or infer meaning from an affix alone."
+      ],
+      "examples": [
+        {
+          "form": "Anna gav mig en bok.",
+          "translation": "Anna gave me a book.",
+          "note": "A complete active clause supplies the agent, recipient and thing transferred. Use it when a passive form has not been supplied.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "bli + [supported participle]",
+          "translation": "to become / be + [supported participle]",
+          "note": "The event/change passive is a frame, not permission to manufacture the participle.",
+          "pattern": true,
+          "evidence_label": "Bounded passive pattern"
+        },
+        {
+          "form": "bokhylle",
+          "translation": "bookshelf",
+          "note": "This complete released entry has its own meaning. A familiar pair of pieces does not automatically create a new dictionary entry.",
+          "pattern": false,
+          "evidence_label": "Selected whole-word meaning"
+        }
+      ],
+      "quiz": {
+        "question": "A passive participle is unavailable. What is the documented fallback?",
+        "options": [
+          "Invent -et",
+          "Use an active SVO clause with an explicit agent",
+          "Turn every verb into -s"
+        ],
+        "answer": 1,
+        "explanation": "Use an available active construction instead of manufacturing a missing passive."
+      },
+      "source": [
+        "inherited operational grammar · passive",
+        "inherited operational grammar · word_formation",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Count & write clearly",
+      "summary": "The number system puts tens before units and uses explicit conventions for dates, times, and money.",
+      "duration": "4–6 min",
+      "rules": [
+        "The cardinals from zero to ten are null, en/et, to, tre, fire, fem, seks, sju, åtte, nio, ti. One agrees with the noun.",
+        "Tens precede units: tjue to is twenty-two. Do not use Danish-style inverted number composition.",
+        "Productive ordinals use digits followed by a period: 1., 2., 21. A spelled-out ordinal requires its own support.",
+        "Write a date as YYYY-MM-DD or DD.MM.YYYY. Avoid slash dates. Scheduled times use a 24-hour clock and explicit offset or IANA zone.",
+        "Use a decimal comma, spaces for grouping, and an explicit ISO currency. Written notation does not itself establish a spoken pronunciation."
+      ],
+      "examples": [
+        {
+          "form": "Jeg har to bøker.",
+          "translation": "I have two books.",
+          "note": "The numeral to is followed by the selected plural bøker.",
+          "pattern": false,
+          "evidence_label": "Selected core forms; model-composed clause"
+        },
+        {
+          "form": "tjue to",
+          "translation": "twenty-two",
+          "note": "",
+          "pattern": false
+        },
+        {
+          "form": "21.",
+          "translation": "21st",
+          "note": "Written ordinal notation.",
+          "pattern": false
+        },
+        {
+          "form": "12 345,67 NOK",
+          "translation": "12,345.67 Norwegian kroner",
+          "note": "English rendering of written notation, not a project pronunciation.",
+          "pattern": false
+        },
+        {
+          "form": "2026-10-21",
+          "translation": "21 October 2026",
+          "note": "Unambiguous machine date.",
+          "pattern": false
+        }
+      ],
+      "quiz": {
+        "question": "Which expression follows the historical number composition?",
+        "options": [
+          "to tjue",
+          "tjue to",
+          "nio tjue"
+        ],
+        "answer": 1,
+        "explanation": "Tens come first, followed by units."
+      },
+      "source": [
+        "inherited operational grammar · numbers",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    },
+    {
+      "id": "study-next",
+      "title": "Turn patterns into practice",
+      "summary": "A useful learning habit: keep meaning, written form, and sound availability attached to the same entry.",
+      "duration": "4–6 min",
+      "rules": [
+        "Practice a small group of words after its grammar prerequisites. The curriculum order is a machine recommendation, not a measured optimal sequence.",
+        "Open a word, read its chosen meaning, listen to its provisional sound and mark it learned when you can recall it. Keep distinct senses attached to their entry IDs.",
+        "Use the available forms shown in this course. Base-word audio does not supply every inflection, and a familiar spelling does not establish a shared native meaning.",
+        "The edition makes versioned machine choices. Source details and disagreements remain available in dictionary evidence and download notes; native studies are a possible later research idea."
+      ],
+      "examples": [
+        {
+          "form": "Jeg bor i et lite hus.",
+          "translation": "I live in a small house.",
+          "note": "Recall bo → bor, neuter hus, and the irregular neuter adjective lite.",
+          "pattern": false,
+          "evidence_label": "Practice: combine selected forms"
+        },
+        {
+          "form": "Hva drikker du? — Jeg drikker melk.",
+          "translation": "What do you drink? — I drink milk.",
+          "note": "Ask a question, then answer with the selected finite form and a mass noun.",
+          "pattern": false,
+          "evidence_label": "Practice: question and answer"
+        },
+        {
+          "form": "Jeg trenger vann.",
+          "translation": "I need water.",
+          "note": "Recall the need meaning, then the direct noun complement.",
+          "pattern": false,
+          "evidence_label": "Practice: meaning → frame → sound"
+        },
+        {
+          "form": "Jeg fikk en bok i dag. → I dag fikk jeg en bok.",
+          "translation": "I received a book today. → Today I received a book.",
+          "note": "Keep the finite verb second as you change the opening phrase.",
+          "pattern": false,
+          "evidence_label": "Practice: one scene, two clause orders"
+        }
+      ],
+      "quiz": {
+        "question": "What should you practice together for a new entry?",
+        "options": [
+          "Its intended meaning, available forms and exact-entry sound proposal.",
+          "Only its spelling.",
+          "Every inflection you can imagine."
+        ],
+        "answer": 0,
+        "explanation": "Keep meaning, grammar and sound attached to the same lexical entry; use supported forms for new clauses."
+      },
+      "source": [
+        "inherited operational grammar · nouns.emission_guard",
+        "inherited operational grammar · verbs.emission_guard",
+        "inherited operational grammar · phonology",
+        "Core vocabulary 0.2 · selected project forms and inflections"
+      ]
+    }
+  ],
+  "schema": "uscan_learner_lessons_0_2",
+  "evidence_sources": {
+    "baseline": "releases/v1.0/grammar.json (inherited operational rules, with edition-scoped changes)",
+    "lean_02": "reports/V11_LEAN_DEV_SOURCE_REPAIR_0_2_2026-10-21.md",
+    "meaning_overlay": "learner_meaning_overlay_0_2.json (new lexical construction identities)",
+    "core_02": "learner_core_additions_v11_0_2.json · 60 source-backed machine-selected beginner entries; SHA-256 96c02d97cd91adaeed5f7f24663b9a59776ed1dc687dfdfca1d7a73a51432478"
+  }
+}

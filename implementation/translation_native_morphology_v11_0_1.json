@@ -1,0 +1,1200 @@
+{
+  "canonicalization": "NFC UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(',', ':')",
+  "counts": {
+    "outside_scope": {
+      "outside_active_present_past_scope": 308
+    },
+    "selected_verbs": 14,
+    "source_slot_observations": 44,
+    "unique_typed_forms": 31
+  },
+  "entries": [
+    {
+      "article_id": "30960",
+      "article_pos_raw": null,
+      "article_record_sha256": "8fdde7915e899d125da48590b0a9045d1609692fbb98b24d7d09ee59cb8557bc",
+      "candidate_id": "usl02_core_come",
+      "definition_record_sha256": "6b3ebc0c667aaa609ed4da2d7d6b8decdf9fb120dca730cb8259170ee9e3c550",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 230,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "1a507945ef40176a0e11ef3376432c5e376e3628079ef6c8dae46e0ffc717798",
+              "source_pointer": "/30960/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "kom"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 231,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "1a507945ef40176a0e11ef3376432c5e376e3628079ef6c8dae46e0ffc717798",
+              "source_pointer": "/30960/lemmas/0/paradigm_info/1/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "kom"
+            }
+          ],
+          "slot": "past",
+          "source_text": "kom"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 230,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "2a9278d14e054b76e29840d9677748452bed369351bd306fa400923e92b21f48",
+              "source_pointer": "/30960/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "kommer"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 231,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "2a9278d14e054b76e29840d9677748452bed369351bd306fa400923e92b21f48",
+              "source_pointer": "/30960/lemmas/0/paradigm_info/1/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "kommer"
+            }
+          ],
+          "slot": "present",
+          "source_text": "kommer"
+        }
+      ],
+      "lemma_record_sha256": "29882bb42ca65ebe2bd32fed4e2c2f499b734634ef66f254a6f8c2fd5311e66b",
+      "selected_entry_sha256": "cbc695d74e2206ab3edc4c8011111f7b0fcb57b7e9ae50bd940bcb0648b938b6",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "8fdde7915e899d125da48590b0a9045d1609692fbb98b24d7d09ee59cb8557bc",
+        "member_id": "bm:30960:36469",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "komme",
+      "source_lexeme_id": "36469",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:30960:8"
+    },
+    {
+      "article_id": "10874",
+      "article_pos_raw": null,
+      "article_record_sha256": "7be920e66bdd462f2ada6eda51bc8b0b69527678d3dc66305b90afedb486dd28",
+      "candidate_id": "usl02_core_drink",
+      "definition_record_sha256": "867b365e5d3c959b1cb235f3aa1a6be021997a5e544f333b392c40c26c0a1bca",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 169,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "1342595998d8202a57ef30b166f868a1028f40842c11e00d5120924977cbca33",
+              "source_pointer": "/10874/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "drakk"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 170,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "1342595998d8202a57ef30b166f868a1028f40842c11e00d5120924977cbca33",
+              "source_pointer": "/10874/lemmas/0/paradigm_info/1/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "drakk"
+            }
+          ],
+          "slot": "past",
+          "source_text": "drakk"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 169,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "cab8f637b30264b81e817b665a3606f2ecd973e40332248f815a65f7f1af1120",
+              "source_pointer": "/10874/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "drikker"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 170,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "cab8f637b30264b81e817b665a3606f2ecd973e40332248f815a65f7f1af1120",
+              "source_pointer": "/10874/lemmas/0/paradigm_info/1/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "drikker"
+            }
+          ],
+          "slot": "present",
+          "source_text": "drikker"
+        }
+      ],
+      "lemma_record_sha256": "bea047b1c79a68c421e1cae1259d40f71baee140059ef5efebbb07f5fa9a6fdc",
+      "selected_entry_sha256": "c59a368b0f666172c6749cfea09f0fbd7a000f621686fa3640f040aa69b03463",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "7be920e66bdd462f2ada6eda51bc8b0b69527678d3dc66305b90afedb486dd28",
+        "member_id": "bm:10874:12709",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "drikke",
+      "source_lexeme_id": "12709",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:10874:2"
+    },
+    {
+      "article_id": "56144",
+      "article_pos_raw": null,
+      "article_record_sha256": "223752076774ed541542a286f895e481f09c2c9e89e0f3ced0eff5f12dcea1f1",
+      "candidate_id": "usl02_core_eat",
+      "definition_record_sha256": "1f8300a8a8b3d921d4a647f8b351beb6555638d5b6235ad8e5040d891b48c2af",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 16,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "832f16d20630f8bdb29f2c34f538cc42b361a2008988ba6911fa204d42186907",
+              "source_pointer": "/56144/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "spiste"
+            }
+          ],
+          "slot": "past",
+          "source_text": "spiste"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 16,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "5496c3f2196b75992572f5fe09463ed50b2a421b4f5c3ee26cfc87037bd73e54",
+              "source_pointer": "/56144/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "spiser"
+            }
+          ],
+          "slot": "present",
+          "source_text": "spiser"
+        }
+      ],
+      "lemma_record_sha256": "29217b2a093bac70ec4e7e02bc6d35c2df1037f69632c7e356028308403e6b2a",
+      "selected_entry_sha256": "e42e2ff2e69c9233ff6fe3594610fc4b1c3c92c556b6ce48f199b7305bda2a6b",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "223752076774ed541542a286f895e481f09c2c9e89e0f3ced0eff5f12dcea1f1",
+        "member_id": "bm:56144:64622",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "spise",
+      "source_lexeme_id": "64622",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:56144:2"
+    },
+    {
+      "article_id": "18820",
+      "article_pos_raw": null,
+      "article_record_sha256": "1f05921c1eb0c5f52ef2952bf84a53ad14da66cceaab35c87c4ace73f14f7db1",
+      "candidate_id": "usl02_core_get_receive",
+      "definition_record_sha256": "915376d42dab73291622af2040475e83cc5b10a9aaf9dc5e34caf22b514c4731",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 195,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "304ed80a19cf4167c266f75736ee5c4e3ddc54c4607e84a75d31dd3aa7ada7c5",
+              "source_pointer": "/18820/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "fikk"
+            }
+          ],
+          "slot": "past",
+          "source_text": "fikk"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 195,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "ed48145a22e2394726c944d1e425d16317a2d78b1c8905278c381dd9c7fe7e01",
+              "source_pointer": "/18820/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "får"
+            }
+          ],
+          "slot": "present",
+          "source_text": "får"
+        }
+      ],
+      "lemma_record_sha256": "093fb559a7971d07a59ccfb8f39b9e89ce4e31454db9d5ec1f43225d2e1f22b7",
+      "selected_entry_sha256": "78b3109e3ab1b42d3a8ba8f97bac44f4b4788cff1a5fbc4ddf9cf40cddf4fdf1",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "1f05921c1eb0c5f52ef2952bf84a53ad14da66cceaab35c87c4ace73f14f7db1",
+        "member_id": "bm:18820:21728",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "få",
+      "source_lexeme_id": "21728",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:18820:2"
+    },
+    {
+      "article_id": "19580",
+      "article_pos_raw": null,
+      "article_record_sha256": "034e44f75908afc5ab971cf2ca82ba4667c21fd45023a81af2ef09d31b084f20",
+      "candidate_id": "usl02_core_give",
+      "definition_record_sha256": "2a857901bbc66b782cd32b06678ce2113ded5163f9f487a35cd752c9bbcc3369",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "2005-07-01",
+              "paradigm_id": 256,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "633afa2aef386cf651c0f4b3b13dcc41d1653bedbf6498d955d35fab4e91c72e",
+              "source_pointer": "/19580/lemmas/0/paradigm_info/1/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "ga"
+            }
+          ],
+          "slot": "past",
+          "source_text": "ga"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 239,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "4038d99d0c266d9ef25167ae1a111c3aea1f3f081b59e318e8652ab4fd8316fd",
+              "source_pointer": "/19580/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "gav"
+            }
+          ],
+          "slot": "past",
+          "source_text": "gav"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 239,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "1f235719570fdb5e518c51db03a58440c57e80b48fa263c45a3820db1ef13fe6",
+              "source_pointer": "/19580/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "gir"
+            },
+            {
+              "paradigm_from": "2005-07-01",
+              "paradigm_id": 256,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "1f235719570fdb5e518c51db03a58440c57e80b48fa263c45a3820db1ef13fe6",
+              "source_pointer": "/19580/lemmas/0/paradigm_info/1/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "gir"
+            }
+          ],
+          "slot": "present",
+          "source_text": "gir"
+        }
+      ],
+      "lemma_record_sha256": "9829cdbc75e294eef6be3d82bfa82bb1d4a2276e3ce224c09932faf107896289",
+      "selected_entry_sha256": "312553517a9cb2bb07887c79d9672db49a95a6cf22d4ce68629144f9d078f72e",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "034e44f75908afc5ab971cf2ca82ba4667c21fd45023a81af2ef09d31b084f20",
+        "member_id": "bm:19580:22858",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "gi",
+      "source_lexeme_id": "22858",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:19580:3"
+    },
+    {
+      "article_id": "21804",
+      "article_pos_raw": null,
+      "article_record_sha256": "ddff63fce499dd9fe7a478baf3f4ec6ad05e162cb78ac0fbdd7dec28ec953dff",
+      "candidate_id": "usl02_core_have_possession",
+      "definition_record_sha256": "622d740f6a7a1c2a4632f208f06cfc6c8e867c1eda4ad4aa2eca511f5fb8a90d",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 293,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "77f0e14a856226526af74cb124f9ec310a80d446a5b0ba97161dbd1ac0400291",
+              "source_pointer": "/21804/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "hadde"
+            }
+          ],
+          "slot": "past",
+          "source_text": "hadde"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 293,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "8208614d3b5eb03b0b32a6263a357b2503ee1aeec2f60464cdaef5f15efae23b",
+              "source_pointer": "/21804/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "har"
+            }
+          ],
+          "slot": "present",
+          "source_text": "har"
+        }
+      ],
+      "lemma_record_sha256": "1999792255af698af5a81389242c5915c0fb7ef6839ebfc694b19e3f77ccffa2",
+      "selected_entry_sha256": "70d39b3b0aa9fcfec28bbb493405c281af64eb8b64d7ff1728f62ec873a4f04e",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "ddff63fce499dd9fe7a478baf3f4ec6ad05e162cb78ac0fbdd7dec28ec953dff",
+        "member_id": "bm:21804:25474",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "ha",
+      "source_lexeme_id": "25474",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:21804:2"
+    },
+    {
+      "article_id": "68826",
+      "article_pos_raw": null,
+      "article_record_sha256": "3bbfdff143718c5a38b9df4d8a2e28335c3f4909d785f78144b726df7279014f",
+      "candidate_id": "usl02_core_know",
+      "definition_record_sha256": "f7f667b7f26080eeb00dff644b4e7c46e54a91c21576c80b54b1f775ba74e7c2",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 58,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "0cfecff7453472edbfcffa62a5b8a5090941a7ef6bd21f9ccbc68302f4ca37e5",
+              "source_pointer": "/68826/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "visste"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 59,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "0cfecff7453472edbfcffa62a5b8a5090941a7ef6bd21f9ccbc68302f4ca37e5",
+              "source_pointer": "/68826/lemmas/0/paradigm_info/1/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "visste"
+            }
+          ],
+          "slot": "past",
+          "source_text": "visste"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 58,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "e2d132e1c66572336a71c6f47aef70c3dd5cc82dcae5e09325bbe9bc2c960807",
+              "source_pointer": "/68826/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "veit"
+            }
+          ],
+          "slot": "present",
+          "source_text": "veit"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 59,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "87f745f92bc92f99deb6767aa4121141945d5860369cc7568ea1c8f40704753d",
+              "source_pointer": "/68826/lemmas/0/paradigm_info/1/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "vet"
+            }
+          ],
+          "slot": "present",
+          "source_text": "vet"
+        }
+      ],
+      "lemma_record_sha256": "13b1de92305c5bed83d1f82185208e8b26c7144cdd1c8150dbd4bf0bff912c85",
+      "selected_entry_sha256": "bb8c14dd286ec9722219504e411dac0b26a1c15afb5fe858be3a037e854933a7",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "3bbfdff143718c5a38b9df4d8a2e28335c3f4909d785f78144b726df7279014f",
+        "member_id": "bm:68826:79435",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "vite",
+      "source_lexeme_id": "79435",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:68826:2"
+    },
+    {
+      "article_id": "20054",
+      "article_pos_raw": null,
+      "article_record_sha256": "f898cfc6da4bfb1e54a40b59f11fee9bbffe934005b57e6c98f9accacfe2d478",
+      "candidate_id": "usl02_core_make",
+      "definition_record_sha256": "252d73dc23ac696a88bd3f45bac80e462261d759c1c1dc5e695629d6797db276",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 57,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "9c87215cd81e6768da9f3cd256bc3d4a5dc451027e2030cde9d38cd7a0525cd6",
+              "source_pointer": "/20054/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "gjorde"
+            }
+          ],
+          "slot": "past",
+          "source_text": "gjorde"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 57,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "aff8c4b9e7aec8886f9fd9e24f5555ae7cab27db8401768856dcd2eaa886bc91",
+              "source_pointer": "/20054/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "gjør"
+            }
+          ],
+          "slot": "present",
+          "source_text": "gjør"
+        }
+      ],
+      "lemma_record_sha256": "56e1df987d5f097e8deed66979e2aa5a9602c7fa30e376f7ac8f691a3a86a0c9",
+      "selected_entry_sha256": "b349263c5e4c0ebdf26edf3c86cf6e0754be0d365cec86171f64db422773145f",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "f898cfc6da4bfb1e54a40b59f11fee9bbffe934005b57e6c98f9accacfe2d478",
+        "member_id": "bm:20054:23382",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "gjøre",
+      "source_lexeme_id": "23382",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:20054:9"
+    },
+    {
+      "article_id": "62120",
+      "article_pos_raw": null,
+      "article_record_sha256": "1b378e9719016cb4dcefaffc5104e31808e9281a3bae0c1e6fb2b930417fe2ff",
+      "candidate_id": "usl02_core_need",
+      "definition_record_sha256": "c53a362155119c690db1579b5339067499d24398707ae61a9476177528948bdc",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 16,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "7a45e0c3003f7d2ff71c956d04e19dd72ea29a710af8ffd71fe665b00b8ee7e0",
+              "source_pointer": "/62120/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "trengte"
+            }
+          ],
+          "slot": "past",
+          "source_text": "trengte"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 16,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "35aebd015fb68c104caf2d1070c2413da83a7eac6a8c9ffebbc78ddba8e8de78",
+              "source_pointer": "/62120/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "trenger"
+            }
+          ],
+          "slot": "present",
+          "source_text": "trenger"
+        }
+      ],
+      "lemma_record_sha256": "0559ca80cd3fab14f26b52c8bd68823a3b4e0f2f9e1dd5ff43e3e68740a77fe3",
+      "selected_entry_sha256": "85319b08dc4f60ff0f9b73a4173052112e6cec52dec8b8ea3a2fa0d3c8d8c26a",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "1b378e9719016cb4dcefaffc5104e31808e9281a3bae0c1e6fb2b930417fe2ff",
+        "member_id": "bm:62120:71040",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "trenge",
+      "source_lexeme_id": "71040",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:62120:5"
+    },
+    {
+      "article_id": "34896",
+      "article_pos_raw": null,
+      "article_record_sha256": "c98f617e8805f1871f8aaec4b836439d912a0062664ece1744286088ee07b932",
+      "candidate_id": "usl02_core_read",
+      "definition_record_sha256": "7590ab5983e46ff650025b48b8a56fc8e5e20a8da89d990ea614203aa8b4b8e8",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 16,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "0c362d6f3a33580be34a051c76fa441aef2d2a7fd131b882ef77a76ad9e5aaf0",
+              "source_pointer": "/34896/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "leste"
+            }
+          ],
+          "slot": "past",
+          "source_text": "leste"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 16,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "c6bbebe0da2589558a47b76882869a8464f1f98a9606023aa3b289ec51b8ceee",
+              "source_pointer": "/34896/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "leser"
+            }
+          ],
+          "slot": "present",
+          "source_text": "leser"
+        }
+      ],
+      "lemma_record_sha256": "481e3d1bd00639e58568560826f669cdf4bd0225aa543deb33e57208b248e70d",
+      "selected_entry_sha256": "498e33a63f5390aa30c442263da7858c93dc174c9d610a23265cc80af1815c8d",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "c98f617e8805f1871f8aaec4b836439d912a0062664ece1744286088ee07b932",
+        "member_id": "bm:34896:40616",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "lese",
+      "source_lexeme_id": "40616",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:34896:2"
+    },
+    {
+      "article_id": "6740",
+      "article_pos_raw": null,
+      "article_record_sha256": "cd6498254e4bc595dc661627132c35c3410649f91e8e0c2746c24ac1560960db",
+      "candidate_id": "usl02_core_reside",
+      "definition_record_sha256": "e0a6a958ddc8de464ebcbadbaa2593d5088c829e45d1c2a70035ce2b054d4440",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 24,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "0f6f35fd0ad973b43180f7516b0b2f29177cadc324893807d6c1c46bd327368d",
+              "source_pointer": "/6740/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "bodde"
+            }
+          ],
+          "slot": "past",
+          "source_text": "bodde"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 24,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "6aeef9c76b7ad2e33cf35f6fc48f27b43a5f28416547bf0b12e5b3c7c1b7c390",
+              "source_pointer": "/6740/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "bor"
+            }
+          ],
+          "slot": "present",
+          "source_text": "bor"
+        }
+      ],
+      "lemma_record_sha256": "c09d365210eb99941909c47bb5417ad4b4d4d99bbd88b5e84859544f653a5ced",
+      "selected_entry_sha256": "c1bfa07fda4f12932ac492b898263afba41093db568b1f948737822a4e2d43d5",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "cd6498254e4bc595dc661627132c35c3410649f91e8e0c2746c24ac1560960db",
+        "member_id": "bm:6740:7926",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "bo",
+      "source_lexeme_id": "7926",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:6740:2"
+    },
+    {
+      "article_id": "50315",
+      "article_pos_raw": null,
+      "article_record_sha256": "d8bc44663c43cea3036ec0b99de7ac1a7361bb9f7727ac10875b66df4df6d04e",
+      "candidate_id": "usl02_core_see",
+      "definition_record_sha256": "9ae6db2f247dd8157b3aa9328ce1e8cc89805eada000e52d8a8d68ddb98ba1a0",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 248,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "9cabefc31ee4d65b8e3cb03b85acfcdc650d4f72694cb61342f9682755573725",
+              "source_pointer": "/50315/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "så"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 249,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "9cabefc31ee4d65b8e3cb03b85acfcdc650d4f72694cb61342f9682755573725",
+              "source_pointer": "/50315/lemmas/0/paradigm_info/1/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "så"
+            }
+          ],
+          "slot": "past",
+          "source_text": "så"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 248,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "0601b239b361a59b4fbb7857c300ff59088acb051b69d26c0791565325e06598",
+              "source_pointer": "/50315/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "ser"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 249,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "0601b239b361a59b4fbb7857c300ff59088acb051b69d26c0791565325e06598",
+              "source_pointer": "/50315/lemmas/0/paradigm_info/1/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "ser"
+            }
+          ],
+          "slot": "present",
+          "source_text": "ser"
+        }
+      ],
+      "lemma_record_sha256": "386e343a546ba5614dc3dcfc184770534a1f4f213987bbc6aab5ec2f800bd40e",
+      "selected_entry_sha256": "46ddaedf15f38cf18ce79708cc42561713c2139daf86b81adff095b158f1f0d2",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "d8bc44663c43cea3036ec0b99de7ac1a7361bb9f7727ac10875b66df4df6d04e",
+        "member_id": "bm:50315:57721",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "se",
+      "source_lexeme_id": "57721",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:50315:2"
+    },
+    {
+      "article_id": "55740",
+      "article_pos_raw": null,
+      "article_record_sha256": "f0d89f18619ff784157a1a5e4bf7cc379a6a52fdf3104c3c7af67e88fcd17124",
+      "candidate_id": "usl02_core_sleep",
+      "definition_record_sha256": "792fcc1b1d9e169d0362001db2200d3551b85ca5e3e8381748b5b1fcd455f524",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 228,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "ca577cc02300890f0436be50203aa3f0a7a9704d41ec04560c0cf046aecf11de",
+              "source_pointer": "/55740/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "sov"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 229,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "ca577cc02300890f0436be50203aa3f0a7a9704d41ec04560c0cf046aecf11de",
+              "source_pointer": "/55740/lemmas/0/paradigm_info/1/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "sov"
+            }
+          ],
+          "slot": "past",
+          "source_text": "sov"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 228,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "6dcc37250149c383ded50578f2af7459fe7f3edf7a414885f971addf23ad041d",
+              "source_pointer": "/55740/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "sover"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 229,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "6dcc37250149c383ded50578f2af7459fe7f3edf7a414885f971addf23ad041d",
+              "source_pointer": "/55740/lemmas/0/paradigm_info/1/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "sover"
+            }
+          ],
+          "slot": "present",
+          "source_text": "sover"
+        }
+      ],
+      "lemma_record_sha256": "09f4203d939416a1ae983e493f6696abd5b39cad93e6744fd605a43903b3a64d",
+      "selected_entry_sha256": "08d957322507bb9f4bd8e9ce62ed89420ef83fca1f96ad89f8593f6743b5d7f9",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "f0d89f18619ff784157a1a5e4bf7cc379a6a52fdf3104c3c7af67e88fcd17124",
+        "member_id": "bm:55740:64153",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "sove",
+      "source_lexeme_id": "64153",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:55740:2"
+    },
+    {
+      "article_id": "55031",
+      "article_pos_raw": null,
+      "article_record_sha256": "78107a8dd52be36c3088bbe6c034ad6f391af255a5026f14bc14ce744d4b1ec0",
+      "candidate_id": "usl02_core_speak",
+      "definition_record_sha256": "76094cd8e462230a7f4dbec68d586995fac4107e15af5ba6f3fd1d94bddd4611",
+      "forms": [
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 1,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "561e4e1c6515173c6d8bbd153b81c7d71bd3a21cb4edf37776e511065e10a2dc",
+              "source_pointer": "/55031/lemmas/0/paradigm_info/0/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "snakka"
+            }
+          ],
+          "slot": "past",
+          "source_text": "snakka"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 7,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "08734d56687df0f81895448f0c6219d068fcd63d328882908a5435cbac61f36f",
+              "source_pointer": "/55031/lemmas/0/paradigm_info/1/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "snakket"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 6,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "08734d56687df0f81895448f0c6219d068fcd63d328882908a5435cbac61f36f",
+              "source_pointer": "/55031/lemmas/0/paradigm_info/2/inflection/5",
+              "tags": [
+                "Past"
+              ],
+              "word_form": "snakket"
+            }
+          ],
+          "slot": "past",
+          "source_text": "snakket"
+        },
+        {
+          "native_records": [
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 1,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "5209bdf2262cca9a7521b7a9f5c097aa6ed7b0fa96fa8a44906a71a9472e6b6f",
+              "source_pointer": "/55031/lemmas/0/paradigm_info/0/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "snakker"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 7,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "5209bdf2262cca9a7521b7a9f5c097aa6ed7b0fa96fa8a44906a71a9472e6b6f",
+              "source_pointer": "/55031/lemmas/0/paradigm_info/1/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "snakker"
+            },
+            {
+              "paradigm_from": "1996-01-01",
+              "paradigm_id": 6,
+              "paradigm_standardisation": "STANDARD",
+              "paradigm_tags": [
+                "VERB"
+              ],
+              "paradigm_to": null,
+              "record_sha256": "5209bdf2262cca9a7521b7a9f5c097aa6ed7b0fa96fa8a44906a71a9472e6b6f",
+              "source_pointer": "/55031/lemmas/0/paradigm_info/2/inflection/2",
+              "tags": [
+                "Pres"
+              ],
+              "word_form": "snakker"
+            }
+          ],
+          "slot": "present",
+          "source_text": "snakker"
+        }
+      ],
+      "lemma_record_sha256": "fe8bfa7899853ac430c09d133c6369263f956cc892cca47280f5c01be04553fd",
+      "selected_entry_sha256": "c0bd84c9bc7f6fa716fb6899e67d89646b2f0dd8f28997bc55a333b09178aea7",
+      "selected_source_ref": {
+        "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+        "canonical_record_sha256": "78107a8dd52be36c3088bbe6c034ad6f391af255a5026f14bc14ce744d4b1ec0",
+        "member_id": "bm:55031:63381",
+        "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988"
+      },
+      "source_language": "nb",
+      "source_lemma": "snakke",
+      "source_lexeme_id": "63381",
+      "source_pos_basis": "selected_lemma.paradigm_info.tags",
+      "source_pos_raw": "VERB",
+      "source_sense_id": "bmdef:55031:3"
+    }
+  ],
+  "evidence_class": "source_attested",
+  "identity_bridge": "Exact NFC compact sorted-JSON hash of the complete native article equals the selected core article hash, even where the containing snapshot differs.",
+  "limits": {
+    "cross_country_equivalence": null,
+    "frame_eligibility": null,
+    "source_morphology_attests_project_form": false
+  },
+  "schema": "uscan_translation_native_morphology_0_1",
+  "scope": "Typed native present/past observations for already selected explicit core verb paradigms; no target form, meaning or clause frame is selected here.",
+  "selected_input_ref": {
+    "path": "implementation/learner_core_additions_v11_0_2.json",
+    "sha256": "96c02d97cd91adaeed5f7f24663b9a59776ed1dc687dfdfca1d7a73a51432478"
+  },
+  "source": {
+    "language": "nb",
+    "source": "bokmaalsordboka",
+    "source_sha256": "ad972b7f1dbd9967945596db1c2c47f0d98cdcde41f81317cd3e4e355fab93ab",
+    "source_url": "https://ord.uib.no/bm/fil/article.json.gz"
+  }
+}

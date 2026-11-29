@@ -1,0 +1,15 @@
+{
+  "schema": "skandisk_project_identity_v1",
+  "name": "Skandisk",
+  "description": "A shared Scandinavian language experiment, with grammar, vocabulary and learning materials.",
+  "canonical_url": "https://skandisk.org/",
+  "repository_url": "https://github.com/0cwa/skandisk",
+  "download_prefix": "skandisk",
+  "legacy_display_names": [
+    "Universal Skandinavian"
+  ],
+  "anki": {
+    "legacy_display_prefix": "Universal Skandinavian",
+    "display_prefix": "Skandisk"
+  }
+}

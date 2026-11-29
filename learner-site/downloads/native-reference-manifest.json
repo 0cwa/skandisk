@@ -1,0 +1,489 @@
+{
+  "audio_rights": {
+    "finding": "No eSpeak NG source document located in this bounded check assigns a separate license to generated speech output. The GPL FAQ states program output is generally not covered by the program-code copyright, with an exception when output reproduces copyrighted material contained in the program. These files are generated speech (no source recording is embedded or copied), so the engine GPL is not assumed to transfer to them. No separate output license is asserted.",
+    "no_engine_bundle_redistribution": "The WAVs are generated output; the GPL FAQ says the engine license does not automatically apply to ordinary output. This artifact does not include engine binaries or data.",
+    "practical_use": "Attribution identifies the generating engine and voice. This records source terms; it is not a legal opinion.",
+    "website_attribution": "Speech generated with eSpeak NG 1.52.0 (<https://github.com/espeak-ng/espeak-ng>), voice {language}. Experimental native-language TTS reference; not a validated Universal Skandinavian pronunciation."
+  },
+  "created_utc_date": "2026-10-21",
+  "engine": {
+    "binary_sha256": "a4d47a685f0decfd5112c0fd3ae93c9bffc99c5fd95884ced285eeeb30f0c898",
+    "code_license": "GPL-3.0-or-later",
+    "data_tree_sha256": "9b843b099913b05fab512e8c9c3144a0098cb2618e0468e8bf7cf2f58d7c5ae6",
+    "exact_arguments": [
+      "-v",
+      "<language>",
+      "-s",
+      "150",
+      "-a",
+      "100",
+      "-D",
+      "-z",
+      "-w",
+      "<output.wav>",
+      "<exact source text>"
+    ],
+    "license_sources": [
+      {
+        "scope": "eSpeak NG software license declaration: GPL-3.0-or-later; lists exception for getopt code.",
+        "url": "https://github.com/espeak-ng/espeak-ng/blob/1.52.0/README.md#license-information"
+      },
+      {
+        "scope": "GPL version 3 license text for project code.",
+        "url": "https://github.com/espeak-ng/espeak-ng/blob/1.52.0/COPYING"
+      },
+      {
+        "scope": "FSF FAQ: output generally is not covered by program-code copyright, except where output reproduces copyrighted material contained in the program.",
+        "url": "https://www.gnu.org/licenses/gpl-faq.html#WhatCaseIsOutputGPL"
+      }
+    ],
+    "local_package_license_file_sha256": "bf721eede49d50f84bd2c50f96888629ced572b66ad4087c7a224c4a5e1193bb",
+    "name": "eSpeak NG",
+    "package_hashes": {
+      "espeak-ng": {
+        "sha256": "239bbca92e516eca423e95648340a303b8ec64d37d28d1aeb936ac7b990b08f0",
+        "version": "1.52.0+dfsg-5+b2"
+      },
+      "espeak-ng-data": {
+        "sha256": "00bd9bae107d5c7597b10666e2e50037751f46e05cc3cd2c6b9bd8714a764cf7",
+        "version": "1.52.0+dfsg-5+b2"
+      },
+      "libespeak-ng1": {
+        "sha256": "1f127349885428e1db80fc4a077f731b22b2bf2fd2b202cf3b62927bfeef69be",
+        "version": "1.52.0+dfsg-5+b2"
+      },
+      "libpcaudio0": {
+        "sha256": "ad054a333302c1fb4994d44f6ee4f32e9c26566a3dcb449708302e895c8d0402",
+        "version": "1.3-1+b2"
+      },
+      "libsonic0": {
+        "sha256": "643b62fa6b9345bf2deace4e91343743fda74a642b0209a9117785767639b758",
+        "version": "0.2.0-13+b2"
+      }
+    },
+    "shared_libraries_sha256": {
+      "libespeak-ng.so.1.1.51": "4c2191a511f3399f032146c46436d59bec85114ddd32ac84b98e3dd70ceb1bf5",
+      "libpcaudio.so.0.0.1": "dc1993f44da8bbe95b2e8e1ff872f6dadb40f104bf0e680a8f58205c1c8529e3",
+      "libsonic.so.0.2.0": "2540dc0e2f0e443ade202144b54f04c214f967ff41886045f70ba530d093eddd"
+    },
+    "version": "1.52.0",
+    "voice_codes": [
+      "sv",
+      "da",
+      "no"
+    ],
+    "voice_scope": "stock eSpeak NG voices; regional identity and naturalness not independently characterized"
+  },
+  "purpose": "Experimental native-language TTS references to compare possible learner pronunciation presentation routes. Not project-language pronunciation examples or validated target audio.",
+  "records": [
+    {
+      "audio_sha256": "43a56909131e4a2682d74d6e608a4d5c6103c92290cd1ec61bc8298ded4b9bef",
+      "bytes": 18622,
+      "candidate_matches": [
+        {
+          "intent_family": "dag.polysemy",
+          "witness_ids": [
+            "sw_43bb6b682fe3f2ec5d6baf28"
+          ]
+        }
+      ],
+      "filename": "01-sv-dd704b1e.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "sv",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.42127,
+        "frames": 9289,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "43a56909131e4a2682d74d6e608a4d5c6103c92290cd1ec61bc8298ded4b9bef",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "dygn"
+    },
+    {
+      "audio_sha256": "6cd97f97fd0f31e5aefad5f63ecb58c841318978a63ae618d8d8cad00ea88260",
+      "bytes": 19886,
+      "candidate_matches": [
+        {
+          "intent_family": "rätt.polysemy",
+          "witness_ids": [
+            "sw_5c4200bf57f75291defb6f87"
+          ]
+        }
+      ],
+      "filename": "02-sv-5e988b47.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "sv",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.449932,
+        "frames": 9921,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "6cd97f97fd0f31e5aefad5f63ecb58c841318978a63ae618d8d8cad00ea88260",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "rak"
+    },
+    {
+      "audio_sha256": "4712d1617e48f139631784ec0a70d350ea60086263525ea326b737afc4474140",
+      "bytes": 17636,
+      "candidate_matches": [
+        {
+          "intent_family": "få.polysemy",
+          "witness_ids": [
+            "sw_28f57c9e1c6faaa1f90ce67e"
+          ]
+        }
+      ],
+      "filename": "03-sv-14436515.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "sv",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.398912,
+        "frames": 8796,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "4712d1617e48f139631784ec0a70d350ea60086263525ea326b737afc4474140",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "få"
+    },
+    {
+      "audio_sha256": "95913275da18d8e13420a4c8c7965b539a64d73f7e30d44d9feeda16556b59a1",
+      "bytes": 27040,
+      "candidate_matches": [
+        {
+          "intent_family": "wayfinding.footpath",
+          "witness_ids": [
+            "sw_9a0202059ff76ed7e6644bc6"
+          ]
+        }
+      ],
+      "filename": "04-sv-59cf1dbc.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "sv",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.612154,
+        "frames": 13498,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "95913275da18d8e13420a4c8c7965b539a64d73f7e30d44d9feeda16556b59a1",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "gångbana"
+    },
+    {
+      "audio_sha256": "7410ab151df2f0a96f440c27e4c4047e027f4379ac5e8f7facb8362510da0f67",
+      "bytes": 16234,
+      "candidate_matches": [
+        {
+          "intent_family": "dag.polysemy",
+          "witness_ids": [
+            "sw_838d4561ea5fad7b5bc3d1c2"
+          ]
+        }
+      ],
+      "filename": "05-da-8f987f73.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "da",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.36712,
+        "frames": 8095,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "7410ab151df2f0a96f440c27e4c4047e027f4379ac5e8f7facb8362510da0f67",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "døgn"
+    },
+    {
+      "audio_sha256": "86d276c797fc064b93e934e5b59051a33df8311c59dd55c228824454684d0444",
+      "bytes": 12698,
+      "candidate_matches": [
+        {
+          "intent_family": "få.polysemy",
+          "witness_ids": [
+            "sw_c06ff85d30b4d5f103cfeb49"
+          ]
+        }
+      ],
+      "filename": "06-da-14436515.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "da",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.286939,
+        "frames": 6327,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "86d276c797fc064b93e934e5b59051a33df8311c59dd55c228824454684d0444",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "få"
+    },
+    {
+      "audio_sha256": "7d561462e07cf00a58960d7e65c1f85cf84c050df5d7a92a60388dad597084bb",
+      "bytes": 18392,
+      "candidate_matches": [
+        {
+          "intent_family": "entryway.access",
+          "witness_ids": [
+            "sw_00c998045b0d2af4ee971ba7"
+          ]
+        }
+      ],
+      "filename": "07-da-fbf6aba3.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "da",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.416054,
+        "frames": 9174,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "7d561462e07cf00a58960d7e65c1f85cf84c050df5d7a92a60388dad597084bb",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "indgang"
+    },
+    {
+      "audio_sha256": "528894c095c3aa27426755776c976d6cb8769c1f88c8d616785aabc4babd9e8b",
+      "bytes": 10500,
+      "candidate_matches": [
+        {
+          "intent_family": "gå.polysemy",
+          "witness_ids": [
+            "sw_224fc20afac3fed8f3cbdec5"
+          ]
+        }
+      ],
+      "filename": "08-da-fc06552b.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "da",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.237098,
+        "frames": 5228,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "528894c095c3aa27426755776c976d6cb8769c1f88c8d616785aabc4babd9e8b",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "gå"
+    },
+    {
+      "audio_sha256": "e93fdefd0742db7a91aee91430f94e57e4ab0ca6b44f5582318863bdb9972d05",
+      "bytes": 16174,
+      "candidate_matches": [
+        {
+          "intent_family": "dag.polysemy",
+          "witness_ids": [
+            "sw_a9438c50bba5230e37ded4be"
+          ]
+        }
+      ],
+      "filename": "09-no-8f987f73.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "no",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.36576,
+        "frames": 8065,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "e93fdefd0742db7a91aee91430f94e57e4ab0ca6b44f5582318863bdb9972d05",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "døgn"
+    },
+    {
+      "audio_sha256": "5ab85fc0b1213a4d95a7d422067df91ae242cfa63b6f9827323bfe22a22009ec",
+      "bytes": 18054,
+      "candidate_matches": [
+        {
+          "intent_family": "få.polysemy",
+          "witness_ids": [
+            "sw_cab6b635318b143026f49729"
+          ]
+        }
+      ],
+      "filename": "10-no-14436515.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "no",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.40839,
+        "frames": 9005,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "5ab85fc0b1213a4d95a7d422067df91ae242cfa63b6f9827323bfe22a22009ec",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "få"
+    },
+    {
+      "audio_sha256": "9ee9e3efe48d518ce1bd08d4fe4de6a1ed47c5557e3144be1c6a83e2bfdacee5",
+      "bytes": 17956,
+      "candidate_matches": [
+        {
+          "intent_family": "entryway.access",
+          "witness_ids": [
+            "sw_8d3043e2a771606b5fc20c53"
+          ]
+        }
+      ],
+      "filename": "11-no-80c3f12d.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "no",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.406168,
+        "frames": 8956,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "9ee9e3efe48d518ce1bd08d4fe4de6a1ed47c5557e3144be1c6a83e2bfdacee5",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "inngang"
+    },
+    {
+      "audio_sha256": "d757128f6cd37a80ead826f7897b73aaf3e14e60963d8e2cee7f6628006beebd",
+      "bytes": 17678,
+      "candidate_matches": [
+        {
+          "intent_family": "rätt.polysemy",
+          "witness_ids": [
+            "sw_09a8f247da70ec212ac34c3e"
+          ]
+        },
+        {
+          "intent_family": "rätt.polysemy",
+          "witness_ids": [
+            "sw_09a8f247da70ec212ac34c3e"
+          ]
+        }
+      ],
+      "filename": "12-no-24af9551.wav",
+      "human_reviewed": false,
+      "ipa": "",
+      "language": "no",
+      "project_target_pronunciation_validated": false,
+      "qc": {
+        "channels": 1,
+        "compression": "NONE",
+        "container": "WAV",
+        "duration_seconds": 0.399864,
+        "frames": 8817,
+        "sample_rate_hz": 22050,
+        "sample_width_bytes": 2
+      },
+      "repeat_byte_identical": true,
+      "repeat_sha256": "d757128f6cd37a80ead826f7897b73aaf3e14e60963d8e2cee7f6628006beebd",
+      "source_registry": "implementation/open_search_seed_v11_0_2.json",
+      "source_registry_sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e",
+      "status": "native_language_tts_reference_unreviewed",
+      "text": "rett"
+    }
+  ],
+  "schema": "learner_native_tts_reference_set_v0_1",
+  "source_registry": {
+    "path": "implementation/open_search_seed_v11_0_2.json",
+    "scope": "machine-proposed exact lexical expressions with source witness references; does not verify meaning equivalence or pronunciation",
+    "sha256": "1ef7a2cdd3b17ed77af4cbae3d87deb251e99b0c9741bb2fe7da855e812f0b8e"
+  },
+  "website_export": {
+    "audio_files": "the 12 WAV siblings named in records[].filename",
+    "ipa_field": "empty by design; do not infer IPA from engine output",
+    "manifest_file": "manifest.json",
+    "must_not_label_as": [
+      "best pronunciation",
+      "human recording",
+      "project-language pronunciation",
+      "validated IPA/audio"
+    ],
+    "serve_mode": "local static files; use website_attribution with each record language",
+    "suggested_label": "Experimental native-language TTS reference"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "anki_modification_epoch": 1792540801,
+  "build_runtime": {
+    "genanki": "0.13.1",
+    "python": "3.13.5",
+    "sqlite": "3.46.1"
+  },
+  "claim_status": {
+    "complete_pronunciation_course": false,
+    "experimental_text_preview": true,
+    "human_validated": false,
+    "measured_optimal_order": false,
+    "successor_selected": false
+  },
+  "counts": {
+    "audio": 0,
+    "missing": 0,
+    "project_ipa": 0,
+    "semantically_verified": 0,
+    "total": 1853,
+    "translated": 1833,
+    "unresolved": 20
+  },
+  "files": {
+    "README.txt": "113ae7382a4e082aa0b6b72c08a28f51c702ee472a0b6bd11aba7efc3ad1b05a",
+    "curriculum.json": "1716b8549c8bb052746dae4b8a846d58e35f8ff90303c1b1a13658c37fe62c57",
+    "universal-skandinavian-preview.apkg": "906ca73c09edbad857de48de3cf0ee5f91358fc125cc7fb4cde61d3c434f99d6",
+    "universal-skandinavian-preview.tsv": "c73a667639106464de4588b3c01cdc3e64ef4b5575598647487fe535aeb9029a"
+  },
+  "inputs": {
+    "artifacts/v11/learning/english_curriculum_0_2/english_curriculum.csv": "8df52e333f6078f730665788c0b6f47d2d83d0a78aaf067466e4d4bac9c2a77b",
+    "implementation/learner_english_proposals_0_1/batch-1.json": "f7360905249885cd734c65de31058848b708b468001a7a0b496e5a4ee2fd908f",
+    "implementation/learner_english_proposals_0_1/batch-2.json": "efae6608c925eba09058cc196362b9392a0b3988927910777c03dc7676d8bd0c",
+    "implementation/learner_english_proposals_0_1/batch-3.json": "d8aad364ad484e7d3de138501f11e308e94a9d094c1de9d9df8aa63bbe21359f",
+    "implementation/learner_english_proposals_0_1/batch-4.json": "8f8353e93ef0c198c1246d5c7ba0babe0bdb3ab69a9e0e152ec84ef2062e8547",
+    "implementation/learner_english_review_0_1.json": "5f3b66961d97350d39138b5b969ac2091b245a308075f9bd97291a951828d9ed",
+    "releases/v1.0/lexicon.csv": "599c01e7c50fa1b5f98ead5115b43215b06b6bc95cb8a76f26e707ba081cb45f"
+  },
+  "revision": 1,
+  "schema": "uscan_learner_preview_0_1"
+}

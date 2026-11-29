@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Add the experimental translator and locale controls to an existing site build.
+
+This packaging step copies an explicitly supplied site into a fresh output,
+preserves its course data, and installs separately versioned machinery. It does
+not publish a learner edition, replace a source producer, or deploy a website.
+The base site must have been audited by its own producer when used for release.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+from html import escape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "implementation"))
+from uscan_translation_bundle_v11 import verify as verify_bundle
+
+SCHEMA = "uscan_translation_site_0_1"
+MANIFEST = "site-manifest.json"
+BASE_INDEX = "provenance/base-index.html"
+BASE_MANIFEST = "provenance/base-site-manifest.json"
+ASSETS = (
+    "translation.html", "translation.js", "translation-ui.js", "translation.css",
+    "localization.js", "locales/catalog.json", "data/translation.json",
+)
+NAVIGATION = {
+    "#start": "nav.overview", "#learn": "nav.grammar", "#words": "nav.words",
+    "#pronunciation": "nav.pronunciation", "#downloads": "nav.downloads",
+    "#about": "nav.about",
+}
+CAPABILITIES = {
+    "source_languages": ["sv", "da", "nb"], "target_id": "project",
+    "html_target_tag": "x-skandisk", "ui_locales": ["en", "sv", "da", "nb", "project"],
+    "translation_modes": ["lexical", "controlled"], "whole_sentence_abstention": True,
+    "general_sentence_translation": False, "full_site_content_localized": False,
+    "stores_submitted_text": False, "external_translation_requests": False,
+}
+MANIFEST_CLOSURE = {"excluded": [MANIFEST], "base": "site-root"}
+CONTROLS = """
+<section class="locale-bar" aria-label="Interface language">
+  <label><span data-i18n="locale.label">Interface language</span>
+    <select data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"></select>
+  </label>
+  <p data-localization-status role="status"></p>
+  <p data-legacy-fallback lang="en">Lesson content and dictionary explanations remain in English.</p>
+  <p data-locale-warning role="status" hidden></p>
+</section>
+"""
+
+
+class BuildError(ValueError):
+    pass
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def encoded(value: object) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+
+def files_at(directory: Path) -> dict[str, str]:
+    files = {}
+    for path in sorted(directory.rglob("*")):
+        if path.is_symlink():
+            raise BuildError(f"site trees must contain regular files, not symlinks: {path}")
+        if path.is_file():
+            files[path.relative_to(directory).as_posix()] = sha(path.read_bytes())
+    return files
+
+
+class InstallShell(HTMLParser):
+    """Attach stable hooks while preserving existing app script and route bytes."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.parts: list[str] = []
+        self.navigation_depth = 0
+        self.navigation_count = 0
+        self.header_count = 0
+        self.head_count = 0
+        self.app_count = 0
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "nav":
+            self.navigation_depth += 1
+        if tag == "script" and values.get("src") == "./app.js":
+            self.app_count += 1
+        updates = {}
+        if tag == "a" and values.get("href") in NAVIGATION:
+            if self.navigation_depth or values.get("href") == "#about":
+                updates["data-i18n"] = NAVIGATION[values["href"]]
+        if tag in {"body", "main", "dialog", "footer"}:
+            updates["lang"] = "en"
+        if not updates:
+            self.parts.append(self.get_starttag_text())
+            return
+        combined = {**values, **updates}
+        self.parts.append("<" + tag + "".join(
+            " " + name + ("" if value is None else '="' + escape(value, quote=True) + '"')
+            for name, value in combined.items()) + ">")
+
+    def handle_startendtag(self, tag, attrs):
+        self.parts.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.head_count += 1
+            self.parts.append('<link rel="stylesheet" href="./translation.css">\n'
+                              '  <script src="./localization.js" defer></script>\n')
+        if tag == "nav" and self.navigation_depth:
+            self.navigation_count += 1
+            self.parts.append('<a href="./translation.html" data-locale-href="./translation.html" '
+                              'data-i18n="nav.translate">Translate</a>')
+            self.navigation_depth -= 1
+        self.parts.append("</" + tag + ">")
+        if tag == "header":
+            self.header_count += 1
+            self.parts.append(CONTROLS)
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    def handle_entityref(self, name):
+        self.parts.append("&" + name + ";")
+
+    def handle_charref(self, name):
+        self.parts.append("&#" + name + ";")
+
+    def handle_comment(self, data):
+        self.parts.append("<!--" + data + "-->")
+
+    def handle_decl(self, decl):
+        self.parts.append("<!" + decl + ">")
+
+
+def install_shell(original: str) -> str:
+    if "data-locale-selector" in original or 'src="./localization.js"' in original:
+        raise BuildError("base site already has locale machinery; supply its original producer output")
+    parser = InstallShell()
+    parser.feed(original)
+    parser.close()
+    if (parser.head_count, parser.header_count, parser.navigation_count, parser.app_count) != (1, 1, 1, 1):
+        raise BuildError("expected one head, header, navigation and existing app script in the base site")
+    return "".join(parser.parts)
+
+
+def source_check(root: Path = ROOT) -> dict:
+    """Run the actual shared validators, including catalog source-text hashes."""
+    bundle = verify_bundle(root / "learner-site/data/translation.json", root)
+    catalog = json.loads((root / "learner-site/locales/catalog.json").read_bytes())
+    for key, entry in catalog["locales"]["en"]["messages"].items():
+        if sha(entry["text"].encode("utf-8")) != entry["source_sha256"]:
+            raise BuildError(f"catalog English source hash differs for {key}")
+    script = """
+const fs = require('node:fs');
+const t = require('./learner-site/translation.js');
+const l = require('./learner-site/localization.js');
+const bundle = t.validateBundle(JSON.parse(fs.readFileSync('learner-site/data/translation.json','utf8')));
+const c = JSON.parse(fs.readFileSync('learner-site/locales/catalog.json','utf8'));
+l.validateCatalog(c);
+const clauses = bundle.controlled_clauses;
+if (!clauses) throw new Error('The installed sentence interface requires its explicit clause contract.');
+const languages = Object.fromEntries(t.LANGUAGES.map(language => [language,
+  [...new Set(clauses.predicates.filter(row => row.source_language === language)
+    .map(row => row.source_slot))].sort()]));
+console.log(JSON.stringify({
+  locale_coverage: Object.fromEntries(l.locales.map(id=>[id,l.coverage(c,id)])),
+  controlled_clause_scope: {
+    schema: clauses.schema, evidence_class: clauses.evidence_class,
+    patterns: clauses.patterns, predicates: [...new Set(clauses.predicates.map(row=>row.candidate_id))].sort(),
+    finite_slots_by_language: languages, grammar_input_refs: clauses.grammar_input_refs,
+    predicate_bindings: clauses.predicates.length,
+    temporal_mapping_ids: [...new Set(clauses.predicates.flatMap(row=>row.temporal_mapping_ids))].sort(),
+  },
+}));
+"""
+    result = subprocess.run(["node", "-e", script], cwd=root, capture_output=True, text=True, timeout=60)
+    if result.returncode:
+        raise BuildError("shared browser asset validation failed: " + result.stderr.strip())
+    return {"translation_counts": bundle["counts"], "translation_input_hashes": bundle["input_hashes"],
+            **json.loads(result.stdout)}
+
+
+def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
+    base_site, output, root = base_site.resolve(), output.resolve(), root.resolve()
+    if not base_site.is_dir():
+        raise BuildError("base site is unavailable")
+    if output.exists() or output == base_site or base_site in output.parents:
+        raise BuildError("output must be a fresh directory outside the base site")
+    for name in ("index.html", "app.js", "styles.css", "data/curriculum.json"):
+        if not (base_site / name).is_file():
+            raise BuildError("base site is missing " + name)
+    if (base_site / MANIFEST).is_file():
+        if json.loads((base_site / MANIFEST).read_bytes()).get("schema") == SCHEMA:
+            raise BuildError("use an unmodified base site, not an already packaged translation site")
+    if any((base_site / path).exists() for path in (BASE_INDEX, BASE_MANIFEST)):
+        raise BuildError("base site conflicts with reserved source-provenance paths")
+    checked = source_check(root)
+    base_files = files_at(base_site)
+    original = (base_site / "index.html").read_text("utf-8")
+    installed = install_shell(original).encode("utf-8")
+    curriculum = json.loads((base_site / "data/curriculum.json").read_bytes())
+    source_files = {name: sha((root / "learner-site" / name).read_bytes()) for name in ASSETS}
+    collisions = sorted(set(ASSETS) & set(base_files))
+    # The source directory also contains the machinery during development. An
+    # identical asset is harmless; a different asset is never silently replaced.
+    for name in collisions:
+        if base_files[name] != source_files[name]:
+            raise BuildError("base has a conflicting translation asset: " + name)
+    shutil.copytree(base_site, output)
+    (output / "provenance").mkdir(exist_ok=True)
+    shutil.copyfile(base_site / "index.html", output / BASE_INDEX)
+    relocations = {"index.html": BASE_INDEX}
+    if (base_site / MANIFEST).is_file():
+        (output / MANIFEST).rename(output / BASE_MANIFEST)
+        relocations[MANIFEST] = BASE_MANIFEST
+    for name in ASSETS:
+        destination = output / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / "learner-site" / name, destination)
+    (output / "index.html").write_bytes(installed)
+    manifest = {
+        "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
+        "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
+        "base": {"edition": curriculum.get("edition"), "schema": curriculum.get("schema"),
+                 "inventory_entries": len(curriculum.get("entries", [])),
+                 "files": base_files, "relocations": relocations,
+                 "previously_audited_by_this_step": False},
+        "installed_assets": source_files, "files": files_at(output),
+        "manifest_closure": MANIFEST_CLOSURE,
+        "capabilities": CAPABILITIES,
+        **checked,
+    }
+    (output / MANIFEST).write_bytes(encoded(manifest))
+    return verify(output, root)
+
+
+def verify(output: Path, root: Path = ROOT) -> dict:
+    output = output.resolve()
+    try:
+        manifest = json.loads((output / MANIFEST).read_bytes())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise BuildError("translation site manifest is missing or invalid") from exc
+    if manifest.get("schema") != SCHEMA:
+        raise BuildError("unsupported translation site manifest")
+    if (manifest.get("producer") != "scripts/build_translation_site.py"
+            or manifest.get("capabilities") != CAPABILITIES
+            or manifest.get("manifest_closure") != MANIFEST_CLOSURE):
+        raise BuildError("translation site producer or capability contract differs")
+    actual = files_at(output)
+    actual.pop(MANIFEST, None)
+    if actual != manifest.get("files"):
+        raise BuildError("translation site file closure or hashes differ")
+    if manifest.get("producer_sha256") != sha((root / "scripts/build_translation_site.py").read_bytes()):
+        raise BuildError("translation site producer differs; rebuild the development package")
+    source_files = {name: sha((root / "learner-site" / name).read_bytes()) for name in ASSETS}
+    if manifest.get("installed_assets") != source_files:
+        raise BuildError("translation source assets differ; rebuild the development package")
+    for name, expected in manifest["base"]["files"].items():
+        location = manifest["base"]["relocations"].get(name, name)
+        if actual.get(location) != expected:
+            raise BuildError("packaging changed an existing course file: " + name)
+    curriculum = json.loads((output / "data/curriculum.json").read_bytes())
+    expected_base = {"edition": curriculum.get("edition"), "schema": curriculum.get("schema"),
+                     "inventory_entries": len(curriculum.get("entries", [])),
+                     "previously_audited_by_this_step": False}
+    if any(manifest["base"].get(key) != value for key, value in expected_base.items()):
+        raise BuildError("base site inventory or audit claims differ")
+    expected_relocations = {"index.html": BASE_INDEX}
+    if MANIFEST in manifest["base"]["files"]:
+        expected_relocations[MANIFEST] = BASE_MANIFEST
+    if manifest["base"]["relocations"] != expected_relocations:
+        raise BuildError("base source receipt locations differ")
+    replayed_index = install_shell((output / BASE_INDEX).read_text("utf-8")).encode("utf-8")
+    if (output / "index.html").read_bytes() != replayed_index:
+        raise BuildError("installed site shell differs from exact replay")
+    for name, expected in source_files.items():
+        if actual.get(name) != expected:
+            raise BuildError("installed asset differs: " + name)
+    checked = source_check(root)
+    if any(manifest.get(key) != value for key, value in checked.items()):
+        raise BuildError("translation source coverage or input bindings differ")
+    return manifest
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-site", type=Path, help="existing generated learner site")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path, help="fresh development output")
+    action.add_argument("--verify", type=Path, help="verify a previously built development output")
+    args = parser.parse_args(argv)
+    try:
+        if args.output and not args.base_site:
+            parser.error("--base-site is required with --output")
+        manifest = verify(args.verify) if args.verify else build(args.base_site, args.output)
+    except (BuildError, OSError, ValueError) as exc:
+        print("ERROR: " + str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps({"verified": True, "site_files": len(manifest["files"]),
+                      "translation_counts": manifest["translation_counts"],
+                      "locale_coverage": {key: {name: row[name] for name in ("available", "total", "fallback")}
+                                          for key, row in manifest["locale_coverage"].items()}}, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

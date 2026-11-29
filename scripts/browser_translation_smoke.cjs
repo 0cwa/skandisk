@@ -1,0 +1,485 @@
+#!/usr/bin/env node
+'use strict';
+
+// Real browser acceptance checks for an already packaged development site.
+// SITE_DIR=work/translation-site QA_OUTPUT=work/translation-browser \
+// PLAYWRIGHT_MODULE=/absolute/path/node_modules/playwright node scripts/browser_translation_smoke.cjs
+// Requires Playwright 1.57.0 and its Chromium binary; installs nothing itself.
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const http = require('node:http');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const siteDir = path.resolve(process.env.SITE_DIR || 'work/translation-site');
+const outputDir = path.resolve(process.env.QA_OUTPUT || 'work/translation-browser');
+const reportPath = path.join(outputDir, 'report.json');
+const playwrightModule = process.env.PLAYWRIGHT_MODULE || 'playwright';
+const viewports = [{width: 375, height: 900}, {width: 1280, height: 1000}];
+const report = {
+  schema: 'uscan_translation_browser_smoke_v1',
+  passed: false, started_at: new Date().toISOString(), completed_at: null,
+  git_commit: process.env.GITHUB_SHA || null, node_version: process.version,
+  playwright_version: null, browser_version: null, input_hashes: {}, checks: [],
+  screenshots: [], errors: [], page_errors: [], external_requests: [],
+};
+let server;
+let browser;
+let origin;
+let catalog;
+let currentPage;
+
+function sha256(bytes) { return crypto.createHash('sha256').update(bytes).digest('hex'); }
+function errorText(error) { return error?.stack || String(error); }
+
+async function check(viewport, name, action) {
+  const start = Date.now();
+  const result = {viewport, name, passed: false, duration_ms: null};
+  report.checks.push(result);
+  try {
+    const details = await action();
+    if (details !== undefined) result.details = details;
+    result.passed = true;
+  }
+  catch (error) { result.error = errorText(error); throw error; }
+  finally { result.duration_ms = Date.now() - start; }
+}
+
+function deferred() {
+  let resolve;
+  const promise = new Promise(done => { resolve = done; });
+  return {promise, resolve};
+}
+
+async function waitDeferred(value) {
+  let timer;
+  try {
+    return await Promise.race([value.promise, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Expected request was not intercepted')), 15000);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+
+async function startServer() {
+  const actualRoot = await fs.realpath(siteDir);
+  const mime = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
+    '.tsv': 'text/tab-separated-values; charset=utf-8', '.wav': 'audio/wav',
+    '.svg': 'image/svg+xml'};
+  server = http.createServer(async (request, response) => {
+    if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405); response.end(); return; }
+    try {
+      const url = new URL(request.url, 'http://127.0.0.1');
+      const pathname = decodeURIComponent(url.pathname);
+      if (pathname === '/favicon.ico') { response.writeHead(204); response.end(); return; }
+      const target = path.resolve(actualRoot, '.' + (pathname === '/' ? '/index.html' : pathname));
+      if (target !== actualRoot && !target.startsWith(actualRoot + path.sep)) throw new Error('Outside site');
+      const real = await fs.realpath(target);
+      if (!real.startsWith(actualRoot + path.sep)) throw new Error('Outside site');
+      const stat = await fs.stat(real);
+      if (!stat.isFile()) throw new Error('Not a file');
+      response.writeHead(200, {'Content-Type': mime[path.extname(real)] || 'application/octet-stream',
+        'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'});
+      response.end(request.method === 'HEAD' ? undefined : await fs.readFile(real));
+    } catch {
+      response.writeHead(404, {'Content-Type': 'text/plain; charset=utf-8'});
+      response.end('Not found');
+    }
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  origin = 'http://127.0.0.1:' + server.address().port;
+}
+
+async function newContext(viewport) {
+  const context = await browser.newContext({viewport, locale: 'en-US', reducedMotion: 'reduce',
+    serviceWorkers: 'block'});
+  const observed = {requests: [], resourceErrors: [], pageErrors: [], external: []};
+  context.on('request', request => {
+    const row = {method: request.method(), url: request.url(), body: request.postData()};
+    observed.requests.push(row);
+    const requestOrigin = new URL(request.url()).origin;
+    if (requestOrigin !== origin) {
+      observed.external.push(row);
+      report.external_requests.push({viewport: viewport.width, ...row});
+    }
+  });
+  context.on('page', page => {
+    page.setDefaultTimeout(15000);
+    page.setDefaultNavigationTimeout(20000);
+    page.on('pageerror', error => {
+      const row = {viewport: viewport.width, error: errorText(error)};
+      observed.pageErrors.push(row);
+      report.page_errors.push(row);
+    });
+    page.on('response', response => {
+      if (response.status() >= 400) observed.resourceErrors.push({url: response.url(), status: response.status()});
+    });
+  });
+  // Fail the report and prevent transmission if a regression introduces an
+  // external service. Input is fixture text, never user data.
+  await context.route('**/*', route => {
+    if (new URL(route.request().url()).origin !== origin) return route.abort('blockedbyclient');
+    return route.continue();
+  });
+  return {context, observed};
+}
+
+async function ready(page) {
+  await page.waitForFunction(() => {
+    const button = document.querySelector('#translate-submit');
+    return button && !button.disabled;
+  });
+}
+
+async function submit(page, sourceLanguage, input, expected, status, keyboard = false, mode = 'lexical') {
+  await page.locator('#translation-mode').selectOption(mode);
+  await page.locator('#source-language').selectOption(sourceLanguage);
+  await page.locator('#source-text').fill(input);
+  if (keyboard) {
+    await page.locator('#source-text').focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'translate-submit');
+    await page.keyboard.press('Enter');
+  } else await page.locator('#translate-submit').click();
+  await page.waitForFunction(expectedState => document.querySelector('#translation-status').dataset.state === expectedState, status);
+  assert.equal(await page.locator('#translation-output').getAttribute('data-mode'), mode === 'controlled' ? 'controlled_draft' : 'lexical_draft');
+  assert.equal(await page.locator('#translation-output').textContent(), expected);
+  assert.equal(await page.locator('#source-text').inputValue(), input);
+}
+
+async function noOverflow(page) {
+  const dimensions = await page.evaluate(() => ({width: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth, body: document.body.scrollWidth}));
+  assert.ok(dimensions.scroll <= dimensions.width + 1 && dimensions.body <= dimensions.width + 1,
+    'Horizontal overflow: ' + JSON.stringify(dimensions));
+}
+
+async function screenshot(page, name) {
+  const filename = name + '.png';
+  await page.screenshot({path: path.join(outputDir, filename), fullPage: true});
+  report.screenshots.push(filename);
+}
+
+async function testMainViewport(viewport) {
+  const {context, observed} = await newContext(viewport);
+  const page = await context.newPage();
+  currentPage = page;
+  try {
+    await page.goto(origin + '/translation.html?lang=en&mode=qa#translation-main', {waitUntil: 'domcontentloaded'});
+    await ready(page);
+    await check(viewport.width, 'five_locales_accessible_selection_and_input_preservation', async () => {
+      const input = 'sova köpa qzxwprivacyfixture';
+      await page.locator('#source-language').selectOption('da');
+      await page.locator('#source-text').fill(input);
+      assert.deepEqual(await page.locator('[data-locale-selector] option').evaluateAll(options => options.map(option => option.value)),
+        ['en', 'sv', 'da', 'nb', 'project']);
+      for (const locale of ['en', 'sv', 'da', 'nb', 'project']) {
+        await page.locator('[data-locale-selector]').selectOption(locale);
+        assert.equal(await page.locator('html').getAttribute('lang'), locale === 'project' ? 'x-skandisk' : locale);
+        assert.equal(await page.locator('#source-text').inputValue(), input);
+        assert.equal(await page.locator('#source-text').getAttribute('lang'), 'da');
+        assert.equal(await page.locator('#source-language').inputValue(), 'da');
+        const url = new URL(page.url());
+        assert.equal(url.searchParams.get('lang'), locale);
+        assert.equal(url.searchParams.get('mode'), 'qa');
+        assert.equal(url.hash, '#translation-main');
+        const sourceMessages = catalog.locales[locale].messages;
+        const label = (sourceMessages['locale.label'] || catalog.locales.en.messages['locale.label']).text;
+        assert.equal(await page.getByRole('combobox', {name: label, exact: true}).count(), 1);
+        const coverage = await page.evaluate(async () => (await window.UscanLocalization.ready()).coverage());
+        assert.equal(coverage.available, Object.keys(sourceMessages).length);
+        assert.equal(coverage.total, Object.keys(catalog.locales.en.messages).length);
+        assert.equal(coverage.fullSiteContent, false);
+        if (locale === 'project') {
+          assert.equal(await page.locator('[data-localization-status]').getAttribute('lang'), 'en');
+          assert.equal(await page.locator('[data-localization-status]').getAttribute('data-translation-fallback'), 'true');
+          assert.equal(await page.locator('[data-i18n="page.heading"]').getAttribute('lang'), 'en');
+        }
+      }
+      await page.goto(origin + '/translation.html?lang=nn&mode=qa#translation-main', {waitUntil: 'domcontentloaded'});
+      await ready(page);
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('[data-locale-selector]').inputValue(), 'en');
+      assert.equal(await page.locator('[data-locale-warning]').isVisible(), true);
+    });
+    await check(viewport.width, 'canonical_sv_da_nb_examples_and_keyboard_submit', async () => {
+      await page.locator('[data-locale-selector]').selectOption('en');
+      // Expected forms are independently stated language decisions, not values
+      // computed by the runtime under test.
+      await submit(page, 'sv', 'sova köpa', 'sove køpa', 'draft', true);
+      assert.equal(await page.locator('#translation-output .translation-span-mapped').count(), 2);
+      assert.equal(await page.locator('#translation-output .translation-span-mapped[lang="x-skandisk"]').count(), 2);
+      await submit(page, 'da', 'sover i dag', 'sover i dag', 'draft');
+      assert.equal(await page.locator('#translation-output .translation-span-mapped').count(), 2);
+      await submit(page, 'nb', 'sover i dag', 'sover i dag', 'draft');
+      assert.equal(await page.locator('#translation-output .translation-span-mapped').count(), 2);
+      assert.ok(await page.locator('#evidence-list .candidate-list li').count() >= 2);
+      await submit(page, 'nb', 'dere', 'dere', 'ambiguous');
+      assert.equal(await page.locator('#translation-output .translation-span-ambiguous').count(), 1);
+      assert.deepEqual((await page.locator('#evidence-list .candidate-list h3').allTextContents()).sort(), ['jer', 'ni']);
+    });
+    await check(viewport.width, 'controlled_present_and_past_negation_questions', async () => {
+      const cases = [
+        ['sv', 'Jag sover.', 'Jeg sover.'],
+        ['sv', 'Jag sover inte.', 'Jeg sover ikke.'],
+        ['sv', 'Sover jag?', 'Sover jeg?'],
+        ['sv', 'Jag sov.', 'Jeg sov.'],
+        ['sv', 'Jag sov inte.', 'Jeg sov ikke.'],
+        ['sv', 'Sov jag inte?', 'Sov jeg ikke?'],
+        ['da', 'Jeg sover.', 'Jeg sover.'],
+        ['da', 'Jeg sover ikke.', 'Jeg sover ikke.'],
+        ['da', 'Sover jeg?', 'Sover jeg?'],
+        ['da', 'Jeg sov.', 'Jeg sov.'],
+        ['da', 'Jeg sov ikke.', 'Jeg sov ikke.'],
+        ['da', 'Sov jeg ikke?', 'Sov jeg ikke?'],
+        ['nb', 'Jeg sover.', 'Jeg sover.'],
+        ['nb', 'Jeg sover ikke.', 'Jeg sover ikke.'],
+        ['nb', 'Sover jeg?', 'Sover jeg?'],
+        ['da', 'I dag sover jeg ikke.', 'I dag sover jeg ikke.'],
+        ['da', 'I går sov jeg ikke.', 'I går sov jeg ikke.'],
+        ['da', 'I dag sov jeg.', 'I dag sov jeg.'],
+        ['nb', 'I dag sover jeg ikke.', 'I dag sover jeg ikke.'],
+        ['nb', 'I går sov jeg ikke.', 'I går sov jeg ikke.'],
+      ];
+      for (const [language, input, expected] of cases) {
+        await submit(page, language, input, expected, 'draft', false, 'controlled');
+        assert.equal(await page.locator('#evidence-list > [data-sentence-status="draft"]').count(), 1);
+        assert.equal(await page.locator('#translation-output .translation-span-mapped').count(), 1);
+        assert.ok(await page.locator('#evidence-list .context-decision').count() >= 2);
+      }
+      return {development_fixtures: cases.map(([language, input, expected]) => ({language, input, expected}))};
+    });
+    await check(viewport.width, 'controlled_contrastive_inputs_abstain_whole_sentence', async () => {
+      // A source-bound finite lexical form is not itself a licensed clause frame.
+      await submit(page, 'nb', 'Jeg gjør.', 'Jeg gør.', 'draft');
+      const cases = [
+        ['sv', 'Jag sova.'], ['da', 'Jeg sove.'], ['nb', 'Jeg sove.'],
+        ['sv', 'Jag inte sover.'], ['da', 'Jeg ikke sover.'], ['nb', 'Jeg ikke sover.'],
+        ['sv', 'Jag qzxwunknown.'], ['da', 'Jeg qzxwunknown.'], ['nb', 'Jeg qzxwunknown.'],
+        ['da', 'I dag jeg sover.'], ['nb', 'I dag jeg sover.'],
+        ['sv', 'Jag sover och jag sover.'], ['sv', 'att jag sover'],
+        ['sv', 'I går sov jag.'], ['sv', 'I dag sov jag.'], ['da', 'I morgen sov jeg.'],
+        ['sv', 'Jag inte sov.'], ['da', 'Jeg ikke sov.'],
+        ['sv', 'Jag sovs.'], ['da', 'Jeg soves.'], ['sv', 'Sov!'], ['da', 'Sov!'],
+        ['sv', 'Jag har sovit.'], ['da', 'Jeg har sovet.'],
+        ['sv', 'att jag sov'], ['da', 'at jeg sov'],
+        ['sv', 'Jag sov hemma.'], ['da', 'Jeg sov hjemme.'],
+        ['nb', 'Jeg gjør.'],
+        ['da', 'I sover.'], ['sv', 'De sover.'], ['sv', 'Er sover.'],
+      ];
+      for (const [language, input] of cases) {
+        await submit(page, language, input, input, 'unsupported', false, 'controlled');
+        assert.equal(await page.locator('#evidence-list > [data-sentence-status="abstained"]').count(), 1);
+        assert.equal(await page.locator('#translation-output .translation-span-mapped').count(), 0);
+        assert.ok(await page.locator('#evidence-list [data-reason-code]').count() >= 1);
+        assert.equal(await page.locator('#translation-output .translation-span-unknown').getAttribute('lang'), language);
+      }
+      return {development_fixtures: cases.map(([language, input]) => ({language, input, expected: input}))};
+    });
+    await check(viewport.width, 'controlled_context_choices_and_mixed_sentence_boundaries', async () => {
+      await submit(page, 'nb', 'Dere sover ikke.', 'Ni sover ikke.', 'draft', false, 'controlled');
+      const subject = page.locator('#evidence-list .context-decision[data-slot="subject"]');
+      assert.deepEqual((await subject.locator('.candidate-list h3').allTextContents()).sort(), ['jer', 'ni']);
+      assert.equal((await subject.locator('[data-selected="true"] h3').textContent()).toLowerCase(), 'ni');
+      const input = 'Jag sov inte.\n  Jag sova.';
+      const expected = 'Jeg sov ikke.\n  Jag sova.';
+      await submit(page, 'sv', input, expected, 'partial', true, 'controlled');
+      assert.deepEqual(await page.locator('#evidence-list > li').evaluateAll(rows => rows.map(row => row.dataset.sentenceStatus)), ['draft', 'abstained']);
+      assert.equal(await page.locator('#translation-output .translation-span-unknown').textContent(), 'Jag sova.');
+      assert.equal(await page.locator('#translation-output .translation-span-unknown').getAttribute('lang'), 'sv');
+      assert.equal(await page.locator('#lexical-suggestions').getAttribute('hidden'), null);
+      assert.ok((await page.locator('#lexical-suggestions-output').textContent()).includes('Jeg sove.'));
+      await page.locator('#translation-mode').selectOption('lexical');
+      assert.equal(await page.locator('#source-text').inputValue(), input);
+      assert.equal(await page.locator('#translation-output').isHidden(), true);
+      assert.equal(await page.locator('#copy-output').isDisabled(), true);
+      await page.locator('[data-locale-selector]').selectOption('project');
+      assert.equal(await page.locator('#source-text').inputValue(), input);
+      await submit(page, 'sv', input, expected, 'partial', false, 'controlled');
+      assert.equal(await page.locator('#translation-summary').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('#evidence-list [data-reason-code]').first().getAttribute('lang'), 'en');
+      await page.locator('[data-locale-selector]').selectOption('en');
+    });
+    await check(viewport.width, 'unknown_text_is_preserved_and_flagged', async () => {
+      await submit(page, 'sv', 'qzxwunknown', 'qzxwunknown', 'unsupported');
+      assert.equal(await page.locator('#translation-output .translation-span-unknown').count(), 1);
+      assert.equal(await page.locator('#translation-output .translation-span-unknown').getAttribute('lang'), 'sv');
+      assert.equal(await page.locator('#evidence-list > li').count(), 1);
+      await page.locator('#source-text').fill('sova');
+      assert.equal(await page.locator('#translation-output').isHidden(), true);
+      assert.equal(await page.locator('#copy-output').isDisabled(), true);
+    });
+    await check(viewport.width, 'literal_markup_does_not_execute_or_create_dom', async () => {
+      const payload = '<img src=x onerror="window.__translationXss=1">\n<script>window.__translationXss=2</script>';
+      await submit(page, 'sv', payload, payload, 'unsupported');
+      assert.equal(await page.locator('#translation-output img, #translation-output script, #evidence-list img, #evidence-list script').count(), 0);
+      assert.equal(await page.evaluate(() => window.__translationXss), undefined);
+      await submit(page, 'sv', payload, payload, 'unsupported', false, 'controlled');
+      assert.equal(await page.locator('.translation-output img, .translation-output script, #evidence-list img, #evidence-list script').count(), 0);
+      assert.equal(await page.evaluate(() => window.__translationXss), undefined);
+      await noOverflow(page);
+    });
+    await check(viewport.width, 'input_is_not_persisted_or_transmitted', async () => {
+      const secret = 'qzxwprivacyfixture';
+      await submit(page, 'sv', secret, secret, 'unsupported');
+      const storage = await page.evaluate(async () => ({
+        local: Object.fromEntries(Object.keys(localStorage).map(key => [key, localStorage.getItem(key)])),
+        session: Object.fromEntries(Object.keys(sessionStorage).map(key => [key, sessionStorage.getItem(key)])),
+        databases: typeof indexedDB.databases === 'function' ? await indexedDB.databases() : [],
+      }));
+      const stored = JSON.stringify(storage);
+      assert.ok(!stored.includes(secret));
+      assert.ok(!stored.includes('__translationXss'));
+      assert.equal(Object.keys(storage.session).length, 0);
+      assert.equal(storage.databases.length, 0);
+      assert.ok(Object.keys(storage.local).every(key => key === 'uscan-ui-locale-v1'));
+      assert.ok(observed.requests.every(request => request.method === 'GET' && !request.body));
+      assert.ok(!JSON.stringify(observed.requests).includes(secret));
+      assert.equal(observed.external.length, 0);
+    });
+    await check(viewport.width, 'mobile_and_desktop_layout_and_screenshot', async () => {
+      await page.locator('[data-locale-selector]').selectOption('sv');
+      await submit(page, 'sv', 'sova köpa qzxwunknown', 'sove køpa qzxwunknown', 'partial');
+      await noOverflow(page);
+      await screenshot(page, 'translation-' + viewport.width);
+      await submit(page, 'sv', 'Jag sov inte.\n  Jag sova.', 'Jeg sov ikke.\n  Jag sova.', 'partial', false, 'controlled');
+      await noOverflow(page);
+      await screenshot(page, 'controlled-translation-' + viewport.width);
+    });
+    await check(viewport.width, 'legacy_shell_preserves_locale_hash_and_english_regions', async () => {
+      await page.goto(origin + '/index.html?lang=sv&mode=qa#words', {waitUntil: 'domcontentloaded'});
+      await page.locator('#word-search').waitFor({state: 'visible'});
+      await page.waitForFunction(() => document.querySelector('[data-locale-selector]').value === 'sv');
+      assert.equal(await page.locator('main').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('#word-dialog').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('footer').getAttribute('lang'), 'en');
+      assert.ok((await page.locator('[data-legacy-fallback]').textContent()).trim());
+      await page.locator('[data-locale-selector]').selectOption('da');
+      const url = new URL(page.url());
+      assert.equal(url.hash, '#words');
+      assert.equal(url.searchParams.get('lang'), 'da');
+      assert.equal(url.searchParams.get('mode'), 'qa');
+      const nav = page.locator('nav [data-locale-href="./translation.html"]');
+      assert.equal(new URL(await nav.getAttribute('href')).searchParams.get('lang'), 'da');
+      await noOverflow(page);
+      await screenshot(page, 'legacy-shell-' + viewport.width);
+      await nav.click();
+      await ready(page);
+      assert.equal(new URL(page.url()).pathname, '/translation.html');
+      assert.equal(new URL(page.url()).searchParams.get('lang'), 'da');
+      const back = page.locator('a[data-locale-href="./index.html"]').first();
+      assert.equal(new URL(await back.getAttribute('href')).searchParams.get('lang'), 'da');
+    });
+    await check(viewport.width, 'no_browser_exceptions_external_requests_or_missing_assets', async () => {
+      assert.deepEqual(observed.pageErrors, []);
+      assert.deepEqual(observed.external, []);
+      assert.deepEqual(observed.resourceErrors, []);
+    });
+  } catch (error) {
+    try { await screenshot(page, 'failure-main-' + viewport.width); } catch { /* retain original error */ }
+    throw error;
+  } finally {
+    await context.close();
+    currentPage = null;
+  }
+}
+
+async function testFailureMode(viewport, kind) {
+  const {context, observed} = await newContext(viewport);
+  const gate = deferred();
+  const reached = deferred();
+  const endpoint = kind === 'catalog' ? '/locales/catalog.json' : '/data/translation.json';
+  let intercepted = false;
+  await context.route('**' + endpoint, async route => {
+    intercepted = true;
+    reached.resolve();
+    await gate.promise;
+    await route.fulfill({status: 503, contentType: 'application/json', body: '{}'});
+  });
+  const page = await context.newPage();
+  currentPage = page;
+  try {
+    await check(viewport.width, kind + '_load_error_retains_input_and_usable_interface', async () => {
+      await page.goto(origin + '/translation.html?lang=sv', {waitUntil: 'domcontentloaded'});
+      await waitDeferred(reached);
+      await page.locator('#source-text').fill('sova');
+      gate.resolve();
+      assert.equal(intercepted, true);
+      if (kind === 'catalog') {
+        await ready(page);
+        assert.equal(await page.locator('[data-locale-selector]').isDisabled(), true);
+        assert.equal(await page.locator('[data-localization-status]').getAttribute('lang'), 'en');
+        assert.ok((await page.locator('[data-localization-status]').textContent()).trim());
+        assert.equal(await page.locator('#source-text').inputValue(), 'sova');
+        await submit(page, 'sv', 'sova', 'sove', 'draft');
+      } else {
+        await page.waitForFunction(() => document.querySelector('#translation-status').dataset.state === 'error');
+        assert.equal(await page.locator('#translate-submit').isDisabled(), true);
+        assert.equal(await page.locator('#source-text').inputValue(), 'sova');
+        assert.ok((await page.locator('#translation-status').textContent()).trim());
+        await page.locator('[data-locale-selector]').selectOption('nb');
+        assert.equal(await page.locator('#translation-status').getAttribute('lang'), 'nb');
+        assert.equal(await page.locator('#source-text').inputValue(), 'sova');
+      }
+      assert.equal(await page.locator('#source-text').isVisible(), true);
+      await noOverflow(page);
+      assert.deepEqual(observed.pageErrors, []);
+      assert.deepEqual(observed.external, []);
+      assert.ok(observed.resourceErrors.every(error => error.url.endsWith(endpoint) && error.status === 503));
+      await screenshot(page, 'translation-' + kind + '-error-' + viewport.width);
+    });
+  } catch (error) {
+    try { await screenshot(page, 'failure-' + kind + '-' + viewport.width); } catch { /* retain original error */ }
+    throw error;
+  } finally {
+    gate.resolve();
+    await context.close();
+    currentPage = null;
+  }
+}
+
+async function main() {
+  await fs.mkdir(outputDir, {recursive: true});
+  try {
+    for (const filename of ['site-manifest.json', 'data/translation.json', 'locales/catalog.json',
+      'translation.js', 'translation-ui.js', 'localization.js', 'translation.html']) {
+      report.input_hashes[filename] = sha256(await fs.readFile(path.join(siteDir, filename)));
+    }
+    catalog = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/catalog.json'), 'utf8'));
+    const playwright = require(playwrightModule);
+    try { report.playwright_version = require(path.join(path.dirname(require.resolve(playwrightModule)), 'package.json')).version; }
+    catch { report.playwright_version = null; }
+    await startServer();
+    browser = await playwright.chromium.launch({headless: true});
+    report.browser_version = browser.version();
+    for (const viewport of viewports) {
+      for (const scenario of [() => testMainViewport(viewport),
+        () => testFailureMode(viewport, 'catalog'), () => testFailureMode(viewport, 'bundle')]) {
+        try { await scenario(); }
+        catch (error) {
+          report.errors.push({viewport: viewport.width, error: errorText(error)});
+          if (currentPage && !currentPage.isClosed()) {
+            try { await screenshot(currentPage, 'failure-' + viewport.width + '-' + report.errors.length); } catch { /* original failure remains */ }
+          }
+        }
+      }
+    }
+    report.passed = report.errors.length === 0 && report.checks.length > 0 && report.checks.every(row => row.passed);
+  } catch (error) {
+    report.errors.push({error: errorText(error)});
+  } finally {
+    if (browser) await browser.close();
+    if (server) await new Promise(resolve => server.close(resolve));
+    report.completed_at = new Date().toISOString();
+    await fs.writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
+    console.log(JSON.stringify({passed: report.passed, checks: report.checks.length,
+      passed_checks: report.checks.filter(row => row.passed).length, screenshots: report.screenshots.length,
+      report: reportPath, errors: report.errors.length}));
+    if (!report.passed) process.exitCode = 1;
+  }
+}
+main().catch(error => { console.error(errorText(error)); process.exitCode = 1; });

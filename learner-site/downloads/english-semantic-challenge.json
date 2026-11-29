@@ -1,0 +1,652 @@
+{
+  "title": "Independent semantic adversarial review of English completion proposals",
+  "scope": {
+    "batch_outputs": [
+      "batch-1-output.json",
+      "batch-2-output.json",
+      "batch-3-output.json",
+      "batch-4-output.json"
+    ],
+    "proposal_count": 1614,
+    "uncertainty_note_count": 89,
+    "unflagged_count": 1525,
+    "unflagged_random_sample_n": 40,
+    "sample_seed": 7381,
+    "sample_method": "random.Random(7381).sample over concatenated sorted-batch unflagged rows"
+  },
+  "limitations": [
+    "Reviewer is another model from the same model family; this is adversarial quality review, not independent bilingual truth.",
+    "Source excerpts are selectively elided; hidden definitions cannot be reconstructed.",
+    "No proposal is upgraded to verified equivalence. “Quarantine” means exclude from study cards pending adjudication.",
+    "Raw copyrighted dictionary definitions are not copied here; the supplied batch inputs were consulted."
+  ],
+  "coverage_observations": [
+    "All 89 nonempty uncertainty_notes were inspected.",
+    "Forty unflagged proposals were randomly sampled and compared with the corresponding supplied native Danish/Norwegian definitions. No obvious gross mismatch was found in this bounded sample; the remaining 1,485 unflagged proposals were not reviewed.",
+    "Some flagged records already have defensible glosses (e.g. fatalitet, tran, arsenik); retain their note rather than treating each flag as an error."
+  ],
+  "recommendations": [
+    {
+      "candidate_id": "usc4_744f6a22b132d11c7b75",
+      "form": "forholla",
+      "status": "quarantine",
+      "old_gloss": "withhold",
+      "old_definition": "To keep something from someone or prevent them from obtaining it.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "The supplied sources do not establish a shared meaning.",
+      "reason": "The Norwegian definition is absent; Danish supports withholding, while the selected Swedish sense may mean behaving or relating."
+    },
+    {
+      "candidate_id": "usc4_612605f250ff72c30523",
+      "form": "minimere",
+      "status": "quarantine",
+      "old_gloss": "set a minimum",
+      "old_definition": "To establish a lower limit for something.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "The supplied excerpts do not establish the selected sense.",
+      "reason": "“Set a minimum” is not English “minimize”; the evidence is Danish-only and may conflict with Swedish."
+    },
+    {
+      "candidate_id": "usc4_b36029903838b8756909",
+      "form": "mispel",
+      "status": "quarantine",
+      "old_gloss": "[meaning unresolved]",
+      "old_definition": "The sources identify a plant, but do not establish a single shared species or plant group.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "The source excerpts identify different plants and conceal the Norwegian genus.",
+      "reason": "Existing abstention is correct; do not guess medlar or cotoneaster."
+    },
+    {
+      "candidate_id": "usc4_0bc00ccb891776e47274",
+      "form": "suspension",
+      "status": "quarantine",
+      "old_gloss": "suspension",
+      "old_definition": "A liquid mixture containing dispersed solid particles.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "The Danish selected sense is a chemical suspension; the Norwegian excerpt describes an act.",
+      "reason": "The supplied evidence does not establish a shared noun sense."
+    },
+    {
+      "candidate_id": "usc4_7808322c79c1c7128a3e",
+      "form": "dørhandtak",
+      "status": "quarantine",
+      "old_gloss": "door handle",
+      "old_definition": "A handle used to open or close a door.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian/Danish describe a door handle; the selected Swedish sense is normally a lock turn knob.",
+      "reason": "Do not collapse handle and lock control without evidence."
+    },
+    {
+      "candidate_id": "usc4_bf6c88cf00c64f8e59f8",
+      "form": "faun",
+      "status": "quarantine",
+      "old_gloss": "faun",
+      "old_definition": "A figure in Roman mythology commonly depicted with a goat's legs.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian is mythological; Danish is a pejorative description of a man.",
+      "reason": "Direct sense conflict; no arbitrary national reading."
+    },
+    {
+      "candidate_id": "usc4_760052c6bca100614e0a",
+      "form": "dimission",
+      "status": "quarantine",
+      "old_gloss": "graduation ceremony",
+      "old_definition": "A ceremony marking students' completion of school.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Danish supports a school-leaving ceremony; Norwegian describes discharge or dismissal.",
+      "reason": "No shared ceremony meaning is established."
+    },
+    {
+      "candidate_id": "usc4_b72b3a1b992fdd2c763c",
+      "form": "salut",
+      "status": "quarantine",
+      "old_gloss": "gun salute",
+      "old_definition": "A ceremonial greeting or honor given by firing guns.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian means ceremonial gunfire; Danish means a figurative angry tirade.",
+      "reason": "False-friend conflict."
+    },
+    {
+      "candidate_id": "usc4_2477d1390965f19e3ffa",
+      "form": "makulatur",
+      "status": "quarantine",
+      "old_gloss": "waste paper",
+      "old_definition": "Paper discarded as useless, including unwanted printed material.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian means waste paper; Danish means worthless literature figuratively.",
+      "reason": "Concrete and figurative senses diverge."
+    },
+    {
+      "candidate_id": "usc4_f1f2c756e591e6c5374c",
+      "form": "bisätte",
+      "status": "quarantine",
+      "old_gloss": "place a coffin at rest",
+      "old_definition": "To place a deceased person's coffin in a designated resting place.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Danish supports placing a coffin; the Norwegian source may name a funeral rite.",
+      "reason": "Current gloss overcommits to a procedure."
+    },
+    {
+      "candidate_id": "usc4_f376623349e7ba339893",
+      "form": "karpfisk",
+      "status": "quarantine",
+      "old_gloss": "cypriniform fish",
+      "old_definition": "A freshwater fish of the order Cypriniformes, including carps and related fish.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian plural names the order Cypriniformes; Danish describes an individual carp-like fish.",
+      "reason": "Taxonomic rank differs."
+    },
+    {
+      "candidate_id": "usc4_09203b8531740c59d245",
+      "form": "kronhjort",
+      "status": "revise",
+      "old_gloss": "red-deer stag",
+      "old_definition": "An adult male red deer.",
+      "suggested_gloss": "red deer",
+      "suggested_definition": "A deer of the species red deer, without requiring that it be male.",
+      "reason": "“Stag” overnarrows the Danish source, which does not specify male."
+    },
+    {
+      "candidate_id": "usc4_2e8a93bc411d2bb64d44",
+      "form": "bilmärke",
+      "status": "quarantine",
+      "old_gloss": "car make",
+      "old_definition": "The brand name under which a range of cars is manufactured.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Danish denotes a car make/brand; Norwegian may denote an identifying mark or badge.",
+      "reason": "Current gloss chooses brand despite unresolved Norwegian/Swedish evidence."
+    },
+    {
+      "candidate_id": "usc4_47e5802a38c10506dde5",
+      "form": "antagonist",
+      "status": "quarantine",
+      "old_gloss": "antagonist muscle",
+      "old_definition": "A muscle that acts in opposition to another muscle.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian definition is masked; Danish supports antagonist muscle, but Swedish sense ID does not decide.",
+      "reason": "Do not promote the anatomical sense from one source only."
+    },
+    {
+      "candidate_id": "usc4_8d5e0650c250bbd69729",
+      "form": "doktorsdisputation",
+      "status": "quarantine",
+      "old_gloss": "doctoral defense",
+      "old_definition": "The formal examination in which a doctoral candidate defends a dissertation.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Swedish supports a doctoral defense; Danish describes a dissertation, Norwegian evidence is missing.",
+      "reason": "A dissertation and its defense are not interchangeable."
+    },
+    {
+      "candidate_id": "usc4_3dc062c5efa2ee9cd022",
+      "form": "sjøsätta",
+      "status": "revise",
+      "old_gloss": "launch a vessel",
+      "old_definition": "To put a boat or ship into the water, especially for the first time.",
+      "suggested_gloss": "launch a vessel",
+      "suggested_definition": "Put a vessel into the water for the first time or after repair.",
+      "reason": "Keep uncertainty: Norwegian is physical launching; Danish selects figurative starting of an undertaking."
+    },
+    {
+      "candidate_id": "usc4_471b777e439631c209dc",
+      "form": "prostituera",
+      "status": "quarantine",
+      "old_gloss": "debase",
+      "old_definition": "Bring someone or something into disgrace.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian means disgrace/debase; Danish means provide paid sexual services.",
+      "reason": "Strong source conflict; “debase” hides the concrete Danish sense."
+    },
+    {
+      "candidate_id": "usc4_f131ce0ae68b2a51d1cf",
+      "form": "sockra",
+      "status": "revise",
+      "old_gloss": "sugar",
+      "old_definition": "Add sugar to something or sprinkle sugar over it.",
+      "suggested_gloss": "sweeten",
+      "suggested_definition": "Make something sweeter; sources differ between literal sugar and figurative ingratiation.",
+      "reason": "“Sugar” is too narrow as a verb; preserve uncertainty."
+    },
+    {
+      "candidate_id": "usc4_086bcdfea2ddb50e8b86",
+      "form": "marmelade",
+      "status": "revise",
+      "old_gloss": "fruit preserve",
+      "old_definition": "A thick spread made by cooking fruit or berries with sugar.",
+      "suggested_gloss": "fruit preserve",
+      "suggested_definition": "A cooked preserve made from fruit or berries; English “marmalade” usually suggests citrus.",
+      "reason": "Avoid the English false friend; native descriptions include non-citrus fruit."
+    },
+    {
+      "candidate_id": "usc4_23facc749987bd530f52",
+      "form": "matine",
+      "status": "revise",
+      "old_gloss": "matinee",
+      "old_definition": "A performance or concert held during the daytime, especially in the morning.",
+      "suggested_gloss": "morning performance",
+      "suggested_definition": "A theatrical or musical performance held in the morning.",
+      "reason": "English “matinee” conventionally suggests afternoon; flag temporal false friend."
+    },
+    {
+      "candidate_id": "usc4_799cecba1b9d9fdaad00",
+      "form": "fatalitet",
+      "status": "retain_with_note",
+      "old_gloss": "mishap; annoyance",
+      "old_definition": "An unfortunate or irritating event.",
+      "suggested_gloss": "mishap; unfortunate event",
+      "suggested_definition": "An unfortunate occurrence; not a death.",
+      "reason": "Current gloss correctly avoids English “fatality” false friend."
+    },
+    {
+      "candidate_id": "usc4_9481374884b5a8cd6e45",
+      "form": "arsenik",
+      "status": "retain_with_note",
+      "old_gloss": "arsenic trioxide; white arsenic",
+      "old_definition": "A highly poisonous white arsenic compound used historically as a poison.",
+      "suggested_gloss": "arsenic trioxide; white arsenic",
+      "suggested_definition": "The white oxide compound, rather than the element generally.",
+      "reason": "Current narrow gloss correctly avoids English “arsenic” false friend."
+    },
+    {
+      "candidate_id": "usc4_1370435e8a77cafdcac7",
+      "form": "tran",
+      "status": "retain_with_note",
+      "old_gloss": "cod-liver oil",
+      "old_definition": "Vitamin-rich oil extracted from cod liver and taken as a dietary supplement.",
+      "suggested_gloss": "cod-liver oil",
+      "suggested_definition": "Oil obtained from cod liver.",
+      "reason": "Correct narrow Norwegian sense; Danish is broader."
+    },
+    {
+      "candidate_id": "usc4_f5d46f0cb1365558f58d",
+      "form": "partichef",
+      "status": "revise",
+      "old_gloss": "party chief",
+      "old_definition": "The senior leader of a political party.",
+      "suggested_gloss": "party leader in a communist state",
+      "suggested_definition": "The highest political party leader in a communist-governed country.",
+      "reason": "Current “party chief” loses a material source restriction."
+    },
+    {
+      "candidate_id": "usc4_e7e1862da65c2d90add0",
+      "form": "magistrat",
+      "status": "quarantine",
+      "old_gloss": "city administrative authority",
+      "old_definition": "An authority responsible for administering a town or city.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian is a historical state authority abolished in 1922; Danish refers to municipal administration.",
+      "reason": "Generic “city administrative authority” erases institutional mismatch."
+    },
+    {
+      "candidate_id": "usc4_68bcad5f92f5e83661c4",
+      "form": "salutere",
+      "status": "revise",
+      "old_gloss": "fire a salute",
+      "old_definition": "Fire guns as a ceremonial greeting or mark of honor.",
+      "suggested_gloss": "render a formal salute",
+      "suggested_definition": "Give a formal military salute; Norwegian specifies gunfire, Danish a drawn sword.",
+      "reason": "Current “fire a salute” excludes Danish evidence."
+    },
+    {
+      "candidate_id": "usc4_b27869c0c56511c63be2",
+      "form": "skalpera",
+      "status": "quarantine",
+      "old_gloss": "scalp",
+      "old_definition": "Cut the hair-bearing skin from someone's head.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian means remove the scalp; Danish means cut or trim hair very closely.",
+      "reason": "Materially different actions."
+    },
+    {
+      "candidate_id": "usc4_ee4078aa28c4e69c1cca",
+      "form": "provisorium",
+      "status": "quarantine",
+      "old_gloss": "provisional arrangement",
+      "old_definition": "A temporary solution or facility used until something permanent is available.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian means provisional arrangement; Danish means a postage stamp revalued by overprinting.",
+      "reason": "No coherent shared sense evidenced."
+    },
+    {
+      "candidate_id": "usc4_d68d1d48ab05e4e2331a",
+      "form": "massakrere",
+      "status": "quarantine",
+      "old_gloss": "massacre",
+      "old_definition": "Kill many defenseless people.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian means mass killing; Danish means figurative destruction or mistreatment.",
+      "reason": "Do not teach as shared when selected Danish sense is figurative."
+    },
+    {
+      "candidate_id": "usc4_e6782d7e47636a23997b",
+      "form": "automatisere",
+      "status": "quarantine",
+      "old_gloss": "automate",
+      "old_definition": "Convert work from human performance to automatic operation.",
+      "suggested_gloss": "[meaning unresolved]",
+      "suggested_definition": "Norwegian means automate work; Danish means practice a skill until it becomes automatic.",
+      "reason": "Different action/object and causation."
+    },
+    {
+      "candidate_id": "usc4_3ffdf1a347873a0b1837",
+      "form": "problematisere",
+      "status": "revise",
+      "old_gloss": "problematize",
+      "old_definition": "Draw attention to difficulties or problematic questions in something.",
+      "suggested_gloss": "identify as problematic; make problematic",
+      "suggested_definition": "Present something as problematic; sources vary between identifying problems and making something a problem.",
+      "reason": "“Problematize” may imply only the Norwegian reading and is academically loaded."
+    },
+    {
+      "candidate_id": "usc4_0031a610c15472392923",
+      "form": "sjukebesøk",
+      "status": "revise",
+      "old_gloss": "visit to the sick",
+      "old_definition": "A visit to someone who is ill.",
+      "suggested_gloss": "visit a sick person",
+      "suggested_definition": "Visit someone who is ill; Danish narrows this to a doctor’s house call.",
+      "reason": "Broader gloss captures Norwegian; keep note."
+    },
+    {
+      "candidate_id": "usc4_f06bac698aa54c7ee887",
+      "form": "hottentott",
+      "status": "retain_with_note",
+      "old_gloss": "Hottentot (offensive, dated)",
+      "old_definition": "An obsolete, derogatory term for a member of the Khoikhoi people of southern Africa.",
+      "suggested_gloss": "Hottentot (offensive, dated)",
+      "suggested_definition": "An obsolete derogatory term historically applied to Khoikhoi people.",
+      "reason": "Only acceptable with prominent usage label; exclude from beginner cards."
+    },
+    {
+      "candidate_id": "usc4_3e53ddb7886e0db00b36",
+      "form": "krøpling",
+      "status": "retain_with_note",
+      "old_gloss": "cripple (offensive, dated)",
+      "old_definition": "An outdated, derogatory term for a person with a physical disability.",
+      "suggested_gloss": "cripple (offensive, dated)",
+      "suggested_definition": "An obsolete derogatory term for a person with a physical disability.",
+      "reason": "Prominent label essential; consider excluding from beginner cards."
+    }
+  ],
+  "unflagged_sample": [
+    {
+      "candidate_id": "usc4_c4bca73a5c86482ef144",
+      "form": "marxist",
+      "gloss": "Marxist",
+      "definition": "A person who supports Marxism.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_950596fca4e2caab32ea",
+      "form": "militärjunta",
+      "gloss": "military junta",
+      "definition": "A group of military officers ruling after taking power in a coup.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_58c84de5bdbb35e30de9",
+      "form": "rumfart",
+      "gloss": "space travel",
+      "definition": "Travel beyond the earth's atmosphere.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_51c1c1944e7a5aed389c",
+      "form": "bokfink",
+      "gloss": "chaffinch",
+      "definition": "A small finch with conspicuous white wing markings.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_fe8d1c0ff0dffa629293",
+      "form": "byrd",
+      "gloss": "ancestry; birth",
+      "definition": "A person's family descent or inherited social origins.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_0b2202dcf7f684060910",
+      "form": "høysnue",
+      "gloss": "hay fever",
+      "definition": "An allergic condition triggered by pollen.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_a6e385f8a27bddecad71",
+      "form": "peso",
+      "gloss": "peso",
+      "definition": "A currency unit used in several Latin American countries and the Philippines.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_3cdd404bec4a64b270c3",
+      "form": "motell",
+      "gloss": "motel",
+      "definition": "A roadside hotel intended especially for people traveling by car.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_56503363761d49ad1839",
+      "form": "anakonda",
+      "gloss": "anaconda",
+      "definition": "A large South American constricting snake that lives around rivers and swamps.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_d69783af541c3f46d51f",
+      "form": "blodserum",
+      "gloss": "blood serum",
+      "definition": "The clear, pale yellow liquid left after blood has clotted.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_19a6b20ca9f3389a12b1",
+      "form": "cirkusartist",
+      "gloss": "circus performer",
+      "definition": "A person who performs in a circus.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_8930ca38e87f9a5ee126",
+      "form": "hasselnøt",
+      "gloss": "hazelnut",
+      "definition": "The edible nut of a hazel tree.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_3f674f908da461dba894",
+      "form": "okkultisme",
+      "gloss": "occultism",
+      "definition": "Belief in or study of hidden supernatural forces and phenomena.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_7e69de2df96d565af932",
+      "form": "kvalitetskontroll",
+      "gloss": "quality control",
+      "definition": "Checking whether a product or service meets the required quality standards.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_b09c672da8ae6de5812b",
+      "form": "bestykke",
+      "gloss": "arm with guns",
+      "definition": "Equip a vessel or position with artillery or other guns.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_0370a857b40c92923ef9",
+      "form": "pigdäk",
+      "gloss": "studded tyre",
+      "definition": "A winter tyre fitted with metal studs to grip icy roads.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_de00dea797c9648dc610",
+      "form": "gudbarn",
+      "gloss": "godchild",
+      "definition": "A person in relation to someone who acted as their sponsor at baptism.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_b1e5f41aaea24a9f2f46",
+      "form": "isländing",
+      "gloss": "Icelander",
+      "definition": "A person from Iceland.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_8386deba8f0176436106",
+      "form": "enzym",
+      "gloss": "enzyme",
+      "definition": "A substance in a living organism that speeds up a chemical reaction without being consumed by it.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_4f40023dfb7d542eeb6f",
+      "form": "bensinmotor",
+      "gloss": "gasoline engine",
+      "definition": "An internal-combustion engine powered by gasoline.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_6be46260aaa10dd37665",
+      "form": "elektronmikroskop",
+      "gloss": "electron microscope",
+      "definition": "A microscope that uses a beam of electrons rather than light to produce highly magnified images.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_3fcfc087115be6e0ea36",
+      "form": "rullestol",
+      "gloss": "wheelchair",
+      "definition": "A chair with wheels used by a person who has difficulty walking.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_004a4a586fa1c2f8f438",
+      "form": "makrokosmos",
+      "gloss": "macrocosm",
+      "definition": "The universe or world considered as a large whole.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_7412985e2b4fb65b3130",
+      "form": "bulimi",
+      "gloss": "bulimia",
+      "definition": "An eating disorder involving episodes of overeating, often followed by vomiting or other compensatory behaviour.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_fb37385d71282ce889ca",
+      "form": "imperialist",
+      "gloss": "imperialist",
+      "definition": "A supporter or agent of imperial expansion or domination.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_7eadea3dd8baf50aded9",
+      "form": "flanør",
+      "gloss": "flâneur",
+      "definition": "An elegant idler who strolls aimlessly through streets.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_a875db8c53dbd4b069f7",
+      "form": "kommunist",
+      "gloss": "communist",
+      "definition": "A person who supports communism.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_c526e805d9f1967cc78b",
+      "form": "affekt",
+      "gloss": "intense emotion",
+      "definition": "A sudden, strong emotional state or agitation.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_38dc4f8af181e458e6cf",
+      "form": "odontologi",
+      "gloss": "odontology",
+      "definition": "The scientific study of teeth and their diseases.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_06b43791b55232e99847",
+      "form": "royalty",
+      "gloss": "royalty",
+      "definition": "A payment for commercial use of a creator's work or invention.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_37d69c024ca75031c385",
+      "form": "hyckla",
+      "gloss": "feign sincerity",
+      "definition": "To express beliefs or feelings one does not truly hold in order to gain something.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_67fc3825564bf816655d",
+      "form": "marinbiologi",
+      "gloss": "marine biology",
+      "definition": "The scientific study of life in the sea.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_2216d02ca6b641519bab",
+      "form": "paleontologi",
+      "gloss": "paleontology",
+      "definition": "The scientific study of prehistoric life, especially through fossils.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_48869114d1374803355d",
+      "form": "programmeringsspråk",
+      "gloss": "programming language",
+      "definition": "A formal language used to give instructions to a computer.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_340267c6fbef814de658",
+      "form": "salami",
+      "gloss": "salami",
+      "definition": "A salted and smoked sausage typically flavored with garlic.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_8a329580cc93236c4efb",
+      "form": "portugiser",
+      "gloss": "Portuguese person",
+      "definition": "A person from Portugal.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_a374cebf7d240ff34378",
+      "form": "ekspansiv",
+      "gloss": "expansive",
+      "definition": "Seeking or characterized by growth or extension.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_32a2ce7f15110a9c430d",
+      "form": "dromedar",
+      "gloss": "dromedary",
+      "definition": "A camel with one hump.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_9898e05695755cf447ca",
+      "form": "muskatblomme",
+      "gloss": "mace",
+      "definition": "The aromatic covering around a nutmeg seed, used as a spice.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    },
+    {
+      "candidate_id": "usc4_3b9f29baa627f4793836",
+      "form": "immigrant",
+      "gloss": "immigrant",
+      "definition": "A person who comes to live permanently in a country from elsewhere.",
+      "spot_check": "No obvious gross mismatch against supplied excerpts; proposal remains unverified."
+    }
+  ]
+}

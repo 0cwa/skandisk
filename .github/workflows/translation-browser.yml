@@ -1,0 +1,60 @@
+name: Translation browser checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: translation-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  translation-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up JavaScript runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify source data and build the additive development site
+        run: |
+          python implementation/uscan_translation_bundle_v11.py --verify
+          python scripts/build_translation_site.py --base-site learner-site --output work/translation-browser-site
+          python scripts/build_translation_site.py --verify work/translation-browser-site
+          python implementation/uscan_skandisk_presentation_v11.py --source-site work/translation-browser-site --output work/translation-browser-skandisk
+          python implementation/uscan_skandisk_presentation_v11.py --source-site work/translation-browser-site --verify work/translation-browser-skandisk
+
+      - name: Install pinned browser test tooling
+        run: |
+          npm install --prefix work/translation-browser-deps --no-save --ignore-scripts playwright@1.57.0
+          node work/translation-browser-deps/node_modules/playwright/cli.js install --with-deps chromium
+
+      - name: Exercise translation and localization at mobile and desktop widths
+        env:
+          PLAYWRIGHT_MODULE: ${{ github.workspace }}/work/translation-browser-deps/node_modules/playwright
+          SITE_DIR: ${{ github.workspace }}/work/translation-browser-skandisk
+          QA_OUTPUT: ${{ github.workspace }}/work/translation-browser-proof
+        run: node scripts/browser_translation_smoke.cjs
+
+      - name: Retain browser checks and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translation-browser-proof
+          path: work/translation-browser-proof/
+          if-no-files-found: ignore
+          retention-days: 14

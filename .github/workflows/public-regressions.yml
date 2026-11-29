@@ -1,0 +1,27 @@
+name: Public snapshot regressions
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  regressions:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify the translation bundle and run the learner preview regressions
+        run: |
+          python implementation/uscan_translation_bundle_v11.py --verify
+          for test in implementation/test_*.py scripts/test_*.py; do
+            python "$test"
+          done

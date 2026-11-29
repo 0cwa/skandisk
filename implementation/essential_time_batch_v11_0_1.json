@@ -1,0 +1,158 @@
+{
+  "decisions": [
+    {
+      "calendar_offset": 0,
+      "decision_evidence_class": "model_proposed",
+      "form": "i dag",
+      "human_reviewed": false,
+      "intent_id": "essential.time.today",
+      "intent_sha256": "6a863a947d2d46bdcaf2c5bbf3212a6808f8f3012f6b56f08df336d4a7b888f7",
+      "listener_measured": false,
+      "morphology": "invariant_expression",
+      "native_forms": {
+        "da": "i dag",
+        "no": "i dag",
+        "sv": [
+          "i dag"
+        ]
+      },
+      "negative_intent": "these days",
+      "pos": "FUNCTION",
+      "pos_interpretation": "The Danish WordNet entries are labeled NOUN and the Norwegian entry is labeled ADV. These source tags are retained. The project selects a whole-expression temporal-adverbial FUNCTION by model interpretation of the native definitions and selected use frames; this does not assert cross-tagset equivalence.",
+      "pronunciation_status": "not_evaluated",
+      "proposal_id": "usdev_essential_today_0_1",
+      "published": false,
+      "qualification": "Select only the exact calendar-day definition component. Broader era/future readings and reference-only components remain unselected witnesses. Norwegian evidence uses the exact historical uploaded snapshot, not the newer learner source.",
+      "scope": "On the current calendar date. Anchor to an explicitly supplied local calendar date; do not select broader era senses.",
+      "selected": {
+        "da": {
+          "sense_id": "sense-21012262"
+        },
+        "no": {
+          "article": "118063",
+          "definition": 2,
+          "explanation": 0,
+          "lemma": 30443
+        },
+        "sv": {
+          "component": 0,
+          "entry": 6680,
+          "lexeme": 1
+        }
+      },
+      "selection_rationale": "Select the shared Danish/Norwegian spaced expression, with Swedish evidence and alternatives separately identified. No measured recognition optimum is claimed.",
+      "source_pos": {
+        "da": "NOUN",
+        "no": "ADV",
+        "sv": "ADV"
+      },
+      "status": "machine_recommended"
+    },
+    {
+      "calendar_offset": -1,
+      "decision_evidence_class": "model_proposed",
+      "form": "i går",
+      "human_reviewed": false,
+      "intent_id": "essential.time.yesterday",
+      "intent_sha256": "0cf8a34017002d2c383851483d222ac9102a5da1c4dc072109fc1cf053161fcf",
+      "listener_measured": false,
+      "morphology": "invariant_expression",
+      "native_forms": {
+        "da": "i går",
+        "no": "i går",
+        "sv": [
+          "igår",
+          "i går"
+        ]
+      },
+      "negative_intent": "the past generally",
+      "pos": "FUNCTION",
+      "pos_interpretation": "The Danish WordNet entries are labeled NOUN and the Norwegian entry is labeled EXPR. These source tags are retained. The project selects a whole-expression temporal-adverbial FUNCTION by model interpretation of the native definitions and selected use frames; this does not assert cross-tagset equivalence.",
+      "pronunciation_status": "not_evaluated",
+      "proposal_id": "usdev_essential_yesterday_0_1",
+      "published": false,
+      "qualification": "Select only the exact calendar-day definition component. Broader era/future readings and reference-only components remain unselected witnesses. Norwegian evidence uses the exact historical uploaded snapshot, not the newer learner source.",
+      "scope": "On the calendar date before today. Anchor to an explicitly supplied local calendar date; do not select broader era senses.",
+      "selected": {
+        "da": {
+          "sense_id": "sense-21030056"
+        },
+        "no": {
+          "article": "106735",
+          "definition": 2,
+          "explanation": 0,
+          "lemma": 1144871
+        },
+        "sv": {
+          "component": 0,
+          "entry": 6735,
+          "lexeme": 1
+        }
+      },
+      "selection_rationale": "Select the shared Danish/Norwegian spaced expression, with Swedish evidence and alternatives separately identified. No measured recognition optimum is claimed.",
+      "source_pos": {
+        "da": "NOUN",
+        "no": "EXPR",
+        "sv": "ADV"
+      },
+      "status": "machine_recommended"
+    },
+    {
+      "calendar_offset": 1,
+      "decision_evidence_class": "model_proposed",
+      "form": "i morgen",
+      "human_reviewed": false,
+      "intent_id": "essential.time.tomorrow",
+      "intent_sha256": "be34794858fc3666abf2273ad105a9d33251cc1a22868c9ca847603914a36445",
+      "listener_measured": false,
+      "morphology": "invariant_expression",
+      "native_forms": {
+        "da": "i morgen",
+        "no": "i morgen",
+        "sv": [
+          "i morgon"
+        ]
+      },
+      "negative_intent": "the future generally",
+      "pos": "FUNCTION",
+      "pos_interpretation": "The Danish WordNet entries are labeled NOUN and the Norwegian entry is labeled ADV. These source tags are retained. The project selects a whole-expression temporal-adverbial FUNCTION by model interpretation of the native definitions and selected use frames; this does not assert cross-tagset equivalence.",
+      "pronunciation_status": "not_evaluated",
+      "proposal_id": "usdev_essential_tomorrow_0_1",
+      "published": false,
+      "qualification": "Select only the exact calendar-day definition component. Broader era/future readings and reference-only components remain unselected witnesses. Norwegian evidence uses the exact historical uploaded snapshot, not the newer learner source.",
+      "scope": "On the calendar date after today. Anchor to an explicitly supplied local calendar date; do not select broader era senses.",
+      "selected": {
+        "da": {
+          "sense_id": "sense-21053937"
+        },
+        "no": {
+          "article": "124257",
+          "definition": 1,
+          "explanation": 0,
+          "lemma": 1911307
+        },
+        "sv": {
+          "component": 0,
+          "entry": 6685,
+          "lexeme": 1
+        }
+      },
+      "selection_rationale": "Select the shared Danish/Norwegian spaced expression, with Swedish evidence and alternatives separately identified. No measured recognition optimum is claimed.",
+      "source_pos": {
+        "da": "NOUN",
+        "no": "ADV",
+        "sv": "ADV"
+      },
+      "status": "machine_recommended"
+    }
+  ],
+  "evaluation_status": "post_discovery_model_development",
+  "input_sha256": {
+    "artifacts/v11/learning/learner_edition_0_2/curriculum.json": "579ebfffd25b4b0c08b57af3e3944238762183af4a04417f099d615c33238021",
+    "implementation/essential_adjective_batch_v11_0_1.json": "5bf61c442fe65bafc085cd5a941706af31a6e580a62ff1ba6def8ef62bc045be",
+    "implementation/essential_decisions_v11_0_1.json": "1db517abdb3f1a03ca2c2aa85056d18585e4b1e82bcf19a56d7163c89d97d74b",
+    "implementation/essential_intents_v11_0_1.json": "25293134d3aeec7997b92de2a7554946887e4520dda3da93206a048a8e2d1e03",
+    "implementation/learner_core_additions_v11_0_2.json": "9c771a8b66f981dd3db29b423de2e14fea53b8cd8fb5549938ac7666853e71a3"
+  },
+  "schema": "uscan_essential_time_batch_0_1"
+}

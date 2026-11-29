@@ -1,0 +1,2892 @@
+{
+  "schema": "uscan_learner_core_additions_0_2",
+  "edition": "reviewable-new-course-core",
+  "semantic_verification": false,
+  "scope": "Bounded 60-entry starter set for practical learner-course review. Normative project form selections; no empirical ranking or learner validation is claimed.",
+  "selection_policy": "Select an exact native meaning and part of speech first. Prefer exact forms shared by Danish and Bokmål Norwegian when directly supported. Keep missing country sense evidence unknown. Project morphology may regularize only where the explicit project_inflection records state a supported form; source-native forms remain in native_forms_by_country.",
+  "source_hashes": {
+    "uib_nb_article_json_gz": {
+      "actual_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+      "effective_manifest_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+      "reference_expected_sha256": "ad972b7f1dbd9967945596db1c2c47f0d98cdcde41f81317cd3e4e355fab93ab",
+      "url": "https://ord.uib.no/bm/fil/article.json.gz",
+      "manifest_path": "/workspace/uscan-environment/effective_source_manifest.json"
+    },
+    "uib_nb_lemma_expanded": {
+      "actual_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+      "effective_manifest_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+      "reference_expected_sha256": "194492cca3e3a043284781a6bbec03db623fe3aaea67724fc4676377039c64b6",
+      "url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+      "manifest_path": "/workspace/uscan-environment/effective_source_manifest.json",
+      "provenance_note": "The directly mounted mutable snapshot used for lexeme/POS/inflection lookup hashes to the recorded effective snapshot b9542313...; its earlier reference_expected_sha256 is 194492cc.... These bytes are distinguished explicitly."
+    }
+  },
+  "counts": {
+    "entries": 60,
+    "lexical": 42,
+    "functional": 18
+  },
+  "entries": [
+    {
+      "candidate_id": "usl02_core_house",
+      "form": "hus",
+      "pos": "NOUN",
+      "english_gloss": "house",
+      "english_definition": "A building or dwelling used as a place where people live.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:24627:29045",
+          "native_form": "hus",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:24627:2",
+          "selected_definition_paraphrase": "a building used as a place to live",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "b936773c30d3aadffeccc56b2242868661f3ecee1637d0df1a6eb22bb0c284a3",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "huset",
+          "hus",
+          "husa"
+        ],
+        [
+          "huset",
+          "hus",
+          "husene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "hus",
+        "da": "hus",
+        "nb": "hus"
+      },
+      "selected_source_basis": "Bokmålsordboka article 24627, definition 2, lemma hus (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_water",
+      "form": "vann",
+      "pos": "NOUN",
+      "english_gloss": "water",
+      "english_definition": "The clear liquid H₂O, especially as used for drinking or washing.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:66433:76248",
+          "native_form": "vann",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:66433:2",
+          "selected_definition_paraphrase": "water, the clear chemical liquid",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "2a50e5fb2640cc2319720aa2ca881097927c95131addb3a62f01a21a304b867d",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "vannet",
+          "vann",
+          "vanna"
+        ],
+        [
+          "vannet",
+          "vann",
+          "vannene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "vatten",
+        "da": "vand",
+        "nb": "vann"
+      },
+      "selected_source_basis": "Bokmålsordboka article 66433, definition 2, lemma vann (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence.",
+      "countability": "mass"
+    },
+    {
+      "candidate_id": "usl02_core_food",
+      "form": "mat",
+      "pos": "NOUN",
+      "english_gloss": "food",
+      "english_definition": "Things people eat to stay alive or for enjoyment.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:37333:43756",
+          "native_form": "mat",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:37333:2",
+          "selected_definition_paraphrase": "food, especially prepared food",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "dd6131cb38926d014964ef50ec5193d625dd29eea3f107771310c1036c3994ec",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "maten",
+          "mater",
+          "matene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "mat",
+        "da": "mad",
+        "nb": "mat"
+      },
+      "selected_source_basis": "Bokmålsordboka article 37333, definition 2, lemma mat (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence.",
+      "countability": "mass"
+    },
+    {
+      "candidate_id": "usl02_core_eat",
+      "form": "spise",
+      "pos": "VERB",
+      "english_gloss": "eat",
+      "english_definition": "Put food in the mouth, chew, and swallow it.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:56144:64622",
+          "native_form": "spise",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:56144:2",
+          "selected_definition_paraphrase": "to eat food or take a meal",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "223752076774ed541542a286f895e481f09c2c9e89e0f3ced0eff5f12dcea1f1",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "spiser",
+          "spises",
+          "spises",
+          "spiste",
+          "spist",
+          "spist",
+          "spist",
+          "",
+          "spiste",
+          "spiste",
+          "spisende",
+          "spis",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "äta",
+        "da": "spise",
+        "nb": "spise"
+      },
+      "selected_source_basis": "Bokmålsordboka article 56144, definition 2, lemma spise (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "spise",
+        "present": "spiser",
+        "past": "spiste",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_drink",
+      "form": "drikke",
+      "pos": "VERB",
+      "english_gloss": "drink",
+      "english_definition": "Swallow a liquid.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:10874:12709",
+          "native_form": "drikke",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:10874:2",
+          "selected_definition_paraphrase": "to drink liquid",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "7be920e66bdd462f2ada6eda51bc8b0b69527678d3dc66305b90afedb486dd28",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "drikker",
+          "drikkes",
+          "drikkes",
+          "drakk",
+          "drukket",
+          "drukket",
+          "drukket",
+          "",
+          "drukne",
+          "drukne",
+          "drikkende",
+          "drikk",
+          "",
+          ""
+        ],
+        [
+          "",
+          "drikker",
+          "drikkes",
+          "drikkes",
+          "drakk",
+          "drukket",
+          "drukket",
+          "drukken",
+          "",
+          "drukne",
+          "drukne",
+          "drikkende",
+          "drikk",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "dricka",
+        "da": "drikke",
+        "nb": "drikke"
+      },
+      "selected_source_basis": "Bokmålsordboka article 10874, definition 2, lemma drikke (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "drikke",
+        "present": "drikker",
+        "past": "drakk",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_bread",
+      "form": "brød",
+      "pos": "NOUN",
+      "english_gloss": "bread",
+      "english_definition": "A baked food made from flour and water, usually leavened.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:7884:9403",
+          "native_form": "brød",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:7884:2",
+          "selected_definition_paraphrase": "bread baked from flour, liquid, and yeast",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "26aebb876db30f7509748cffa4715d736f07c54d00c65f9d7a384de0f6076018",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "brødet",
+          "brød",
+          "brøda"
+        ],
+        [
+          "brødet",
+          "brød",
+          "brødene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "bröd",
+        "da": "brød",
+        "nb": "brød"
+      },
+      "selected_source_basis": "Bokmålsordboka article 7884, definition 2, lemma brød (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence.",
+      "countability": "mass"
+    },
+    {
+      "candidate_id": "usl02_core_milk",
+      "form": "melk",
+      "pos": "NOUN",
+      "english_gloss": "milk",
+      "english_definition": "A white liquid produced by mammals and used as food.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:37729:44245",
+          "native_form": "melk",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:37729:2",
+          "selected_definition_paraphrase": "milk produced by mammals, especially cows",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "617fb44a948d4287f419e176bb54b53de98aa9b347039a33910bb0ccbd088b5a",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "melken",
+          "melker",
+          "melkene"
+        ],
+        [
+          "melka",
+          "melker",
+          "melkene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "mjölk",
+        "da": "mælk",
+        "nb": "melk"
+      },
+      "selected_source_basis": "Bokmålsordboka article 37729, definition 2, lemma melk (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence.",
+      "countability": "mass"
+    },
+    {
+      "candidate_id": "usl02_core_fruit",
+      "form": "frukt",
+      "pos": "NOUN",
+      "english_gloss": "fruit",
+      "english_definition": "Edible fruit, such as apples or pears.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:18230:21338",
+          "native_form": "frukt",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:18230:4",
+          "selected_definition_paraphrase": "edible fleshy plant produce such as an apple",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "c2fff824b7914b469c4a2b950a8432e23d2a2eddaa01eda95e98870557cf4e0a",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "frukten",
+          "frukter",
+          "fruktene"
+        ],
+        [
+          "frukta",
+          "frukter",
+          "fruktene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "frukt",
+        "da": "frugt",
+        "nb": "frukt"
+      },
+      "selected_source_basis": "Bokmålsordboka article 18230, definition 4, lemma frukt (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence.",
+      "countability": "mass"
+    },
+    {
+      "candidate_id": "usl02_core_room",
+      "form": "rum",
+      "pos": "NOUN",
+      "english_gloss": "room",
+      "english_definition": "An enclosed part of a building separated by walls or partitions.",
+      "uncertainty_note": "The project form uses the Swedish/Danish room spelling rum; Bokmålsordboka directly supports the equivalent Norwegian room sense under rom. Danish rom is a material alcohol false friend. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:48792:56030",
+          "native_form": "rom",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:48792:6",
+          "selected_definition_paraphrase": "a room, a part of a building bounded by walls, floor, and ceiling",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "f294070eccc5692d02cc70083820dbb9abb0d5113cbd9cf91ff4de4a2668c0ef",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "rommet",
+          "rom",
+          "romma"
+        ],
+        [
+          "rommet",
+          "rom",
+          "rommene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "rum",
+        "da": "rum",
+        "nb": "rom"
+      },
+      "selected_source_basis": "Bokmålsordboka article 48792, definition 6, lemma rom (NOUN), anchors the Norwegian room sense; project form rum follows the listed Swedish and Danish native forms.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_door",
+      "form": "dør",
+      "pos": "NOUN",
+      "english_gloss": "door",
+      "english_definition": "A movable panel used to open or close an entrance.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:11557:13525",
+          "native_form": "dør",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:11557:2",
+          "selected_definition_paraphrase": "a movable panel that opens or closes an entrance",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "8bd3917ccb80131b9b5e114ab67f2e46ecd4e3fd2f52dfceff948ce6de786bd5",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "døren",
+          "dører",
+          "dørene"
+        ],
+        [
+          "døra",
+          "dører",
+          "dørene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "dörr",
+        "da": "dør",
+        "nb": "dør"
+      },
+      "selected_source_basis": "Bokmålsordboka article 11557, definition 2, lemma dør (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_window",
+      "form": "vindu",
+      "pos": "NOUN",
+      "english_gloss": "window",
+      "english_definition": "An opening in a wall fitted with glass to admit light and air.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:68472:79034",
+          "native_form": "vindu",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:68472:2",
+          "selected_definition_paraphrase": "an opening in a wall or roof of a building or vehicle",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "5021cf55a9494a6f919b2cb2ce020dfdf3ff197f7c6ed978eec16dbf7c9be698",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "vinduet",
+          "vindu",
+          "vindua"
+        ],
+        [
+          "vinduet",
+          "vinduer",
+          "vindua"
+        ],
+        [
+          "vinduet",
+          "vindu",
+          "vinduene"
+        ],
+        [
+          "vinduet",
+          "vinduer",
+          "vinduene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "fönster",
+        "da": "vindue",
+        "nb": "vindu"
+      },
+      "selected_source_basis": "Bokmålsordboka article 68472, definition 2, lemma vindu (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_bed",
+      "form": "seng",
+      "pos": "NOUN",
+      "english_gloss": "bed",
+      "english_definition": "A piece of furniture used for sleeping or resting.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:50878:58558",
+          "native_form": "seng",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:50878:2",
+          "selected_definition_paraphrase": "a piece of furniture for sleeping or resting",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "f0456cdd9a29435d0b9fdf96fee69265f63b43e91a17dd85574cd6cf9a1465b6",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "sengen",
+          "senger",
+          "sengene"
+        ],
+        [
+          "senga",
+          "senger",
+          "sengene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "säng",
+        "da": "seng",
+        "nb": "seng"
+      },
+      "selected_source_basis": "Bokmålsordboka article 50878, definition 2, lemma seng (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_table",
+      "form": "bord",
+      "pos": "NOUN",
+      "english_gloss": "table",
+      "english_definition": "A piece of furniture with a flat top and legs, used for work or meals.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:7000:8209",
+          "native_form": "bord",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:7000:2",
+          "selected_definition_paraphrase": "a piece of furniture with a horizontal top and support",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "6f74eb5462f59675d86430c35b1d6afe6ff9d73a4af453cb087c02df3c674be9",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "bordet",
+          "bord",
+          "borda"
+        ],
+        [
+          "bordet",
+          "border",
+          "borda"
+        ],
+        [
+          "bordet",
+          "bord",
+          "bordene"
+        ],
+        [
+          "bordet",
+          "border",
+          "bordene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "bord",
+        "da": "bord",
+        "nb": "bord"
+      },
+      "selected_source_basis": "Bokmålsordboka article 7000, definition 2, lemma bord (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_chair",
+      "form": "stol",
+      "pos": "NOUN",
+      "english_gloss": "chair",
+      "english_definition": "A seat for one person with a back.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:57332:65678",
+          "native_form": "stol",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:57332:2",
+          "selected_definition_paraphrase": "a one-person seat with a back",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "931c34247c69401c37016984ecd3bacbb27510112b7b8b74c599373e5cb304d2",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "stolen",
+          "stoler",
+          "stolene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "stol",
+        "da": "stol",
+        "nb": "stol"
+      },
+      "selected_source_basis": "Bokmålsordboka article 57332, definition 2, lemma stol (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_mother",
+      "form": "mor",
+      "pos": "NOUN",
+      "english_gloss": "mother",
+      "english_definition": "A female parent.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:39034:45784",
+          "native_form": "mor",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:39034:2",
+          "selected_definition_paraphrase": "a woman who has children",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "5a76caa7b35e3d6bbe6f6c1e7fd9bf531741520df41cc8720f783435dd3a045c",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "moren",
+          "mødre",
+          "mødrene"
+        ],
+        [
+          "moren",
+          "mødrer",
+          "mødrene"
+        ],
+        [
+          "mora",
+          "mødre",
+          "mødrene"
+        ],
+        [
+          "mora",
+          "mødrer",
+          "mødrene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "mor",
+        "da": "mor",
+        "nb": "mor"
+      },
+      "selected_source_basis": "Bokmålsordboka article 39034, definition 2, lemma mor (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_father",
+      "form": "far",
+      "pos": "NOUN",
+      "english_gloss": "father",
+      "english_definition": "A male parent.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:13845:16062",
+          "native_form": "far",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:13845:2",
+          "selected_definition_paraphrase": "a man who has children",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "c31d743b86b3ffdeb6a553e8b9972bd776741677b913838402ddf794e7621e61",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "faren",
+          "fedre",
+          "fedrene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "far",
+        "da": "far",
+        "nb": "far"
+      },
+      "selected_source_basis": "Bokmålsordboka article 13845, definition 2, lemma far (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_friend",
+      "form": "venn",
+      "pos": "NOUN",
+      "english_gloss": "friend",
+      "english_definition": "A person with whom one has a close relationship.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:67608:78060",
+          "native_form": "venn",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:67608:2",
+          "selected_definition_paraphrase": "a person with whom one has a close relationship",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "300cbb9a157217d86e0888cb308b3414975c0fe4abf85ae5115e8ed1d4b83cd6",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "vennen",
+          "venner",
+          "vennene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "vän",
+        "da": "ven",
+        "nb": "venn"
+      },
+      "selected_source_basis": "Bokmålsordboka article 67608, definition 2, lemma venn (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_adult_man",
+      "form": "mann",
+      "pos": "NOUN",
+      "english_gloss": "adult man",
+      "english_definition": "An adult human male.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:36912:43308",
+          "native_form": "mann",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:36912:2",
+          "selected_definition_paraphrase": "an adult male person",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "c3d3e4bdea1e99b33fefafb9d7c98239f3a9d7dbaf155027f546bcaad1b4d337",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "mannen",
+          "menn",
+          "mennene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "man",
+        "da": "mand",
+        "nb": "mann"
+      },
+      "selected_source_basis": "Bokmålsordboka article 36912, definition 2, lemma mann (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_hand",
+      "form": "hånd",
+      "pos": "NOUN",
+      "english_gloss": "hand",
+      "english_definition": "The body part at the end of the arm, used for holding and touching.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:25398:81597",
+          "native_form": "hånd",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:25398:2",
+          "selected_definition_paraphrase": "the body part at the end of the arm, with fingers",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "84c4d8083e8faf83419531ece747469cc0824a0122a9719497e07c9c90d70582",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "hånden",
+          "hender",
+          "hendene"
+        ],
+        [
+          "hånda",
+          "hender",
+          "hendene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "hand",
+        "da": "hånd",
+        "nb": "hånd"
+      },
+      "selected_source_basis": "Bokmålsordboka article 25398, definition 2, lemma hånd (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_eye",
+      "form": "øye",
+      "pos": "NOUN",
+      "english_gloss": "eye",
+      "english_definition": "The organ of sight in a person or animal.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:42942:81268",
+          "native_form": "øye",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:42942:2",
+          "selected_definition_paraphrase": "the visible front part of the organ of sight",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "e3801c44ad4d1a9a932869ffa58f95ffc61156f298a03b0a4fb806d3d30d27ec",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "øyet",
+          "øyer",
+          "øya"
+        ],
+        [
+          "øyet",
+          "øyne",
+          "øynene"
+        ],
+        [
+          "øyet",
+          "øyer",
+          "øyene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "öga",
+        "da": "øje",
+        "nb": "øye"
+      },
+      "selected_source_basis": "Bokmålsordboka article 42942, definition 2, lemma øye (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_head",
+      "form": "hode",
+      "pos": "NOUN",
+      "english_gloss": "head",
+      "english_definition": "The part of the body containing the brain, eyes, ears, nose, and mouth.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:23964:28269",
+          "native_form": "hode",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:23964:2",
+          "selected_definition_paraphrase": "the body part above the neck containing the brain and senses",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "ae68648849101cc6fa8ac4ceb783f3c07da5f492427a80a4f42ed0ad901cc6be",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "hodet",
+          "hoder",
+          "hoda"
+        ],
+        [
+          "hodet",
+          "hoder",
+          "hodene"
+        ]
+      ],
+      "gender": "neuter",
+      "native_forms_by_country": {
+        "sv": "huvud",
+        "da": "hoved",
+        "nb": "hode"
+      },
+      "selected_source_basis": "Bokmålsordboka article 23964, definition 2, lemma hode (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_come",
+      "form": "komme",
+      "pos": "VERB",
+      "english_gloss": "come",
+      "english_definition": "Move or travel toward the place where the speaker or listener is.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:30960:36469",
+          "native_form": "komme",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:30960:8",
+          "selected_definition_paraphrase": "to arrive or reach a place",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "8fdde7915e899d125da48590b0a9045d1609692fbb98b24d7d09ee59cb8557bc",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "kommer",
+          "kommes",
+          "kommes",
+          "kom",
+          "kommet",
+          "kommet",
+          "kommet",
+          "",
+          "komne",
+          "komne",
+          "kommende",
+          "kom",
+          "",
+          ""
+        ],
+        [
+          "",
+          "kommer",
+          "kommes",
+          "kommes",
+          "kom",
+          "kommet",
+          "kommet",
+          "kommen",
+          "",
+          "komne",
+          "komne",
+          "kommende",
+          "kom",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "komma",
+        "da": "komme",
+        "nb": "komme"
+      },
+      "selected_source_basis": "Bokmålsordboka article 30960, definition 8, lemma komme (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "komme",
+        "present": "kommer",
+        "past": "kom",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_see",
+      "form": "se",
+      "pos": "VERB",
+      "english_gloss": "see",
+      "english_definition": "Notice or perceive with the eyes.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:50315:57721",
+          "native_form": "se",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:50315:2",
+          "selected_definition_paraphrase": "to perceive with the eyes",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "d8bc44663c43cea3036ec0b99de7ac1a7361bb9f7727ac10875b66df4df6d04e",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "ser",
+          "ses",
+          "ses",
+          "så",
+          "sett",
+          "sett",
+          "sett",
+          "",
+          "sette",
+          "sette",
+          "seende",
+          "se",
+          "",
+          ""
+        ],
+        [
+          "",
+          "ser",
+          "sees",
+          "sees",
+          "så",
+          "sett",
+          "sett",
+          "sett",
+          "",
+          "sette",
+          "sette",
+          "seende",
+          "se",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "se",
+        "da": "se",
+        "nb": "se"
+      },
+      "selected_source_basis": "Bokmålsordboka article 50315, definition 2, lemma se (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "se",
+        "present": "ser",
+        "past": "så",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_speak",
+      "form": "snakke",
+      "pos": "VERB",
+      "english_gloss": "speak",
+      "english_definition": "Use spoken words to communicate.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:55031:63381",
+          "native_form": "snakke",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:55031:3",
+          "selected_definition_paraphrase": "to talk or converse",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "78107a8dd52be36c3088bbe6c034ad6f391af255a5026f14bc14ce744d4b1ec0",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "snakker",
+          "snakkes",
+          "snakkes",
+          "snakka",
+          "snakka",
+          "snakka",
+          "snakka",
+          "",
+          "snakka",
+          "snakka",
+          "snakkende",
+          "snakk",
+          "",
+          ""
+        ],
+        [
+          "",
+          "snakker",
+          "snakkes",
+          "snakkes",
+          "snakket",
+          "snakket",
+          "snakket",
+          "snakket",
+          "",
+          "snakkete",
+          "snakkete",
+          "snakkende",
+          "snakk",
+          "",
+          ""
+        ],
+        [
+          "",
+          "snakker",
+          "snakkes",
+          "snakkes",
+          "snakket",
+          "snakket",
+          "snakket",
+          "snakket",
+          "",
+          "snakkede",
+          "snakkede",
+          "snakkende",
+          "snakk",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "tala",
+        "da": "tale",
+        "nb": "snakke"
+      },
+      "selected_source_basis": "Bokmålsordboka article 55031, definition 3, lemma snakke (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "snakke",
+        "present": "snakker",
+        "past": "snakket",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_know",
+      "form": "vite",
+      "pos": "VERB",
+      "english_gloss": "know",
+      "english_definition": "Have information or awareness about something.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:68826:79435",
+          "native_form": "vite",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:68826:2",
+          "selected_definition_paraphrase": "to know or have knowledge of something",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "3bbfdff143718c5a38b9df4d8a2e28335c3f4909d785f78144b726df7279014f",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "veit",
+          "vites",
+          "vites",
+          "visste",
+          "visst",
+          "visst",
+          "visst",
+          "",
+          "visste",
+          "visste",
+          "vitende",
+          "vit",
+          "",
+          ""
+        ],
+        [
+          "",
+          "vet",
+          "vites",
+          "vites",
+          "visste",
+          "visst",
+          "visst",
+          "visst",
+          "",
+          "visste",
+          "visste",
+          "vitende",
+          "vit",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "veta",
+        "da": "vide",
+        "nb": "vite"
+      },
+      "selected_source_basis": "Bokmålsordboka article 68826, definition 2, lemma vite (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "vite",
+        "present": "vet",
+        "past": "visste",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_need",
+      "form": "trenge",
+      "pos": "VERB",
+      "english_gloss": "need",
+      "english_definition": "Require something because it is necessary or very useful.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:62120:71040",
+          "native_form": "trenge",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:62120:5",
+          "selected_definition_paraphrase": "to need or have a need for something",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "1b378e9719016cb4dcefaffc5104e31808e9281a3bae0c1e6fb2b930417fe2ff",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "trenger",
+          "trenges",
+          "trenges",
+          "trengte",
+          "trengt",
+          "trengt",
+          "trengt",
+          "",
+          "trengte",
+          "trengte",
+          "trengende",
+          "treng",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "behöva",
+        "da": "behøve",
+        "nb": "trenge"
+      },
+      "selected_source_basis": "Bokmålsordboka article 62120, definition 5, lemma trenge (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "trenge",
+        "present": "trenger",
+        "past": "trengte",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_give",
+      "form": "ge",
+      "pos": "VERB",
+      "english_gloss": "give",
+      "english_definition": "To hand or transfer something to another person.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:19580:22858",
+          "native_form": "gi",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:19580:3",
+          "selected_definition_paraphrase": "to hand or transfer something to another person",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "034e44f75908afc5ab971cf2ca82ba4667c21fd45023a81af2ef09d31b084f20",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "gir",
+          "gis",
+          "gis",
+          "gav",
+          "gitt",
+          "gitt",
+          "gitt",
+          "",
+          "gitte",
+          "gitte",
+          "giende",
+          "gi",
+          "",
+          ""
+        ],
+        [
+          "",
+          "gir",
+          "gis",
+          "gis",
+          "ga",
+          "gitt",
+          "gitt",
+          "gitt",
+          "",
+          "gitte",
+          "gitte",
+          "giende",
+          "gi",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "ge",
+        "da": "give",
+        "nb": "gi"
+      },
+      "selected_source_basis": "Bokmålsordboka article 19580, definition 3 directly supports transfer/giving meaning under native lemma gi. Project form ge/ger follows Swedish; gav is the selected Nordic past variant.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "ge",
+        "present": "ger",
+        "past": "gav",
+        "basis": "Project proposal: ge/ger follows the Swedish native forms; gav is a documented Nordic past variant. The Bokmål semantic anchor is gi, whose source forms include gir and gav/ga; this mixed project paradigm is explicit."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_make",
+      "form": "gøre",
+      "pos": "VERB",
+      "english_gloss": "make / do",
+      "english_definition": "To perform or carry out an action.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:20054:23382",
+          "native_form": "gjøre",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:20054:9",
+          "selected_definition_paraphrase": "to perform or carry out an action",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "f898cfc6da4bfb1e54a40b59f11fee9bbffe934005b57e6c98f9accacfe2d478",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "gjør",
+          "gjøres",
+          "gjøres",
+          "gjorde",
+          "gjort",
+          "gjort",
+          "gjort",
+          "",
+          "gjorte",
+          "gjorte",
+          "gjørende",
+          "gjør",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "göra",
+        "da": "gøre",
+        "nb": "gjøre"
+      },
+      "selected_source_basis": "Bokmålsordboka article 20054, definition 9 directly supports performing/carrying out an action under native lemma gjøre. Project form and present follow Danish gøre/gør; the written choice is explicit.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "gøre",
+        "present": "gør",
+        "past": "gjorde",
+        "basis": "Project proposal: spelling and present form follow Danish gøre/gør; gjorde (past) follows native Bokmål/Swedish form. The Bokmål semantic anchor is gjøre, with native source forms gjør/gjorde; project spelling and mapping are explicit."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_sleep",
+      "form": "sove",
+      "pos": "VERB",
+      "english_gloss": "sleep",
+      "english_definition": "Rest with the body and mind mostly inactive, usually with eyes closed.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:55740:64153",
+          "native_form": "sove",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:55740:2",
+          "selected_definition_paraphrase": "to sleep",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "f0d89f18619ff784157a1a5e4bf7cc379a6a52fdf3104c3c7af67e88fcd17124",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "sover",
+          "soves",
+          "soves",
+          "sov",
+          "sovet",
+          "sovet",
+          "sovet",
+          "",
+          "sovne",
+          "sovne",
+          "sovende",
+          "sov",
+          "",
+          ""
+        ],
+        [
+          "",
+          "sover",
+          "soves",
+          "soves",
+          "sov",
+          "sovet",
+          "sovet",
+          "soven",
+          "",
+          "sovne",
+          "sovne",
+          "sovende",
+          "sov",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "sova",
+        "da": "sove",
+        "nb": "sove"
+      },
+      "selected_source_basis": "Bokmålsordboka article 55740, definition 2, lemma sove (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "sove",
+        "present": "sover",
+        "past": "sov",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_read",
+      "form": "lese",
+      "pos": "VERB",
+      "english_gloss": "read",
+      "english_definition": "Look at and understand written words.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:34896:40616",
+          "native_form": "lese",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:34896:2",
+          "selected_definition_paraphrase": "to read or understand written symbols",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "c98f617e8805f1871f8aaec4b836439d912a0062664ece1744286088ee07b932",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "leser",
+          "leses",
+          "leses",
+          "leste",
+          "lest",
+          "lest",
+          "lest",
+          "",
+          "leste",
+          "leste",
+          "lesende",
+          "les",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "läsa",
+        "da": "læse",
+        "nb": "lese"
+      },
+      "selected_source_basis": "Bokmålsordboka article 34896, definition 2, lemma lese (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "lese",
+        "present": "leser",
+        "past": "leste",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_money",
+      "form": "penger",
+      "pos": "NOUN",
+      "english_gloss": "money",
+      "english_definition": "Coins, notes, or other means of payment.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:44566:51529",
+          "native_form": "penge",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:44566:2",
+          "selected_definition_paraphrase": "coins and banknotes used as a means of payment",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "e587adc61e7c59465a419f4fa65e8b51c5be0da064bc409625f221f164069b0f",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object.",
+          "source_inflected_form": "penger"
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "pengen",
+          "penger",
+          "pengene"
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "pengar",
+        "da": "penge",
+        "nb": "penger"
+      },
+      "selected_source_basis": "Bokmålsordboka article 44566, definition 2, lemma penge (NOUN); selected meaning paraphrased in English.; `penger` is the directly listed plural form of `penge`.",
+      "grammatical_number": "plural",
+      "inflection_class": "plural_only_project",
+      "gender_note": "Plural form is selected; noun gender is unresolved.",
+      "source_inflection": {
+        "source_lemma": "penge",
+        "attested_plural": "penger",
+        "attested_definite_plural": "pengene"
+      }
+    },
+    {
+      "candidate_id": "usl02_core_street",
+      "form": "gate",
+      "pos": "NOUN",
+      "english_gloss": "street",
+      "english_definition": "A public road in a town or city, usually with buildings along it.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:19244:22508",
+          "native_form": "gate",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:19244:2",
+          "selected_definition_paraphrase": "a road in a town or city, commonly lined with buildings",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "d671be4a8035a07e0f9c03420b952071875b432711d5074205cb34f6becf2e27",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "gaten",
+          "gater",
+          "gatene"
+        ],
+        [
+          "gata",
+          "gater",
+          "gatene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "gata",
+        "da": "gade",
+        "nb": "gate"
+      },
+      "selected_source_basis": "Bokmålsordboka article 19244, definition 2, lemma gate (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_night",
+      "form": "natt",
+      "pos": "NOUN",
+      "english_gloss": "night",
+      "english_definition": "The period between evening and morning, usually dark.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:40234:47093",
+          "native_form": "natt",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:40234:3",
+          "selected_definition_paraphrase": "the period of darkness between evening and morning",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "a2259cc1d2d1d3fca5538063e5a3aaba4a6e6c972f2790d872187ef631cdf67c",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "natten",
+          "netter",
+          "nettene"
+        ],
+        [
+          "natta",
+          "netter",
+          "nettene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "natt",
+        "da": "nat",
+        "nb": "natt"
+      },
+      "selected_source_basis": "Bokmålsordboka article 40234, definition 3, lemma natt (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_morning",
+      "form": "morgen",
+      "pos": "NOUN",
+      "english_gloss": "morning",
+      "english_definition": "The first part of the day, before midday.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:39085:45834",
+          "native_form": "morgen",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:39085:2",
+          "selected_definition_paraphrase": "the first part of the day, before midday",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "860ddc410fdb5f05e40855b6fd2db0478481aa1487086de852bf70d897def442",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "morgenen",
+          "morgener",
+          "morgenene"
+        ],
+        [
+          "morgenen",
+          "morgner",
+          "morgnene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "morgon",
+        "da": "morgen",
+        "nb": "morgen"
+      },
+      "selected_source_basis": "Bokmålsordboka article 39085, definition 2, lemma morgen (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence."
+    },
+    {
+      "candidate_id": "usl02_core_good",
+      "form": "god",
+      "pos": "ADJ",
+      "english_gloss": "good",
+      "english_definition": "Having qualities that are desirable, suitable, or beneficial.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:20435:23867",
+          "native_form": "god",
+          "source_pos": "ADJ",
+          "source_sense_id": "bmdef:20435:2",
+          "selected_definition_paraphrase": "of high quality; good or satisfactory",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "df12de483dd65d50d7098fe195c2d84bd74a2d48e884dd0af2296afb7e1aa348",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "gode",
+          "gode",
+          "godt",
+          "bedre",
+          "best",
+          "beste"
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "bra",
+        "da": "god",
+        "nb": "god"
+      },
+      "selected_source_basis": "Bokmålsordboka article 20435, definition 2, lemma god (ADJ); selected meaning paraphrased in English.",
+      "project_inflection": {
+        "common": "god",
+        "neuter": "godt",
+        "plural": "gode",
+        "comparative": "bedre",
+        "superlative": "best"
+      }
+    },
+    {
+      "candidate_id": "usl02_core_bad",
+      "form": "dårlig",
+      "pos": "ADJ",
+      "english_gloss": "bad",
+      "english_definition": "Of poor or unsatisfactory quality.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:11621:13374",
+          "native_form": "dårlig",
+          "source_pos": "ADJ",
+          "source_sense_id": "bmdef:11621:9",
+          "selected_definition_paraphrase": "unsuitable or deficient",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "fad2cbc1df2389f46604886f9f21a369bfab5fe21f65fd93d3af3990b54c3767",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "dårlige",
+          "dårlige",
+          "dårlig",
+          "dårligere",
+          "dårligst",
+          "dårligste"
+        ],
+        [
+          "dårlige",
+          "dårlige",
+          "dårlig",
+          "verre",
+          "verst",
+          "verste"
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "dålig",
+        "da": "dårlig",
+        "nb": "dårlig"
+      },
+      "selected_source_basis": "Bokmålsordboka article 11621, definition 9, lemma dårlig (ADJ); selected meaning paraphrased in English.",
+      "project_inflection": {
+        "common": "dårlig",
+        "neuter": "dårlig",
+        "plural": "dårlige",
+        "comparative": "dårligere",
+        "superlative": "dårligst"
+      }
+    },
+    {
+      "candidate_id": "usl02_core_big",
+      "form": "stor",
+      "pos": "ADJ",
+      "english_gloss": "big",
+      "english_definition": "Large in size, amount, or degree.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:57372:65721",
+          "native_form": "stor",
+          "source_pos": "ADJ",
+          "source_sense_id": "bmdef:57372:2",
+          "selected_definition_paraphrase": "large in extent or size",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "8ddd860b1f1830e8fe675947eec57725c871b08671669f45d80a892bda1d40bd",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "store",
+          "store",
+          "stort",
+          "større",
+          "størst",
+          "største"
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "stor",
+        "da": "stor",
+        "nb": "stor"
+      },
+      "selected_source_basis": "Bokmålsordboka article 57372, definition 2, lemma stor (ADJ); selected meaning paraphrased in English.",
+      "project_inflection": {
+        "common": "stor",
+        "neuter": "stort",
+        "plural": "store",
+        "comparative": "større",
+        "superlative": "størst"
+      }
+    },
+    {
+      "candidate_id": "usl02_core_small",
+      "form": "liten",
+      "pos": "ADJ",
+      "english_gloss": "small",
+      "english_definition": "Little in size, amount, or degree.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:35408:41179",
+          "native_form": "liten",
+          "source_pos": "ADJ",
+          "source_sense_id": "bmdef:35408:2",
+          "selected_definition_paraphrase": "not large; small in size",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "391de67a7fc2eb70b2be8749dce81e642fdf8a7fbf306f81aabf670fa0b9625b",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "lita",
+          "lite",
+          "lille",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ],
+        [
+          "liten",
+          "lite",
+          "lille",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ],
+        [
+          "lita",
+          "smått",
+          "lille",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ],
+        [
+          "liten",
+          "smått",
+          "lille",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ],
+        [
+          "lita",
+          "lite",
+          "vesle",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ],
+        [
+          "lita",
+          "smått",
+          "vesle",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ],
+        [
+          "liten",
+          "lite",
+          "vesle",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ],
+        [
+          "liten",
+          "smått",
+          "vesle",
+          "små",
+          "mindre",
+          "minst",
+          "minste"
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "liten",
+        "da": "lille",
+        "nb": "liten"
+      },
+      "selected_source_basis": "Bokmålsordboka article 35408, definition 2, lemma liten (ADJ); selected meaning paraphrased in English.",
+      "project_inflection": {
+        "common": "liten",
+        "neuter": "lite",
+        "plural": "små",
+        "comparative": "mindre",
+        "superlative": "minst"
+      }
+    },
+    {
+      "candidate_id": "usl02_core_get_receive",
+      "form": "få",
+      "pos": "VERB",
+      "english_gloss": "get / receive",
+      "english_definition": "Come to have something given, sent, or obtained.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:18820:21728",
+          "native_form": "få",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:18820:2",
+          "selected_definition_paraphrase": "to receive, be given, or come to have something",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "1f05921c1eb0c5f52ef2952bf84a53ad14da66cceaab35c87c4ace73f14f7db1",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "får",
+          "fås",
+          "fås",
+          "fikk",
+          "fått",
+          "fått",
+          "fått",
+          "",
+          "fåtte",
+          "fåtte",
+          "fående",
+          "få",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "få",
+        "da": "få",
+        "nb": "få"
+      },
+      "selected_source_basis": "Bokmålsordboka article 18820, definition 2, lemma få (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "få",
+        "present": "får",
+        "past": "fikk",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_book",
+      "form": "bok",
+      "pos": "NOUN",
+      "english_gloss": "book",
+      "english_definition": "A set of bound or fastened pages containing text or pictures.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:6790:8000",
+          "native_form": "bok",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:6790:2",
+          "selected_definition_paraphrase": "a set of bound or fastened pages with text or pictures",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "c82a2e45ce5883d99d1ba41ae8c82b41b3c8e243275b9c92b4dbcb29295e38d7",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "boken",
+          "bøker",
+          "bøkene"
+        ],
+        [
+          "boka",
+          "bøker",
+          "bøkene"
+        ]
+      ],
+      "gender": "common",
+      "native_forms_by_country": {
+        "sv": "bok",
+        "da": "bog",
+        "nb": "bok"
+      },
+      "selected_source_basis": "Bokmålsordboka article 6790, definition 2, lemma bok (NOUN); selected meaning paraphrased in English.",
+      "gender_basis": "Provisional project noun class; not a claim of cross-country gender equivalence.",
+      "project_inflection": {
+        "indefinite_singular": "bok",
+        "definite_singular": "boken",
+        "indefinite_plural": "bøker",
+        "definite_plural": "bøkene",
+        "basis": "One attested Bokmål inflection pattern selected from the recorded variants."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_reside",
+      "form": "bo",
+      "pos": "VERB",
+      "english_gloss": "live / reside",
+      "english_definition": "To have one’s home or usual place of residence somewhere.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:6740:7926",
+          "native_form": "bo",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:6740:2",
+          "selected_definition_paraphrase": "to have one’s home or usual residence in a place",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "cd6498254e4bc595dc661627132c35c3410649f91e8e0c2746c24ac1560960db",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "bor",
+          "bos",
+          "bos",
+          "bodde",
+          "bodd",
+          "bodd",
+          "bodd",
+          "",
+          "bodde",
+          "bodde",
+          "boende",
+          "bo",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "bo",
+        "da": "bo",
+        "nb": "bo"
+      },
+      "selected_source_basis": "Bokmålsordboka article 6740, definition 2, lemma bo (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "bo",
+        "present": "bor",
+        "past": "bodde",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_have_possession",
+      "form": "ha",
+      "pos": "VERB",
+      "english_gloss": "have / possess",
+      "english_definition": "To own, control, or possess something.",
+      "uncertainty_note": "A direct Bokmålsordboka sense supports this candidate. Cross-country sense equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:21804:25474",
+          "native_form": "ha",
+          "source_pos": "VERB",
+          "source_sense_id": "bmdef:21804:2",
+          "selected_definition_paraphrase": "to own, control, or possess something",
+          "article_source_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "article_source_url": "https://ord.uib.no/bm/fil/article.json.gz",
+          "canonical_record_sha256": "ddff63fce499dd9fe7a478baf3f4ec6ad05e162cb78ac0fbdd7dec28ec953dff",
+          "canonicalization": "SHA-256 of NFC UTF-8 JSON with sorted keys and compact separators over the exact raw BOB article object."
+        }
+      ],
+      "source_inflection_options": [
+        [
+          "",
+          "har",
+          "has",
+          "has",
+          "hadde",
+          "hatt",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "haende",
+          "ha",
+          "",
+          ""
+        ]
+      ],
+      "gender": "",
+      "native_forms_by_country": {
+        "sv": "ha",
+        "da": "have",
+        "nb": "ha"
+      },
+      "selected_source_basis": "Bokmålsordboka article 21804, definition 2, lemma ha (VERB); selected meaning paraphrased in English.",
+      "inflection_class": "project_verb_lemma_specific",
+      "project_inflection": {
+        "infinitive": "ha",
+        "present": "har",
+        "past": "hadde",
+        "basis": "Bokmålsordboka Bokmål inflection alternatives; selected present/past are directly attested."
+      }
+    },
+    {
+      "candidate_id": "usl02_core_in_spatial",
+      "form": "i",
+      "pos": "PREP",
+      "english_gloss": "in (spatial)",
+      "english_definition": "Inside or within a place or bounded area.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:25544:30438",
+          "native_form": "i",
+          "source_pos": "ADP",
+          "source_sense_id": "bmdef:25544:2",
+          "selected_definition_paraphrase": "place within or surrounded by something",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "1754f6b6409134d45cad2d5ffeea59d6d8deb53381f5a70789de3874331bff02"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "i",
+        "da": "i",
+        "nb": "i"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:25544:2 (i, ADP); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_on_at_spatial",
+      "form": "på",
+      "pos": "PREP",
+      "english_gloss": "on / at (spatial)",
+      "english_definition": "On a surface.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:47043:54064",
+          "native_form": "på",
+          "source_pos": "ADP",
+          "source_sense_id": "bmdef:47043:2",
+          "selected_definition_paraphrase": "position on a surface or against something",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "0fe9767ef06671ec390098e052a6246acbdf64fab63a197ceac0d771f1bcecd4"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "på",
+        "da": "på",
+        "nb": "på"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:47043:2 (på, ADP); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_to_toward_spatial",
+      "form": "til",
+      "pos": "PREP",
+      "english_gloss": "to / toward (spatial)",
+      "english_definition": "Toward or reaching a destination; excludes the infinitive marker and possession uses.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:60685:69413",
+          "native_form": "til",
+          "source_pos": "ADP",
+          "source_sense_id": "bmdef:60685:2",
+          "selected_definition_paraphrase": "destination or endpoint of movement",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "b6c1d2a017595fc93ebd2f520e6dddd758607244e9d70735ef314620d3b3c687"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "till",
+        "da": "til",
+        "nb": "til"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:60685:2 (til, ADP); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_from_spatial",
+      "form": "fra",
+      "pos": "PREP",
+      "english_gloss": "from (spatial)",
+      "english_definition": "Starting at or coming out of a place.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:17426:20191",
+          "native_form": "fra",
+          "source_pos": "ADP",
+          "source_sense_id": "bmdef:17426:2",
+          "selected_definition_paraphrase": "starting point in a place or space",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "64073fb0840d5ed5cc05283be26667ddfe4bb1c07507321e40b48c060285cec9"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "från",
+        "da": "fra",
+        "nb": "fra"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:17426:2 (fra, ADP); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_with",
+      "form": "med",
+      "pos": "PREP",
+      "english_gloss": "with (accompaniment)",
+      "english_definition": "Together with a person or thing.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:37492:43948",
+          "native_form": "med",
+          "source_pos": "ADP",
+          "source_sense_id": "bmdef:37492:17",
+          "selected_definition_paraphrase": "expresses participation or accompaniment",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "817b5a734b7e907080a9c98d128fa4874d0f02ed9b300da047e6f6e4b365b905"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "med",
+        "da": "med",
+        "nb": "med"
+      },
+      "selected_source_basis": "Bokmålsordboka article 37492, definition 17 supports participation/accompaniment (native med, ADP)."
+    },
+    {
+      "candidate_id": "usl02_core_who",
+      "form": "hvem",
+      "pos": "PRON",
+      "english_gloss": "who",
+      "english_definition": "Asks which person.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:24781:29225",
+          "native_form": "hvem",
+          "source_pos": "PRON",
+          "source_sense_id": "bmdef:24781:3",
+          "selected_definition_paraphrase": "interrogative pronoun asking about a person",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "95da62dba4129733bcaa0baec10d014c5fc56b644efc6a9e1d55c31341c7ba26"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "vem",
+        "da": "hvem",
+        "nb": "hvem"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:24781:3 (hvem, PRON); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_what",
+      "form": "hva",
+      "pos": "PRON",
+      "english_gloss": "what",
+      "english_definition": "Asks which thing or information is wanted.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:24759:29183",
+          "native_form": "hva",
+          "source_pos": "PRON",
+          "source_sense_id": "bmdef:24759:3",
+          "selected_definition_paraphrase": "interrogative pronoun asking about a thing",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "fea8cbdcfdf3062466c5b55a99ffba22f106bc1d89e2ba075b5920285df23f24"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "vad",
+        "da": "hvad",
+        "nb": "hva"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:24759:3 (hva, PRON); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_where",
+      "form": "hvor",
+      "pos": "ADV",
+      "english_gloss": "where",
+      "english_definition": "Asks at or to what place.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:24870:29382",
+          "native_form": "hvor",
+          "source_pos": "ADV",
+          "source_sense_id": "bmdef:24870:3",
+          "selected_definition_paraphrase": "asks at or to what place",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "ed069c64f158b43d0049322822d86f2ec4ea3dcdd99f9f2ecdb68292d7fc1f12"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "var",
+        "da": "hvor",
+        "nb": "hvor"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:24870:3 (hvor, ADV); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_when",
+      "form": "når",
+      "pos": "ADV",
+      "english_gloss": "when",
+      "english_definition": "Asks at what time.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:41715:48545",
+          "native_form": "når",
+          "source_pos": "ADV",
+          "source_sense_id": "bmdef:41715:2",
+          "selected_definition_paraphrase": "asks at what time",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "848616d9dc86f0b1258c98547ef3858bfd9a828a6cf70dcb54f251711d7bc895"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "när",
+        "da": "når",
+        "nb": "når"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:41715:2 (når, ADV); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_why",
+      "form": "hvorfor",
+      "pos": "ADV",
+      "english_gloss": "why",
+      "english_definition": "Asks for a reason.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:24874:29387",
+          "native_form": "hvorfor",
+          "source_pos": "ADV",
+          "source_sense_id": "bmdef:24874:2",
+          "selected_definition_paraphrase": "asks for a reason",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "d2b9e0fbee0cedb5129c6ba5957eea875e2b8c45a78caf4782e817c4cdca9e80"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "varför",
+        "da": "hvorfor",
+        "nb": "hvorfor"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:24874:2 (hvorfor, ADV); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_or",
+      "form": "eller",
+      "pos": "CONJ",
+      "english_gloss": "or",
+      "english_definition": "Connects alternatives.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:12427:14510",
+          "native_form": "eller",
+          "source_pos": "CCONJ",
+          "source_sense_id": "bmdef:12427:3",
+          "selected_definition_paraphrase": "joins mutually exclusive alternatives",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "25e3bb88d8a002a00c283b6d89e90b921d0374231672b2e681f0be62aa112878"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "eller",
+        "da": "eller",
+        "nb": "eller"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:12427:3 (eller, CCONJ); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_but",
+      "form": "men",
+      "pos": "CONJ",
+      "english_gloss": "but",
+      "english_definition": "Connects contrasting clauses or phrases.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:37857:44423",
+          "native_form": "men",
+          "source_pos": "CCONJ",
+          "source_sense_id": "bmdef:37857:2",
+          "selected_definition_paraphrase": "joins clauses or phrases expressing contrast",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "1de439bd62d45b0f4536073531cd3744b8feb1494d0acc0a4dafdd13699d63a8"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "men",
+        "da": "men",
+        "nb": "men"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:37857:2 (men, CCONJ); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_because",
+      "form": "fordi",
+      "pos": "CONJ",
+      "english_gloss": "because",
+      "english_definition": "Introduces a reason or cause.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:16057:18619",
+          "native_form": "fordi",
+          "source_pos": "SCONJ",
+          "source_sense_id": "bmdef:16057:2",
+          "selected_definition_paraphrase": "introduces a subordinate clause giving a cause",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "7bb5b37bfb964cd091a28792592a3b28b5898479fab075827907187c958fe75d"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "därför att",
+        "da": "fordi",
+        "nb": "fordi"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:16057:2 (fordi, SCONJ); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_if",
+      "form": "hvis",
+      "pos": "CONJ",
+      "english_gloss": "if",
+      "english_definition": "Introduces a condition.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:24827:81561",
+          "native_form": "hvis",
+          "source_pos": "SCONJ",
+          "source_sense_id": "bmdef:24827:3",
+          "selected_definition_paraphrase": "introduces a condition",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "c579541a0947bd4417ccfbbaeba7f23a866987bfe182f7bbb7bafb801ed235c0"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "om",
+        "da": "hvis",
+        "nb": "hvis"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:24827:3 (hvis, SCONJ); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_yes",
+      "form": "ja",
+      "pos": "INTJ",
+      "english_gloss": "yes",
+      "english_definition": "Affirms or agrees.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:27408:32494",
+          "native_form": "ja",
+          "source_pos": "INTJ",
+          "source_sense_id": "bmdef:27408:2",
+          "selected_definition_paraphrase": "affirmative or agreeing response",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "73e175560400a82a76b2fb2f7e0f021f6aa1f26efbcd25bd51926d26b5a64ade"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "ja",
+        "da": "ja",
+        "nb": "ja"
+      },
+      "selected_source_basis": "Norwegian Bokmålsordboka bmdef:27408:2 (ja, INTJ); raw article identity hash attached."
+    },
+    {
+      "candidate_id": "usl02_core_no_answer",
+      "form": "nej",
+      "pos": "INTJ",
+      "english_gloss": "no (answer)",
+      "english_definition": "A negative answer or refusal.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:40598:47523",
+          "native_form": "nei",
+          "source_pos": "INTJ",
+          "source_sense_id": "bmdef:40598:2",
+          "selected_definition_paraphrase": "negative response or refusal",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "3cbc7ec762c8d848e225ca6c89de0f63b2de7e1dae3c02590a396e61e1fce9a7"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "nej",
+        "da": "nej",
+        "nb": "nei"
+      },
+      "selected_source_basis": "Bokmålsordboka article 40598, definition 2 supports the negative answer meaning (native form nei). Project spelling nej follows the Swedish/Danish form; cross-country sense equivalence is not claimed."
+    },
+    {
+      "candidate_id": "usl02_core_hello",
+      "form": "hej",
+      "pos": "INTJ",
+      "english_gloss": "hello",
+      "english_definition": "A greeting used when meeting someone.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:22718:26615",
+          "native_form": "hei",
+          "source_pos": "INTJ",
+          "source_sense_id": "bmdef:22718:3",
+          "selected_definition_paraphrase": "greeting or call to someone",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "cb76ad4aa5f1f79a5284a15ba418ca92c577c38c3936eb399a6cd1bb639cea74"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "hej",
+        "da": "hej",
+        "nb": "hei"
+      },
+      "selected_source_basis": "Bokmålsordboka article 22718, definition 3 supports the greeting meaning (native form hei). Project spelling hej follows the Swedish/Danish form; cross-country sense equivalence is not claimed."
+    },
+    {
+      "candidate_id": "usl02_core_thank_you",
+      "form": "takk",
+      "pos": "INTJ",
+      "english_gloss": "thank you",
+      "english_definition": "An expression of gratitude.",
+      "uncertainty_note": "Machine recommendation from one direct Bokmålsordboka sense; cross-country equivalence and learner comprehension are not established.",
+      "evidence_refs": [
+        {
+          "country": "nb",
+          "resource_id": "uib_nb_lemma",
+          "source_sha256": "b954231371cf339889aaeeb40d64b6193527579e0bbd659e4544daed73969988",
+          "source_url": "https://ord.uib.no/bm/fil/lemma_expanded.json",
+          "member_id": "bm:59583:68207",
+          "native_form": "takk",
+          "source_pos": "NOUN",
+          "source_sense_id": "bmdef:59583:4",
+          "selected_definition_paraphrase": "expression of gratitude; a polite thanks",
+          "article_resource": "article.json.gz",
+          "article_sha256": "285ea90212769ce6bc6ed6af0bd39e7dced3bdc9b0d30b2bbceb378cbb040840",
+          "canonical_record_sha256": "482abbb64348de7dbaf42342aa53159f19f5a41aaafe22bcf4f6ec3d9115706c"
+        }
+      ],
+      "native_forms_by_country": {
+        "sv": "tack",
+        "da": "tak",
+        "nb": "takk"
+      },
+      "selected_source_basis": "Bokmålsordboka article 59583, definition 4 supports an expression of gratitude (native lemma takk, source POS NOUN). The learner-card item is the fixed polite expression “thank you”."
+    }
+  ]
+}

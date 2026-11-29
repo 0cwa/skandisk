@@ -1,0 +1,664 @@
+{
+  "schema": "uscan_learner_pronunciation_articulation_guide_0_1",
+  "policy_version": "learner-project-phones-0.2",
+  "claim_boundary": "General IPA articulation guidance for practicing written learner targets. It does not describe verified native realizations, cross-country variants, or how a speech engine sounds.",
+  "sources": [
+    {
+      "title": "International Phonetic Association, International Phonetic Alphabet (2015 chart)",
+      "url": "https://www.internationalphoneticassociation.org/content/ipa-chart",
+      "chart_pdf_url": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_E/IPA_Kiel.pdf",
+      "retrieved": "2026-10-21",
+      "retrieved_page_sha256": "51c780cd2be3b1d2dcbbc302cf3552af11752f5fc789f9f3966c0288dd709b2b",
+      "retrieved_chart_pdf_sha256": "c8203013c676b243959072234526d60b874851d0509a00fd7528f4e56c706787",
+      "use": "General IPA symbol, place/manner, and vowel-chart dimensions. Plain-language prompts are editorial paraphrases, not quotations."
+    }
+  ],
+  "examples_source": {
+    "policy_path": "implementation/learner_pronunciation_policy_v11_0_2.json",
+    "policy_sha256": "2868a7e599e340f6f7cbbe2ad7ddee9a6029ff26c2b630841fbb2f0edc8a1f9a",
+    "recipes_path": "artifacts/v11/learning/learner_pronunciation_0_2/pronunciations.json",
+    "recipes_sha256": "8cfb00b7125c785de4cdb4f3ed6f027d6afd14db11101ea1259f1e3669240d31",
+    "recipe_count": 1853,
+    "example_rule": "Each available example is a current recipe record containing the exact target phone. No words were invented."
+  },
+  "entries": [
+    {
+      "ipa": "i",
+      "type": "vowel",
+      "plain_name": "close front unrounded vowel",
+      "how_to_make": "Raise the tongue high and forward; keep the lips unrounded.",
+      "common_confusion": "ɪ is lower and more relaxed.",
+      "example": {
+        "available": true,
+        "form": "ditt",
+        "candidate_id": "possessive.2sg.neuter:ditt",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "dit"
+      }
+    },
+    {
+      "ipa": "ɪ",
+      "type": "vowel",
+      "plain_name": "near-close near-front unrounded vowel",
+      "how_to_make": "Keep the tongue high and toward the front, a little lower and more relaxed than for i; keep the lips unrounded.",
+      "common_confusion": "i is higher.",
+      "example": {
+        "available": true,
+        "form": "ibis",
+        "candidate_id": "usc4_e5ac36d091f2398d18ad",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "ˈiːbɪs"
+      }
+    },
+    {
+      "ipa": "e",
+      "type": "vowel",
+      "plain_name": "close-mid front unrounded vowel",
+      "how_to_make": "Place the tongue in the front half of the mouth at a middle-high height; keep the lips unrounded.",
+      "common_confusion": "ɛ is more open.",
+      "example": {
+        "available": true,
+        "form": "yen",
+        "candidate_id": "usc4_885ef8f9d148e6303101",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "ˈyːen"
+      }
+    },
+    {
+      "ipa": "ɛ",
+      "type": "vowel",
+      "plain_name": "open-mid front unrounded vowel",
+      "how_to_make": "Lower the front of the tongue to a middle-low position; keep the lips unrounded.",
+      "common_confusion": "e is higher; a is more open.",
+      "example": {
+        "available": true,
+        "form": "den",
+        "candidate_id": "demonstrative.common:den",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "dɛn"
+      }
+    },
+    {
+      "ipa": "y",
+      "type": "vowel",
+      "plain_name": "close front rounded vowel",
+      "how_to_make": "Use the high-front tongue position of i, then round the lips. Keep the tongue forward.",
+      "common_confusion": "i has unrounded lips; u has a back tongue.",
+      "example": {
+        "available": true,
+        "form": "byrd",
+        "candidate_id": "usc4_fe8d1c0ff0dffa629293",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "byrd"
+      }
+    },
+    {
+      "ipa": "œ",
+      "type": "vowel",
+      "plain_name": "open-mid front rounded vowel",
+      "how_to_make": "Put the tongue in a middle-low front position and round the lips.",
+      "common_confusion": "ɛ has similar front openness but unrounded lips; ɔ is back.",
+      "example": {
+        "available": true,
+        "form": "dødsbo",
+        "candidate_id": "usc4_70e71ebe2b0c963d1cb1",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "ˈdœdsbu"
+      }
+    },
+    {
+      "ipa": "u",
+      "type": "vowel",
+      "plain_name": "close back rounded vowel",
+      "how_to_make": "Raise the tongue high and toward the back; round the lips.",
+      "common_confusion": "ʊ is a little lower; ʉ is central.",
+      "example": {
+        "available": true,
+        "form": "hun",
+        "candidate_id": "pronoun.3sg_fem.subject:hun",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "hun"
+      }
+    },
+    {
+      "ipa": "ʊ",
+      "type": "vowel",
+      "plain_name": "near-close near-back rounded vowel",
+      "how_to_make": "Keep the tongue high and toward the back, slightly lower than for u; round the lips.",
+      "common_confusion": "u is higher; ʉ is more central.",
+      "example": {
+        "available": true,
+        "form": "faun",
+        "candidate_id": "usl02_bf6c88cf00c64f8e59f8",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "ˈfaʊn"
+      }
+    },
+    {
+      "ipa": "ʉ",
+      "type": "vowel",
+      "plain_name": "close central rounded vowel",
+      "how_to_make": "Raise the tongue high near the center of the mouth and round the lips.",
+      "common_confusion": "u is back; y is front.",
+      "example": {
+        "available": true,
+        "form": "emu",
+        "candidate_id": "usc4_a3980189834ee7ca9aa9",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "ˈeːmʉ"
+      }
+    },
+    {
+      "ipa": "o",
+      "type": "vowel",
+      "plain_name": "close-mid back rounded vowel",
+      "how_to_make": "Keep the tongue in a middle-high back position and round the lips.",
+      "common_confusion": "ɔ is more open.",
+      "example": {
+        "available": true,
+        "form": "nio",
+        "candidate_id": "cardinal.9:nio",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "ˈniːo"
+      }
+    },
+    {
+      "ipa": "ɔ",
+      "type": "vowel",
+      "plain_name": "open-mid back rounded vowel",
+      "how_to_make": "Lower the back of the tongue to a middle-low position and round the lips.",
+      "common_confusion": "o is higher; ɑː is unrounded.",
+      "example": {
+        "available": true,
+        "form": "dolk",
+        "candidate_id": "usc4_817ccf5bdb1e251251b9",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "dɔlk"
+      }
+    },
+    {
+      "ipa": "a",
+      "type": "vowel",
+      "plain_name": "open front unrounded vowel",
+      "how_to_make": "Open the mouth and place the tongue low and forward; keep the lips unrounded.",
+      "common_confusion": "ɑː is farther back; ɛ is less open.",
+      "example": {
+        "available": true,
+        "form": "han",
+        "candidate_id": "pronoun.3sg_masc.subject:han",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "han"
+      }
+    },
+    {
+      "ipa": "ə",
+      "type": "vowel",
+      "plain_name": "mid central unrounded vowel",
+      "how_to_make": "Relax the tongue near the center of the mouth and keep the lips unrounded. Make a steady, clear vowel.",
+      "common_confusion": "It is more central than e or ɪ.",
+      "example": {
+        "available": true,
+        "form": "dine",
+        "candidate_id": "possessive.2sg.plural:dine",
+        "phone_index_zero_based": 3,
+        "recipe_ipa": "ˈdiːnə"
+      }
+    },
+    {
+      "ipa": "iː",
+      "type": "vowel",
+      "plain_name": "close front unrounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for i; hold the vowel steadily longer.",
+      "common_confusion": "ɪ is lower and more relaxed. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "i",
+        "candidate_id": "preposition.temporal:i",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "iː"
+      },
+      "length_note": "Same tongue position and lip shape as i; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "ɪː",
+      "type": "vowel",
+      "plain_name": "near-close near-front unrounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for ɪ; hold the vowel steadily longer.",
+      "common_confusion": "i is higher. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": false,
+        "reason": "No current recipe target_phones contains this category; no example was invented."
+      },
+      "length_note": "Same tongue position and lip shape as ɪ; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "eː",
+      "type": "vowel",
+      "plain_name": "close-mid front unrounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for e; hold the vowel steadily longer.",
+      "common_confusion": "ɛ is more open. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "de",
+        "candidate_id": "demonstrative.plural:de",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "deː"
+      },
+      "length_note": "Same tongue position and lip shape as e; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "ɛː",
+      "type": "vowel",
+      "plain_name": "open-mid front unrounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for ɛ; hold the vowel steadily longer.",
+      "common_confusion": "e is higher; a is more open. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "ära",
+        "candidate_id": "usc4_c3ab4a2f04311a02d25f",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "ˈɛːra"
+      },
+      "length_note": "Same tongue position and lip shape as ɛ; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "yː",
+      "type": "vowel",
+      "plain_name": "close front rounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for y; hold the vowel steadily longer.",
+      "common_confusion": "i has unrounded lips; u has a back tongue. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "yen",
+        "candidate_id": "usc4_885ef8f9d148e6303101",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "ˈyːen"
+      },
+      "length_note": "Same tongue position and lip shape as y; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "øː",
+      "type": "vowel",
+      "plain_name": "close-mid front rounded vowel",
+      "how_to_make": "Place the tongue middle-high and forward, round the lips, and hold steadily.",
+      "common_confusion": "Keep the tongue front. This inventory has no short ø category.",
+      "example": {
+        "available": true,
+        "form": "døs",
+        "candidate_id": "usc4_a0375b4f9e347cbf6b58",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "døːs"
+      }
+    },
+    {
+      "ipa": "œː",
+      "type": "vowel",
+      "plain_name": "open-mid front rounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for œ; hold the vowel steadily longer.",
+      "common_confusion": "ɛ has similar front openness but unrounded lips; ɔ is back. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "søn",
+        "candidate_id": "usc10_dbd4adfa5a91c02bb7ca80d4",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "sœːn"
+      },
+      "length_note": "Same tongue position and lip shape as œ; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "uː",
+      "type": "vowel",
+      "plain_name": "close back rounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for u; hold the vowel steadily longer.",
+      "common_confusion": "ʊ is a little lower; ʉ is central. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "du",
+        "candidate_id": "pronoun.2sg.subject:du",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "duː"
+      },
+      "length_note": "Same tongue position and lip shape as u; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "ʊː",
+      "type": "vowel",
+      "plain_name": "near-close near-back rounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for ʊ; hold the vowel steadily longer.",
+      "common_confusion": "u is higher; ʉ is more central. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": false,
+        "reason": "No current recipe target_phones contains this category; no example was invented."
+      },
+      "length_note": "Same tongue position and lip shape as ʊ; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "ʉː",
+      "type": "vowel",
+      "plain_name": "close central rounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for ʉ; hold the vowel steadily longer.",
+      "common_confusion": "u is back; y is front. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "nu",
+        "candidate_id": "adverb.temporal.present:nu",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "nʉː"
+      },
+      "length_note": "Same tongue position and lip shape as ʉ; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "oː",
+      "type": "vowel",
+      "plain_name": "close-mid back rounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for o; hold the vowel steadily longer.",
+      "common_confusion": "ɔ is more open. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "gå",
+        "candidate_id": "usc10_5e9420165ba05d359d7407a1",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "goː"
+      },
+      "length_note": "Same tongue position and lip shape as o; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "ɔː",
+      "type": "vowel",
+      "plain_name": "open-mid back rounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for ɔ; hold the vowel steadily longer.",
+      "common_confusion": "o is higher; ɑː is unrounded. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "lord",
+        "candidate_id": "usc4_fcb44ac05c78b6f03f0e",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "lɔːrd"
+      },
+      "length_note": "Same tongue position and lip shape as ɔ; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "ɑː",
+      "type": "vowel",
+      "plain_name": "open back unrounded vowel",
+      "how_to_make": "Open the mouth, place the tongue low and back, keep the lips unrounded, and hold steadily.",
+      "common_confusion": "aː is more front. This inventory has no short ɑ category.",
+      "example": {
+        "available": true,
+        "form": "ta",
+        "candidate_id": "usc10_ba4601eb657ac066f9f0b964",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "tɑː"
+      },
+      "length_note": "Same tongue position and lip shape throughout; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "aː",
+      "type": "vowel",
+      "plain_name": "open front unrounded vowel",
+      "how_to_make": "Use the same tongue and lip shape as for a; hold the vowel steadily longer.",
+      "common_confusion": "ɑː is farther back; ɛ is less open. Keep the vowel steady rather than sliding toward another one.",
+      "example": {
+        "available": true,
+        "form": "at",
+        "candidate_id": "complementizer.declarative:at",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "aːt"
+      },
+      "length_note": "Same tongue position and lip shape as a; hold steadily longer. No fixed duration ratio is prescribed."
+    },
+    {
+      "ipa": "p",
+      "type": "consonant",
+      "plain_name": "voiceless bilabial stop",
+      "how_to_make": "Close both lips, keep the voice off, then release.",
+      "common_confusion": "b uses the same lip closure with voicing.",
+      "example": {
+        "available": true,
+        "form": "rop",
+        "candidate_id": "usc4_2da1b34f13e56ed8b1b7",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "ruːp"
+      }
+    },
+    {
+      "ipa": "b",
+      "type": "consonant",
+      "plain_name": "voiced bilabial stop",
+      "how_to_make": "Close both lips, vibrate the vocal folds, then release.",
+      "common_confusion": "p has no vocal-fold vibration.",
+      "example": {
+        "available": true,
+        "form": "bli",
+        "candidate_id": "passive.change.auxiliary.infinitive:bli",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "bliː"
+      }
+    },
+    {
+      "ipa": "t",
+      "type": "consonant",
+      "plain_name": "voiceless alveolar stop",
+      "how_to_make": "Touch the tongue tip or blade to the ridge behind the upper teeth, keep the voice off, then release.",
+      "common_confusion": "d uses the same place with voicing.",
+      "example": {
+        "available": true,
+        "form": "at",
+        "candidate_id": "complementizer.declarative:at",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "aːt"
+      }
+    },
+    {
+      "ipa": "d",
+      "type": "consonant",
+      "plain_name": "voiced alveolar stop",
+      "how_to_make": "Touch the tongue tip or blade to the ridge behind the upper teeth, vibrate the vocal folds, then release.",
+      "common_confusion": "t has no vocal-fold vibration.",
+      "example": {
+        "available": true,
+        "form": "de",
+        "candidate_id": "demonstrative.plural:de",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "deː"
+      }
+    },
+    {
+      "ipa": "k",
+      "type": "consonant",
+      "plain_name": "voiceless velar stop",
+      "how_to_make": "Raise the back of the tongue to the soft palate, keep the voice off, then release.",
+      "common_confusion": "g uses the same place with voicing; ç is a fricative farther forward.",
+      "example": {
+        "available": true,
+        "form": "kan",
+        "candidate_id": "modal.ability.present:kan",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "kaːn"
+      }
+    },
+    {
+      "ipa": "g",
+      "type": "consonant",
+      "plain_name": "voiced velar stop",
+      "how_to_make": "Raise the back of the tongue to the soft palate, vibrate the vocal folds, then release.",
+      "common_confusion": "k has no vocal-fold vibration.",
+      "example": {
+        "available": true,
+        "form": "gå",
+        "candidate_id": "usc10_5e9420165ba05d359d7407a1",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "goː"
+      }
+    },
+    {
+      "ipa": "f",
+      "type": "consonant",
+      "plain_name": "voiceless labiodental fricative",
+      "how_to_make": "Bring the lower lip near the upper teeth and let air pass through a narrow gap. Keep the voice off.",
+      "common_confusion": "v uses a similar position with voicing.",
+      "example": {
+        "available": true,
+        "form": "fem",
+        "candidate_id": "cardinal.5:fem",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "feːm"
+      }
+    },
+    {
+      "ipa": "v",
+      "type": "consonant",
+      "plain_name": "voiced labiodental fricative",
+      "how_to_make": "Bring the lower lip near the upper teeth and let air pass through a narrow gap while voicing.",
+      "common_confusion": "f has no vocal-fold vibration.",
+      "example": {
+        "available": true,
+        "form": "vi",
+        "candidate_id": "pronoun.1pl.subject:vi",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "viː"
+      }
+    },
+    {
+      "ipa": "s",
+      "type": "consonant",
+      "plain_name": "voiceless alveolar fricative",
+      "how_to_make": "Bring the tongue near the ridge behind the upper teeth and make a narrow air channel. Keep the voice off.",
+      "common_confusion": "ʃ is made with the tongue farther back.",
+      "example": {
+        "available": true,
+        "form": "døs",
+        "candidate_id": "usc4_a0375b4f9e347cbf6b58",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "døːs"
+      }
+    },
+    {
+      "ipa": "h",
+      "type": "consonant",
+      "plain_name": "voiceless glottal fricative",
+      "how_to_make": "Let air pass through the open space at the vocal folds without closing the throat.",
+      "common_confusion": "It has no tongue or lip constriction like f or s.",
+      "example": {
+        "available": true,
+        "form": "ham",
+        "candidate_id": "pronoun.3sg_masc.object:ham",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "haːm"
+      }
+    },
+    {
+      "ipa": "m",
+      "type": "consonant",
+      "plain_name": "voiced bilabial nasal",
+      "how_to_make": "Close both lips, vibrate the vocal folds, and let air flow through the nose.",
+      "common_confusion": "n closes at the tongue ridge instead.",
+      "example": {
+        "available": true,
+        "form": "dem",
+        "candidate_id": "pronoun.3pl.object:dem",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "deːm"
+      }
+    },
+    {
+      "ipa": "n",
+      "type": "consonant",
+      "plain_name": "voiced alveolar nasal",
+      "how_to_make": "Touch the tongue tip or blade to the ridge behind the upper teeth and let air flow through the nose.",
+      "common_confusion": "ŋ closes farther back, at the soft palate.",
+      "example": {
+        "available": true,
+        "form": "en",
+        "candidate_id": "article.indefinite.common:en",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "eːn"
+      }
+    },
+    {
+      "ipa": "l",
+      "type": "consonant",
+      "plain_name": "voiced alveolar lateral approximant",
+      "how_to_make": "Touch the tongue tip or blade near the ridge behind the upper teeth; let air flow around the side of the tongue.",
+      "common_confusion": "r is a trill in this project guide.",
+      "example": {
+        "available": true,
+        "form": "bli",
+        "candidate_id": "passive.change.auxiliary.infinitive:bli",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "bliː"
+      }
+    },
+    {
+      "ipa": "j",
+      "type": "consonant",
+      "plain_name": "voiced palatal approximant",
+      "how_to_make": "Raise the front of the tongue near the hard palate without making noisy friction; let the voice flow through.",
+      "common_confusion": "It is a consonant glide, not the vowel i.",
+      "example": {
+        "available": true,
+        "form": "jeg",
+        "candidate_id": "pronoun.1sg.subject:jeg",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "jɛj"
+      }
+    },
+    {
+      "ipa": "r",
+      "type": "consonant",
+      "plain_name": "voiced alveolar trill",
+      "how_to_make": "Place the tongue tip near the ridge behind the upper teeth and let airflow set it vibrating.",
+      "common_confusion": "This project target is a trill; many languages use other r sounds.",
+      "example": {
+        "available": true,
+        "form": "er",
+        "candidate_id": "copula.present:er",
+        "phone_index_zero_based": 1,
+        "recipe_ipa": "eːr"
+      }
+    },
+    {
+      "ipa": "ŋ",
+      "type": "consonant",
+      "plain_name": "voiced velar nasal",
+      "how_to_make": "Raise the back of the tongue to the soft palate and let air flow through the nose while voicing.",
+      "common_confusion": "The closure is at the back; do not add a separate g.",
+      "example": {
+        "available": true,
+        "form": "dingo",
+        "candidate_id": "usc4_89483e15f4bb00d75fa8",
+        "phone_index_zero_based": 2,
+        "recipe_ipa": "ˈdɪŋʊ"
+      }
+    },
+    {
+      "ipa": "ʃ",
+      "type": "consonant",
+      "plain_name": "voiceless postalveolar fricative",
+      "how_to_make": "Make a narrow air channel with the tongue blade just behind the ridge behind the upper teeth. Keep the voice off.",
+      "common_confusion": "ç is made with the tongue body farther forward, near the hard palate.",
+      "example": {
+        "available": true,
+        "form": "sju",
+        "candidate_id": "cardinal.7:sju",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "ʃʉː"
+      }
+    },
+    {
+      "ipa": "ç",
+      "type": "consonant",
+      "plain_name": "voiceless palatal fricative",
+      "how_to_make": "Raise the middle of the tongue close to the hard palate and make a narrow stream of air. Keep the voice off.",
+      "common_confusion": "ʃ has a farther-back tongue position. Keep these targets distinct.",
+      "example": {
+        "available": true,
+        "form": "køpa",
+        "candidate_id": "usc10_7a7d40ed1c034f94364d38ac",
+        "phone_index_zero_based": 0,
+        "recipe_ipa": "ˈçøːpa"
+      }
+    }
+  ],
+  "display_policy": "The frontend shows only categories occurring in current exact target_phones records. An example is linked only if its current candidate ID still contains that exact phone; otherwise the first matching current entry is used. Historical recipe examples below are provenance, not automatic current examples."
+}

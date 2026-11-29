@@ -1,0 +1,19 @@
+{
+  "all_three_countries_both_nonnull": 29,
+  "all_three_country_counts_are_lower_bounds": true,
+  "at_least_one_country_both_nonnull": 45,
+  "by_country_both_nonnull": {
+    "da": 36,
+    "no": 42,
+    "sv": 35
+  },
+  "classification": "selected_family_source_head_surface_proxies_not_meaning_frequency",
+  "eligible_proposals": 46,
+  "opus_cache_scope": "existing exact native candidate head surface counts, all POS and senses; not meaning frequency",
+  "opus_cache_sha256": "c90a68f90dd7c7f2d567b05f7d992b2c0e5607a9eec6d7f949353d608070bd70",
+  "private_rows_sha256": "7ca2b02dfb5bae024aa0e6b50323a99b5f0bc9b8c0aaf9d26a589f85bd9fc27a",
+  "selected_head_definition": "Frozen author evidence arrays, restricted to candidate IDs in the frozen fresh-heldout source packet; additional externally cited heads were not frequency-queried.",
+  "source_packet_sha256": "1bc8e483077313db4be067f681eee4f85361bdf19b405f28c3c98b3c010b3cab",
+  "unknown_rule": "A missing rank, absent selected family witness or unchecked external head remains unknown, never zero.",
+  "wordfreq_source_sha256": "4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473"
+}

@@ -1,0 +1,18 @@
+{
+  "author_native_readiness": {
+    "held": 9,
+    "supported": 36
+  },
+  "classification": "frequency_grounded_subset_descriptive_not_new_gate",
+  "frequency_filter_sha256": "120773c0d0e8cc22f235acba09f1c0d8251f3a9121aa9c73a4757d29fa79c4ab",
+  "frequency_grounded_count": 45,
+  "frequency_unknown_count": 1,
+  "independence_eligible_count": 46,
+  "limits": "The original review sample was drawn before both masks; subset agreement is descriptive only. Surface head counts and ranks are not meaning-frequency or comprehension measures.",
+  "retained_original_review_sample": {
+    "agreement": 15,
+    "disagreement": 2,
+    "reviewed": 17
+  },
+  "selection_rule": "at least one selected in-family native head has nonnull wordfreq rank and nonnull cached exact-head OPUS count; other heads unchecked"
+}

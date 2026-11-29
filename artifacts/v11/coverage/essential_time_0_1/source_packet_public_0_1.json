@@ -1,0 +1,394 @@
+{
+  "decisions_sha256": "aafcc59a6f20bce17566e988d57a7e8627c6718ad4f2a41dfdb0d1a441a23f4a",
+  "lexin_member_sha256": "0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb",
+  "norwegian_snapshot": "historical_not_learner_0_2",
+  "packets": [
+    {
+      "intent_id": "essential.time.today",
+      "lexin_query_hit_counts": {
+        "i dag": 1
+      },
+      "morphology": {
+        "da": "not_extracted",
+        "no": [
+          {
+            "form": "i dag",
+            "paradigm_id": 560,
+            "sha256": "ede8024b2ac53a591ce25b13f3d80289f338956098c6fc4c57770397f7e26161",
+            "tags": []
+          }
+        ],
+        "sv": "uninflected_source_entry; no tagged paradigm"
+      },
+      "witnesses": [
+        {
+          "aggregate": false,
+          "country": "da",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "dannet:sense-21012262",
+          "native_form": "i dag",
+          "native_lexeme_id": "word-11008205-29",
+          "resource": "dannet",
+          "sha256": "84397a86a8133f103adac7048a9cd33b812270383b547ee3c4cfd0c30971ba4e",
+          "source_pos": "NOUN",
+          "synset_id": "synset-74519",
+          "truncated": false
+        },
+        {
+          "aggregate": false,
+          "country": "da",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "dannet:sense-21012263",
+          "native_form": "i dag",
+          "native_lexeme_id": "word-11008205-30",
+          "resource": "dannet",
+          "sha256": "98f7f32d980aaae1104dc9b29e2fdbfdd6850ab032aff45ffaaf14d52193c896",
+          "source_pos": "NOUN",
+          "synset_id": "synset-9447",
+          "truncated": false
+        },
+        {
+          "aggregate": false,
+          "component_delimiter": ";",
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6680:lexeme:1:component:0",
+          "native_form": null,
+          "native_form_sha256": "796f6631b801faa9933ded2c10a11d1940579c6b46baef6cf7d2c4eee0a3c0e5",
+          "native_lexeme_id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6680",
+          "parent_lexeme_sha256": "373a430e531af07cae5217336866b284cf3e41166a1f2f357da6bc5050339be6",
+          "resource": "lexin",
+          "sha256": "8a58bbe8e8c2a2993a96e4614fe3d9c17dd1f53a637f6514f2db4d61ff374d8c",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "component_delimiter": ";",
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6680:lexeme:1:component:1",
+          "native_form": null,
+          "native_form_sha256": "796f6631b801faa9933ded2c10a11d1940579c6b46baef6cf7d2c4eee0a3c0e5",
+          "native_lexeme_id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6680",
+          "parent_lexeme_sha256": "373a430e531af07cae5217336866b284cf3e41166a1f2f357da6bc5050339be6",
+          "resource": "lexin",
+          "sha256": "45d3992993fe5b496634ae5b23f16ef5765bd3128e50629bdf60ccb1858c3a68",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": false,
+          "id": "saldo:i_dag..abm.1:i_dag..1",
+          "native_form": "i dag",
+          "native_lexeme_id": "i_dag..abm.1",
+          "resource": "saldo",
+          "sha256": "9045076fed551e7882603009838f9fe9c911b45ec899b62a580b3bb467cb1542",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": false,
+          "id": "saldo:i_dag..abm.1:i_dag..2",
+          "native_form": "i dag",
+          "native_lexeme_id": "i_dag..abm.1",
+          "resource": "saldo",
+          "sha256": "d73d56db73d2b55f57c787b749d58843ba277839a790847034cce19725d322cf",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:118063:2:explanation:0",
+          "json_pointer": "/118063/body/definitions/0/elements/0",
+          "native_form": "i dag",
+          "native_lexeme_id": "30443",
+          "owner_definition_sha256": "fda61b24d4ce4b139afce2f3178faa928bdfc48b83b7249203e178034257444d",
+          "resource": "uib_nb_historical",
+          "sha256": "b5107e5280020e4721be24873a9ce6b3dea22b6334ed5816d97d91c28d5b88fa",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:118063:2:explanation:1",
+          "json_pointer": "/118063/body/definitions/0/elements/1",
+          "native_form": "i dag",
+          "native_lexeme_id": "30443",
+          "owner_definition_sha256": "fda61b24d4ce4b139afce2f3178faa928bdfc48b83b7249203e178034257444d",
+          "resource": "uib_nb_historical",
+          "sha256": "378216b569acad5238720f08aee499b7707967764338ea1ce9f0c8d0c0c6921b",
+          "source_pos": "ADV"
+        }
+      ]
+    },
+    {
+      "intent_id": "essential.time.yesterday",
+      "lexin_query_hit_counts": {
+        "i går": 0,
+        "igår": 1
+      },
+      "morphology": {
+        "da": "not_extracted",
+        "no": [
+          {
+            "form": "i går",
+            "paradigm_id": 2470,
+            "sha256": "7c79647cb37668110ab43ebff8346b30e41753f601b5b26f9d9181b39863d88b",
+            "tags": []
+          }
+        ],
+        "sv": "uninflected_source_entry; no tagged paradigm"
+      },
+      "witnesses": [
+        {
+          "aggregate": false,
+          "country": "da",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "dannet:sense-21030056",
+          "native_form": "i går",
+          "native_lexeme_id": "word-11019456-2",
+          "resource": "dannet",
+          "sha256": "e777cf3c8195accf42a428af09b8c343fbf6cf98c960275e214a6fc5421ab0d4",
+          "source_pos": "NOUN",
+          "synset_id": "synset-8503",
+          "truncated": false
+        },
+        {
+          "aggregate": false,
+          "country": "da",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "dannet:sense-21030057",
+          "native_form": "i går",
+          "native_lexeme_id": "word-11019456-3",
+          "resource": "dannet",
+          "sha256": "b0e09b5dc6b4352e9db5022aed185eac65b18b0665d304339e12dbec41f49ffa",
+          "source_pos": "NOUN",
+          "synset_id": "synset-9493",
+          "truncated": false
+        },
+        {
+          "aggregate": false,
+          "component_delimiter": ";",
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6735:lexeme:1:component:0",
+          "native_form": null,
+          "native_form_sha256": "36672ef1e10a874c7ef787912f45eae6c660ebac535b2cd0d9ecf919a9504843",
+          "native_lexeme_id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6735",
+          "parent_lexeme_sha256": "cf4c717f10d93142fdf8ae4e547ebb9d6849592dddcbad0925792e465a5acb8e",
+          "resource": "lexin",
+          "sha256": "e18b11358b21d812d04f854e3fab22212c3f84ca8cc3bd6db8dac9b5b8bec317",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": false,
+          "id": "saldo:i_går..abm.1:i_går..1",
+          "native_form": "i går",
+          "native_lexeme_id": "i_går..abm.1",
+          "resource": "saldo",
+          "sha256": "426c77ad5a6be428a0e7312237fe5e424e30b25ab8ba55d68033a16c398f5b54",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": false,
+          "id": "saldo:igår..ab.1:i_går..1",
+          "native_form": "igår",
+          "native_lexeme_id": "igår..ab.1",
+          "resource": "saldo",
+          "sha256": "b45e00540807a7e89a7a05be4e54c07111c836bbbb93bb9b90e510a923f190e7",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:106735:2:explanation:0",
+          "json_pointer": "/106735/body/definitions/0/elements/0",
+          "native_form": "i går",
+          "native_lexeme_id": "1144871",
+          "owner_definition_sha256": "e67b2d425a6dbf87e7acebdbb1f6aaa4a3a784e7cae4127c646eaac583449f95",
+          "resource": "uib_nb_historical",
+          "sha256": "d60f887a08ff6f82d0c3266b7e0892ba23ee757d9712ae988595f54b111790c8",
+          "source_pos": "EXPR"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:106735:2:explanation:1",
+          "json_pointer": "/106735/body/definitions/0/elements/3",
+          "native_form": "i går",
+          "native_lexeme_id": "1144871",
+          "owner_definition_sha256": "e67b2d425a6dbf87e7acebdbb1f6aaa4a3a784e7cae4127c646eaac583449f95",
+          "resource": "uib_nb_historical",
+          "sha256": "f09ba9ef0dd88d7005566f731430c2de788f8670799e4c1698642630e88a0dfa",
+          "source_pos": "EXPR"
+        }
+      ]
+    },
+    {
+      "intent_id": "essential.time.tomorrow",
+      "lexin_query_hit_counts": {
+        "i morgon": 1
+      },
+      "morphology": {
+        "da": "not_extracted",
+        "no": [
+          {
+            "form": "i morgen",
+            "paradigm_id": 560,
+            "sha256": "c4324b14ca5a557a73fcd6960cfc4336d78e082f523479a2d70f8e50f27e2121",
+            "tags": []
+          }
+        ],
+        "sv": "uninflected_source_entry; no tagged paradigm"
+      },
+      "witnesses": [
+        {
+          "aggregate": false,
+          "country": "da",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "dannet:sense-21053937",
+          "native_form": "i morgen",
+          "native_lexeme_id": "word-11034356-3",
+          "resource": "dannet",
+          "sha256": "d5d30bfc9c5f6e9098af8f1a32e2e59c165fe60371d22cdf3b5d3f82a7fcb9e9",
+          "source_pos": "NOUN",
+          "synset_id": "synset-8518",
+          "truncated": false
+        },
+        {
+          "aggregate": false,
+          "component_delimiter": ";",
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6685:lexeme:1:component:0",
+          "native_form": null,
+          "native_form_sha256": "da0390f52e728424d9898ad0ac89f3915402ef2d2b62f63b21f6535e8808245d",
+          "native_lexeme_id": "lexin:0c28db85835e3d0955d9cc72d8821b44bce7a2540503db3db9f177ee3759a1bb:entry:6685",
+          "parent_lexeme_sha256": "2fa7ca7b9237543cb9ab3e2e70b2531f524ad6cc4037222bf98a7270885d43d7",
+          "resource": "lexin",
+          "sha256": "b12f6b6146743dea44fc75eccaf05283609b12004f59670919c3a271ff851d88",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "sv",
+          "exact_citation": true,
+          "has_definition": false,
+          "id": "saldo:i_morgon..abm.1:i_morgon..1",
+          "native_form": "i morgon",
+          "native_lexeme_id": "i_morgon..abm.1",
+          "resource": "saldo",
+          "sha256": "d4f55e0fff536d5a567e2ad4d723c2daa18b28f0e5ab75c1e1b8da2916303532",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:124257:1:explanation:0",
+          "json_pointer": "/124257/body/definitions/0/elements/0",
+          "native_form": "i morgen",
+          "native_lexeme_id": "1911307",
+          "owner_definition_sha256": "50158bac964548e5841b600b8f21a5b1d84497e0522feaf46ace11c132e17386",
+          "resource": "uib_nb_historical",
+          "sha256": "cbe14b282eaa4eb26bc676295675892543638b058ef89f86c899026f21ea74c6",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:124257:1:explanation:1",
+          "json_pointer": "/124257/body/definitions/0/elements/1",
+          "native_form": "i morgen",
+          "native_lexeme_id": "1911307",
+          "owner_definition_sha256": "50158bac964548e5841b600b8f21a5b1d84497e0522feaf46ace11c132e17386",
+          "resource": "uib_nb_historical",
+          "sha256": "0cb04fb7034b15687003c9bd8e516b0080bf3a910eb11f1304f5223c61f1b0c1",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:124257:1:explanation:2",
+          "json_pointer": "/124257/body/definitions/0/elements/2",
+          "native_form": "i morgen",
+          "native_lexeme_id": "1911307",
+          "owner_definition_sha256": "50158bac964548e5841b600b8f21a5b1d84497e0522feaf46ace11c132e17386",
+          "resource": "uib_nb_historical",
+          "sha256": "b7fd2bdab8330f01bb1eb98251960540e9a9649c97df7673fc129b2982be38da",
+          "source_pos": "ADV"
+        },
+        {
+          "aggregate": false,
+          "country": "no",
+          "exact_citation": true,
+          "has_definition": true,
+          "id": "uib_nb_historical:bmdef:124257:1:explanation:3",
+          "json_pointer": "/124257/body/definitions/0/elements/8",
+          "native_form": "i morgen",
+          "native_lexeme_id": "1911307",
+          "owner_definition_sha256": "50158bac964548e5841b600b8f21a5b1d84497e0522feaf46ace11c132e17386",
+          "resource": "uib_nb_historical",
+          "sha256": "540248835840769e07e83e48c9bdd6be998b24a82050f204f4afa8d17d953eda",
+          "source_pos": "ADV"
+        }
+      ]
+    }
+  ],
+  "restricted_text_published": false,
+  "schema": "uscan_time_source_packet_0_1",
+  "sources": {
+    "dannet": {
+      "filename": "dannet-wn-lmf.xml.gz",
+      "license": "CC-BY-SA-4.0",
+      "sha256": "cfeba396eddb974991a2843a9f9223e89dbbf58efd1c5ad9f784a320aac2bab6"
+    },
+    "lexin": {
+      "filename": "LEXIN.zip",
+      "license": "restricted_private_adjudication",
+      "sha256": "1e7ac72239ce23bd9ca6dfc1135528baedb752961b3d1f641188f7c3ec4a2803"
+    },
+    "saldo": {
+      "filename": "saldo.xml",
+      "license": "CC-BY-4.0",
+      "sha256": "141ea24b6d821e9fd5bd724a909db4c11684cb64c43fd8955ed9de09536d187a"
+    },
+    "uib_nb_historical": {
+      "filename": "article.json.gz",
+      "license": "CC-BY-4.0",
+      "sha256": "ad972b7f1dbd9967945596db1c2c47f0d98cdcde41f81317cd3e4e355fab93ab"
+    }
+  }
+}

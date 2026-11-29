@@ -1,0 +1,150 @@
+{
+  "all_items_are_model_proposals": true,
+  "all_repeats_byte_identical": true,
+  "anki_listening_ready_count": 0,
+  "engine": {
+    "attribution": {
+      "audio": "Synthetic output from the Swedish eSpeak NG sv voice. Realized timing, pitch/tone and prosody remain controlled by that engine voice and unvalidated as model-target prosody; no native recording or Piper model used.",
+      "code": "eSpeak NG contributors, GPL-3.0-or-later; Debian 1.52.0+dfsg-5+b2 package metadata",
+      "native_lexica": "NST SV/DA and NB Uttale, National Library of Norway; source licenses and hashes remain in implementation/source_manifest.json; pinned raw notation excerpts are attribution-bound evidence, not converted IPA",
+      "upstream": "https://github.com/espeak-ng/espeak-ng/tree/1.52.0"
+    },
+    "name": "eSpeak NG",
+    "runtime_artifacts": {
+      "data_bytes": 24152227,
+      "data_file_count": 513,
+      "data_tree_sha256": "9b843b099913b05fab512e8c9c3144a0098cb2618e0468e8bf7cf2f58d7c5ae6",
+      "distribution": "Debian 13 amd64 official pool packages; extracted under work only",
+      "executable_sha256": "a4d47a685f0decfd5112c0fd3ae93c9bffc99c5fd95884ced285eeeb30f0c898",
+      "package_version": "1.52.0+dfsg-5+b2",
+      "packages": {
+        "espeak-ng": {
+          "sha256": "239bbca92e516eca423e95648340a303b8ec64d37d28d1aeb936ac7b990b08f0",
+          "version": "1.52.0+dfsg-5+b2"
+        },
+        "espeak-ng-data": {
+          "sha256": "00bd9bae107d5c7597b10666e2e50037751f46e05cc3cd2c6b9bd8714a764cf7",
+          "version": "1.52.0+dfsg-5+b2"
+        },
+        "libespeak-ng1": {
+          "sha256": "1f127349885428e1db80fc4a077f731b22b2bf2fd2b202cf3b62927bfeef69be",
+          "version": "1.52.0+dfsg-5+b2"
+        },
+        "libpcaudio0": {
+          "sha256": "ad054a333302c1fb4994d44f6ee4f32e9c26566a3dcb449708302e895c8d0402",
+          "version": "1.3-1+b2"
+        },
+        "libsonic0": {
+          "sha256": "643b62fa6b9345bf2deace4e91343743fda74a642b0209a9117785767639b758",
+          "version": "0.2.0-13+b2"
+        }
+      },
+      "shared_libraries": {
+        "libespeak-ng.so.1.1.51": "4c2191a511f3399f032146c46436d59bec85114ddd32ac84b98e3dd70ceb1bf5",
+        "libpcaudio.so.0.0.1": "dc1993f44da8bbe95b2e8e1ff872f6dadb40f104bf0e680a8f58205c1c8529e3",
+        "libsonic.so.0.2.0": "2540dc0e2f0e443ade202144b54f04c214f967ff41886045f70ba530d093eddd"
+      }
+    },
+    "settings": {
+      "amplitude": 80,
+      "no_final_pause": true,
+      "pitch": 50,
+      "speed_wpm": 140,
+      "word_gap": 0
+    },
+    "source_files": [
+      {
+        "bytes": 35147,
+        "path": "COPYING",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/COPYING"
+      },
+      {
+        "bytes": 5378,
+        "path": "dictsource/sv_list",
+        "sha256": "ce091b0678bf1a4c78ac8263a620327e56380babf0e75f20cd2ec95a70a25a42",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/dictsource/sv_list"
+      },
+      {
+        "bytes": 2748,
+        "path": "docs/markup.md",
+        "sha256": "04032fa64a3e943f125a4d573ea6d85a6fd657fc43ff79ed7451f49b952e143e",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/docs/markup.md"
+      },
+      {
+        "bytes": 24360,
+        "path": "docs/phonemes.md",
+        "sha256": "5f05bf2209aa9cd39d2f0f273bd5b109aa8f55e11a67bdde74be83d46943ca47",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/docs/phonemes.md"
+      },
+      {
+        "bytes": 18248,
+        "path": "docs/phontab.md",
+        "sha256": "6c9fa1ca06f620873800be19c3a71b89aec1744aab67a2cdf9ddd0aa347d023c",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/docs/phontab.md"
+      },
+      {
+        "bytes": 25,
+        "path": "espeak-ng-data/lang/gmq/sv",
+        "sha256": "02727d3b25fc82409bd2cd1ebb444fdb2d5d3f3de7f76b95fc9ed9164c3e59c3",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/espeak-ng-data/lang/gmq/sv"
+      },
+      {
+        "bytes": 2363,
+        "path": "phsource/ph_swedish",
+        "sha256": "5f242a4eebac00df24159d30cc0fa1b1c7a1367f519d65b50f2b4014bb72f8b1",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/phsource/ph_swedish"
+      },
+      {
+        "bytes": 36172,
+        "path": "phsource/phonemes",
+        "sha256": "26e160620857ef986f677bd85ea077327669db087be2ef68e302e21c7c3801eb",
+        "url": "https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/phsource/phonemes"
+      }
+    ],
+    "version": "1.52.0",
+    "voice": "sv"
+  },
+  "files": {
+    "audio/01-jeg.wav": "5237f5f6f1f65c618001dabc0ede6d5bbc666cee8c10c9ba04bb0cb2f8b3333a",
+    "audio/02-du.wav": "7de1c2aefffc13edef51a0797a374b1c56c8171d9d97e0a974fa4c45c7349285",
+    "audio/03-han.wav": "aac13ecf7f89b421a0688798832efcc457e82c6aa5f78198ee48b27094afbb05",
+    "audio/04-hun.wav": "0b7c47b6db5f11962f3e076773c3d65f82e2b13190ea0c19f4dd2f2aef9fbddf",
+    "audio/05-vi.wav": "a3c525cdab978fe1157de66f71c3ed561dadf5246628c38bf22fcfd383053163",
+    "audio/06-ni.wav": "9c63076ad4870e267a9b819b728ec8938e7fa57d1e5b92a8fd542ee20500436c",
+    "audio/07-de.wav": "90ee4b36acbb07f1893db1b78d811ab57d184522e84052ce8b05271630ac3173",
+    "audio/08-den.wav": "8088e657fbcc1f750860f8a71f66f516cced1f99448f3a580e591401838c1fa9",
+    "audio/09-ikke.wav": "d6ddf68962feeae2c8b1304210b6278b90a765921707782a4cff044cd06d272a",
+    "audio/10-vare.wav": "1b84509410dac84aff468470a080729b8b5a7651c64718dfdef398cd47aaece2",
+    "seed.json": "92904e9294e74a42d40e5480e10842fb8b0c25d5636478e25ec94faaa57e9d72",
+    "site_examples.json": "0f3e165259d8ede6cae7f0b887a421235968160664f03c0063243ecb7930efe9",
+    "target_proposals.json": "76716910b599ed1499a23d8dd91190cca9384cf0e426b42e68541fe3e3abb257"
+  },
+  "historical_input_pins": {
+    "artifacts/t12/final/grammar_function_lexicon_t15.json": "d0e53980454904d2be44ee35107f2085477838a1393545b399eb3b663776646b",
+    "artifacts/v11/learning/english_curriculum_0_2/english_curriculum.csv": "8df52e333f6078f730665788c0b6f47d2d83d0a78aaf067466e4d4bac9c2a77b",
+    "implementation/source_manifest.json": "26f8a94c9c3d4ce5283e31fc36f9eb361128ec08d8cfad663aab6bcb25f22019",
+    "releases/v1.0/phone_notation_sources.json": "b76d1c24410f50bc342425d9362e832cfe7f00bbcdb99d4159c0cc3177f17fb7"
+  },
+  "items": 10,
+  "legacy_adapter_changed": false,
+  "listener_validated_count": 0,
+  "native_equivalence_verified_count": 0,
+  "producer_sha256": "c32db2c6072190bae6201bdb4eb0df2797d68daf8a5e2f40eb824e421e06e207",
+  "rendered_fresh_processes": 20,
+  "runtime_receipt": {
+    "data_tree_sha256": "9b843b099913b05fab512e8c9c3144a0098cb2618e0468e8bf7cf2f58d7c5ae6",
+    "executable_sha256": "a4d47a685f0decfd5112c0fd3ae93c9bffc99c5fd95884ced285eeeb30f0c898",
+    "libraries": {
+      "libespeak-ng.so.1.1.51": "4c2191a511f3399f032146c46436d59bec85114ddd32ac84b98e3dd70ceb1bf5",
+      "libpcaudio.so.0.0.1": "dc1993f44da8bbe95b2e8e1ff872f6dadb40f104bf0e680a8f58205c1c8529e3",
+      "libsonic.so.0.2.0": "2540dc0e2f0e443ade202144b54f04c214f967ff41886045f70ba530d093eddd"
+    },
+    "stderr": "",
+    "stdout": "eSpeak NG text-to-speech: 1.52.0  Data at: /workspace/universal-skandinavian/work/synthesis-research/espeak-root/usr/lib/x86_64-linux-gnu/espeak-ng-data\n"
+  },
+  "schema": "uscan_target_pronunciation_proposals_manifest_0_1",
+  "seed_sha256": "92904e9294e74a42d40e5480e10842fb8b0c25d5636478e25ec94faaa57e9d72",
+  "verified_project_ipa_count": 0,
+  "wav_files": 10
+}

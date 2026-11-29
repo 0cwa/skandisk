@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-i18n-title="page.title">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193d37">
+  <meta name="description" content="Explore controlled sentence drafts and lexical suggestions from Swedish, Danish and Norwegian Bokmål into Skandisk, with visible abstentions and source evidence.">
+  <title>Translation workspace · Skandisk</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./translation.css">
+  <script src="./localization.js" defer></script>
+  <script src="./translation.js" defer></script>
+  <script src="./translation-ui.js" defer></script>
+</head>
+<body class="translation-page">
+  <a class="skip-link" href="#translation-main" data-i18n="skip.content">Skip to content</a>
+  <header class="site-header translation-header">
+    <a class="translation-brand" href="./index.html" data-locale-href="./index.html">Skandisk</a>
+    <a href="./index.html" data-locale-href="./index.html" data-i18n="nav.back">Back to the learning studio</a>
+    <div class="locale-control">
+      <label for="interface-locale" data-i18n="locale.label">Interface language</label>
+      <select id="interface-locale" data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"><option value="en">English</option></select>
+    </div>
+  </header>
+  <div class="localization-notes">
+    <p data-localization-status role="status">Loading interface translations…</p>
+    <p data-locale-warning class="notice" hidden></p>
+    <details><summary data-i18n="locale.draftNotice">Interface translations are machine drafts. Skandisk messages currently use an explicit English fallback.</summary><p data-legacy-fallback>Lessons, dictionary explanations, and the existing site content remain in English. This language choice covers shared navigation and the translation page.</p></details>
+  </div>
+  <main id="translation-main" tabindex="-1">
+    <header class="page-heading">
+      <span class="eyebrow" data-i18n="page.kicker">Translation experiment</span>
+      <h1 data-i18n="page.heading">Explore a draft in Skandisk.</h1>
+      <p class="lead" data-i18n="page.intro">Draft supported short clauses, or inspect proposed word and phrase equivalents in Swedish, Danish, or Norwegian Bokmål. Review the result before using it.</p>
+    </header>
+    <p id="translation-warning" class="notice translation-limit">Only explicitly supported clause patterns are rewritten. Other sentences stay wholly unchanged. A matched pattern is a machine draft, not a claim of complete translation or general understanding.</p>
+    <div class="translation-scope-note">
+      <p class="translation-help" data-i18n="controlled.scope">Sentence rules currently cover selected sleep clauses. Other verbs can have word-level tense matches without a supported sentence pattern.</p>
+      <p class="translation-example"><strong data-i18n="controlled.example">Sleep example</strong>: <span id="translation-example" lang="sv">Jag sover inte.</span> <button id="use-example" type="button" class="button small secondary" data-i18n="controlled.useExample">Use this example</button></p>
+    </div>
+    <div class="translation-grid">
+      <section class="panel translation-input-panel" aria-labelledby="source-heading">
+        <form id="translation-form">
+          <div class="translation-panel-heading">
+            <label id="source-heading" for="source-language" data-i18n="source.label">Source language</label>
+            <select id="source-language" name="source-language">
+              <option value="sv" data-i18n="source.swedish">Swedish</option>
+              <option value="da" data-i18n="source.danish">Danish</option>
+              <option value="nb" data-i18n="source.bokmal">Norwegian Bokmål</option>
+            </select>
+          </div>
+          <div class="translation-mode-control">
+            <label for="translation-mode" data-i18n="mode.label">Draft type</label>
+            <select id="translation-mode" name="translation-mode">
+              <option value="controlled" data-i18n="mode.controlled" selected>Controlled sentences</option>
+              <option value="lexical" data-i18n="mode.lexical">Words and phrases</option>
+            </select>
+          </div>
+          <label for="source-text" class="translation-text-label" data-i18n="source.inputLabel">Text to translate</label>
+          <textarea id="source-text" name="source-text" rows="10" maxlength="20000" lang="sv" autocomplete="off" spellcheck="false" aria-describedby="input-limit input-privacy" data-i18n-placeholder="source.placeholder" placeholder="Write or paste your text here…"></textarea>
+          <p id="input-limit" class="translation-help">Up to 20,000 characters. Choose the source language explicitly; Nynorsk is not supported in this version.</p>
+          <div class="translation-actions">
+            <button class="button" id="translate-submit" type="submit" disabled data-i18n="action.translate">Create draft</button>
+            <button class="button secondary" id="clear-input" type="button" data-i18n="action.clear">Clear text</button>
+          </div>
+          <p id="input-privacy" class="translation-help" data-i18n="source.privacy">Your input stays in this browser. It is not sent to a translation service or saved by this interface.</p>
+        </form>
+      </section>
+      <section class="panel translation-output-panel" aria-labelledby="target-heading">
+        <div class="translation-panel-heading"><h2 id="target-heading">Controlled sentence draft</h2><span class="translation-target" data-i18n="target.label">Target language: Skandisk</span></div>
+        <p id="translation-status" class="translation-status" role="status" aria-live="polite" data-i18n="status.loading">Loading translation data…</p>
+        <p id="translation-summary" class="translation-help" hidden></p>
+        <div id="translation-output" class="translation-output" lang="x-skandisk" tabindex="0" aria-labelledby="target-heading" hidden></div>
+        <p id="translation-legend" class="translation-help" hidden>Highlighted sentences were left unchanged. Sentence checks explain the matched pattern or why the tool abstained.</p>
+        <button id="copy-output" type="button" class="button secondary" disabled data-i18n="action.copy">Copy draft</button>
+        <p id="copy-status" class="translation-help" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <section id="translation-evidence" class="panel translation-evidence" aria-labelledby="evidence-heading" hidden>
+      <h2 id="evidence-heading" data-i18n="evidence.heading">Choices and evidence</h2>
+      <p id="evidence-description" class="translation-help">These checks select grammatical roles and existing forms within a small set of patterns. They do not establish general sense disambiguation. Lexical evidence and alternatives remain attached to each choice.</p>
+      <ol id="evidence-list"></ol>
+      <p id="evidence-count" class="translation-help"></p>
+      <button id="more-evidence" type="button" class="button secondary" data-i18n="evidence.more" hidden>Show more choices</button>
+      <details id="lexical-suggestions" class="lexical-suggestions" hidden>
+        <summary data-i18n="evidence.lexicalSuggestions">Separate word-level suggestions</summary>
+        <p class="translation-help" data-i18n="evidence.lexicalNote">These lexical suggestions do not repair or replace any sentence left unchanged above. Use the words-and-phrases mode to inspect their individual alternatives.</p>
+        <div id="lexical-suggestions-output" class="translation-output"></div>
+      </details>
+    </section>
+    <noscript><p class="notice">This experimental translator needs JavaScript. You can still open the <a href="./index.html">learning studio</a> and downloadable wordlists.</p></noscript>
+  </main>
+  <footer class="translation-footer"><strong>Skandisk</strong><p data-i18n="footer.scope">Experimental translation tools for Skandisk.</p></footer>
+</body>
+</html>

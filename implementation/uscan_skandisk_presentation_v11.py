@@ -1,0 +1,571 @@
+#!/usr/bin/env python3
+"""Build a branded presentation of a verified site without changing its replay inputs.
+
+The upstream site, lexical records, identity namespaces and media remain evidence.
+Only newly built presentation files and explicitly migrated Anki downloads change.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import html
+import json
+from pathlib import Path, PurePosixPath
+import re
+import tempfile
+from urllib.parse import unquote, urlsplit, urlunsplit
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+IDENTITY = ROOT / "implementation/project_identity.json"
+SCHEMA = "skandisk_site_presentation_v1"
+SOURCE_SCHEMAS = {
+    "uscan_learner_site_edition_0_2",
+    "uscan_learner_site_preview_0_1",
+    "uscan_context_preview_site_manifest_0_1",
+    "uscan_translation_site_0_1",
+    *(f"frequency_intent_learner_preview_site_manifest_v{i}" for i in range(1, 5)),
+}
+MANIFEST = "site-manifest.json"
+UPSTREAM_MANIFEST = "provenance/upstream-site-manifest.json"
+IDENTITY_INPUT = "provenance/project-identity.json"
+DOWNLOAD_MANIFEST = "downloads/skandisk-package-manifest.json"
+IMPORT_GUIDE = "downloads/skandisk-import-guide.txt"
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def json_bytes(value) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "duplicate JSON key: " + key)
+        result[key] = value
+    return result
+
+
+def read_json(data: bytes):
+    return json.loads(data, object_pairs_hook=_unique_object)
+
+
+def safe_relative(name: str) -> str:
+    require(isinstance(name, str) and name and "\\" not in name
+            and not any(ord(c) < 32 for c in name), "unsafe manifest path")
+    path = PurePosixPath(name)
+    require(not path.is_absolute() and path.as_posix() == name
+            and not any(part in {"", ".", ".."} for part in name.split("/")),
+            "unsafe manifest path: " + name)
+    return name
+
+
+def _no_symlink_ancestors(path: Path):
+    for part in (path, *path.parents):
+        require(not part.is_symlink(), "symlink path is not accepted: " + str(part))
+
+
+def _files(root: Path) -> dict[str, Path]:
+    _no_symlink_ancestors(root)
+    require(root.is_dir(), "site directory is missing")
+    result = {}
+    for path in sorted(root.rglob("*")):
+        require(not path.is_symlink(), "site contains a symlink")
+        require(path.is_dir() or path.is_file(), "site contains a non-regular file")
+        if path.is_file():
+            result[safe_relative(path.relative_to(root).as_posix())] = path
+    return result
+
+
+def verify_closed_site(root: Path, *, schemas: set[str]) -> tuple[dict, dict[str, Path]]:
+    files = _files(root)
+    require(MANIFEST in files, "site-manifest.json is required")
+    document = read_json(files[MANIFEST].read_bytes())
+    require(isinstance(document, dict) and document.get("schema") in schemas,
+            "unsupported site manifest schema")
+    expected = document.get("files")
+    require(isinstance(expected, dict) and bool(expected), "site manifest has no file closure")
+    for name, checksum in expected.items():
+        safe_relative(name)
+        require(name != MANIFEST and isinstance(checksum, str) and SHA256.fullmatch(checksum),
+                "invalid site manifest hash")
+    require(set(expected) == set(files) - {MANIFEST}, "site manifest file closure mismatch")
+    for name, checksum in expected.items():
+        require(sha(files[name].read_bytes()) == checksum, "site input hash mismatch: " + name)
+    return document, files
+
+
+def canonical_url(value: str) -> str:
+    require(isinstance(value, str) and not any(c.isspace() for c in value), "invalid canonical URL")
+    parts = urlsplit(value)
+    require(parts.scheme in {"https", "http"} and parts.hostname
+            and not parts.username and not parts.password
+            and not parts.query and not parts.fragment, "invalid canonical URL")
+    require(parts.scheme == "https" or parts.hostname in {"localhost", "127.0.0.1", "::1"},
+            "public canonical URL must use HTTPS")
+    require(not any(p in {".", ".."} for p in unquote(parts.path).split("/"))
+            and "\\" not in unquote(parts.path), "unsafe canonical base path")
+    # Validate the port and keep a Pages project path or local preview path.
+    parts.port
+    return urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/") + "/", "", ""))
+
+
+def load_identity(path: Path) -> tuple[dict, bytes]:
+    _no_symlink_ancestors(path)
+    raw = path.read_bytes()
+    return _identity_document(raw), raw
+
+
+def _identity_document(raw: bytes) -> dict:
+    identity = read_json(raw)
+    require(isinstance(identity, dict) and identity.get("schema") == "skandisk_project_identity_v1",
+            "unsupported project identity")
+    for key in ("name", "description", "repository_url", "download_prefix"):
+        require(isinstance(identity.get(key), str) and identity[key].strip()
+                and not any(ord(c) < 32 for c in identity[key]), "invalid identity field: " + key)
+    require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identity["download_prefix"]),
+            "invalid download prefix")
+    require(re.fullmatch(r"[^\W\d_]+(?:[ -][^\W\d_]+)*", identity["name"]),
+            "display name must contain only letters, spaces or hyphens")
+    require(re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?", identity["repository_url"]),
+            "repository URL must name a GitHub repository")
+    identity["canonical_url"] = canonical_url(identity.get("canonical_url"))
+    aliases = identity.get("legacy_display_names")
+    require(isinstance(aliases, list) and aliases
+            and all(isinstance(x, str) and x and x != identity["name"] for x in aliases)
+            and len(aliases) == len(set(aliases)),
+            "invalid display-name migration")
+    return identity
+
+
+def _display(text: str, identity: dict) -> str:
+    for old in identity["legacy_display_names"]:
+        text = text.replace(old, identity["name"])
+    return text
+
+
+def _branded_path(name: str, identity: dict) -> str:
+    path = PurePosixPath(name)
+    basename = path.name
+    prefix = identity["download_prefix"]
+    for alias in identity["legacy_display_names"]:
+        old_prefix = alias.lower().replace(" ", "-")
+        if basename.startswith(old_prefix + "-"):
+            return (path.parent / (prefix + basename[len(old_prefix):])).as_posix()
+    if not basename.startswith(prefix + "-"):
+        basename = prefix + "-" + basename
+    return (path.parent / basename).as_posix()
+
+
+def _rewrite_links(text: str, mapping: dict[str, str]) -> str:
+    # One pass avoids replacing a legacy basename again inside its new alias.
+    if not mapping:
+        return text
+    expression = re.compile("|".join(re.escape(k) for k in sorted(mapping, key=len, reverse=True)))
+    return expression.sub(lambda match: mapping[match.group()], text)
+
+
+def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, main: bool,
+          icon_href: str = "./skandisk-icon.svg") -> str:
+    result = _rewrite_links(_display(source, identity), mapping)
+    name = html.escape(identity["name"], quote=True)
+    description = html.escape(identity["description"], quote=True)
+    if main:
+        result, count = re.subn(r"<title>.*?</title>", f"<title>{name} · Learning studio</title>",
+                                result, flags=re.DOTALL | re.IGNORECASE)
+        require(count == 1, "site title seam changed")
+        brand = (f'<a class="brand" href="#start" aria-label="{name} home">'
+                 f'<span class="brand-mark" aria-hidden="true">{name[0]}</span>'
+                 f'<span><strong>{name}</strong></span></a>')
+        result, count = re.subn(r'<a\b[^>]*class=[\"\']brand[\"\'][^>]*>.*?</a>', brand,
+                                result, flags=re.DOTALL | re.IGNORECASE)
+        require(count == 1, "site brand seam changed")
+    # Metadata is emitted once, including when a future upstream supplies it.
+    def strip_meta(match):
+        tag = match.group()
+        controlled = re.search(r'\b(?:name|property)=[\"\'](?:description|application-name|og:[^\"\']+|twitter:[^\"\']+)[\"\']',
+                               tag, re.IGNORECASE)
+        return "" if controlled else tag
+    result = re.sub(r"<meta\b[^>]*>", strip_meta, result, flags=re.IGNORECASE)
+    result = re.sub(r'<link\b[^>]*rel=[\"\'](?:canonical|icon)[\"\'][^>]*>', "", result,
+                    flags=re.IGNORECASE)
+    escaped_url = html.escape(url, quote=True)
+    metadata = (f'  <meta name="description" content="{description}">\n'
+                f'  <meta name="application-name" content="{name}">\n'
+                f'  <link rel="canonical" href="{escaped_url}">\n'
+                f'  <link rel="icon" type="image/svg+xml" href="{html.escape(icon_href, quote=True)}">\n'
+                f'  <meta property="og:site_name" content="{name}">\n'
+                f'  <meta property="og:title" content="{name}">\n'
+                f'  <meta property="og:description" content="{description}">\n'
+                f'  <meta property="og:type" content="website">\n'
+                f'  <meta property="og:url" content="{escaped_url}">\n'
+                f'  <meta name="twitter:card" content="summary">\n')
+    if "</head>" not in result.lower():
+        # The existing development page uses HTML's implicit-head syntax.
+        # Make that head explicit without changing any example/body content.
+        require(not re.search(r"<head\b", result, re.IGNORECASE)
+                and len(re.findall(r"<body\b", result, re.IGNORECASE)) == 1
+                and len(re.findall(r"<html\b", result, re.IGNORECASE)) == 1,
+                "HTML head seam changed")
+        result = re.sub(r"(<html\b[^>]*>)", r"\1<head>", result, count=1, flags=re.IGNORECASE)
+        return re.sub(r"(?=<body\b)", lambda _: metadata + "</head>", result, count=1, flags=re.IGNORECASE)
+    require(result.lower().count("</head>") == 1, "HTML head seam changed")
+    return re.sub(r"</head>", lambda _: metadata + "</head>", result, count=1, flags=re.IGNORECASE)
+
+
+def _app(source: str, identity: dict, mapping: dict[str, str]) -> str:
+    result = _rewrite_links(_display(source, identity), mapping)
+    result = re.sub(r"https://github\.com/[^/\s'\"]+/[^/\s'\"]+/blob/main/PROJECT_STATE\.md",
+                    lambda _: identity["repository_url"].rstrip("/") + "/blob/main/PROJECT_STATE.md", result)
+    # Data files remain exact records. Translate only the project label when
+    # source notes are rendered, using the same escaping path as all other text.
+    display = ("const skandiskDisplayText = value => "
+               + json.dumps(identity["legacy_display_names"], ensure_ascii=False)
+               + ".reduce((text, oldName) => text.split(oldName).join("
+               + json.dumps(identity["name"], ensure_ascii=False)
+               + "), String(value ?? ''));\n")
+    seam = "const esc = value => String(value ?? '').replace"
+    require(result.count(seam) == 1, "site escaping seam changed")
+    result = result.replace(seam, display + "const esc = value => skandiskDisplayText(value).replace", 1)
+    return result
+
+
+def _default_anki_transform(apkg, tsv, identity):
+    from uscan_skandisk_anki_v11 import transform_package
+    return transform_package(apkg, tsv, identity)
+
+
+def _import_guide(identity: dict, receipts: dict) -> bytes:
+    prefixes, note_types = set(), set()
+    for receipt in receipts.values():
+        migration = receipt.get("existing_collection_migration", {})
+        if migration.get("deck_prefix_from") and migration.get("deck_prefix_to"):
+            prefixes.add((migration["deck_prefix_from"], migration["deck_prefix_to"]))
+        for row in migration.get("notetypes", []):
+            if row.get("from") and row.get("to"):
+                note_types.add((row["from"], row["to"]))
+    lines = [identity["name"] + " Anki import guide", "", "New collections", "",
+        "Import the APKG first. It installs the matching note type and any included media.",
+        "Follow the package's content-specific prerequisite imports; an add-on is not a complete deck.",
+        "", "Existing collections", "",
+        "1. Back up your collection and finish any prerequisite package imports.",
+        "2. In the deck list, rename the existing root deck as follows. Keep its subdecks and cards:"]
+    lines.extend("   " + old + " -> " + new for old, new in sorted(prefixes))
+    lines.append("3. In Manage Note Types, rename the existing note type without changing its fields or templates:")
+    lines.extend("   " + old + " -> " + new for old, new in sorted(note_types))
+    lines.extend([
+        "4. Import the " + identity["name"] + " APKG with the package's declared update settings. Keep your existing notes and cards.",
+        "5. Check that your existing cards, study schedules and review history are still present.",
+        "", "A package import does not itself rename an installed deck or note type. If a destination name already exists, resolve that name conflict before continuing; do not delete notes to make room for a rename.",
+        "The branding package preserves note GUIDs, IDs, field order, card templates, modification times and media. It does not change meanings or advance the semantic publication revision.",
+        "", "TSV fallback", "",
+        "Install the matching APKG first, then import the TSV with HTML and its declared GUID column. TSV alone does not install the note type or audio. A differently named existing note type must be renamed before TSV import.",
+        "In the TSV import screen, confirm that the selected note type exactly matches the " + identity["name"] + " name listed above. If Anki selects Basic instead, choose the installed matching note type before importing.",
+        "", "The accompanying package manifest contains the exact source/output hashes and structural migration audit. Backend checks are reported separately from that structural audit.", ""])
+    return "\n".join(lines).encode("utf-8")
+
+
+def _write(root: Path, name: str, data: bytes):
+    target = root / safe_relative(name)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+
+
+def _verify_downloads(manifest, files, source_manifest, originals, identity, transform):
+    document = read_json(files[DOWNLOAD_MANIFEST].read_bytes())
+    require(document.get("schema") == "skandisk_downloads_v1"
+            and document.get("name") == identity["name"]
+            and document.get("source_manifest_sha256") == manifest["inputs"]["source_manifest_sha256"]
+            and document.get("legacy_downloads_preserved") is True,
+            "download manifest identity mismatch")
+    expected_packages, expected_receipts = {}, {}
+    for name in sorted(originals):
+        if not name.startswith("downloads/") or not name.endswith(".apkg"):
+            continue
+        tsv_name = name[:-5] + ".tsv"
+        tsv = originals[tsv_name].read_bytes() if tsv_name in originals else None
+        recomputed = transform(originals[name].read_bytes(), tsv, identity)
+        new_name = _branded_path(name, identity)
+        require(new_name in files and files[new_name].read_bytes() == recomputed["apkg"],
+                "branded APKG differs from its protected source transformation: " + new_name)
+        expected_receipts[new_name] = recomputed["receipt"]
+        for old, new, data in [(name, new_name, recomputed["apkg"])] + (
+                [(tsv_name, _branded_path(tsv_name, identity), recomputed["tsv"])] if tsv is not None else []):
+            require(new in files and files[new].read_bytes() == data,
+                    "branded download differs from its source transformation: " + new)
+            require(manifest.get("download_names", {}).get(old) == new,
+                    "download presentation mapping mismatch")
+            expected_packages[new] = {"sha256": sha(data), "bytes": len(data),
+                                      "source_path": old, "source_sha256": source_manifest["files"][old]}
+    require(document.get("packages") == expected_packages, "nested download hash/size/source binding mismatch")
+    require(document.get("anki_migrations") == expected_receipts
+            and manifest.get("anki_migrations") == expected_receipts, "Anki migration receipt mismatch")
+
+
+def audit(output: Path, *, source_site: Path | None = None, anki_transform=None) -> dict:
+    require(source_site is not None, "the original source site is required for preservation verification")
+    manifest, files = verify_closed_site(Path(output), schemas={SCHEMA})
+    require(manifest.get("manifest_closure") == {"base": "site-root", "excluded": [MANIFEST]},
+            "presentation manifest closure mismatch")
+    upstream_bytes = files[UPSTREAM_MANIFEST].read_bytes()
+    require(sha(upstream_bytes) == manifest["inputs"]["source_manifest_sha256"],
+            "upstream manifest identity mismatch")
+    identity_bytes = files[IDENTITY_INPUT].read_bytes()
+    require(sha(identity_bytes) == manifest["inputs"]["identity_sha256"], "project identity input hash mismatch")
+    identity = _identity_document(identity_bytes)
+    require(isinstance(manifest.get("identity"), dict)
+            and all(manifest["identity"].get(key) == identity[key]
+                    for key in ("name", "description", "repository_url")),
+            "public project identity differs from its input")
+    canonical_url(manifest["identity"].get("canonical_url"))
+    if source_site is not None:
+        source_manifest, originals = verify_closed_site(Path(source_site), schemas=SOURCE_SCHEMAS)
+        require(originals[MANIFEST].read_bytes() == upstream_bytes, "wrong upstream site")
+        before = read_json(originals["data/curriculum.json"].read_bytes())
+        after = read_json(files["data/curriculum.json"].read_bytes())
+        require(after.get("title") == identity["name"], "curriculum display name mismatch")
+        require(before.get("entries") == after.get("entries"), "presentation changed learner entries")
+        nonpresentation = copy.deepcopy(after)
+        for key in ("title", "description", "downloads", "site_manifest_path"):
+            if key in before:
+                nonpresentation[key] = copy.deepcopy(before[key])
+            else:
+                nonpresentation.pop(key, None)
+        require(before == nonpresentation, "presentation changed learner metadata outside its display contract")
+        for name, original in originals.items():
+            public_html = name.endswith(".html") and not name.startswith("provenance/")
+            if name not in {MANIFEST, "app.js", "data/curriculum.json"} and not public_html:
+                require(name in files and original.read_bytes() == files[name].read_bytes(),
+                        "presentation changed preserved source file: " + name)
+        require(source_manifest.get("counts", before.get("counts")) == manifest["counts"],
+                "presentation changed inventory counts")
+        expected_preservation = {"entry_records_preserved": True, "entry_order_preserved": True,
+                                 "legacy_downloads_preserved": True,
+                                 "media_files_preserved": sum(name.startswith("media/") for name in originals)}
+        require(manifest.get("preservation") == expected_preservation, "preservation summary mismatch")
+        _verify_downloads(manifest, files, source_manifest, originals, identity,
+                          anki_transform or _default_anki_transform)
+    return {"passed": True, "files": len(files) - 1,
+            "entry_records_preserved": manifest["preservation"]["entry_records_preserved"],
+            "source_manifest_sha256": manifest["inputs"]["source_manifest_sha256"]}
+
+
+def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
+          canonical_url: str | None = None, anki_transform=None) -> dict:
+    source_site, output = Path(source_site).absolute(), Path(output).absolute()
+    _no_symlink_ancestors(output)
+    require(not output.exists() and not output.is_symlink(), "use a fresh presentation output directory")
+    source_resolved, output_resolved = source_site.resolve(), output.resolve()
+    require(source_resolved != output_resolved and source_resolved not in output_resolved.parents
+            and output_resolved not in source_resolved.parents, "source and output paths overlap")
+    source_manifest, originals = verify_closed_site(source_site, schemas=SOURCE_SCHEMAS)
+    for name in ("index.html", "app.js", "data/curriculum.json"):
+        require(name in originals, "missing site input: " + name)
+    identity_path = Path(identity_path or IDENTITY)
+    identity, identity_raw = load_identity(identity_path)
+    if canonical_url is not None:
+        identity["canonical_url"] = globals()["canonical_url"](canonical_url)
+    required_new = {UPSTREAM_MANIFEST, IDENTITY_INPUT, DOWNLOAD_MANIFEST, IMPORT_GUIDE,
+                    "skandisk-icon.svg", "robots.txt", "sitemap.xml"}
+    require(not required_new & set(originals), "input conflicts with presentation outputs")
+    curriculum = read_json(originals["data/curriculum.json"].read_bytes())
+    require(isinstance(curriculum, dict) and isinstance(curriculum.get("entries"), list),
+            "invalid learner curriculum")
+    before = copy.deepcopy(curriculum)
+    changed: dict[str, bytes] = {}
+    mapping: dict[str, str] = {}
+    receipts = {}
+    packages = {}
+    transform = anki_transform or _default_anki_transform
+    for name in sorted(originals):
+        if not name.startswith("downloads/") or not name.endswith(".apkg"):
+            continue
+        tsv_name = name[:-5] + ".tsv"
+        tsv_bytes = originals[tsv_name].read_bytes() if tsv_name in originals else None
+        migrated = transform(originals[name].read_bytes(), tsv_bytes, identity)
+        require(isinstance(migrated, dict) and isinstance(migrated.get("apkg"), bytes)
+                and isinstance(migrated.get("receipt"), dict), "invalid Anki migration result")
+        new_name = _branded_path(name, identity)
+        require(new_name not in originals and new_name not in changed, "branded download path collision")
+        changed[new_name] = migrated["apkg"]
+        mapping[name] = new_name
+        receipts[new_name] = migrated["receipt"]
+        packages[new_name] = {"sha256": sha(migrated["apkg"]), "bytes": len(migrated["apkg"]),
+                              "source_path": name, "source_sha256": source_manifest["files"][name]}
+        if tsv_bytes is not None:
+            require(isinstance(migrated.get("tsv"), bytes), "Anki migration omitted matching TSV")
+            new_tsv = _branded_path(tsv_name, identity)
+            require(new_tsv not in originals and new_tsv not in changed, "branded TSV path collision")
+            changed[new_tsv] = migrated["tsv"]
+            mapping[tsv_name] = new_tsv
+            packages[new_tsv] = {"sha256": sha(migrated["tsv"]), "bytes": len(migrated["tsv"]),
+                                 "source_path": tsv_name, "source_sha256": source_manifest["files"][tsv_name]}
+    # New copies carry current product labels; old receipts and downloaded
+    # artifact bytes retain their original paths for compatibility/provenance.
+    for name, path in originals.items():
+        if name.startswith("downloads/") and PurePosixPath(name).suffix in {".md", ".txt"}:
+            new_name = _branded_path(name, identity)
+            require(new_name not in originals and new_name not in changed, "branded document path collision")
+            mapping[name] = new_name
+            changed[new_name] = _display(path.read_text("utf-8"), identity).encode("utf-8")
+    if "downloads/manifest.json" in originals:
+        mapping["downloads/manifest.json"] = DOWNLOAD_MANIFEST
+    for name in list(changed):
+        if PurePosixPath(name).suffix in {".md", ".txt"}:
+            text = _rewrite_links(changed[name].decode("utf-8"), mapping)
+            if packages:
+                text += "\nExisting Anki collections: follow skandisk-import-guide.txt before importing this package.\n"
+                text += "Current package file hashes: skandisk-package-manifest.json.\n"
+            changed[name] = text.encode("utf-8")
+    curriculum["title"] = identity["name"]
+    if isinstance(curriculum.get("description"), str):
+        curriculum["description"] = _display(curriculum["description"], identity)
+    downloads = curriculum.get("downloads")
+    if downloads is None:
+        # Historical preview metadata predates the downloads object; its
+        # app.js fallback names a single known package. Make that selection
+        # explicit in the new presentation instead of leaving stale URLs.
+        preview_apkg = "downloads/universal-skandinavian-preview.apkg"
+        require(preview_apkg in mapping, "legacy curriculum has no unambiguous primary package")
+        downloads = {"apkg": "./" + preview_apkg,
+                     "tsv": "./" + preview_apkg[:-5] + ".tsv", "readme": "./downloads/README.txt"}
+        curriculum["downloads"] = downloads
+    if isinstance(downloads, dict):
+        for key, value in list(downloads.items()):
+            if isinstance(value, str):
+                downloads[key] = _rewrite_links(value, mapping)
+        downloads["manifest"] = "./" + DOWNLOAD_MANIFEST
+        if packages:
+            downloads["import_guide"] = "./" + IMPORT_GUIDE
+    curriculum["site_manifest_path"] = "./" + MANIFEST
+    require(curriculum["entries"] == before["entries"], "branding changed learner records")
+    changed["data/curriculum.json"] = json_bytes(curriculum)
+    url = identity["canonical_url"]
+    for name, path in originals.items():
+        # Prior packaging stages retain original HTML as source evidence.
+        # Only public pages receive the current presentation identity.
+        if name.endswith(".html") and not name.startswith("provenance/"):
+            page_url = url if name == "index.html" else url + name
+            depth = len(PurePosixPath(name).parent.parts)
+            icon_href = ("../" * depth if depth else "./") + "skandisk-icon.svg"
+            changed[name] = _html(path.read_text("utf-8"), identity, page_url, mapping,
+                                  main=name == "index.html", icon_href=icon_href).encode("utf-8")
+    app = _app(originals["app.js"].read_text("utf-8"), identity, mapping)
+    # Keep navigable paths relative: canonical metadata must not redirect a
+    # working Pages/local build to a domain that is not yet serving the site.
+    if packages:
+        # UI variants use different router declarations. A standalone listener
+        # adds the import-guide link without changing learner routing logic.
+        app += ("\nfunction skandiskImportNotice() {\n"
+                "  if (!location.hash.startsWith('#downloads') || document.getElementById('skandisk-import-notice')) return;\n"
+                "  const host = document.querySelector('main'); if (!host) return;\n"
+                "  const notice = document.createElement('aside'); notice.id = 'skandisk-import-notice'; notice.className = 'notice';\n"
+                "  notice.append('Updating an existing Anki collection? '); const link = document.createElement('a');\n"
+                "  link.href = './downloads/skandisk-import-guide.txt'; link.textContent = 'Read the import guide before updating.';\n"
+                "  notice.append(link); host.prepend(notice);\n"
+                "}\nwindow.addEventListener('hashchange', () => setTimeout(skandiskImportNotice, 0));\n"
+                "new MutationObserver(skandiskImportNotice).observe(document.querySelector('main'), {childList:true});\n"
+                "skandiskImportNotice();\n")
+    changed["app.js"] = app.encode("utf-8")
+    # The upstream full-edition template has a historical preview noscript URL.
+    # Bind this fallback to the actual selected curriculum download instead.
+    if isinstance(downloads, dict) and isinstance(downloads.get("tsv"), str):
+        index = changed["index.html"].decode("utf-8")
+        index = re.sub(r'(<noscript>.*?<a\b[^>]*href=)[\"\'][^\"\']+\.tsv[\"\']',
+                       lambda m: m.group(1) + '"' + html.escape(downloads["tsv"], quote=True) + '"',
+                       index, flags=re.DOTALL)
+        changed["index.html"] = index.encode("utf-8")
+    changed[UPSTREAM_MANIFEST] = originals[MANIFEST].read_bytes()
+    changed[IDENTITY_INPUT] = identity_raw
+    changed[DOWNLOAD_MANIFEST] = json_bytes({"schema": "skandisk_downloads_v1", "name": identity["name"],
+        "packages": packages, "anki_migrations": receipts,
+        "legacy_downloads_preserved": True, "source_manifest_sha256": sha(changed[UPSTREAM_MANIFEST])})
+    changed[IMPORT_GUIDE] = _import_guide(identity, receipts)
+    changed["skandisk-icon.svg"] = ("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">"
+        "<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#193d37\"/>"
+        "<text x=\"32\" y=\"48\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"48\" fill=\"#f5f3ed\">"
+        + html.escape(identity["name"][0]) + "</text></svg>\n").encode("utf-8")
+    changed["robots.txt"] = ("User-agent: *\nAllow: /\nSitemap: " + url + "sitemap.xml\n").encode("utf-8")
+    changed["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'
+        + html.escape(url) + '</loc></url></urlset>\n').encode("utf-8")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".skandisk-build-", dir=output.parent) as temporary:
+        staging = Path(temporary) / "site"
+        staging.mkdir()
+        for name, path in originals.items():
+            if name != MANIFEST:
+                _write(staging, name, changed.get(name, path.read_bytes()))
+        for name, data in changed.items():
+            _write(staging, name, data)
+        file_hashes = {name: sha(path.read_bytes()) for name, path in _files(staging).items()}
+        inputs = {"source_manifest_sha256": sha(changed[UPSTREAM_MANIFEST]),
+                  "identity_sha256": sha(identity_raw), "presentation_builder_sha256": sha(Path(__file__).read_bytes())}
+        if packages and anki_transform is None:
+            inputs["anki_migration_sha256"] = sha(Path(__file__).with_name("uscan_skandisk_anki_v11.py").read_bytes())
+        manifest = {"schema": SCHEMA,
+            "identity": {k: identity[k] for k in ("name", "description", "canonical_url", "repository_url")},
+            "inputs": inputs,
+            "upstream": {"schema": source_manifest["schema"], "manifest": UPSTREAM_MANIFEST,
+                         "edition": source_manifest.get("edition"), "preview_id": source_manifest.get("preview_id")},
+            "counts": source_manifest.get("counts", before.get("counts")),
+            "preservation": {"entry_records_preserved": True, "entry_order_preserved": True,
+                             "legacy_downloads_preserved": True,
+                             "media_files_preserved": sum(name.startswith("media/") for name in originals)},
+            "download_names": mapping, "anki_migrations": receipts,
+            "publication": {"deployed": False, "canonical_url_is_configuration": True},
+            "manifest_closure": {"base": "site-root", "excluded": [MANIFEST]}, "files": file_hashes}
+        _write(staging, MANIFEST, json_bytes(manifest))
+        audit(staging, source_site=source_site, anki_transform=transform)
+        staging.rename(output)
+    return manifest
+
+
+def archive_site(site: Path, destination: Path):
+    verify_closed_site(Path(site), schemas={SCHEMA})
+    _no_symlink_ancestors(Path(destination))
+    require(not destination.exists(), "use a fresh archive path")
+    require(Path(site).resolve() not in Path(destination).resolve().parents, "archive must be outside the site")
+    with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, path in _files(Path(site)).items():
+            info = zipfile.ZipInfo(name, date_time=(2026, 11, 12, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, path.read_bytes())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-site", required=True, type=Path)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path)
+    action.add_argument("--verify", type=Path)
+    parser.add_argument("--identity", type=Path, default=IDENTITY)
+    parser.add_argument("--canonical-url")
+    parser.add_argument("--archive", type=Path)
+    args = parser.parse_args()
+    if args.verify:
+        require(args.archive is None, "--archive requires --output")
+        result = audit(args.verify, source_site=args.source_site)
+    else:
+        result = build(args.source_site, args.output, identity_path=args.identity, canonical_url=args.canonical_url)
+        if args.archive:
+            archive_site(args.output, args.archive)
+        result = {"passed": True, "schema": result["schema"], "files": len(result["files"]),
+                  "entries": result.get("counts"), "canonical_url": result["identity"]["canonical_url"]}
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

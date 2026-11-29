@@ -1,0 +1,172 @@
+{
+  "cohort_family_count": 30,
+  "country_native_citations_and_model_component_coverage": {
+    "da": {
+      "author_component_classification": {
+        "all_direct_witness": 3,
+        "at_least_one_missing_component": 6,
+        "complete_with_contextual_support": 37
+      },
+      "eligible_proposals": 46,
+      "masked_sample_proposals_with_reviewer_citation": 17,
+      "with_source_citation": 41
+    },
+    "no": {
+      "author_component_classification": {
+        "all_direct_witness": 10,
+        "at_least_one_missing_component": 1,
+        "complete_with_contextual_support": 35
+      },
+      "eligible_proposals": 46,
+      "masked_sample_proposals_with_reviewer_citation": 17,
+      "with_source_citation": 46
+    },
+    "sv": {
+      "author_component_classification": {
+        "all_direct_witness": 0,
+        "at_least_one_missing_component": 6,
+        "complete_with_contextual_support": 40
+      },
+      "eligible_proposals": 46,
+      "masked_sample_proposals_with_reviewer_citation": 17,
+      "with_source_citation": 42
+    }
+  },
+  "dev_exposure_input_index_sha256": "5070b7797139177198d51c52e73b9ce2cc5aead4f90e7a5a6ebc6282be578860",
+  "dev_exposure_manifest_sha256": "cd93cd91b67f8f9d2f2096a603e13e0f83c2545f9589f40f87aebdbb030db790",
+  "eligible_native_readiness": {
+    "held": 9,
+    "supported": 37
+  },
+  "excluded_population_count": 4,
+  "exclusion_reason_counts_nonexclusive": {
+    "adjudicated_exact_native_identity": 1,
+    "adjudicated_native_identity_inspected_as_alternative": 1,
+    "adjudicated_native_source_family": 3,
+    "equivalent_adjudicated_semantic_core": 1
+  },
+  "fixed_native_quality_gate": {
+    "disagreements": 2,
+    "maximum_disagreements": 2,
+    "sample_count": 20,
+    "status": "PASS",
+    "threshold_authority": "owner rule declared before adjudication; omitted from frozen method file"
+  },
+  "formal_sample_selection": "SHA-256 ranking of domain, frozen population hash and provisional scope ID; first max(20, ceil(15 percent)).",
+  "frequency_grounded_subset": {
+    "author_native_readiness": {
+      "held": 9,
+      "supported": 36
+    },
+    "classification": "frequency_grounded_subset_descriptive_not_new_gate",
+    "frequency_filter_sha256": "120773c0d0e8cc22f235acba09f1c0d8251f3a9121aa9c73a4757d29fa79c4ab",
+    "frequency_grounded_count": 45,
+    "frequency_unknown_count": 1,
+    "independence_eligible_count": 46,
+    "limits": "The original review sample was drawn before both masks; subset agreement is descriptive only. Surface head counts and ranks are not meaning-frequency or comprehension measures.",
+    "retained_original_review_sample": {
+      "agreement": 15,
+      "disagreement": 2,
+      "reviewed": 17
+    },
+    "selection_rule": "at least one selected in-family native head has nonnull wordfreq rank and nonnull cached exact-head OPUS count; other heads unchecked"
+  },
+  "full_frame_family_count": 200,
+  "full_population_count": 50,
+  "included_population_count": 46,
+  "independence_mask_limit": "Fixed policy and exposure inputs were pinned before itemwise masking. The model saw only aggregate quality outcomes before masking; an earlier program processed per-item ratings, so the overall process was not fully blind.",
+  "mask_policy_sha256": "3cd1aa7350f0bac8cf2e90d193c65d4f2e04e7531d065d079b2574af3f434327",
+  "masked_native_quality_sample": {
+    "agreement": 15,
+    "author_held_reviewer_insufficient": 3,
+    "author_held_reviewer_supported": 0,
+    "author_supported_reviewer_insufficient": 2,
+    "author_supported_reviewer_supported": 12,
+    "disagreement": 2,
+    "reviewed": 17
+  },
+  "preaudit_author_cited_source_origin": {
+    "proposals_with_origin": {
+      "ambiguous": 0,
+      "dev_or_consumed": 5,
+      "held_other_family": 0,
+      "held_same_family": 50,
+      "unassigned": 16
+    },
+    "references_by_origin": {
+      "ambiguous": 0,
+      "dev_or_consumed": 9,
+      "held_other_family": 0,
+      "held_same_family": 144,
+      "unassigned": 23
+    },
+    "source_identity_references": 176
+  },
+  "private_asset_sha256": {
+    "actual_inspected_exposure_private.jsonl.gz": "6c9f9183f449fa9654fc35709f45a3669fa04c19bc25ca764572fd0aa506aa61",
+    "blind_review_keymap_private.jsonl.gz": "96d4a27a3fa0f8ddd3afcb35647c39baca87c6a72e564c6aba153c69166196a6",
+    "blind_review_ratings.jsonl.gz": "740ca4fc8ec2dda896abd07fbb4da9642881770bf6579b466fba056cead8e8fa",
+    "blind_review_sample.jsonl.gz": "fc03dde5894eca99e224129d6603356c17209486e195ab93f1e166c12bfeb907",
+    "blind_sample_manifest.json": "09145776a827b18eaeead6649faca01e81d205db5d98ceb758036559dd5a0113",
+    "bounded_dannet_16.jsonl.gz": "2a6a8d51870744f82196416ecfd3fed372243bdf44809e2ae09987a839c7a84e",
+    "bounded_dannet_prefix.jsonl.gz": "6d4aa112e207296af97783d788ee436a4ff45cb158712a0ce88d404863fda3e1",
+    "bounded_direction_aliases.jsonl.gz": "57c7db890648fbb5e7da84d77e175b5143c66b6557d669995f256335ece3c93e",
+    "bounded_saldo_prefix.jsonl.gz": "9d42f1955a9abf0a362334afde4e2e1d09a4febdf622e9c8b8d51abc77048654",
+    "bounded_uib_prefix.jsonl.gz": "67130d3831a4048cffacef583c3b924b33570e54e6e7433187c7dbe2dc2c45b9",
+    "candidate_family_membership_v0_2.jsonl.gz": "ca831b1bcd8641bed7a869e18fef70b9501dc9bbc42df56dd10095f82ffad7e6",
+    "cohort_author_frozen.jsonl.gz": "b2fafa86260c5bc93b03c34fc463e3d3f9f6eb5dd9386758fd64bfb23f552561",
+    "cohort_candidate_queries.jsonl.gz": "aa946fb2eefcf5748fce75d0daf21236c5174220449e2823a14e42d740a69981",
+    "cohort_coverage_frozen.jsonl.gz": "191e5a9f326de3dffa7b0ad3d7cad1e55fc24485ca692aa09182eba959f022a6",
+    "cohort_freeze_manifest.json": "9042fae5a859b1f1ae67702aaa413d98a45dd50e2c88d3698f0dac2a2d1dfdd3",
+    "cohort_method_frozen.json": "1d65cb739ff020998f51f7dcf364cd905d7490a3ecae00bedf41018388d0c876",
+    "cohort_native_lookup.jsonl.gz": "b1bc7850647ab2b0d54c45c019a7b80afdddef0d584197a70db4eeec00fa2e74",
+    "cohort_population_frozen.jsonl.gz": "db941a97753ae73878d37588ed3969e4a26f94c128ea52cc700df24f4989ee6a",
+    "dev_exposure_manifest.json": "bdfefe06fbf68c5a44091a253277fed796002429141abbb21e1f321dad4511fd",
+    "dev_exposure_manifest_v2.json": "cd93cd91b67f8f9d2f2096a603e13e0f83c2545f9589f40f87aebdbb030db790",
+    "dev_native_exposure_private.jsonl.gz": "b45e5d5823b981c5343c34d2c150ce849b7c6ad946d1d3a8f9f5e90e79508e00",
+    "dev_semantic_exposure_private.jsonl.gz": "ec73fc928390d10e88b0b1ff5f9975170a2952faeffd06736fe14c94934a414b",
+    "dev_source_exposure_links_private.jsonl.gz": "3d8e34ac6bd50ce7edd70c62764d3c0aadb37e7a1dab846b7c5cfa77eb2ac054",
+    "final_exposure_policy.json": "e0026d5acac3eb699eff4261ee774b102a4a5e1562796aa8bf7df33ebab21293",
+    "final_exposure_policy_v2.json": "3cd1aa7350f0bac8cf2e90d193c65d4f2e04e7531d065d079b2574af3f434327",
+    "final_independence_mask_private.jsonl.gz": "5fdcaacfedd69013a04f4fc2be12f2691ad1412218ff57eadac70b191f1e899e",
+    "final_mask_manifest.json": "0afe73c59ec83e221c655d77bfd0a0485bc8bb9c4a9e903c474eb3482d115b28",
+    "final_semantic_comparison_private.jsonl.gz": "d88e93e8371275a6f9b03de24116be4a994c77f0f6a1d061530e0bba5edf0ebc",
+    "formal_review_gate_result.json": "d8238131d8666bdf486e2f6474707628ff00231000366bac3038b89bed967316",
+    "frequency_coverage_filter_private.jsonl.gz": "120773c0d0e8cc22f235acba09f1c0d8251f3a9121aa9c73a4757d29fa79c4ab",
+    "frequency_grounded_subset_aggregate.json": "1c816bdaefd61e0af0a4664a46734388c808d337e7e412b484f08502c681aef9",
+    "graph_neighbors_private.jsonl.gz": "1f5a605fbeaba8c08094959b21e4f28f6454343bc477833e98f2c03992cf3fba",
+    "incomplete_source_projection_matches_private.jsonl.gz": "58961b8d8ac68749d8b0784ef4b9d047a3c1faa813d3b934c100ab00113b7785",
+    "native_universe_identity_private.jsonl.gz": "495e9b58754ccf61de932805910d6e637dfb477812eea7b01248cd26dd2a51d3",
+    "opus_headcount_cache.json": "c90a68f90dd7c7f2d567b05f7d992b2c0e5607a9eec6d7f949353d608070bd70",
+    "private_formal_gate_comparison.jsonl.gz": "2e82cb21457c3d26a6dd674266280f8061ee9581f9d17e05e048d969b7b578c6",
+    "selected_head_frequency_aggregate.json": "7ea3286e1d54ebace99095cfed784675c0318e4c36b6ca2a4a9eb1c3458b512a",
+    "selected_head_frequency_private.jsonl.gz": "7ca2b02dfb5bae024aa0e6b50323a99b5f0bc9b8c0aaf9d26a589f85bd9fc27a",
+    "source_origin_matrix_private.jsonl.gz": "e8af21588f447d491035d4274b9e23765cd459b2dfdcd303a9dee0a01af42066",
+    "source_packet.jsonl.gz": "1bc8e483077313db4be067f681eee4f85361bdf19b405f28c3c98b3c010b3cab",
+    "unassigned_same_head_audit.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "review_limit": "The original 20-item sample was drawn before masking. The retained subset is descriptive; the original 2/20 gate is unchanged.",
+  "schema": "fresh_heldout_exposure_aggregate_v1",
+  "selected_head_frequency_coverage": {
+    "all_three_countries_both_nonnull": 29,
+    "all_three_country_counts_are_lower_bounds": true,
+    "at_least_one_country_both_nonnull": 45,
+    "by_country_both_nonnull": {
+      "da": 36,
+      "no": 42,
+      "sv": 35
+    },
+    "classification": "selected_family_source_head_surface_proxies_not_meaning_frequency",
+    "eligible_proposals": 46,
+    "opus_cache_scope": "existing exact native candidate head surface counts, all POS and senses; not meaning frequency",
+    "opus_cache_sha256": "c90a68f90dd7c7f2d567b05f7d992b2c0e5607a9eec6d7f949353d608070bd70",
+    "private_rows_sha256": "7ca2b02dfb5bae024aa0e6b50323a99b5f0bc9b8c0aaf9d26a589f85bd9fc27a",
+    "selected_head_definition": "Frozen author evidence arrays, restricted to candidate IDs in the frozen fresh-heldout source packet; additional externally cited heads were not frequency-queried.",
+    "source_packet_sha256": "1bc8e483077313db4be067f681eee4f85361bdf19b405f28c3c98b3c010b3cab",
+    "unknown_rule": "A missing rank, absent selected family witness or unchecked external head remains unknown, never zero.",
+    "wordfreq_source_sha256": "4b1c6ecffc6198be3396d5cf871c4423ca71c907c231348d352dd54d62b97473"
+  },
+  "selection_limit": "First count-based 50-proposal prefix of the frozen 200-family frame. Lower-frequency reserve outside the original 700-family frontier; conditioned retrieval is not a representative common-vocabulary sample.",
+  "source_and_meaning_evidence": "Native source witnesses attest only native facts; scope decisions, country component coding and overlap judgments are model_proposed. No human or listener measurement.",
+  "status": "private_model_proposed_native_quality_evaluation_not_comprehension"
+}
