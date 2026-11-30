@@ -148,11 +148,6 @@
       scope.querySelectorAll('[data-locale-href]').forEach(link => {
         link.href = withLocale(link.dataset.localeHref, locale, document.baseURI);
       });
-      const count = coverage(catalog, locale);
-      const number = value => Number(value).toLocaleString(DEFINITIONS[locale].formatLocale);
-      scope.querySelectorAll('[data-localization-status]').forEach(element => {
-        setText(element, translate('locale.coverage', {available: number(count.available), total: number(count.total), missing: number(count.fallback)}));
-      });
       scope.querySelectorAll('[data-legacy-fallback]').forEach(element => setText(element, translate('locale.legacyFallback')));
       scope.querySelectorAll('[data-locale-warning]').forEach(element => {
         element.hidden = !selection.invalidUrl;
@@ -194,6 +189,7 @@
     controller = Object.freeze({catalog, get locale() { return locale; }, message: translate,
       setLocale, apply, coverage: () => coverage(catalog, locale), setText});
     apply();
+    document.querySelectorAll('[data-localization-status]').forEach(element => { element.hidden = true; });
     return controller;
   }
 
@@ -220,6 +216,7 @@
       root.document.querySelectorAll('[data-localization-status]').forEach(element => {
         element.textContent = 'Could not load interface translations — showing English.';
         element.lang = 'en';
+        element.hidden = false;
       });
       root.document.querySelectorAll('[data-locale-selector]').forEach(element => { element.disabled = true; });
     });
