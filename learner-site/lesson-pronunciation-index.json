@@ -33,7 +33,8 @@
       "example_text": "Ni er Anna og Lars.",
       "words": [
         {"candidate_id": "pronoun.2pl.subject:ni", "audio_sha256": "325c91e6e8bae897d84d1f61169f286cc10e8996119db1ec59216662714fdf62"},
-        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"}
+        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"},
+        {"candidate_id": "coordination:og", "audio_sha256": "d126b72cbf3508ff90e4af3afd1cdfbb259abd34663a457525ea81032936aeba"}
       ],
       "example_audio": null
     }

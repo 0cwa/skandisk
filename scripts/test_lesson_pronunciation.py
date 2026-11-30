@@ -2,18 +2,17 @@
 """Packaging checks for the versioned lesson pronunciation index."""
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from lesson_pronunciation import LessonPronunciationError, validate_site
+from build_translation_site import BuildError, check_lesson_pronunciation
+from lesson_pronunciation import INDEX_NAME, SOURCE_PATH, LessonPronunciationError, validate_site
 
 
 class LessonPronunciationTests(unittest.TestCase):
@@ -55,10 +54,26 @@ class LessonPronunciationTests(unittest.TestCase):
         (self.site / "lesson-pronunciation-index.json").write_text(json.dumps(self.index), encoding="utf-8")
 
     def test_current_word_references_and_empty_optional_index_are_valid(self):
-        self.assertEqual(validate_site(self.site), {"examples": 3, "word_references": 7})
+        self.assertEqual(validate_site(self.site), {"examples": 3, "word_references": 8})
+        self.assertEqual({
+            row["example_text"]: [ref["candidate_id"] for ref in row["words"]]
+            for row in self.index["examples"]
+        }, {
+            "Hej! Jeg er Anna.": ["usl02_core_hello", "pronoun.1sg.subject:jeg", "copula.present:er"],
+            "Du er Anna.": ["pronoun.2sg.subject:du", "copula.present:er"],
+            "Ni er Anna og Lars.": ["pronoun.2pl.subject:ni", "copula.present:er", "coordination:og"],
+        })
         self.index["examples"] = []
         self.write()
         self.assertEqual(validate_site(self.site), {"examples": 0, "word_references": 0})
+
+    def test_published_successor_requires_the_exact_source_index(self):
+        (self.site / INDEX_NAME).unlink()
+        with self.assertRaisesRegex(BuildError, "index differs from release source"):
+            check_lesson_pronunciation(self.site, ROOT, ROOT / SOURCE_PATH)
+        self.write()
+        with self.assertRaisesRegex(BuildError, "index differs from release source"):
+            check_lesson_pronunciation(self.site, ROOT, ROOT / SOURCE_PATH)
 
     def test_stale_lesson_id_and_example_text_are_rejected(self):
         self.index["examples"][0]["lesson_id"] = "removed-lesson"
@@ -92,7 +107,7 @@ class LessonPronunciationTests(unittest.TestCase):
         with self.assertRaisesRegex(LessonPronunciationError, "digest mismatch"):
             validate_site(self.site)
 
-    def test_exact_word_boundary_and_optional_full_example_audio_contract(self):
+    def test_exact_word_boundary_and_sentence_recording_hold(self):
         # “er” must not pass by matching an embedded fragment such as “per”.
         self._prepare()
         next(entry for entry in self.curriculum["entries"]
@@ -112,7 +127,8 @@ class LessonPronunciationTests(unittest.TestCase):
             "provenance": {"recording_type": "human", "source": "fixture evidence", "evidence_label": "Human recording · reviewed"},
         }
         self.write()
-        self.assertEqual(validate_site(self.site)["examples"], 3)
+        with self.assertRaisesRegex(LessonPronunciationError, "whole-example audio requires a reviewed release"):
+            validate_site(self.site)
 
 
 if __name__ == "__main__":

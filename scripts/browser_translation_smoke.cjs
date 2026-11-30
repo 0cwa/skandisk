@@ -447,7 +447,8 @@ async function testMainViewport(viewport) {
         }
         assert.equal(pronunciationForms.some(form => ['Anna', 'Lars'].includes(form)), false,
           'proper names are not linked to unrelated word pronunciation records');
-        assert.equal(pronunciationAudio.length, 7);
+        assert.deepEqual(pronunciationForms, ['hej', 'jeg', 'er', 'du', 'er', 'ni', 'er', 'og']);
+        assert.equal(pronunciationAudio.length, 8);
         if (viewport.width === 375 && locale === 'sv') {
           await page.evaluate(() => {
             const NativeAudio = window.Audio;
@@ -460,7 +461,7 @@ async function testMainViewport(viewport) {
               }
             };
           });
-          await page.locator('.lesson-pronunciation-play').first().click();
+          await page.locator('.lesson-pronunciation-play').first().press('Enter');
           await page.waitForFunction(() => window.__lessonPronunciationPlayer?.currentTime > 0, null, {timeout: 5000});
           const playback = await page.evaluate(() => ({
             source: window.__lessonPronunciationPlayer.currentSrc,

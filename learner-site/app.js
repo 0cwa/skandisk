@@ -336,11 +336,8 @@ function lessonPronunciationMarkup(lessonId, exampleText) {
   if (!record) return '';
   const byId = new Map(entries().map(entry => [entry.candidate_id, entry]));
   const words = record.words.map(reference => byId.get(reference.candidate_id)).filter(Boolean);
-  const exampleAudio = record.example_audio;
-  if (!words.length && !exampleAudio) return '';
-  const exampleAudioMarkup = exampleAudio
-    ? `<li><span lang="x-skandisk">${esc(exampleText)}</span> <span class="ipa">/${esc(exampleAudio.ipa)}/</span> <span class="lesson-pronunciation-evidence" lang="en">${esc(exampleAudio.provenance.evidence_label)}</span> <button class="listen-link lesson-pronunciation-play" data-lesson-audio="./${esc(exampleAudio.audio_path)}" aria-label="${interfaceText('words.listenTo', 'Listen to {word}', {word:exampleText})}">${interfaceCopy('words.listen', 'Listen ◖))')}</button></li>` : '';
-  return `<div class="lesson-pronunciation"><strong>${interfaceCopy('lesson.wordPronunciation', 'Word pronunciation')}</strong><ul>${words.map(word => `<li><span class="lesson-pronunciation-form" lang="x-skandisk">${esc(word.form)}</span> <span class="ipa">/${esc(word.ipa_proposal)}/</span> <span class="lesson-pronunciation-evidence">${interfaceCopy('lesson.unverifiedSynthetic', 'Synthetic approximation · unverified')}</span> <button class="listen-link lesson-pronunciation-play" data-lesson-audio="${esc(word.audio_url)}" aria-label="${interfaceText('words.listenTo', 'Listen to {word}', {word:word.form})}">${interfaceCopy('words.listen', 'Listen ◖))')}</button></li>`).join('')}${exampleAudioMarkup}</ul></div>`;
+  if (!words.length) return '';
+  return `<div class="lesson-pronunciation"><strong>${interfaceCopy('lesson.wordPronunciation', 'Word pronunciation')}</strong><ul>${words.map(word => `<li><span class="lesson-pronunciation-form" lang="x-skandisk">${esc(word.form)}</span> <span class="ipa">/${esc(word.ipa_proposal)}/</span> <span class="lesson-pronunciation-evidence">${interfaceCopy('lesson.unverifiedSynthetic', 'Synthetic approximation · unverified')}</span> <button class="listen-link lesson-pronunciation-play" data-lesson-audio="${esc(word.audio_url)}" aria-label="${interfaceText('words.listenTo', 'Listen to {word}', {word:word.form})}">${interfaceCopy('words.listen', 'Listen ◖))')}</button></li>`).join('')}</ul></div>`;
 }
 function posLabel(pos) {
   return interfaceMessage('words.pos.' + pos, pos).text;

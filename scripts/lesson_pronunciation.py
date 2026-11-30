@@ -10,6 +10,7 @@ import re
 INDEX_NAME = "lesson-pronunciation-index.json"
 LESSONS_NAME = "lessons-0.2.json"
 CURRICULUM_NAME = "data/curriculum.json"
+SOURCE_PATH = "release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json"
 SCHEMA = "skandisk_lesson_pronunciation_index_v1"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_WAV = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.wav\Z", re.I)
@@ -59,7 +60,7 @@ def validate_site(site: Path) -> dict:
              "lesson pronunciation index edition mismatch")
     provenance = index.get("provenance")
     _require(isinstance(provenance, dict)
-             and provenance.get("source") == "release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json"
+             and provenance.get("source") == SOURCE_PATH
              and provenance.get("source_sha256") == hashlib.sha256((site / CURRICULUM_NAME).read_bytes()).hexdigest()
              and provenance.get("scope") == "word-level synthetic audio only",
              "lesson pronunciation index provenance is missing, stale, or out of scope")
@@ -70,7 +71,6 @@ def validate_site(site: Path) -> dict:
     words = {entry.get("candidate_id"): entry for entry in curriculum.get("entries", [])
              if isinstance(entry, dict) and isinstance(entry.get("candidate_id"), str)}
     seen_examples: set[tuple[str, str]] = set()
-    seen_example_assets: set[str] = set()
     for row in rows:
         _require(isinstance(row, dict)
                  and set(row) == {"lesson_id", "example_text", "words", "example_audio"},
@@ -116,30 +116,5 @@ def validate_site(site: Path) -> dict:
             audio_path = _asset(site, "media/" + filename)
             actual_digest = hashlib.sha256(audio_path.read_bytes()).hexdigest()
             _require(actual_digest == digest, "lesson pronunciation audio asset digest mismatch")
-        example_audio = row["example_audio"]
-        if example_audio is not None:
-            _require(isinstance(example_audio, dict)
-                     and set(example_audio) == {"ipa", "audio_path", "audio_sha256", "provenance"},
-                     "whole-example audio has invalid fields")
-            _require(isinstance(example_audio["ipa"], str) and example_audio["ipa"].strip(),
-                     "whole-example audio needs an IPA transcription")
-            audio_path = example_audio["audio_path"]
-            _require(isinstance(audio_path, str) and audio_path.startswith("lesson-audio/")
-                     and SAFE_WAV.fullmatch(audio_path.removeprefix("lesson-audio/")),
-                     "whole-example audio must use a lesson-audio WAV path")
-            _require(audio_path not in seen_example_assets, "whole-example audio asset is reused")
-            seen_example_assets.add(audio_path)
-            digest = example_audio["audio_sha256"]
-            _require(isinstance(digest, str) and SHA256.fullmatch(digest),
-                     "whole-example audio digest is invalid")
-            metadata = example_audio["provenance"]
-            _require(isinstance(metadata, dict)
-                     and set(metadata) == {"recording_type", "source", "evidence_label"}
-                     and metadata.get("recording_type") in {"human", "synthetic"}
-                     and all(isinstance(metadata.get(key), str) and metadata[key].strip()
-                             for key in ("source", "evidence_label")),
-                     "whole-example audio provenance is invalid")
-            asset = _asset(site, audio_path)
-            _require(hashlib.sha256(asset.read_bytes()).hexdigest() == digest,
-                     "whole-example audio asset digest mismatch")
+        _require(row["example_audio"] is None, "whole-example audio requires a reviewed release")
     return {"examples": len(rows), "word_references": sum(len(row["words"]) for row in rows)}
