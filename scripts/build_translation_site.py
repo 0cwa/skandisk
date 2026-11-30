@@ -210,7 +210,15 @@ console.log(JSON.stringify({
             **json.loads(result.stdout)}
 
 
-def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
+def sha_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        while block := source.read(1024 * 1024):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None) -> dict:
     base_site, output, root = base_site.resolve(), output.resolve(), root.resolve()
     if not base_site.is_dir():
         raise BuildError("base site is unavailable")
@@ -249,6 +257,14 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
         shutil.copyfile(root / "learner-site" / name, destination)
     (output / "index.html").write_bytes(installed)
     (output / ENGLISH_VOCABULARY).write_bytes(english_vocabulary(curriculum, root))
+    audio_receipt = None
+    if audio_apkg is not None:
+        from extract_anki_audio import AudioBuildError, extract_anki_audio
+        try:
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media")
+        except (AudioBuildError, OSError) as exc:
+            raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
+        audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -257,15 +273,16 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
                  "files": base_files, "relocations": relocations,
                  "previously_audited_by_this_step": False},
         "installed_assets": source_files, "files": files_at(output),
+        "learner_audio": audio_receipt,
         "manifest_closure": MANIFEST_CLOSURE,
         "capabilities": CAPABILITIES,
         **checked,
     }
     (output / MANIFEST).write_bytes(encoded(manifest))
-    return verify(output, root)
+    return verify(output, root, audio_apkg=audio_apkg)
 
 
-def verify(output: Path, root: Path = ROOT) -> dict:
+def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None) -> dict:
     output = output.resolve()
     try:
         manifest = json.loads((output / MANIFEST).read_bytes())
@@ -298,6 +315,29 @@ def verify(output: Path, root: Path = ROOT) -> dict:
         raise BuildError("base site inventory or audit claims differ")
     if (output / ENGLISH_VOCABULARY).read_bytes() != english_vocabulary(curriculum, root):
         raise BuildError("English vocabulary differs from its learner entries")
+    audio_receipt = manifest.get("learner_audio")
+    if audio_receipt is None:
+        if audio_apkg is not None:
+            raise BuildError("site manifest does not bind an APKG audio input")
+    else:
+        if not isinstance(audio_receipt, dict):
+            raise BuildError("site manifest learner audio receipt is invalid")
+        if audio_apkg is None:
+            raise BuildError("verification requires the exact APKG audio input")
+        if audio_receipt.get("apkg_sha256") != sha_file(audio_apkg):
+            raise BuildError("APKG audio input hash differs from site manifest")
+        from extract_anki_audio import AudioBuildError, extract_anki_audio
+        try:
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media")
+        except (AudioBuildError, OSError) as exc:
+            raise BuildError("site audio closure differs from its APKG: " + str(exc)) from exc
+        for key in ("referenced_wav_files", "audio_bytes"):
+            if audio_receipt.get(key) != audio_result.get(key):
+                raise BuildError("APKG audio file closure differs from site manifest")
+        closed_after_audio = files_at(output)
+        closed_after_audio.pop(MANIFEST, None)
+        if closed_after_audio != manifest.get("files"):
+            raise BuildError("site file closure changed while verifying APKG audio")
     expected_relocations = {"index.html": BASE_INDEX}
     if MANIFEST in manifest["base"]["files"]:
         expected_relocations[MANIFEST] = BASE_MANIFEST
@@ -318,6 +358,7 @@ def verify(output: Path, root: Path = ROOT) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-site", type=Path, help="existing generated learner site")
+    parser.add_argument("--audio-apkg", type=Path, help="fresh APKG whose exact curriculum WAVs are added before manifest creation")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path, help="fresh development output")
     action.add_argument("--verify", type=Path, help="verify a previously built development output")
@@ -325,7 +366,8 @@ def main(argv=None) -> int:
     try:
         if args.output and not args.base_site:
             parser.error("--base-site is required with --output")
-        manifest = verify(args.verify) if args.verify else build(args.base_site, args.output)
+        manifest = verify(args.verify, audio_apkg=args.audio_apkg) if args.verify else build(
+            args.base_site, args.output, audio_apkg=args.audio_apkg)
     except (BuildError, OSError, ValueError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 2

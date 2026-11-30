@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
 """Synthetic APKG fixtures for exact learner-audio extraction."""
 import json
+from io import BytesIO
 from pathlib import Path
 import tempfile
 import unittest
+import wave
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from extract_anki_audio import AudioBuildError, anki_media_filenames, extract_anki_audio
 
 
 def wav(label: bytes) -> bytes:
-    payload = b"WAVE" + label
-    return b"RIFF" + (len(payload) + 4).to_bytes(4, "little") + payload
+    output = BytesIO()
+    with wave.open(output, "wb") as sample:
+        sample.setnchannels(1)
+        sample.setsampwidth(1)
+        sample.setframerate(8000)
+        sample.writeframes(label or b"\x80")
+    return output.getvalue()
 
 
 class ExtractAnkiAudioTests(unittest.TestCase):
     def fixture(self, root: Path, mapping=None, payloads=None, entries=None):
-        mapping = mapping or {"0": "one.wav", "1": "two.wav"}
-        payloads = payloads or {"0": wav(b"one"), "1": wav(b"two")}
-        entries = entries or [
+        mapping = {"0": "one.wav", "1": "two.wav"} if mapping is None else mapping
+        payloads = {"0": wav(b"one"), "1": wav(b"two")} if payloads is None else payloads
+        entries = [
             {"candidate_id": "fixture-one", "audio_filename": "one.wav", "audio_url": "./media/one.wav"},
             {"candidate_id": "fixture-two", "audio_filename": "two.wav"},
-        ]
+        ] if entries is None else entries
         apkg = root / "fixture.apkg"
         with ZipFile(apkg, "w", ZIP_DEFLATED) as archive:
             archive.writestr("media", json.dumps(mapping))
@@ -44,7 +51,7 @@ class ExtractAnkiAudioTests(unittest.TestCase):
             result = extract_anki_audio(apkg, curriculum, media)
 
             self.assertEqual(result, {"referenced_wav_files": 2, "written_wav_files": 2,
-                                      "preserved_identical_files": 0})
+                                      "preserved_identical_files": 0, "audio_bytes": 96})
             self.assertEqual((media / "one.wav").read_bytes(), wav(b"one"))
             self.assertEqual((media / "two.wav").read_bytes(), wav(b"two"))
             self.assertEqual(baseline.read_bytes(), wav(b"baseline"))
@@ -66,6 +73,16 @@ class ExtractAnkiAudioTests(unittest.TestCase):
             self.assertEqual(result["referenced_wav_files"], 1900)
             self.assertEqual(result["written_wav_files"], 1900)
             self.assertEqual(len(list(media.iterdir())), 1900)
+
+    def test_empty_audio_fields_are_normal_no_audio_cases(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            apkg, curriculum = self.fixture(root, mapping={}, payloads={}, entries=[
+                {"candidate_id": "fixture-no-audio", "audio_filename": "", "audio_url": ""},
+            ])
+            result = extract_anki_audio(apkg, curriculum, root / "media")
+            self.assertEqual(result["referenced_wav_files"], 0)
+            self.assertEqual(result["written_wav_files"], 0)
 
     def test_rejects_missing_duplicate_and_out_of_scope_matches_before_writing(self):
         cases = [
@@ -94,7 +111,14 @@ class ExtractAnkiAudioTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             apkg, curriculum = self.fixture(root, payloads={"0": b"not a wave", "1": wav(b"two")})
-            with self.assertRaisesRegex(AudioBuildError, "WAV data"):
+            with self.assertRaisesRegex(AudioBuildError, "complete WAV"):
+                extract_anki_audio(apkg, curriculum, root / "media")
+            self.assertFalse((root / "media").exists())
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            apkg, curriculum = self.fixture(root, payloads={"0": wav(b"truncated")[:-2], "1": wav(b"two")})
+            with self.assertRaisesRegex(AudioBuildError, "WAV data is truncated"):
                 extract_anki_audio(apkg, curriculum, root / "media")
             self.assertFalse((root / "media").exists())
 

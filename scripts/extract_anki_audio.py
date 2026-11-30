@@ -13,6 +13,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import sys
+import wave
 from zipfile import BadZipFile, ZipFile
 
 
@@ -22,6 +23,11 @@ class AudioBuildError(ValueError):
 
 ANKI_MEMBER = re.compile(r"\d+$")
 SAFE_WAV = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.wav", re.I)
+MAX_MAP_BYTES = 1_000_000
+MAX_WAV_BYTES = 8 * 1024 * 1024
+MAX_TOTAL_WAV_BYTES = 512 * 1024 * 1024
+MAX_MEDIA_FILES = 5_000
+WAVE_READ_FRAMES = 16_384
 
 
 def _unique_object(pairs):
@@ -52,6 +58,10 @@ def referenced_audio_names(curriculum: dict) -> set[str]:
             raise AudioBuildError("curriculum entries must be objects")
         filename = entry.get("audio_filename")
         url = entry.get("audio_url")
+        if filename == "":
+            filename = None
+        if url == "":
+            url = None
         url_name = None
         if url is not None:
             if not isinstance(url, str) or not url.startswith("./media/"):
@@ -70,7 +80,10 @@ def referenced_audio_names(curriculum: dict) -> set[str]:
 
 def _read_media_map(archive: ZipFile) -> dict[str, str]:
     try:
-        mapping = json.loads(archive.read("media"), object_pairs_hook=_unique_object)
+        info = archive.getinfo("media")
+        if info.file_size > MAX_MAP_BYTES:
+            raise AudioBuildError("APKG media map exceeds its size limit")
+        mapping = json.loads(archive.read(info), object_pairs_hook=_unique_object)
     except (KeyError, json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise AudioBuildError("APKG media map is missing or invalid") from exc
     if not isinstance(mapping, dict) or any(
@@ -79,6 +92,8 @@ def _read_media_map(archive: ZipFile) -> dict[str, str]:
         raise AudioBuildError("APKG media map must map numeric members to filenames")
     if len(set(mapping.values())) != len(mapping):
         raise AudioBuildError("APKG media map contains duplicate filenames")
+    if len(mapping) > MAX_MEDIA_FILES:
+        raise AudioBuildError("APKG media map exceeds its entry limit")
     name_counts = Counter(info.filename for info in archive.infolist())
     if any(name_counts[index] != 1 for index in mapping):
         raise AudioBuildError("APKG archive contains duplicate mapped media members")
@@ -105,7 +120,7 @@ def anki_media_filenames(apkg_path: Path) -> set[str]:
         raise AudioBuildError("APKG is not a valid ZIP archive") from exc
 
 
-def _regular_media_member(archive: ZipFile, index: str) -> bytes:
+def _regular_media_member(archive: ZipFile, index: str):
     try:
         info = archive.getinfo(index)
     except KeyError as exc:
@@ -113,10 +128,57 @@ def _regular_media_member(archive: ZipFile, index: str) -> bytes:
     mode = info.external_attr >> 16
     if info.is_dir() or (stat.S_IFMT(mode) not in (0, stat.S_IFREG)):
         raise AudioBuildError("APKG media members must be regular files")
-    data = archive.read(info)
-    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
-        raise AudioBuildError("referenced APKG media must contain WAV data")
-    return data
+    if info.file_size > MAX_WAV_BYTES:
+        raise AudioBuildError("referenced WAV exceeds its per-file size limit")
+    return info
+
+
+def _validate_wav(archive: ZipFile, info) -> None:
+    try:
+        with archive.open(info) as source, wave.open(source, "rb") as sample:
+            channels = sample.getnchannels()
+            sample_width = sample.getsampwidth()
+            sample_rate = sample.getframerate()
+            frames = sample.getnframes()
+            if (channels < 1 or sample_width not in {1, 2, 3, 4, 8}
+                    or sample_rate < 1 or frames < 1 or sample.getcomptype() != "NONE"):
+                raise AudioBuildError("referenced APKG media is not a supported PCM WAV")
+            expected_bytes = frames * channels * sample_width
+            bytes_read = 0
+            while bytes_read < expected_bytes:
+                frame_count = min(WAVE_READ_FRAMES,
+                                  (expected_bytes - bytes_read) // (channels * sample_width))
+                block = sample.readframes(frame_count)
+                if not block:
+                    raise AudioBuildError("referenced WAV data is truncated")
+                bytes_read += len(block)
+            if bytes_read != expected_bytes:
+                raise AudioBuildError("referenced WAV frame data is malformed")
+    except (wave.Error, EOFError, OSError) as exc:
+        raise AudioBuildError("referenced APKG media must be a complete WAV file") from exc
+
+
+def _files_equal(left: Path, archive: ZipFile, info) -> bool:
+    try:
+        with left.open("rb") as existing, archive.open(info) as source:
+            while True:
+                before = existing.read(64 * 1024)
+                after = source.read(64 * 1024)
+                if before != after:
+                    return False
+                if not before:
+                    return True
+    except OSError:
+        return False
+
+
+def _write_member(archive: ZipFile, info, target: Path) -> None:
+    with archive.open(info) as source, target.open("wb") as destination:
+        while True:
+            block = source.read(64 * 1024)
+            if not block:
+                break
+            destination.write(block)
 
 
 def extract_anki_audio(apkg_path: Path, curriculum_path: Path, media_directory: Path) -> dict:
@@ -144,29 +206,33 @@ def extract_anki_audio(apkg_path: Path, curriculum_path: Path, media_directory: 
                 raise AudioBuildError("APKG is missing curriculum-referenced audio files")
             if extra:
                 raise AudioBuildError("APKG contains media outside the curriculum audio set")
-            payloads = {name: _regular_media_member(archive, index)
-                        for index, name in mapping.items()}
+            members = {name: _regular_media_member(archive, index)
+                       for index, name in mapping.items()}
+            total_size = sum(info.file_size for info in members.values())
+            if total_size > MAX_TOTAL_WAV_BYTES:
+                raise AudioBuildError("APKG WAV set exceeds its total size limit")
+            for info in members.values():
+                _validate_wav(archive, info)
+            if media_directory.exists() and not media_directory.is_dir():
+                raise AudioBuildError("media destination must be a directory")
+            for name, info in members.items():
+                target = media_directory / name
+                if target.is_symlink():
+                    raise AudioBuildError("existing media destination cannot be a symlink")
+                if target.exists() and not _files_equal(target, archive, info):
+                    raise AudioBuildError("APKG audio would overwrite different baseline media")
+            media_directory.mkdir(parents=True, exist_ok=True)
+            written = 0
+            for name, info in members.items():
+                target = media_directory / name
+                if not target.exists():
+                    _write_member(archive, info, target)
+                    written += 1
     except BadZipFile as exc:
         raise AudioBuildError("APKG is not a valid ZIP archive") from exc
-
-    if media_directory.exists() and not media_directory.is_dir():
-        raise AudioBuildError("media destination must be a directory")
-    for name, data in payloads.items():
-        target = media_directory / name
-        if target.is_symlink():
-            raise AudioBuildError("existing media destination cannot be a symlink")
-        if target.exists() and target.read_bytes() != data:
-            raise AudioBuildError("APKG audio would overwrite different baseline media")
-
-    media_directory.mkdir(parents=True, exist_ok=True)
-    written = 0
-    for name, data in payloads.items():
-        target = media_directory / name
-        if not target.exists():
-            target.write_bytes(data)
-            written += 1
     return {"referenced_wav_files": len(requested), "written_wav_files": written,
-            "preserved_identical_files": len(payloads) - written}
+            "preserved_identical_files": len(members) - written,
+            "audio_bytes": sum(info.file_size for info in members.values())}
 
 
 def main(argv=None) -> int:

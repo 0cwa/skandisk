@@ -4,10 +4,13 @@
 The fixture is a build-contract example, not evidence of translation quality.
 """
 import json
+from io import BytesIO
 from pathlib import Path
 import tempfile
 import unittest
 import subprocess
+import wave
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from build_translation_site import (
     ASSETS, BASE_INDEX, BASE_MANIFEST, BuildError, ENGLISH_VOCABULARY, MANIFEST, ROOT,
@@ -24,6 +27,24 @@ BASE_HTML = '''<!doctype html>
 
 
 class TranslationSiteTests(unittest.TestCase):
+    @staticmethod
+    def wav(payload=b"fixture"):
+        output = BytesIO()
+        with wave.open(output, "wb") as sample:
+            sample.setnchannels(1)
+            sample.setsampwidth(1)
+            sample.setframerate(8000)
+            sample.writeframes(payload)
+        return output.getvalue()
+
+    def make_audio_apkg(self, path, files, *, payload_suffix=b""):
+        mapping = {str(index): name for index, name in enumerate(files)}
+        with ZipFile(path, "w", ZIP_DEFLATED) as archive:
+            archive.writestr("media", json.dumps(mapping))
+            for index, name in enumerate(files):
+                archive.writestr(str(index), self.wav(name.encode() + payload_suffix))
+        return path
+
     def test_english_word_lookup_preserves_unresolved_input(self):
         curriculum = json.loads((ROOT / "learner-site/data/curriculum.json").read_bytes())
         vocabulary = english_vocabulary(curriculum, ROOT)
@@ -92,6 +113,48 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
             self.assertEqual((output / BASE_MANIFEST).read_bytes(), original[MANIFEST])
             self.assertEqual((output / "index.html").read_text(), install_shell(BASE_HTML))
             self.assertEqual(verify(output), manifest)
+
+    def test_audio_is_extracted_before_manifest_and_bound_to_exact_apkg(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = self.fixture(temp)
+            (base / "media").mkdir()
+            baseline = self.wav(b"baseline")
+            (base / "media/baseline.wav").write_bytes(baseline)
+            (base / "data/curriculum.json").write_bytes(encoded({"edition": "fixture", "entries": [
+                {"candidate_id": "one", "form": "one", "audio_filename": "one.wav",
+                 "audio_url": "./media/one.wav"},
+                {"candidate_id": "two", "form": "two", "audio_filename": "two.wav"},
+            ]}))
+            apkg = self.make_audio_apkg(Path(temp) / "audio.apkg", ["one.wav", "two.wav"])
+            output = Path(temp) / "output"
+
+            manifest = build(base, output, audio_apkg=apkg)
+
+            self.assertEqual(manifest["learner_audio"]["referenced_wav_files"], 2)
+            self.assertEqual(manifest["learner_audio"]["written_wav_files"], 2)
+            self.assertEqual((output / "media/one.wav").read_bytes(), self.wav(b"one.wav"))
+            self.assertEqual((output / "media/two.wav").read_bytes(), self.wav(b"two.wav"))
+            self.assertEqual((output / "media/baseline.wav").read_bytes(), baseline)
+            with self.assertRaisesRegex(BuildError, "requires the exact APKG audio input"):
+                verify(output)
+            self.assertEqual(verify(output, audio_apkg=apkg), manifest)
+
+            changed = self.make_audio_apkg(Path(temp) / "changed.apkg", ["one.wav", "two.wav"],
+                                            payload_suffix=b"changed")
+            with self.assertRaisesRegex(BuildError, "input hash differs"):
+                verify(output, audio_apkg=changed)
+
+    def test_audio_closure_failure_prevents_site_manifest_creation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = self.fixture(temp)
+            (base / "data/curriculum.json").write_bytes(encoded({"edition": "fixture", "entries": [
+                {"candidate_id": "one", "form": "one", "audio_filename": "one.wav"},
+            ]}))
+            apkg = self.make_audio_apkg(Path(temp) / "extra.apkg", ["one.wav", "out-of-scope.wav"])
+            output = Path(temp) / "output"
+            with self.assertRaisesRegex(BuildError, "outside the curriculum"):
+                build(base, output, audio_apkg=apkg)
+            self.assertFalse((output / MANIFEST).exists())
 
     def test_detects_modified_added_missing_files_and_index_replay(self):
         with tempfile.TemporaryDirectory() as temp:
