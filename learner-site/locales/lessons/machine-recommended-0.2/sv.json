@@ -1,0 +1,576 @@
+{
+  "edition": "machine-recommended-0.2",
+  "source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "lessons": {
+    "first-words": {
+      "title": "Börja med personer",
+      "summary": "Lär dig subjektspronomenen och en viktig skillnad: ni betyder ”ni” (plural), medan nio är talet nio.",
+      "rules": [
+        "Subjektspronomenen är jeg (jag), du (du, singular), han (han), hun (hon), vi (vi), ni (ni, plural) och de (de).",
+        "Använd ni när du tilltalar mer än en person som subjekt.",
+        "Håll isär ni (plural ”ni”) och nio (talet nio) i både stavning och uttal."
+      ],
+      "examples": [
+        {
+          "translation": "Hej! Jag är Anna.",
+          "note": "Hej säger hej; jeg är subjekt och er (”är”) binder subjektet till ett namn."
+        },
+        {
+          "translation": "Du är Anna.",
+          "note": "Du tilltalar en person. Verbet er har samma form för alla subjekt."
+        },
+        {
+          "translation": "Ni är Anna och Lars.",
+          "note": "Ni tilltalar mer än en person; er ändras inte i plural."
+        },
+        {
+          "translation": "ni (subjekt i plural) / talet nio",
+          "note": "Två olika ord — håll isär pronomenet och talet."
+        }
+      ],
+      "quiz": {
+        "question": "Vilket ord tilltalar mer än en person som subjekt?",
+        "options": [
+          "ni",
+          "nio",
+          "jer"
+        ],
+        "explanation": "Ni är subjekt i plural; jer är objekt i plural och nio betyder nio."
+      }
+    },
+    "spelling": {
+      "title": "Läs alfabetet",
+      "summary": "Skandisk använder ett kompakt, enhetligt alfabet. Behåll ordboksstavningar och egennamn som de skrivs.",
+      "rules": [
+        "Alfabetet består av a–z plus tre extra bokstäver: å, ä och ø.",
+        "Norskt/danskt æ motsvaras av ä och svenskt ö motsvaras av ø i skandiska grammatikformer. Behåll egennamn och citerade inhemska ord i deras ursprungliga stavning.",
+        "Behåll ändelserna -tion och -sion. Stavningen -sjon förekommer bara som inmatningsalias där den finns angiven.",
+        "Följ varje ords ordboksstavning. Stavningen ensam talar inte om hur ett ord uttalas."
+      ],
+      "examples": [
+        {
+          "translation": "De tre extra bokstäverna i det skandiska alfabetet.",
+          "note": ""
+        },
+        {
+          "translation": "uppföra sig, bete sig",
+          "note": "Lär dig hela ordboksuppslaget, inklusive sig. Svenska, danska och norska former visas i ordinformationen."
+        }
+      ],
+      "quiz": {
+        "question": "Vad bör du göra med ett egennamn som innehåller æ?",
+        "options": [
+          "Alltid ersätta æ med ä",
+          "Behålla namnets ursprungliga stavning",
+          "Ta bort bokstaven"
+        ],
+        "explanation": "Egennamn behåller sin ursprungliga stavning."
+      }
+    },
+    "simple-clauses": {
+      "title": "Bygg en enkel mening",
+      "summary": "Börja med vardagliga påståenden om hem, ägodelar och mat, och jämför sedan att ta emot, ge och behöva.",
+      "rules": [
+        "Börja med subjekt–verb–objekt (eller en annan fras som verbet kräver). Det finita verbet uttrycker tempus eller modus.",
+        "För en avslutad överlämning i dåtid använder den här utgåvan fikk (fick/ tog emot) och gav (gav). De visar vem som tog emot eller gav något utan att antyda att personen fortfarande har det.",
+        "Lär dig vad som följer efter varje verb: trenger tar det man behöver direkt, medan har behov for använder prepositionen for.",
+        "Exempelmeningarna nedan är skrivna i undervisningssyfte med ord och konstruktioner från utgåva 0.2 — källordböckerna stöder delarna, inte varje hel mening."
+      ],
+      "examples": [
+        {
+          "translation": "Jag bor i ett hus.",
+          "note": "Jeg = subjekt; bor = presens av bo; i et hus = platsfras. Hus är neutrum (et)."
+        },
+        {
+          "translation": "Jag har en bok.",
+          "note": "Har är presens av ha. Bok har utrum (en)."
+        },
+        {
+          "translation": "Jag äter mat. / Jag dricker vatten.",
+          "note": "Spiser och drikker står i presens. Mat och vann används här som massubstantiv, så de har ingen artikel med en/et."
+        },
+        {
+          "translation": "Jag fick en bok av Anna.",
+          "note": "En avslutad överlämning: jeg = mottagare, en bok = föremål, fra Anna = givare."
+        },
+        {
+          "translation": "Anna gav mig en bok.",
+          "note": "Samma överlämning från givarens sida: Anna = givare, mig = mottagare, en bok = föremål."
+        },
+        {
+          "translation": "Jag behöver vatten.",
+          "note": "Trenger tar ett substantiv direkt (belagt i norskt språkbruk)."
+        },
+        {
+          "translation": "Jag har behov av vatten.",
+          "note": "Behåll for efter behov — har + behov + for + substantiv är hela mönstret."
+        },
+        {
+          "translation": "Jag ser en bok på ett bord.",
+          "note": "På betyder ”på”. Bord är neutrum och tar därför et."
+        },
+        {
+          "translation": "Jag kommer från ett hus. / Jag kommer till ett hus med Anna.",
+          "note": "Fra = från, til = till, med = med."
+        }
+      ],
+      "quiz": {
+        "question": "I Anna gav mig en bok, vem får boken?",
+        "options": [
+          "Anna",
+          "mig (den som talar)",
+          "en bok"
+        ],
+        "explanation": "Mig är mottagaren; Anna är givaren och en bok är själva boken."
+      }
+    },
+    "verb-second": {
+      "title": "Håll verbet på andra plats",
+      "summary": "En huvudsats kan inledas med ett tids- eller platsuttryck i stället för subjektet, så länge det finita verbet står kvar på andra plats.",
+      "rules": [
+        "V2-regeln (verb på andra plats) innebär andra satsdelen, inte nödvändigtvis det andra ordet. Ett inledande uttryck med flera ord räknas som en enda enhet.",
+        "När du ställer ett adverb eller en fras först placerar du verbet direkt efter och flyttar subjektet bakom verbet.",
+        "Låt inte subjektet stå kvar framför verbet efter en framförställd fras i en huvudsats."
+      ],
+      "examples": [
+        {
+          "translation": "Jag bor i ett hus.",
+          "note": "Subjektet jeg står först; verbet bor står på andra plats."
+        },
+        {
+          "translation": "I ett hus bor jag.",
+          "note": "I et hus räknas som en inledande fras, så bor kommer direkt efter den och före jeg. Det betonar var personen bor."
+        },
+        {
+          "translation": "Jag fick en bok i dag.",
+          "note": "Normal ordföljd med subjektet först."
+        },
+        {
+          "translation": "I dag fick jag en bok.",
+          "note": "I dag är en inledande tidsfras, så fikk står kvar på andra plats och kommer före jeg."
+        }
+      ],
+      "quiz": {
+        "question": "Vilken mening har verbet på andra plats efter en inledande tidsfras?",
+        "options": [
+          "I dag jag fick en bok.",
+          "I dag fick jag en bok.",
+          "I fikk dag jeg en bok."
+        ],
+        "explanation": "I dag är en fras, så fikk kommer direkt efter den och före jeg."
+      }
+    },
+    "questions-negation": {
+      "title": "Ställ frågor och neka",
+      "summary": "Forma ja/nej-frågor och enkla frågeordsfrågor, och placera ikke (inte) på rätt ställe.",
+      "rules": [
+        "Börja en ja/nej-fråga med det böjda verbet, följt av subjektet.",
+        "I en huvudsats står ikke efter det böjda verbet. Ett kort objektspronomen står före ikke.",
+        "I en bisats som börjar med at eller som står ikke före det böjda verbet. Observera att at också markerar infinitiv (”att …”); det är en separat användning.",
+        "Använd hvor för ”var”, hva för ”vad” och hvem för ”vem”. Ställ frågeordet först, före verbet; när hvem är subjekt står det direkt före verbet."
+      ],
+      "examples": [
+        {
+          "translation": "Bor du i ett hus? — Ja.",
+          "note": "Verbet bor kommer före du. Ja betyder ”ja”."
+        },
+        {
+          "translation": "Har du en bok? — Nej.",
+          "note": "Svara ”nej” med nej och neka en mening med ikke."
+        },
+        {
+          "translation": "Var bor du? — Jag bor i ett hus.",
+          "note": "Hvor frågar efter en plats; bor kommer före du."
+        },
+        {
+          "translation": "Vad äter du? — Jag äter bröd.",
+          "note": "Hva frågar efter en sak. Brød används här som massubstantiv."
+        },
+        {
+          "translation": "Vem har en bok? — Anna har en bok.",
+          "note": "Hvem är subjekt och står därför direkt före har."
+        },
+        {
+          "translation": "Jag har inte en bok.",
+          "note": "I en huvudsats står ikke efter har."
+        },
+        {
+          "translation": "Jag ser inte dig.",
+          "note": "Det korta objektspronomenet dig står före ikke. Ser är presens av se."
+        },
+        {
+          "translation": "att jag inte har en bok",
+          "note": "I en bisats kommer ikke före har."
+        }
+      ],
+      "quiz": {
+        "question": "Vilken fråga frågar var någon bor?",
+        "options": [
+          "Hvor bor du?",
+          "Hvem bor du?",
+          "Hva bor du?"
+        ],
+        "explanation": "Hvor frågar efter en plats och följs av verbet bor och subjektet du."
+      }
+    },
+    "object-pronouns": {
+      "title": "Använd objektspronomen",
+      "summary": "Pronomen byter form beroende på om de fungerar som subjekt eller objekt.",
+      "rules": [
+        "Objektspronomenen är mig (mig), dig (dig, singular), ham (honom), henne (henne), oss (oss), jer (er, plural) och dem (dem).",
+        "Använd ni som subjekt i plural och jer som objekt i plural. Eres är det possessiva pronomenet (”er/ert/era”), inte ett objekt.",
+        "Det reflexiva pronomenet är sig. I forholla sig (”uppföra sig / bete sig”) ingår sig i det valda uttrycket.",
+        "Använd bara reflexiva sig med verb vars ordboksuppslag uttryckligen tar med det — lägg inte till det till andra verb och översätt det inte mekaniskt med ”sig själv”."
+      ],
+      "examples": [
+        {
+          "translation": "Anna gav mig en bok.",
+          "note": "Anna är subjekt; mig är mottagarobjekt."
+        },
+        {
+          "translation": "Jag ser dig. / Du ser mig.",
+          "note": "Pronomenen byter form mellan subjekt och objekt; ser har samma form."
+        },
+        {
+          "translation": "ni (subjekt i plural) / ni (objekt i plural)",
+          "note": "Svenskan använder ”ni” för båda, så håll koll på vilken roll ordet har i meningen."
+        },
+        {
+          "translation": "att uppföra sig; att bete sig",
+          "note": "Fast reflexivt uttryck: lär dig hela frasen som en enhet."
+        }
+      ],
+      "quiz": {
+        "question": "Varför finns sig med i at forholla sig?",
+        "options": [
+          "Det ingår i just det ordboksuttrycket.",
+          "Vilket verb som helst kan ta sig.",
+          "Sig är alltid ett objektspronomen i plural."
+        ],
+        "explanation": "Lär dig reflexiva uttryck som hela uppslag — lägg inte fritt till sig till andra verb."
+      }
+    },
+    "nouns": {
+      "title": "Substantiv i utrum och neutrum",
+      "summary": "Lär dig en eller et med räknebara substantiv, använd massubstantiv utan artikel i vanligt språkbruk och kontrollera pluralformerna i varje uppslag.",
+      "rules": [
+        "Substantiv i utrum singular har en; substantiv i neutrum singular har et. Räkneordet ”en/ett” använder också en eller et för att stämma överens.",
+        "Bestämd singular (”den/det …”) bildas med en ändelse på substantivet: -en (-n efter e) för utrum, -et (-t efter e) för neutrum, om inte ordboken anger en oregelbunden form.",
+        "Standardplural lägger till -er (-r efter e) för utrum och ingen ändelse för neutrum. Kontrollera alltid uppslaget för oregelbundna pluralformer.",
+        "Gissa inte artikel om substantivets genus saknas i uppslaget.",
+        "Massubstantiv som vann, mat, melk, frukt och brød står utan obestämd artikel i nybörjarexemplen.",
+        "Penger (pengar) finns bara i plural — sätt inte en eller et framför ordet.",
+        "Bok har oregelbunden plural: en bok, boken, bøker, bøkene. Lär dig formerna i stället för att skriva boker."
+      ],
+      "examples": [
+        {
+          "translation": "Jag har en bok. / Jag bor i ett hus.",
+          "note": "Bok har utrum (en); hus har neutrum (et)."
+        },
+        {
+          "translation": "en bok → boken → två böcker → böckerna",
+          "note": "Följer ett belagt bokmålsmönster som valts för den här utgåvan (det påstås inte gälla alla tre språken)."
+        },
+        {
+          "translation": "Jag dricker vatten. / Jag äter frukt.",
+          "note": "Massubstantiv har ingen obestämd artikel här."
+        },
+        {
+          "translation": "Jag har pengar.",
+          "note": "Penger finns bara i plural — skriv aldrig en penger."
+        },
+        {
+          "translation": "ett hus → huset → två hus",
+          "note": "Regelbundet neutrumsubstantiv: -et i bestämd singular och ingen ändelse i obestämd plural."
+        }
+      ],
+      "quiz": {
+        "question": "Vilken pluralform av bok har valts i den här utgåvan?",
+        "options": [
+          "boker",
+          "bøker",
+          "bokt"
+        ],
+        "explanation": "Plural av bok är bøker, och bestämd plural är bøkene."
+      }
+    },
+    "adjectives": {
+      "title": "Böj adjektiv efter substantiv",
+      "summary": "Adjektiv kongruensböjs med substantiv i utrum, neutrum och plural. Lär dig oregelbundna böjningsserier som hela former.",
+      "rules": [
+        "Använd grundformen av adjektivet vid ett substantiv i utrum singular. I neutrum singular är den regelbundna ändelsen -t.",
+        "I plural och efter bestämd artikel är den regelbundna ändelsen stam + -e. Kontrollera först om ordboken anger oregelbundna former.",
+        "Demonstrativa pronomen är den (utrum), det (neutrum) och de (plural). Ändelser för bestämd form plural varierar från ord till ord och kan inte bytas ut fritt.",
+        "När ett substantiv har en pluralform men ingen angiven ändelse för bestämd form plural använder du de + [adjektiv]-e + [substantiv i plural].",
+        "Grundläggande adjektivserier är stor / stort / store (stor), god / godt / gode (god) och det oregelbundna liten / lite / små (liten) — skriv inte litent eller litene."
+      ],
+      "examples": [
+        {
+          "translation": "Jag har en stor bok.",
+          "note": "Bok i utrum singular tar stor."
+        },
+        {
+          "translation": "Jag bor i ett stort hus.",
+          "note": "Hus i neutrum singular tar stort."
+        },
+        {
+          "translation": "Jag har två stora böcker.",
+          "note": "Bøker i plural tar store."
+        },
+        {
+          "translation": "en god bok / ett gott hus / två goda böcker",
+          "note": "God, godt och gode är formerna som anges i uppslaget."
+        },
+        {
+          "translation": "en liten bok / ett litet hus / två små böcker",
+          "note": "Liten → lite → små är oregelbundet; använd formerna i uppslaget i stället för att lägga till -t eller -e."
+        }
+      ],
+      "quiz": {
+        "question": "Vilken fras använder rätt neutrumform av liten?",
+        "options": [
+          "et litent hus",
+          "et lite hus",
+          "et små hus"
+        ],
+        "explanation": "Neutrum singular av liten är lite; små är plural."
+      }
+    },
+    "possession": {
+      "title": "Uttryck ägande",
+      "summary": "Possessiva pronomen visar ägaren och kongruensböjs efter substantivets genus och numerus där det krävs.",
+      "rules": [
+        "Possessiva pronomen med genus- och numerusböjning: min/mitt/mine (min/mitt/mina), din/ditt/dine (din/ditt/dina, singular), vår/vårt/våre (vår/vårt/våra) och reflexivt sin/sitt/sine (sin/sitt/sina).",
+        "Eres är skandiskans oböjliga ”er/ert/era” (plural). Deres betyder ”deras” och har samma form framför alla substantiv.",
+        "Efter ett possessivt pronomen använder du possessivt pronomen + [adjektiv]-e + obestämt substantiv (ingen bestämd slutartikel på substantivet).",
+        "Lägg till -s för vanlig genitiv (som Anna → Annas). Om ett namn slutar på s, x eller z använder du [substantiv] + til + [ägare] i stället."
+      ],
+      "examples": [
+        {
+          "translation": "Det är min bok. / Det är mitt hus.",
+          "note": "Använd min med bok i utrum och mitt med hus i neutrum."
+        },
+        {
+          "translation": "Det är mina böcker.",
+          "note": "Mine är plural och kongruensböjs med bøker."
+        },
+        {
+          "translation": "Det är Annas bok.",
+          "note": "Vanligt possessivt -s fogas till namnet Anna."
+        },
+        {
+          "translation": "Det är en bok till Lars.",
+          "note": "Eftersom Lars slutar på s används til + Lars i stället för att lägga till ytterligare ett -s."
+        }
+      ],
+      "quiz": {
+        "question": "Vilket ord betyder ”er/ert/era” (plural) på skandisk?",
+        "options": [
+          "jer",
+          "eres",
+          "deres"
+        ],
+        "explanation": "Eres är ”er/ert/era” (plural); jer är objektspronomenet i plural och deres betyder ”deras”."
+      }
+    },
+    "verbs-time": {
+      "title": "Använd verbformer",
+      "summary": "Använd en presens- eller dåtidsform som anges i uppslaget, eller kombinera ett modalt verb med en infinitiv utan infinitivmärke.",
+      "rules": [
+        "Använd ”at” före en fristående infinitiv (”att …”). Efter ett modalt hjälpverb som ”kan” används infinitiven utan ”at”.",
+        "Regelbunden presens bildas med -r på infinitiven, om inte en oregelbunden form anges. Presens av väre är er (aldrig värer).",
+        "Dåtidens former hämtas från varje verbs ordboksuppslag (som fikk och gav) — det finns ingen enda allmän dåtidsändelse. För ge (ge) använder den här utgåvan ge / ger / gav.",
+        "Perfekt bildas med har + ett perfekt particip som anges i uppslaget. Byt inte ut det mot ett adjektiv eller presensparticip.",
+        "Presensparticip bildas med stam + -ende (ta bort ett avslutande -e i regelbundna stammar). Lämna former för dåtid, perfekt och passiv öppna om de inte anges i uppslaget."
+      ],
+      "examples": [
+        {
+          "translation": "Jag kan läsa en bok.",
+          "note": "Kan + infinitiven lese utan infinitivmärke — inget at emellan."
+        },
+        {
+          "translation": "att läsa / jag läser",
+          "note": "Lese är infinitiv; leser är presens."
+        },
+        {
+          "translation": "att ge / jag ger / Anna gav mig en bok.",
+          "note": "Ge / ger / gav är den formserie som valts i den här utgåvan för ”ge”."
+        },
+        {
+          "translation": "att få / jag får / jag fick en bok.",
+          "note": "Få / får / fikk är formserien som valts för ”få”."
+        },
+        {
+          "translation": "att behöva / jag behöver vatten.",
+          "note": "Trenge / trenger tar det man behöver direkt."
+        },
+        {
+          "translation": "ha + [perfekt particip]",
+          "note": "Använd bara mönstret när ordboken anger ett perfekt particip."
+        }
+      ],
+      "quiz": {
+        "question": "Varför används fikk i Jeg fikk en bok?",
+        "options": [
+          "Det är den källbelagda dåtidsform för få som anges i uppslaget.",
+          "Alla verb bildar dåtid genom att lägga till -ikk.",
+          "Dåtid betyder alltid att man fortfarande äger saken."
+        ],
+        "explanation": "Fikk är den angivna dåtidsformen av få; det finns ingen allmän dåtidsregel med -ikk eller -t."
+      }
+    },
+    "comparison": {
+      "title": "Jämför saker",
+      "summary": "Använd mer (mer) och mest (mest) när ett adjektiv inte har någon angiven komparativ- eller superlativform.",
+      "rules": [
+        "För adjektiv som kan kompareras är mer + adjektiv (”mer …”) och mest + adjektiv (”mest …”) standardformerna.",
+        "Använd ändelserna -ere och -est bara när ordboken anger stöd för hela ordet i den formen.",
+        "Grundläggande adjektiv med angivna oregelbundna former: god → bedre → best, stor → større → størst och liten → mindre → minst. Dra inte slutsatser om andra adjektiv utifrån dessa mönster.",
+        "Adjektiv som inte kan gradböjas tar inga komparationsformer."
+      ],
+      "examples": [
+        {
+          "translation": "en god bok → en bättre bok",
+          "note": "Bedre är den komparativform av god som anges i uppslaget — skriv aldrig godere."
+        },
+        {
+          "translation": "ett stort hus → ett större hus",
+          "note": "Større är den komparativform av stor som anges i uppslaget."
+        },
+        {
+          "translation": "ett litet hus → ett mindre hus",
+          "note": "Mindre är komparativformen av liten (neutrumformen lite)."
+        },
+        {
+          "translation": "god / bättre / bäst",
+          "note": "Alla tre jämförelseformerna anges för god."
+        },
+        {
+          "translation": "mer attraktiv / mest attraktiv",
+          "note": "För adjektiv som kan kompareras men saknar angivna former på -ere/-est används mer och mest."
+        }
+      ],
+      "quiz": {
+        "question": "Ett adjektiv kan kompareras, men ingen komparativform finns angiven. Vad ska du använda?",
+        "options": [
+          "Lägga till -ere på stammen",
+          "Använda mer + adjektivet",
+          "Välja vilken skandinavisk oregelbunden form som helst"
+        ],
+        "explanation": "Använd mer + adjektivet som säkert standardval i stället för att gissa en ändelse."
+      }
+    },
+    "passive-wordbuilding": {
+      "title": "Passiv och sammansättningar",
+      "summary": "Håll dig till angivna passivformer och hela ordboksord i stället för att sätta ihop obekanta kombinationer.",
+      "rules": [
+        "Använd s-passiv bara på verb som uttryckligen stödjer det. Verb som alltid slutar på -s (deponensverb) är separata ordboksuppslag.",
+        "För en händelse eller förändring använder du bli + ett stött particip; för ett resulterande tillstånd använder du väre + ett stött adjektiviskt particip (med finit form av bli/väre i en mening).",
+        "Om ingen passivform finns tillgänglig skriver du en aktiv subjekt–verb–objekt-mening som anger vem som utför handlingen.",
+        "Använd sammansättningar och avledningar som finns upptagna i ordboken i stället för att bilda nya av delar."
+      ],
+      "examples": [
+        {
+          "translation": "Anna gav mig en bok.",
+          "note": "När ingen passivform anges använder du en tydlig aktiv mening."
+        },
+        {
+          "translation": "bli / vara + [particip]",
+          "note": "Använd bara den här ramen när ordboken anger ett particip."
+        },
+        {
+          "translation": "bokhylla",
+          "note": "Upptaget som ett eget ordboksuppslag — utgå inte från att två substantiv alltid kan sättas ihop fritt."
+        }
+      ],
+      "quiz": {
+        "question": "Vad ska du göra om ett passivt particip inte finns angivet?",
+        "options": [
+          "Hitta på en ändelse på -et",
+          "Skriva en aktiv mening med ett uttryckligt subjekt",
+          "Lägga till -s på vilket verb som helst"
+        ],
+        "explanation": "Byt till en aktiv mening i stället för att hitta på en saknad passivform."
+      }
+    },
+    "numbers": {
+      "title": "Tal, datum och pengar",
+      "summary": "Sammansatta tal har tiotal före ental, och datum, klockslag och belopp följer tydliga internationella format.",
+      "rules": [
+        "Noll till tio: null, en/et, to, tre, fire, fem, seks, sju, åtte, nio, ti. ”En/ett” rättar sig efter substantivets genus (en eller et).",
+        "Sätt tiotal före ental: tjue to (tjugotvå). Använd inte dansk omvänd ordning med ental före tiotal.",
+        "Skriv ordningstal som siffror med punkt: 1., 2., 21. Skriv bara ut ett ordningstal med bokstäver om det finns med i ordboken.",
+        "Skriv datum som YYYY-MM-DD eller DD.MM.YYYY (undvik snedstreck). Använd 24-timmarsklocka med uttrycklig UTC-förskjutning eller tidszon.",
+        "Använd decimalkomma, mellanslag som tusentalsavgränsare och en ISO-valutakod (som NOK). Skrivna format anger inte hur uttrycken uttalas i tal."
+      ],
+      "examples": [
+        {
+          "translation": "Jag har två böcker.",
+          "note": "To (två) följs av pluralformen bøker."
+        },
+        {
+          "translation": "tjugotvå",
+          "note": ""
+        },
+        {
+          "translation": "21:a",
+          "note": "Skriftligt ordningstalsformat."
+        },
+        {
+          "translation": "12 345,67 norska kronor",
+          "note": "Svensk återgivning av det skrivna beloppet, inte en guide till talat uttal."
+        },
+        {
+          "translation": "21 oktober 2026",
+          "note": "ISO-datumformat."
+        }
+      ],
+      "quiz": {
+        "question": "Hur skrivs tjugotvå på skandisk?",
+        "options": [
+          "to tjue",
+          "tjue to",
+          "nio tjue"
+        ],
+        "explanation": "Tiotal kommer alltid före ental: tjue to."
+      }
+    },
+    "study-next": {
+      "title": "Så fortsätter du lära dig",
+      "summary": "Bygg upp en stadig vana: håll ihop varje ords betydelse, stavning och ljud med dess ordboksuppslag.",
+      "rules": [
+        "Öva på en liten grupp ord direkt efter att du läst grammatiklektionen. Ordlistans ordning är en bra startpunkt, inte en ordning som testats empiriskt.",
+        "Öppna varje ord för att kontrollera betydelsen, lyssna på det syntetiska ljudutkastet och markera ordet som inlärt när du kan återkalla det.",
+        "Håll dig till formerna i den här utgåvan — ljud för grundord täcker inte böjningar, och en välbekant stavning garanterar inte samma betydelse i alla skandinaviska språk.",
+        "Källnoteringar och meningsskiljaktigheter finns kvar i ordinformationen och nedladdningsnoterna; testning med modersmålstalare är ett framtida steg."
+      ],
+      "examples": [
+        {
+          "translation": "Jag bor i ett litet hus.",
+          "note": "Kombinerar bo → bor, neutrumformen hus och det oregelbundna neutrumadjektivet lite."
+        },
+        {
+          "translation": "Vad dricker du? — Jag dricker mjölk.",
+          "note": "Fråga och svar med ett verb i presens och ett massubstantiv."
+        },
+        {
+          "translation": "Jag behöver vatten.",
+          "note": "Kombinerar betydelsen av trenge med dess direkta objektkonstruktion."
+        },
+        {
+          "translation": "Jag fick en bok i dag. → I dag fick jag en bok.",
+          "note": "Lägg märke till att fikk står kvar på andra plats när i dag flyttas först."
+        }
+      ],
+      "quiz": {
+        "question": "Vad bör du lära dig tillsammans för varje nytt ord?",
+        "options": [
+          "Betydelsen, formerna som anges och ljudutkastet för just det uppslaget.",
+          "Bara stavningen.",
+          "Alla böjningsformer du kan gissa dig till."
+        ],
+        "explanation": "Håll ihop betydelse, grammatiska former och ljud med samma ordboksuppslag."
+      }
+    }
+  }
+}

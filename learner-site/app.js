@@ -37,6 +37,43 @@ function interfaceNumber(value) {
 function localizedLesson(lesson) {
   const locale = learnerLocale?.locale;
   const copy = lessonTranslations.get(locale)?.[lesson.id];
+  if (state.lessonMeta.edition === 'machine-recommended-0.2') {
+    const bundle = lessonTranslations.get(locale);
+    const boundCopy = bundle?.edition === 'machine-recommended-0.2'
+      ? bundle.lessons?.[lesson.id] : null;
+    if (!boundCopy || !Array.isArray(boundCopy.rules) || boundCopy.rules.length !== lesson.rules.length
+        || !Array.isArray(boundCopy.examples) || boundCopy.examples.length !== lesson.examples.length) {
+      return {...lesson, lang: 'en'};
+    }
+    const htmlLang = window.UscanLocalization.definitions[locale].htmlLang;
+    const quiz = boundCopy.quiz && Array.isArray(boundCopy.quiz.options)
+        && boundCopy.quiz.options.length === lesson.quiz.options.length
+      ? {...boundCopy.quiz, answer: lesson.quiz.answer} : null;
+    return {
+      ...lesson,
+      lang: htmlLang,
+      localeCopy: {
+        htmlLang,
+        title: boundCopy.title !== null,
+        summary: boundCopy.summary !== null,
+        rules: boundCopy.rules.map(value => value !== null),
+        examples: boundCopy.examples.map(example => ({
+          translation: example.translation !== null, note: example.note !== null,
+        })),
+        quiz: Boolean(quiz),
+        quizOptions: quiz ? quiz.options.map(() => true) : [],
+      },
+      title: boundCopy.title ?? lesson.title,
+      summary: boundCopy.summary ?? lesson.summary,
+      rules: lesson.rules.map((value, index) => boundCopy.rules[index] ?? value),
+      examples: lesson.examples.map((example, index) => ({
+        ...example,
+        translation: boundCopy.examples[index].translation ?? example.translation,
+        note: boundCopy.examples[index].note ?? example.note,
+      })),
+      quiz: quiz || lesson.quiz,
+    };
+  }
   if (!copy || typeof copy.title !== 'string' || typeof copy.summary !== 'string'
       || !Array.isArray(copy.rules) || copy.rules.length !== lesson.rules.length
       || !Array.isArray(copy.examples) || copy.examples.length !== lesson.examples.length
@@ -63,9 +100,13 @@ async function refreshLearnerLocale({focus = false} = {}) {
   if (!learnerReady) return;
   const locale = learnerLocale?.locale;
   if (['sv', 'da', 'nb', 'project'].includes(locale)
-      && (state.lessonMeta.edition === 'historical-v1.0-experimental-teaching' || successorEdition())) {
+      && (state.lessonMeta.edition === 'historical-v1.0-experimental-teaching'
+        || state.lessonMeta.edition === 'machine-recommended-0.2' || successorEdition())) {
     if (!lessonTranslations.has(locale)) {
-      lessonTranslations.set(locale, await loadJson(`./locales/lessons/${locale}.json`).catch(() => null));
+      const path = state.lessonMeta.edition === 'machine-recommended-0.2'
+        ? `./locales/lessons/machine-recommended-0.2/${locale}.json`
+        : `./locales/lessons/${locale}.json`;
+      lessonTranslations.set(locale, await loadJson(path).catch(() => null));
     }
     if (learnerLocale.locale !== locale) return;
   }
@@ -103,6 +144,7 @@ const translated = entry => hasEnglishText(entry) && !unresolved(entry);
 const validLessonId = id => ({'first-sentences':'simple-clauses','articles-and-nouns':'nouns','word-order':'verb-second','verbs-and-time':'verbs-time'}[id] || id);
 const studyCount = () => entries().filter(translated).length;
 let progressKey = 'uscan-historical-v1-learning-v1';
+let progressMigrationComplete = false;
 let storageAvailable = true;
 const successorEdition = () => window.UscanEditionContract?.isSuccessorEdition(state.curriculum) || false;
 const successorDownloads = () => window.UscanEditionContract?.successorDownloads(state.curriculum) || {};
@@ -111,25 +153,75 @@ const editionLabel = () => state.curriculum?.edition_label || (isCurrent() ? 'Le
 const packageUrl = key => successorEdition()
   ? successorDownloads()[key === 'apkg' ? 'fresh_apkg' : key]
   : state.curriculum?.downloads?.[key] || ({apkg:'./downloads/universal-skandinavian-preview.apkg',tsv:'./downloads/universal-skandinavian-preview.tsv',readme:'./downloads/README.txt'})[key];
-function restoreProgress() {
+function migrateLessonProgress(saved, historicalLessons) {
+  const completed = Array.isArray(saved.completed) ? saved.completed : [];
+  const learned = Array.isArray(saved.learned) ? saved.learned : [];
+  const answers = saved.quizAnswers && typeof saved.quizAnswers === 'object' && !Array.isArray(saved.quizAnswers)
+    ? saved.quizAnswers : {};
+  const historicalById = new Map((historicalLessons || []).map(lesson => [lesson.id, lesson]));
+  return {
+    completed: [...new Set(completed)].filter(id => state.lessons.some(lesson => lesson.id === id)),
+    learned,
+    quizAnswers: Object.fromEntries(Object.entries(answers).filter(([id, answer]) => {
+      const previous = historicalById.get(id)?.quiz;
+      const current = state.lessons.find(lesson => lesson.id === id)?.quiz;
+      return Number.isInteger(answer) && answer >= 0 && previous && current
+        && previous.question === current.question
+        && previous.answer === current.answer
+        && previous.explanation === current.explanation
+        && Array.isArray(previous.options) && Array.isArray(current.options)
+        && answer < current.options.length
+        && previous.options.length === current.options.length
+        && previous.options.every((option, index) => option === current.options[index]);
+    })),
+  };
+}
+
+async function restoreProgress() {
   progressKey = isCurrent() ? 'uscan-' + (state.curriculum.edition_id || state.curriculum.edition) + '-learning-v1' : 'uscan-historical-v1-learning-v1';
   try {
     let encoded = localStorage.getItem(progressKey);
-    if (!encoded && successorEdition()) {
+    progressMigrationComplete = encoded ? JSON.parse(encoded).migrationComplete === true : false;
+    if (successorEdition() && !progressMigrationComplete) {
       const sources = window.UscanEditionContract.progressMigrationKeys(state.curriculum);
+      let historicalLessons = null;
       for (const source of sources) {
-        encoded = localStorage.getItem(source);
-        if (encoded) break;
+        const previousEncoded = localStorage.getItem(source);
+        if (!previousEncoded) continue;
+        if (!historicalLessons) {
+          historicalLessons = await loadJson('./lessons.json').then(data => data.lessons || data)
+            .catch(() => null);
+        }
+        if (!Array.isArray(historicalLessons)) break;
+        const migrated = migrateLessonProgress(JSON.parse(previousEncoded), historicalLessons);
+        const latestEncoded = localStorage.getItem(progressKey);
+        const existing = latestEncoded ? JSON.parse(latestEncoded) : {};
+        if (existing.migrationComplete === true) {
+          progressMigrationComplete = true;
+          encoded = latestEncoded;
+          break;
+        }
+        const merged = {
+          completed: [...new Set([...(migrated.completed || []), ...(existing.completed || [])])],
+          learned: [...new Set([...(migrated.learned || []), ...(existing.learned || [])])],
+          quizAnswers: {...(migrated.quizAnswers || {}), ...(existing.quizAnswers || {})},
+          migrationComplete: true,
+        };
+        encoded = JSON.stringify(merged);
+        if (encoded !== JSON.stringify(existing)) localStorage.setItem(progressKey, encoded);
+        progressMigrationComplete = true;
+        break;
       }
     }
     const saved = JSON.parse(encoded || '{}');
+    progressMigrationComplete = saved.migrationComplete === true;
     state.completed = Array.isArray(saved.completed) ? saved.completed : [];
     state.learned = Array.isArray(saved.learned) ? saved.learned : [];
     state.quizAnswers = saved.quizAnswers && typeof saved.quizAnswers === 'object' && !Array.isArray(saved.quizAnswers) ? saved.quizAnswers : {};
     if (!localStorage.getItem(progressKey) && (state.completed.length || state.learned.length || Object.keys(state.quizAnswers).length)) saveProgress();
   } catch { storageAvailable = false; }
 }
-function saveProgress() { try { localStorage.setItem(progressKey, JSON.stringify({completed: state.completed, learned: state.learned, quizAnswers: state.quizAnswers})); } catch { storageAvailable = false; } }
+function saveProgress() { try { localStorage.setItem(progressKey, JSON.stringify({completed: state.completed, learned: state.learned, quizAnswers: state.quizAnswers, ...(successorEdition() ? {migrationComplete: progressMigrationComplete} : {})})); } catch { storageAvailable = false; } }
 function storageNote() { return storageAvailable ? interfaceCopy("storage.saved", "Saved locally in this browser.") : interfaceCopy("storage.unavailable", "Browser storage is off — your progress will not be saved after this visit."); }
 function statusLabel(entry) {
   if (unresolved(entry)) return interfaceMessage("words.underReviewDeck", "Meaning under review · excluded from Anki deck").text;
@@ -177,6 +269,28 @@ function grammarRoute(id, previousAnswer) {
   const done = state.completed.includes(lesson.id);
   const options = lessons.map((l,i) => `<option lang="${l.lang}" value="${esc(l.id)}"${l.id === lesson.id ? ' selected' : ''}>${i+1}. ${esc(l.title)}${state.completed.includes(l.id) ? ' ✓' : ''}</option>`).join('');
   main.innerHTML = `<div class="learning-layout"><aside class="lesson-sidebar"><h2>${interfaceCopy("lesson.course", "Grammar course")}</h2><label class="sr-only" for="lesson-search">${interfaceCopy("lesson.find", "Filter lessons")}</label><input id="lesson-search" type="search" placeholder="${interfaceText("lesson.search", "Filter lessons…")}" value="${esc(state.lessonSearch)}" style="width:100%;margin-bottom:12px"><nav class="lesson-nav" aria-label="${interfaceText("lesson.course", "Grammar course")}">${lessons.map((l,i) => `<a href="#learn/${esc(l.id)}" data-lesson-title="${esc(norm(l.id + ' ' + l.title + ' ' + l.summary))}"${l.id === lesson.id ? ' aria-current="page"' : ''}><span class="lesson-num">${state.completed.includes(l.id) ? '✓' : String(i+1).padStart(2,'0')}</span><span lang="${l.lang}">${esc(l.title)}</span></a>`).join('')}</nav><label class="sr-only" for="lesson-select">${interfaceCopy("lesson.choose", "Choose a lesson")}</label><select id="lesson-select" class="mobile-lesson-select">${options}</select><div class="lesson-progress"><span>${interfaceCopy("lesson.progress", "Completed: {count} of {total}", {count:interfaceNumber(state.completed.length),total:interfaceNumber(state.lessons.length)})}</span><progress max="${state.lessons.length}" value="${state.completed.length}" aria-label="${interfaceText("lesson.progressLabel", "Course completion")}"></progress><span>${storageNote()}</span></div></aside><article class="lesson-main" lang="${lesson.lang}"><span class="eyebrow">${interfaceCopy("lesson.number", "Lesson {count} of {total}", {count:interfaceNumber(idx+1),total:interfaceNumber(state.lessons.length)})} · ${esc(lesson.duration || '5 min')}</span><h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.summary)}</p>${learnerLocale && learnerLocale.locale !== "en" && lesson.lang === "en" ? `<p class="translation-help">${interfaceCopy("lesson.english", "This lesson is shown in English.")}</p>` : ""}<section class="panel"><h2>${interfaceCopy("lesson.rule", "Key rules")}</h2><ul class="rule-list">${lesson.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section><section class="panel"><h2>${interfaceCopy("lesson.example", "Examples")}</h2>${lesson.examples.map(e => `<div class="example">${e.pattern ? `<span class="pattern-tag">${interfaceCopy("lesson.pattern", "Template · brackets mark slots")}</span>` : e.evidence_label ? `<span class="pattern-tag">${esc(e.evidence_label)}</span>` : ''}<p class="example-form" lang="x-skandisk">${esc(e.displayForm ?? e.form)}</p><p class="example-translation">${esc(e.translation)}</p>${e.note ? `<p class="example-note">${esc(e.note)}</p>` : ''}</div>`).join('')}</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">${interfaceCopy("lesson.quiz", "Quick check")}</h2><p style="font-size:14px">${esc(lesson.quiz.question)}</p><div class="quiz-options">${lesson.quiz.options.map((o,i) => `<button data-answer="${i}">${esc(o)}</button>`).join('')}</div><p class="quiz-feedback" role="status" aria-live="polite"></p></section><p class="lesson-source" lang="en">${isCurrent() ? 'Based on Learner Edition 0.2' : interfaceCopy("lesson.historicalSource", "Based on historical v1.0 rules")}: ${esc(lesson.source.join(', '))}. ${interfaceCopy("lesson.sourceNote", "Explanations and full example sentences were written for teaching; source notes cover the underlying forms and rules.")}</p><div class="lesson-actions"><button class="button secondary" id="complete-lesson">${done ? interfaceCopy("lesson.undo", "✓ Completed · undo") : interfaceCopy("lesson.complete", "Mark complete")}</button>${idx < state.lessons.length-1 ? `<a class="button" href="#learn/${esc(state.lessons[idx+1].id)}">${interfaceCopy("lesson.next", "Next lesson →")}</a>` : `<a class="button" href="#words">${interfaceCopy("home.words", "Browse wordlist")} →</a>`}</div></article></div>`;
+  if (lesson.localeCopy) {
+    const tagText = (element, text, lang) => {
+      element.replaceChildren(Object.assign(document.createElement('span'), {lang, textContent: text}));
+    };
+    tagText(document.querySelector('.lesson-main h1'), lesson.title,
+      lesson.localeCopy.title ? lesson.localeCopy.htmlLang : 'en');
+    tagText(document.querySelector('.lesson-main .lead'), lesson.summary,
+      lesson.localeCopy.summary ? lesson.localeCopy.htmlLang : 'en');
+    document.querySelectorAll('.rule-list li').forEach((element, index) =>
+      tagText(element, lesson.rules[index], lesson.localeCopy.rules[index] ? lesson.localeCopy.htmlLang : 'en'));
+    document.querySelectorAll('.lesson-main .example').forEach((element, index) => {
+      tagText(element.querySelector('.example-translation'), lesson.examples[index].translation,
+        lesson.localeCopy.examples[index].translation ? lesson.localeCopy.htmlLang : 'en');
+      const note = element.querySelector('.example-note');
+      if (note) tagText(note, lesson.examples[index].note,
+        lesson.localeCopy.examples[index].note ? lesson.localeCopy.htmlLang : 'en');
+    });
+    tagText(document.querySelector('.quiz-options').previousElementSibling, lesson.quiz.question,
+      lesson.localeCopy.quiz ? lesson.localeCopy.htmlLang : 'en');
+    document.querySelectorAll('.quiz-options button').forEach((button, index) =>
+      tagText(button, lesson.quiz.options[index], lesson.localeCopy.quizOptions[index] ? lesson.localeCopy.htmlLang : 'en'));
+  }
   document.querySelector('#lesson-select').addEventListener('change', e => { location.hash = 'learn/' + e.target.value; });
   const filterLessons = () => { const query = norm(state.lessonSearch); document.querySelectorAll('[data-lesson-title]').forEach(a => { a.hidden = !a.dataset.lessonTitle.includes(query); }); const select = document.querySelector('#lesson-select'); [...select.options].forEach(o => { const l = lessons.find(l => l.id === o.value); o.hidden = !norm(l.id + ' ' + l.title + ' ' + l.summary).includes(query); }); };
   document.querySelector('#lesson-search').addEventListener('input', e => { state.lessonSearch = e.target.value; filterLessons(); }); filterLessons();
@@ -193,7 +307,14 @@ function grammarRoute(id, previousAnswer) {
     const response = correct ? interfaceMessage('lesson.correct', 'Correct.')
       : interfaceMessage('lesson.retry', 'Not quite — try again.');
     const feedback = document.querySelector('.quiz-feedback');
-    feedback.textContent = response.text + ' ' + lesson.quiz.explanation;
+    if (lesson.localeCopy) {
+      const status = Object.assign(document.createElement('span'), {lang: response.lang, textContent: response.text});
+      const explanation = Object.assign(document.createElement('span'), {
+        lang: lesson.localeCopy.quiz ? lesson.localeCopy.htmlLang : 'en',
+        textContent: ' ' + lesson.quiz.explanation,
+      });
+      feedback.replaceChildren(status, explanation);
+    } else feedback.textContent = response.text + ' ' + lesson.quiz.explanation;
   }
   answers.forEach(button => button.addEventListener('click', () => showAnswer(button)));
   const savedAnswer = state.quizAnswers[lesson.id];
@@ -436,7 +557,7 @@ function about() {
   const attributionUrl = successorEdition() ? successorDownloads().attribution : './downloads/SOURCE_ATTRIBUTION.md';
   const attributionLink = attributionUrl ? `<li><a href="${esc(attributionUrl)}">${interfaceCopy("about.attribution", "Source attribution")}</a></li>` : '';
   main.innerHTML = `${heading('About', 'How Skandisk is put together', editionLabel(), "about")}<div class="prose"><h2>${interfaceCopy("home.edition", "About this edition")}</h2>${editionDescription}<p>${interfaceCopy("about.checks", "Automated checks verify source links and build integrity, not native-speaker agreement, naturalness, or teaching effectiveness. Testing with native speakers is a future research step, not something already completed here.")}</p><h2>${interfaceCopy("about.evidence", "Meanings & grammar")}</h2><p>${interfaceCopy("about.meaningDescription", "Glosses, notes and examples are learning aids. Source dictionaries support specific meanings, spellings, or grammatical patterns. Complete examples are composed from those pieces. Word details retain disagreements and earlier entry IDs. Reflexive sig belongs to particular expressions.")}</p><h2>${interfaceCopy("about.sounds", "Pronunciation drafts")}</h2><p>${interfaceCopy("about.ipaDescription", "Provisional IPA describes a proposed pronunciation. Synthetic WAV files approximate it. Rhythm and intonation come from the speech engine. Source SAMPA transcriptions are kept separate from IPA.")} ${pronunciationNote}</p><h2>${interfaceCopy("about.progress", "Study order & local progress")}</h2><p>${interfaceCopy("about.studySequence", "The wordlist introduces core grammar words first, followed by layered vocabulary groups. That sequence is an automated starting point, not a tested optimal order. Anki reviews and browser progress are completely separate.")}</p><p>${storageNote()} ${interfaceCopy("about.localOnly", "You need no account. Progress stays in this browser and is saved separately for each edition.")}${state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? " " + progressNote : ""}</p><button class="reset-button" id="reset-progress">${interfaceCopy("about.reset", "Reset local progress")}</button><p id="reset-status" class="storage-note" role="status"></p><h2>${interfaceCopy("about.sources", "Sources & manifests")}</h2><p>${isCurrent() ? 'All lesson files, grammar policies, wordlists, pronunciation records, and downloads are tied together in the release manifest. The past-tense <em>fikk</em> / <em>gav</em> and <em>trenger</em> / <em>har behov for</em> examples come from bounded source checks in Edition 0.2 — they are not a universal past-tense rule and do not claim identical usage across Sweden, Denmark, and Norway.' : interfaceCopy("about.historicalSources", "The v1.0 lessons follow the historical grammar. Entries retain their original source senses.")}</p><ul><li><a href="${esc(packageUrl('readme'))}">${interfaceCopy("downloads.notes", "Package notes")}</a></li><li><a href="${esc(isCurrent() ? manifestUrl : './downloads/manifest.json')}">${isCurrent() ? 'Site file manifest' : interfaceCopy("about.manifestLink", "Edition & file manifest")}</a></li>${attributionLink}<li><a href="./data/curriculum.json" download>${interfaceCopy("about.wordlistLink", "Full wordlist & metadata (JSON)")}</a></li><li><a href="https://github.com/0cwa/skandisk/blob/main/PROJECT_STATE.md" target="_blank" rel="noopener noreferrer">${interfaceCopy("about.githubLink", "Project state on GitHub")}</a></li></ul></div>`;
-  document.querySelector('#reset-progress').addEventListener('click', () => { state.completed=[]; state.learned=[]; state.quizAnswers={}; saveProgress(); document.querySelector('#reset-status').textContent=interfaceMessage("about.resetDone", "Local progress cleared.").text; });
+  document.querySelector('#reset-progress').addEventListener('click', () => { state.completed=[]; state.learned=[]; state.quizAnswers={}; progressMigrationComplete = true; saveProgress(); document.querySelector('#reset-status').textContent=interfaceMessage("about.resetDone", "Local progress cleared.").text; });
 }
 function route({focus = true} = {}) {
   main.querySelectorAll('audio').forEach(a => a.pause());
@@ -477,7 +598,7 @@ async function init() {
   if (isCurrent() && state.curriculum?.pronunciation_guide_path) {
     state.articulationGuide = await loadJson(state.curriculum.pronunciation_guide_path).catch(() => null);
   }
-  restoreProgress();
+  await restoreProgress();
   state.completed = state.completed.filter(id => state.lessons.some(l => l.id === id));
   state.quizAnswers = Object.fromEntries(Object.entries(state.quizAnswers).filter(([id, answer]) => {
     const lesson = state.lessons.find(item => item.id === id);
