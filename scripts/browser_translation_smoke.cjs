@@ -446,6 +446,7 @@ async function testMainViewport(viewport) {
         catalog.locales.sv.messages['learner.downloads.upgradeDeckDetails'].text,
         catalog.locales.sv.messages['learner.downloads.frequencyUpgradeDeckDetails'].text,
       ]);
+      await noOverflow(page);
       await page.evaluate(() => { location.hash = 'about'; });
       await waitForText('main h1', catalog.locales.sv.messages['learner.about.heading'].text);
       const pronunciationText = await page.locator('.prose').textContent();
