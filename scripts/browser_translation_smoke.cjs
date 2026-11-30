@@ -435,12 +435,13 @@ async function testMainViewport(viewport) {
       await page.locator('[data-locale-selector]').selectOption('sv');
       await page.evaluate(() => { location.hash = 'downloads'; });
       await waitForText('main h1', catalog.locales.sv.messages['learner.downloads.heading'].text);
-      assert.deepEqual(await page.locator('.download-card h2').allTextContents(), [
+      const deckCards = page.locator('.download-card').filter({has: page.locator('a[href$=".apkg"]')});
+      assert.deepEqual(await deckCards.locator('h2').allTextContents(), [
         catalog.locales.sv.messages['learner.downloads.freshDeck'].text,
         catalog.locales.sv.messages['learner.downloads.upgradeDeck'].text,
         catalog.locales.sv.messages['learner.downloads.frequencyUpgradeDeck'].text,
       ]);
-      assert.deepEqual(await page.locator('.download-card > p').allTextContents(), [
+      assert.deepEqual(await deckCards.locator(':scope > p').allTextContents(), [
         catalog.locales.sv.messages['learner.downloads.freshDeckDetails'].text,
         catalog.locales.sv.messages['learner.downloads.upgradeDeckDetails'].text,
         catalog.locales.sv.messages['learner.downloads.frequencyUpgradeDeckDetails'].text,
@@ -456,6 +457,7 @@ async function testMainViewport(viewport) {
       const sourceIntro = page.locator('.lesson-source > span[lang="sv"]').first();
       assert.equal(await sourceIntro.textContent(), catalog.locales.sv.messages['learner.lesson.successorSource'].text);
       assert.equal(await page.locator('.lesson-source-names').textContent(), baseLesson.source.join(', '));
+      assert.equal(await page.locator('.lesson-source-names').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lesson-source').getAttribute('lang'), null);
       assert.equal(await page.locator('.lesson-source > span[lang="sv"]').count(), 2);
       await nav.click();
