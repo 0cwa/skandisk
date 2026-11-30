@@ -432,6 +432,37 @@ async function testMainViewport(viewport) {
           await waitForText('#skandisk-import-notice a', catalog.locales.da.messages['learner.downloads.importGuide'].text);
         }
       }
+      await page.locator('[data-locale-selector]').selectOption('sv');
+      await page.evaluate(() => { location.hash = 'downloads'; });
+      await waitForText('main h1', catalog.locales.sv.messages['learner.downloads.heading'].text);
+      const deckCards = page.locator('.download-card').filter({has: page.locator('a[href$=".apkg"]')});
+      assert.deepEqual(await deckCards.locator('h2').allTextContents(), [
+        catalog.locales.sv.messages['learner.downloads.freshDeck'].text,
+        catalog.locales.sv.messages['learner.downloads.upgradeDeck'].text,
+        catalog.locales.sv.messages['learner.downloads.frequencyUpgradeDeck'].text,
+      ]);
+      assert.deepEqual(await deckCards.locator(':scope > p').allTextContents(), [
+        catalog.locales.sv.messages['learner.downloads.freshDeckDetails'].text,
+        catalog.locales.sv.messages['learner.downloads.upgradeDeckDetails'].text,
+        catalog.locales.sv.messages['learner.downloads.frequencyUpgradeDeckDetails'].text,
+      ]);
+      await noOverflow(page);
+      await page.evaluate(() => { location.hash = 'about'; });
+      await waitForText('main h1', catalog.locales.sv.messages['learner.about.heading'].text);
+      const pronunciationText = await page.locator('.prose').textContent();
+      const ipaDescription = catalog.locales.sv.messages['learner.about.ipaDescription'].text;
+      assert.equal(pronunciationText.split(ipaDescription).length - 1, 1);
+      assert.ok(pronunciationText.includes(catalog.locales.sv.messages['learner.about.provisionalValidation'].text));
+      await page.evaluate(id => { location.hash = 'learn/' + id; }, baseLesson.id);
+      await waitForText('.lesson-main h1', JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/machine-recommended-0.2/sv.json'), 'utf8')).lessons[baseLesson.id].title ?? baseLesson.title);
+      const sourceIntro = page.locator('.lesson-source > span[lang="sv"]').first();
+      assert.equal(await sourceIntro.textContent(), catalog.locales.sv.messages['learner.lesson.successorSource'].text);
+      assert.equal(await page.locator('.lesson-source-names').textContent(), baseLesson.source.join(', '));
+      assert.equal(await page.locator('.lesson-source-names').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('.lesson-source').getAttribute('lang'), null);
+      assert.equal(await page.locator('.lesson-source > span[lang="sv"]').count(), 2);
+      await page.locator('[data-locale-selector]').selectOption('da');
+      await page.locator('nav [data-locale-href="./translation.html"][href*="lang=da"]').waitFor();
       await nav.click();
       await ready(page);
       assert.equal(new URL(page.url()).pathname, '/translation.html');

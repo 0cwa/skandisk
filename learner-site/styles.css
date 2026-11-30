@@ -21,3 +21,5 @@ main:focus{outline:none}
 
 /* Keep long permission evidence identifiers inside the meaning dialog. */
 #word-dialog .caution-list li{min-width:0;overflow-wrap:anywhere}
+
+.download-card{overflow-wrap:anywhere}

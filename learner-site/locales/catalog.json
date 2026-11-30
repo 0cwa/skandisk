@@ -1839,6 +1839,54 @@
           "source_sha256": "48c70d3ed6339d11b3c58d958f2ad6f6257b5a0b9e02e5fc748856d8fec9bf50",
           "status": "draft",
           "text": "Tilstanden for ord og udtryk matcher enkelte ord og faste udtryk uden sætningsgrammatik eller sammenhæng. Ikke matchede eller tvetydige ord forbliver uændrede."
+        },
+        "learner.about.provisionalValidation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba41e29ff6bfe273646810f1dbb3f00f9ba6e0d9df73e735e0717e3ac9c50513",
+          "status": "draft",
+          "text": "Lyttere har ikke valideret de foreslåede udtaler."
+        },
+        "learner.downloads.freshDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e60df28a5c500374a88deea901db0df5a383b80b346e6133388a4a5dd43b6c7b",
+          "status": "draft",
+          "text": "Kort til en ny samling"
+        },
+        "learner.downloads.freshDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa00c27af8bdf8e2d115ff2ea743aada313978bca3b74048a1d276f770f84a59",
+          "status": "draft",
+          "text": "Importér dette kortsæt til en ny Anki-samling."
+        },
+        "learner.downloads.upgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "48591bb289266123a0d3eff090f07d5811f3bb681bb5ace5231067d47b1b0d6e",
+          "status": "draft",
+          "text": "Opgraderingskort"
+        },
+        "learner.downloads.upgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a7a8f2badf834522f5ea9b288f7dcbb939f1505b5eaf61bdac004bbded191e0a",
+          "status": "draft",
+          "text": "Importér dette kortsæt til den samling, der er nævnt i pakkenoterne."
+        },
+        "learner.downloads.frequencyUpgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2bc5e78c5ad0c7cb97ad5679d4c3545ef2a3ad77a560131a6253a75fd7b7f2f4",
+          "status": "draft",
+          "text": "Opgradering fra tidligere frekvensvisning"
+        },
+        "learner.downloads.frequencyUpgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7afce6d6a516cd08f007d6617be334edb65ec30708cb565a97c55a48c0f9b207",
+          "status": "draft",
+          "text": "Til brugere af den forgænger, der er nævnt i pakkenoterne."
+        },
+        "learner.lesson.successorSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
+          "status": "draft",
+          "text": "Baseret på Learner Edition 0.2"
         }
       }
     },
@@ -3681,6 +3729,54 @@
           "source_sha256": "48c70d3ed6339d11b3c58d958f2ad6f6257b5a0b9e02e5fc748856d8fec9bf50",
           "status": "source",
           "text": "Words-and-phrases mode matches individual words and fixed phrases without sentence grammar or context. Unmatched or ambiguous words stay unchanged."
+        },
+        "learner.about.provisionalValidation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba41e29ff6bfe273646810f1dbb3f00f9ba6e0d9df73e735e0717e3ac9c50513",
+          "status": "source",
+          "text": "Proposed pronunciations have not been validated by listeners."
+        },
+        "learner.downloads.freshDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e60df28a5c500374a88deea901db0df5a383b80b346e6133388a4a5dd43b6c7b",
+          "status": "source",
+          "text": "Fresh collection deck"
+        },
+        "learner.downloads.freshDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa00c27af8bdf8e2d115ff2ea743aada313978bca3b74048a1d276f770f84a59",
+          "status": "source",
+          "text": "Import this deck into a new Anki collection."
+        },
+        "learner.downloads.upgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "48591bb289266123a0d3eff090f07d5811f3bb681bb5ace5231067d47b1b0d6e",
+          "status": "source",
+          "text": "Upgrade deck"
+        },
+        "learner.downloads.upgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a7a8f2badf834522f5ea9b288f7dcbb939f1505b5eaf61bdac004bbded191e0a",
+          "status": "source",
+          "text": "Import this deck into the collection named in the package notes."
+        },
+        "learner.downloads.frequencyUpgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2bc5e78c5ad0c7cb97ad5679d4c3545ef2a3ad77a560131a6253a75fd7b7f2f4",
+          "status": "source",
+          "text": "Earlier frequency preview upgrade"
+        },
+        "learner.downloads.frequencyUpgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7afce6d6a516cd08f007d6617be334edb65ec30708cb565a97c55a48c0f9b207",
+          "status": "source",
+          "text": "For users of the predecessor named in the package notes."
+        },
+        "learner.lesson.successorSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
+          "status": "source",
+          "text": "Based on Learner Edition 0.2"
         }
       }
     },
@@ -5523,6 +5619,54 @@
           "source_sha256": "48c70d3ed6339d11b3c58d958f2ad6f6257b5a0b9e02e5fc748856d8fec9bf50",
           "status": "draft",
           "text": "Modusen for ord og uttrykk matcher enkeltord og faste uttrykk uten setningsgrammatikk eller sammenheng. Ikke matchede eller tvetydige ord forblir uendret."
+        },
+        "learner.about.provisionalValidation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba41e29ff6bfe273646810f1dbb3f00f9ba6e0d9df73e735e0717e3ac9c50513",
+          "status": "draft",
+          "text": "Lyttere har ikke validert de foreslåtte uttalene."
+        },
+        "learner.downloads.freshDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e60df28a5c500374a88deea901db0df5a383b80b346e6133388a4a5dd43b6c7b",
+          "status": "draft",
+          "text": "Kortstokk for en ny samling"
+        },
+        "learner.downloads.freshDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa00c27af8bdf8e2d115ff2ea743aada313978bca3b74048a1d276f770f84a59",
+          "status": "draft",
+          "text": "Importer denne kortstokken til en ny Anki-samling."
+        },
+        "learner.downloads.upgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "48591bb289266123a0d3eff090f07d5811f3bb681bb5ace5231067d47b1b0d6e",
+          "status": "draft",
+          "text": "Oppgraderingskortstokk"
+        },
+        "learner.downloads.upgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a7a8f2badf834522f5ea9b288f7dcbb939f1505b5eaf61bdac004bbded191e0a",
+          "status": "draft",
+          "text": "Importer denne kortstokken til samlingen som er nevnt i pakkenotatene."
+        },
+        "learner.downloads.frequencyUpgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2bc5e78c5ad0c7cb97ad5679d4c3545ef2a3ad77a560131a6253a75fd7b7f2f4",
+          "status": "draft",
+          "text": "Oppgradering fra tidligere frekvensforhåndsvisning"
+        },
+        "learner.downloads.frequencyUpgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7afce6d6a516cd08f007d6617be334edb65ec30708cb565a97c55a48c0f9b207",
+          "status": "draft",
+          "text": "For brukere av forgjengeren som er nevnt i pakkenotatene."
+        },
+        "learner.lesson.successorSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
+          "status": "draft",
+          "text": "Basert på Learner Edition 0.2"
         }
       }
     },
@@ -7365,6 +7509,54 @@
           "source_sha256": "48c70d3ed6339d11b3c58d958f2ad6f6257b5a0b9e02e5fc748856d8fec9bf50",
           "status": "draft",
           "text": "Modusen slår opp ord og faste uttrykk uten at tolke setningen. Ord uten treff eller med flere mulige betydninger står som før."
+        },
+        "learner.about.provisionalValidation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba41e29ff6bfe273646810f1dbb3f00f9ba6e0d9df73e735e0717e3ac9c50513",
+          "status": "draft",
+          "text": "Foreslåtte uttaler er ikke validert av lyttere."
+        },
+        "learner.downloads.freshDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e60df28a5c500374a88deea901db0df5a383b80b346e6133388a4a5dd43b6c7b",
+          "status": "draft",
+          "text": "Kortpakke for en ny samling"
+        },
+        "learner.downloads.freshDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa00c27af8bdf8e2d115ff2ea743aada313978bca3b74048a1d276f770f84a59",
+          "status": "draft",
+          "text": "Importer kortpakken til en ny Anki-samling."
+        },
+        "learner.downloads.upgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "48591bb289266123a0d3eff090f07d5811f3bb681bb5ace5231067d47b1b0d6e",
+          "status": "draft",
+          "text": "Oppgraderingskortpakke"
+        },
+        "learner.downloads.upgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a7a8f2badf834522f5ea9b288f7dcbb939f1505b5eaf61bdac004bbded191e0a",
+          "status": "draft",
+          "text": "Importer kortpakken til samlingen som er navngitt i pakkenotatene."
+        },
+        "learner.downloads.frequencyUpgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2bc5e78c5ad0c7cb97ad5679d4c3545ef2a3ad77a560131a6253a75fd7b7f2f4",
+          "status": "draft",
+          "text": "Oppgradering fra tidligere frekvensforhåndsvisning"
+        },
+        "learner.downloads.frequencyUpgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7afce6d6a516cd08f007d6617be334edb65ec30708cb565a97c55a48c0f9b207",
+          "status": "draft",
+          "text": "For brukere av forgjengeren som er navngitt i pakkenotatene."
+        },
+        "learner.lesson.successorSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
+          "status": "draft",
+          "text": "Basert på Learner Edition 0.2"
         }
       }
     },
@@ -9207,6 +9399,54 @@
           "source_sha256": "48c70d3ed6339d11b3c58d958f2ad6f6257b5a0b9e02e5fc748856d8fec9bf50",
           "status": "draft",
           "text": "Läget för ord och fraser matchar enskilda ord och fasta uttryck utan meningsgrammatik eller sammanhang. Omatchade eller tvetydiga ord lämnas oförändrade."
+        },
+        "learner.about.provisionalValidation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba41e29ff6bfe273646810f1dbb3f00f9ba6e0d9df73e735e0717e3ac9c50513",
+          "status": "draft",
+          "text": "Lyssnare har inte validerat de föreslagna uttalen."
+        },
+        "learner.downloads.freshDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e60df28a5c500374a88deea901db0df5a383b80b346e6133388a4a5dd43b6c7b",
+          "status": "draft",
+          "text": "Kortlek för en ny samling"
+        },
+        "learner.downloads.freshDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa00c27af8bdf8e2d115ff2ea743aada313978bca3b74048a1d276f770f84a59",
+          "status": "draft",
+          "text": "Importera kortleken till en ny Anki-samling."
+        },
+        "learner.downloads.upgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "48591bb289266123a0d3eff090f07d5811f3bb681bb5ace5231067d47b1b0d6e",
+          "status": "draft",
+          "text": "Uppgraderingskortlek"
+        },
+        "learner.downloads.upgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a7a8f2badf834522f5ea9b288f7dcbb939f1505b5eaf61bdac004bbded191e0a",
+          "status": "draft",
+          "text": "Importera kortleken till den samling som anges i paketanteckningarna."
+        },
+        "learner.downloads.frequencyUpgradeDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2bc5e78c5ad0c7cb97ad5679d4c3545ef2a3ad77a560131a6253a75fd7b7f2f4",
+          "status": "draft",
+          "text": "Uppgradering från tidigare frekvensförhandsvisning"
+        },
+        "learner.downloads.frequencyUpgradeDeckDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7afce6d6a516cd08f007d6617be334edb65ec30708cb565a97c55a48c0f9b207",
+          "status": "draft",
+          "text": "För dig som använder den föregångare som anges i paketanteckningarna."
+        },
+        "learner.lesson.successorSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
+          "status": "draft",
+          "text": "Bygger på Learner Edition 0.2"
         }
       }
     }
