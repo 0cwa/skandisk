@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Project an explicit public learner bundle into the site curriculum shape."""
+import hashlib
 import re
 from urllib.parse import unquote, urlsplit
 
@@ -55,10 +56,18 @@ PUBLIC_CAUTION_REPLACEMENTS = {
 }
 APPROVED_SOURCES = {
     "saldo": "SALDO", "dannet": "DanNet", "bokmaalsordboka": "Bokmålsordboka",
+    "bokmålsordboka": "Bokmålsordboka",
     "saldo_morph": "SALDO Morphology", "dannet_cor": "DanNet/COR", "lexin": "LEXIN",
     "uib_nb_historical": "UiB Norwegian pronunciation dictionary",
     "cor": "COR", "nb_uttale": "NB Uttale", "wordnet_saldo": "WordNet–SALDO",
     "apertium": "Apertium",
+}
+REFERENCE_ROLES = {
+    "814b8b68e812e5bd907a8ef6dd4f287b8b5e73443ad1d9113a45b9cdafc2018d": "historical_selected_anchor",
+    "3f23420e66750bcd540a0425a43a400dd1f5b9f3d5faabcd22daec85f9f0d1e9": "exact_source_witness",
+    "6194a83b27c943d15ce9830a4f75171a8cb71b66bda6b5482e8334ee8b820e0a": "broader_related_anchor",
+    "1caffc95ea70a5021bb186efc5bceeff924bad2a587ffa4070e2bcaced5c426a": "construction_specific_witness",
+    "4af2f34fbcd90736c2c2a3fe1a3902e78886dd671cdbee3fcb053eee22800d68": "exact_reflexive_witness",
 }
 ALIAS_FIELDS = frozenset({"form", "label", "searchable"})
 COUNTRIES = frozenset({"sv", "da", "nb", "no"})
@@ -97,12 +106,15 @@ def _reject_local_provenance(value):
 
 
 def _reference(value):
+    if isinstance(value, str):
+        return {"sense_id": value} if REFERENCE_ID.fullmatch(value) else None
     if not isinstance(value, dict):
         return None
     result = {}
     source = value.get("source")
     if isinstance(source, str) and source.lower() in APPROVED_SOURCES:
         result["source"] = APPROVED_SOURCES[source.lower()]
+        result["source_alias"] = source.lower()
     country = value.get("country", value.get("language"))
     if isinstance(country, str) and country.lower() in COUNTRIES:
         result["country"] = country.lower()
@@ -147,6 +159,11 @@ def _reference(value):
     evidence = value.get("evidence_class")
     if evidence in EVIDENCE_CLASSES:
         result["evidence_class"] = evidence
+    role = value.get("evidence_role")
+    if isinstance(role, str):
+        role_digest = hashlib.sha256(role.encode("utf-8")).hexdigest()
+        if role_digest in REFERENCE_ROLES:
+            result["reference_role"] = REFERENCE_ROLES[role_digest]
     if result.get("source") or result.get("sense_id"):
         return result
     return None
@@ -176,6 +193,16 @@ def _entry(source, available_audio_assets):
                     references.append(projected_ref)
     if references:
         result["evidence_refs"] = references
+    omissions = {"untyped_reference_withheld": 0, "unscoped_reference_withheld": 0}
+    meaning_refs = source.get("meaning_review_refs")
+    if isinstance(meaning_refs, list):
+        for item in meaning_refs:
+            if isinstance(item, str) and not REFERENCE_ID.fullmatch(item):
+                omissions["untyped_reference_withheld"] += 1
+            elif isinstance(item, dict) and _reference(item) is None:
+                omissions["unscoped_reference_withheld"] += 1
+    if any(omissions.values()):
+        result["source_reference_omissions"] = omissions
     for key in ("selected_sense_sv", "selected_sense_da", "selected_sense_nb"):
         value = result.get(key)
         if isinstance(value, str) and value.lower() == "none":

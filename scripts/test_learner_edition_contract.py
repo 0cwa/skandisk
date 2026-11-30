@@ -32,8 +32,12 @@ class LearnerEditionContractTests(unittest.TestCase):
                                "source_id": "private-note", "relation_to_intent": "private review rationale",
                                "source_snapshot_sha256": "a" * 64, "relation": "model_proposed_replacement",
                                "selection_status": "model_proposed", "evidence_class": "model_proposed",
+                               "evidence_role": "new exact source witness",
                                "attests_project_form": False},
-                              {"source": "private-source", "country": "da", "sense_id": "private-sense"}],
+                              {"source": "private-source", "country": "da", "sense_id": "private-sense"},
+                              {"source": "Bokmålsordboka", "country": "nb", "source_sha256": "d" * 64,
+                               "source_sense_id": "sense-12345", "selected": False,
+                               "evidence_class": "source_attested"}],
             "cautions": ["Keep this learner note", "heldout_frozen_pronunciation_calibration_transfer",
                          "native_synonym_heldout_frozen_calibration_transfer"],
             "successor_readiness": {"meaning": {"status": "model_proposed", "evidence_class": "model_proposed",
@@ -89,13 +93,22 @@ class LearnerEditionContractTests(unittest.TestCase):
         self.assertEqual(projected_entry["held_status"], "under_review")
         self.assertEqual(projected_entry["legacy_candidate_id"], "legacy-id-fixture")
         self.assertEqual(projected_entry["inventory_reference_id"], "inventory-ref-fixture")
-        self.assertEqual(projected_entry["evidence_refs"], [{"source": "DanNet", "country": "da",
+        self.assertEqual(projected_entry["evidence_refs"], [{"source": "DanNet", "source_alias": "dannet", "country": "da",
                                                               "sense_id": "sense-21005186",
                                                               "source_snapshot_sha256": "a" * 64,
                                                               "relation": "model_proposed_replacement",
                                                               "selection_status": "model_proposed",
                                                               "evidence_class": "model_proposed",
-                                                              "attests_project_form": False}])
+                                                              "reference_role": "exact_source_witness",
+                                                              "attests_project_form": False},
+                                                             {"source": "Bokmålsordboka", "source_alias": "bokmålsordboka",
+                                                              "country": "nb", "sense_id": "sense-12345",
+                                                              "source_snapshot_sha256": "d" * 64,
+                                                              "relation": "alternative", "selection_status": "alternative",
+                                                              "evidence_class": "source_attested"},
+                                                             {"sense_id": "bmdef:4546:2"}])
+        self.assertEqual(projected_entry["source_reference_omissions"],
+                         {"untyped_reference_withheld": 2, "unscoped_reference_withheld": 0})
         self.assertEqual(projected_entry["cautions"], ["Keep this learner note",
                                                         "pronunciation evidence is limited",
                                                         "native synonym evidence is limited"])
