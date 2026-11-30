@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Synthetic APKG fixtures for exact learner-audio extraction."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from extract_anki_audio import AudioBuildError, anki_media_filenames, extract_anki_audio
+
+
+def wav(label: bytes) -> bytes:
+    payload = b"WAVE" + label
+    return b"RIFF" + (len(payload) + 4).to_bytes(4, "little") + payload
+
+
+class ExtractAnkiAudioTests(unittest.TestCase):
+    def fixture(self, root: Path, mapping=None, payloads=None, entries=None):
+        mapping = mapping or {"0": "one.wav", "1": "two.wav"}
+        payloads = payloads or {"0": wav(b"one"), "1": wav(b"two")}
+        entries = entries or [
+            {"candidate_id": "fixture-one", "audio_filename": "one.wav", "audio_url": "./media/one.wav"},
+            {"candidate_id": "fixture-two", "audio_filename": "two.wav"},
+        ]
+        apkg = root / "fixture.apkg"
+        with ZipFile(apkg, "w", ZIP_DEFLATED) as archive:
+            archive.writestr("media", json.dumps(mapping))
+            for index, data in payloads.items():
+                archive.writestr(index, data)
+        curriculum = root / "curriculum.json"
+        curriculum.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+        return apkg, curriculum
+
+    def test_extracts_exact_wavs_and_preserves_baseline_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            apkg, curriculum = self.fixture(root)
+            self.assertEqual(anki_media_filenames(apkg), {"one.wav", "two.wav"})
+            media = root / "site" / "media"
+            media.mkdir(parents=True)
+            baseline = media / "baseline.wav"
+            baseline.write_bytes(wav(b"baseline"))
+
+            result = extract_anki_audio(apkg, curriculum, media)
+
+            self.assertEqual(result, {"referenced_wav_files": 2, "written_wav_files": 2,
+                                      "preserved_identical_files": 0})
+            self.assertEqual((media / "one.wav").read_bytes(), wav(b"one"))
+            self.assertEqual((media / "two.wav").read_bytes(), wav(b"two"))
+            self.assertEqual(baseline.read_bytes(), wav(b"baseline"))
+            self.assertEqual({path.name for path in media.iterdir()}, {"baseline.wav", "one.wav", "two.wav"})
+            self.assertEqual(extract_anki_audio(apkg, curriculum, media)["written_wav_files"], 0)
+
+    def test_extracts_full_synthetic_1900_file_map(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            mapping = {str(index): f"fixture-{index:04d}.wav" for index in range(1900)}
+            payloads = {str(index): wav(str(index).encode()) for index in range(1900)}
+            entries = [{"candidate_id": f"fixture-{index:04d}", "audio_filename": name}
+                       for index, name in enumerate(mapping.values())]
+            apkg, curriculum = self.fixture(root, mapping, payloads, entries)
+            names = anki_media_filenames(apkg)
+            self.assertEqual(len(names), 1900)
+            media = root / "media"
+            result = extract_anki_audio(apkg, curriculum, media)
+            self.assertEqual(result["referenced_wav_files"], 1900)
+            self.assertEqual(result["written_wav_files"], 1900)
+            self.assertEqual(len(list(media.iterdir())), 1900)
+
+    def test_rejects_missing_duplicate_and_out_of_scope_matches_before_writing(self):
+        cases = [
+            ({"0": "one.wav"}, {"0": wav(b"one")}, "missing"),
+            ({"0": "one.wav", "1": "one.wav", "2": "two.wav"},
+             {"0": wav(b"one"), "1": wav(b"duplicate"), "2": wav(b"two")}, "duplicate filenames"),
+            ({"0": "one.wav", "1": "two.wav", "2": "extra.wav"},
+             {"0": wav(b"one"), "1": wav(b"two"), "2": wav(b"extra")}, "outside the curriculum"),
+        ]
+        for mapping, payloads, message in cases:
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                apkg, curriculum = self.fixture(root, mapping, payloads)
+                media = root / "site" / "media"
+                with self.assertRaisesRegex(AudioBuildError, message):
+                    extract_anki_audio(apkg, curriculum, media)
+                self.assertFalse(media.exists())
+
+    def test_rejects_unsafe_names_invalid_wave_and_duplicate_zip_members(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            apkg, curriculum = self.fixture(root, {"0": "../one.wav"}, {"0": wav(b"one")})
+            with self.assertRaisesRegex(AudioBuildError, "safe WAV basenames"):
+                extract_anki_audio(apkg, curriculum, root / "media")
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            apkg, curriculum = self.fixture(root, payloads={"0": b"not a wave", "1": wav(b"two")})
+            with self.assertRaisesRegex(AudioBuildError, "WAV data"):
+                extract_anki_audio(apkg, curriculum, root / "media")
+            self.assertFalse((root / "media").exists())
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            apkg, curriculum = self.fixture(root)
+            with ZipFile(apkg, "a", ZIP_DEFLATED) as archive:
+                archive.writestr("0", wav(b"duplicate member"))
+            with self.assertRaisesRegex(AudioBuildError, "duplicate mapped media members"):
+                extract_anki_audio(apkg, curriculum, root / "media")
+            self.assertFalse((root / "media").exists())
+
+    def test_rejects_ambiguous_curriculum_and_baseline_overwrite(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            entries = [
+                {"candidate_id": "one", "audio_filename": "one.wav"},
+                {"candidate_id": "two", "audio_url": "./media/one.wav"},
+            ]
+            apkg, curriculum = self.fixture(root, entries=entries)
+            with self.assertRaisesRegex(AudioBuildError, "more than one curriculum entry"):
+                extract_anki_audio(apkg, curriculum, root / "media")
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            apkg, curriculum = self.fixture(root)
+            media = root / "media"
+            media.mkdir()
+            (media / "one.wav").write_bytes(wav(b"baseline differs"))
+            with self.assertRaisesRegex(AudioBuildError, "overwrite different baseline"):
+                extract_anki_audio(apkg, curriculum, media)
+            self.assertEqual((media / "one.wav").read_bytes(), wav(b"baseline differs"))
+            self.assertFalse((media / "two.wav").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
