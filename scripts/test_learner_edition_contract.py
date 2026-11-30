@@ -306,10 +306,12 @@ console.log('successor preview contract assertions passed');
         self.assertIn("['fresh_apkg', 'Fresh collection deck'", app)
         self.assertIn("['upgrade_apkg', 'Upgrade deck'", app)
         self.assertIn("['frequency_preview_upgrade_apkg', 'Earlier frequency preview upgrade'", app)
-        self.assertIn("if (!encoded && successorEdition())", app)
+        self.assertIn("if (successorEdition() && !progressMigrationComplete)", app)
+        self.assertIn("existing.migrationComplete === true", app)
         self.assertIn("localStorage.getItem(source)", app)
         self.assertIn("uscan-' + (state.curriculum.edition_id || state.curriculum.edition)", app)
-        self.assertIn("state.lessonMeta.edition === 'historical-v1.0-experimental-teaching' || successorEdition()", app)
+        self.assertIn("state.lessonMeta.edition === 'historical-v1.0-experimental-teaching'", app)
+        self.assertIn("state.lessonMeta.edition === 'machine-recommended-0.2' || successorEdition()", app)
 
 
 
