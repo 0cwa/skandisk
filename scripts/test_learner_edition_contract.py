@@ -14,7 +14,32 @@ class LearnerEditionContractTests(unittest.TestCase):
         from project_learner_edition import project_curriculum
 
         source = json.loads((ROOT / "learner-site/data/curriculum.json").read_text("utf-8"))
-        source.update({"preview_id": "fixture-preview", "recommended_meaning_preview": True})
+        source.update({
+            "preview_id": "fixture-preview",
+            "recommended_meaning_preview": True,
+            "publication": {"deployed": False},
+            "source_curriculum": {"private_path": "/home/private/source-curriculum.json"},
+            "language_batch_decisions": {"private_decision": "do not copy"},
+            "cache": {"heldout": ["private fixture"]},
+        })
+        entry = next(row for row in source["entries"] if row["form"] == "barn")
+        entry.update({
+            "held_status": "under_review",
+            "legacy_candidate_id": "legacy-id-fixture",
+            "inventory_reference_id": "inventory-ref-fixture",
+            "meaning_review_refs": ["safe-sense-ref:fixture", "artifacts/private/matched-record.json"],
+            "cautions": "Keep this learner note | heldout_calibration_transfer",
+            "selected_source_basis": {"private_source_record": {"complete": True}},
+            "whole_historical_record": {"form": "private historical form", "all_fields": "removed"},
+            "heldout_cautions": ["private heldout note"],
+            "language_batch_report": {"path": "language-batch-report.json"},
+            "private_audit": {"decision": "do not copy"},
+            "historical_selected_senses": {"sv": "approved-sense-ref", "da": {"whole": "record"},
+                                            "private_country": "private-ref"},
+            "project_inflection": {"past": "fixture-past", "basis": "private source basis"},
+            "form_aliases": [{"form": "fixture-alias", "label": "learner-visible",
+                              "searchable": True, "source_refs": [{"whole": "record"}]}],
+        })
         original = json.dumps(source, sort_keys=True)
         metadata = {
             "schema": "fixture-schema",
@@ -32,13 +57,48 @@ class LearnerEditionContractTests(unittest.TestCase):
             "attribution": "./downloads/SOURCE_ATTRIBUTION.md",
         }
         projected = project_curriculum(source, metadata=metadata, downloads=downloads)
-        self.assertEqual(projected["entries"], source["entries"])
-        self.assertEqual(projected["counts"], source["counts"])
+        projected_entry = next(row for row in projected["entries"] if row["form"] == "barn")
+        self.assertEqual(projected_entry["candidate_id"], entry["candidate_id"])
+        self.assertEqual(projected_entry["form"], "barn")
+        self.assertEqual(projected_entry["english_gloss"], entry["english_gloss"])
+        self.assertEqual(projected_entry["semantic_evidence_class"], "model_proposed")
+        self.assertEqual(projected_entry["held_status"], "under_review")
+        self.assertEqual(projected_entry["legacy_candidate_id"], "legacy-id-fixture")
+        self.assertEqual(projected_entry["inventory_reference_id"], "inventory-ref-fixture")
+        self.assertEqual(projected_entry["meaning_review_refs"], ["safe-sense-ref:fixture"])
+        self.assertEqual(projected_entry["cautions"], ["Keep this learner note"])
+        self.assertEqual(projected_entry["historical_selected_senses"], {"sv": "approved-sense-ref"})
+        self.assertEqual(projected_entry["project_inflection"], {"past": "fixture-past"})
+        self.assertEqual(projected_entry["form_aliases"], [{"form": "fixture-alias", "label": "learner-visible",
+                                                             "searchable": True}])
+        self.assertNotIn("selected_source_basis", projected_entry)
+        self.assertNotIn("whole_historical_record", projected_entry)
+        self.assertNotIn("heldout_cautions", projected_entry)
+        self.assertNotIn("language_batch_report", projected_entry)
+        self.assertNotIn("private_audit", projected_entry)
+        self.assertEqual(set(projected), {"schema", "edition", "edition_id", "edition_label", "edition_status",
+                                          "lessons_path", "progress_migration_from", "downloads", "counts", "entries"})
+        self.assertNotIn("note_guid", projected_entry)
+        self.assertNotIn("inventory_origin", projected_entry)
+        self.assertNotIn("selected_source_basis", projected_entry)
+        self.assertNotIn("publication", projected)
+        self.assertEqual(len(projected["entries"]), len(source["entries"]))
+        self.assertEqual(projected["counts"]["total"], source["counts"]["total"])
+        self.assertNotIn("semantically_verified", projected["counts"])
         self.assertEqual(projected["downloads"], downloads)
         self.assertEqual(projected["edition_status"], "canonical")
         self.assertEqual(projected["progress_migration_from"], ["uscan-historical-v1-learning-v1"])
         self.assertNotIn("preview_id", projected)
         self.assertNotIn("recommended_meaning_preview", projected)
+        self.assertNotIn("publication", projected)
+        self.assertNotIn("source_curriculum", projected)
+        self.assertNotIn("language_batch_decisions", projected)
+        self.assertNotIn("cache", projected)
+        serialized = json.dumps(projected, sort_keys=True).lower()
+        for forbidden in ("private historical form", "private source record", "do not copy",
+                          "language-batch-report.json", "heldout_calibration_transfer",
+                          "selected_source_basis", "private_path"):
+            self.assertNotIn(forbidden, serialized)
         self.assertEqual(json.dumps(source, sort_keys=True), original)
         with self.assertRaisesRegex(ValueError, "traverse"):
             project_curriculum(source, metadata=metadata,
@@ -49,6 +109,19 @@ class LearnerEditionContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lesson path"):
             project_curriculum(source, metadata={**metadata, "lessons_path": "https://example.invalid/lesson.json"},
                                downloads=downloads)
+        with self.assertRaisesRegex(ValueError, "verified manifest"):
+            project_curriculum(source, metadata=metadata,
+                               downloads={**downloads, "frequency_preview_upgrade_apkg": "./downloads/optional.apkg"})
+        with self.assertRaisesRegex(ValueError, "verified manifest"):
+            project_curriculum(source, metadata=metadata,
+                               downloads={**downloads, "frequency_preview_upgrade_apkg": "./downloads/optional.apkg"},
+                               manifest_paths={"frequency_preview_upgrade_apkg": "./downloads/different.apkg"})
+        projected_with_optional = project_curriculum(
+            source, metadata=metadata,
+            downloads={**downloads, "frequency_preview_upgrade_apkg": "./downloads/optional.apkg"},
+            manifest_paths={"frequency_preview_upgrade_apkg": "./downloads/optional.apkg"})
+        self.assertEqual(projected_with_optional["downloads"]["frequency_preview_upgrade_apkg"],
+                         "./downloads/optional.apkg")
 
     def test_fixture_binding_routes_and_progress_migration(self):
         self.assertIsNotNone(shutil.which("node"), "Node.js is required; CI provisions Node 22.")
