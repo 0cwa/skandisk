@@ -406,19 +406,21 @@ async function testMainViewport(viewport) {
       await noOverflow(page);
       await screenshot(page, 'localized-words-' + viewport.width);
 
-      const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons[0];
+      const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-0.2.json'), 'utf8')).lessons[0];
       await page.evaluate(id => { location.hash = 'learn/' + id; }, baseLesson.id);
       for (const locale of ['sv', 'da', 'nb']) {
         await page.locator('[data-locale-selector]').selectOption(locale);
-        const copy = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/' + locale + '.json'), 'utf8'))[baseLesson.id];
-        await waitForText('.lesson-main h1', copy.title);
+        const copy = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/machine-recommended-0.2/' + locale + '.json'), 'utf8')).lessons[baseLesson.id];
+        await waitForText('.lesson-main h1', copy.title ?? baseLesson.title);
         assert.equal(await page.locator('.lesson-main').getAttribute('lang'), locale);
-        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), copy.rules);
+        assert.deepEqual(await page.locator('.rule-list li').allTextContents(),
+          baseLesson.rules.map((rule, index) => copy.rules[index] ?? rule));
         assert.deepEqual(await page.locator('.lesson-main .example-form').allTextContents(), baseLesson.examples.map(example => example.form));
         const answer = page.locator('[data-answer="' + baseLesson.quiz.answer + '"]');
         if (locale === 'sv') await answer.click();
         assert.equal(await answer.evaluate(button => button.classList.contains('correct')), true);
-        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(copy.quiz.explanation));
+        const explanation = copy.quiz?.explanation ?? baseLesson.quiz.explanation;
+        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(explanation));
       }
       await noOverflow(page);
       await page.locator('[data-locale-selector]').selectOption('da');
@@ -448,18 +450,23 @@ async function testMainViewport(viewport) {
         await waitForText('main h1 [lang="x-skandisk"]', strings['learner.' + key + '.heading'].text);
         await noOverflow(page);
       }
-      const base = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons;
-      const copy = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/project.json'), 'utf8'));
+      const base = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-0.2.json'), 'utf8')).lessons;
+      const copy = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/machine-recommended-0.2/project.json'), 'utf8')).lessons;
       for (const lesson of base) {
         await page.evaluate(id => { location.hash = 'learn/' + id; }, lesson.id);
-        await waitForText('.lesson-main[lang="x-skandisk"] h1', copy[lesson.id].title);
-        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), copy[lesson.id].rules);
+        const localized = copy[lesson.id];
+        await waitForText('.lesson-main[lang="x-skandisk"] h1', localized.title ?? lesson.title);
+        assert.deepEqual(await page.locator('.rule-list li').allTextContents(),
+          lesson.rules.map((rule, index) => localized.rules[index] ?? rule));
         assert.deepEqual(await page.locator('.example-form').allTextContents(),
-          lesson.examples.map((example, index) => copy[lesson.id].examples[index].displayForm ?? example.form));
-        assert.deepEqual(await page.locator('[data-answer]').allTextContents(), copy[lesson.id].quiz.options);
+          lesson.examples.map(example => example.form));
+        const quiz = localized.quiz;
+        assert.deepEqual(await page.locator('[data-answer]').allTextContents(),
+          quiz?.options ?? lesson.quiz.options);
         const answer = page.locator('[data-answer="' + lesson.quiz.answer + '"]');
         await answer.click();
-        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(copy[lesson.id].quiz.explanation));
+        assert.ok((await page.locator('.quiz-feedback').textContent())
+          .endsWith(quiz?.explanation ?? lesson.quiz.explanation));
       }
       await screenshot(page, 'skandisk-lesson-' + viewport.width);
       await page.locator('nav [data-locale-href="./translation.html"]').click();
@@ -478,6 +485,171 @@ async function testMainViewport(viewport) {
   } finally {
     await context.close();
     currentPage = null;
+  }
+}
+
+async function testProgressMigration(viewport) {
+  const historical = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons;
+  const active = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-0.2.json'), 'utf8')).lessons;
+  const swedish = JSON.parse(await fs.readFile(path.join(siteDir,
+    'locales/lessons/machine-recommended-0.2/sv.json'), 'utf8')).lessons;
+  const simpleClausesHeading = swedish['simple-clauses'].title || active.find(lesson => lesson.id === 'simple-clauses').title;
+  const curriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
+  const legacyKey = curriculum.progress_migration_from[0];
+  const currentKey = 'uscan-' + curriculum.edition_id + '-learning-v1';
+  const legacyValue = JSON.stringify({
+    completed: historical.map(lesson => lesson.id), learned: [],
+    quizAnswers: {'first-words': 2, 'questions-negation': 1},
+  });
+  const {context} = await newContext(viewport);
+  let lessonRequests = 0;
+  await context.route('**/lessons.json', async route => {
+    lessonRequests += 1;
+    if (lessonRequests === 1) await route.fulfill({status: 503, contentType: 'application/json', body: '{}'});
+    else await route.continue();
+  });
+  await context.addInitScript(({key, value}) => localStorage.setItem(key, value),
+    {key: legacyKey, value: legacyValue});
+  const page = await context.newPage();
+  currentPage = page;
+  try {
+    await check(viewport.width, 'progress_migration_preserves_old_state_and_only_identical_quizzes', async () => {
+      await page.goto(origin + '/index.html?lang=sv#learn/first-words', {waitUntil: 'domcontentloaded'});
+      await page.locator('.lesson-main h1').waitFor({state: 'visible'});
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), currentKey), null,
+        'failed source fetch must leave migration retryable');
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), legacyKey), legacyValue,
+        'legacy progress stays recoverable');
+
+      await page.evaluate(() => { location.hash = 'learn/simple-clauses'; });
+      await page.waitForFunction(({hash, heading}) => location.hash === hash
+        && document.querySelector('.lesson-main h1')?.textContent === heading,
+      {hash: '#learn/simple-clauses', heading: simpleClausesHeading});
+      await page.locator('[data-answer="0"]').click();
+      await page.reload({waitUntil: 'domcontentloaded'});
+      await page.waitForFunction(({key, completed}) => {
+        const value = JSON.parse(localStorage.getItem(key) || '{}');
+        return value.migrationComplete === true && value.completed?.length === completed;
+      }, {key: currentKey, completed: historical.length});
+      const migrated = JSON.parse(await page.evaluate(key => localStorage.getItem(key), currentKey));
+      assert.deepEqual(migrated.completed, historical.map(lesson => lesson.id));
+      assert.deepEqual(migrated.quizAnswers, {'first-words': 2, 'simple-clauses': 0});
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), legacyKey), legacyValue,
+        'migration must not consume or rewrite its source');
+      assert.equal(lessonRequests, 2);
+
+      await page.evaluate(() => { location.hash = 'about'; });
+      await page.locator('#reset-progress').click();
+      const reset = JSON.parse(await page.evaluate(key => localStorage.getItem(key), currentKey));
+      assert.deepEqual(reset, {completed: [], learned: [], quizAnswers: {}, migrationComplete: true});
+      await page.reload({waitUntil: 'domcontentloaded'});
+      await page.locator('#reset-progress').waitFor({state: 'visible'});
+      await page.waitForFunction(key => JSON.parse(localStorage.getItem(key) || '{}').migrationComplete === true,
+        currentKey);
+      const afterReload = JSON.parse(await page.evaluate(key => localStorage.getItem(key), currentKey));
+      assert.deepEqual(afterReload, reset, 'reset progress is not restored from the untouched source key');
+    });
+  } finally {
+    currentPage = null;
+    await context.close();
+  }
+}
+
+async function testProgressMigrationConcurrentWrite(viewport) {
+  const historical = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons;
+  const curriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
+  const legacyKey = curriculum.progress_migration_from[0];
+  const currentKey = 'uscan-' + curriculum.edition_id + '-learning-v1';
+  const legacyCompleted = historical.map(lesson => lesson.id).filter(id => id !== 'spelling');
+  const legacyValue = JSON.stringify({completed: legacyCompleted, learned: [],
+    quizAnswers: {'first-words': 2, 'questions-negation': 1}});
+  const {context} = await newContext(viewport);
+  const requestStarted = deferred();
+  const releaseRequest = deferred();
+  let requests = 0;
+  await context.route('**/lessons.json', async route => {
+    requests += 1;
+    if (requests === 1) {
+      requestStarted.resolve();
+      await releaseRequest.promise;
+    }
+    await route.continue();
+  });
+  await context.addInitScript(({key, value}) => localStorage.setItem(key, value),
+    {key: legacyKey, value: legacyValue});
+  const migratingPage = await context.newPage();
+  currentPage = migratingPage;
+  try {
+    await check(viewport.width, 'progress_migration_merges_concurrent_tab_updates', async () => {
+      await migratingPage.goto(origin + '/index.html?lang=sv#learn/first-words', {waitUntil: 'domcontentloaded'});
+      await waitDeferred(requestStarted);
+      const otherPage = await context.newPage();
+      await otherPage.goto(origin + '/translation.html', {waitUntil: 'domcontentloaded'});
+      const concurrentValue = JSON.stringify({completed: ['spelling'], learned: [],
+        quizAnswers: {'simple-clauses': 2}});
+      await otherPage.evaluate(({key, value}) => localStorage.setItem(key, value),
+        {key: currentKey, value: concurrentValue});
+      await otherPage.close();
+      releaseRequest.resolve();
+      await migratingPage.waitForFunction(({key, completed}) => {
+        const value = JSON.parse(localStorage.getItem(key) || '{}');
+        return value.completed?.length === completed;
+      }, {key: currentKey, completed: legacyCompleted.length + 1});
+      const migrated = JSON.parse(await migratingPage.evaluate(key => localStorage.getItem(key), currentKey));
+      assert.deepEqual(migrated.completed, [...legacyCompleted, 'spelling']);
+      assert.deepEqual(migrated.quizAnswers, {'first-words': 2, 'simple-clauses': 2});
+      assert.equal(await migratingPage.evaluate(key => localStorage.getItem(key), legacyKey), legacyValue);
+    });
+  } finally {
+    releaseRequest.resolve();
+    currentPage = null;
+    await context.close();
+  }
+}
+
+async function testProgressMigrationConcurrentReset(viewport) {
+  const historical = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons;
+  const curriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
+  const legacyKey = curriculum.progress_migration_from[0];
+  const currentKey = 'uscan-' + curriculum.edition_id + '-learning-v1';
+  const legacyValue = JSON.stringify({completed: historical.map(lesson => lesson.id), learned: [],
+    quizAnswers: {'first-words': 2, 'questions-negation': 1}});
+  const {context} = await newContext(viewport);
+  const requestStarted = deferred();
+  const releaseRequest = deferred();
+  await context.route('**/lessons.json', async route => {
+    requestStarted.resolve();
+    await releaseRequest.promise;
+    await route.continue();
+  });
+  await context.addInitScript(({key, value}) => localStorage.setItem(key, value),
+    {key: legacyKey, value: legacyValue});
+  const migratingPage = await context.newPage();
+  currentPage = migratingPage;
+  try {
+    await check(viewport.width, 'progress_migration_obeys_concurrent_reset', async () => {
+      await migratingPage.goto(origin + '/index.html?lang=sv&mode=qa#learn/first-words', {waitUntil: 'domcontentloaded'});
+      await waitDeferred(requestStarted);
+      const otherPage = await context.newPage();
+      await otherPage.goto(origin + '/translation.html', {waitUntil: 'domcontentloaded'});
+      const resetValue = JSON.stringify({completed: [], learned: [], quizAnswers: {}, migrationComplete: true});
+      await otherPage.evaluate(({key, value}) => localStorage.setItem(key, value),
+        {key: currentKey, value: resetValue});
+      await otherPage.close();
+      releaseRequest.resolve();
+      await migratingPage.locator('.lesson-main h1').waitFor({state: 'visible'});
+      await migratingPage.waitForFunction(key => {
+        const value = JSON.parse(localStorage.getItem(key) || '{}');
+        return value.migrationComplete === true && Array.isArray(value.completed)
+          && value.completed.length === 0;
+      }, currentKey);
+      assert.equal(await migratingPage.evaluate(key => localStorage.getItem(key), currentKey), resetValue);
+      assert.equal(await migratingPage.evaluate(key => localStorage.getItem(key), legacyKey), legacyValue);
+    });
+  } finally {
+    releaseRequest.resolve();
+    currentPage = null;
+    await context.close();
   }
 }
 
@@ -548,10 +720,16 @@ async function main() {
     try { report.playwright_version = require(path.join(path.dirname(require.resolve(playwrightModule)), 'package.json')).version; }
     catch { report.playwright_version = null; }
     await startServer();
-    browser = await playwright.chromium.launch({headless: true});
+    const launchOptions = {headless: true};
+    if (process.env.PLAYWRIGHT_EXECUTABLE_PATH) {
+      launchOptions.executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+    }
+    browser = await playwright.chromium.launch(launchOptions);
     report.browser_version = browser.version();
     for (const viewport of viewports) {
-      for (const scenario of [() => testMainViewport(viewport),
+      for (const scenario of [() => testMainViewport(viewport), () => testProgressMigration(viewport),
+        () => testProgressMigrationConcurrentWrite(viewport),
+        () => testProgressMigrationConcurrentReset(viewport),
         () => testFailureMode(viewport, 'catalog'), () => testFailureMode(viewport, 'bundle')]) {
         try { await scenario(); }
         catch (error) {

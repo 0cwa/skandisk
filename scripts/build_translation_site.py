@@ -107,6 +107,9 @@ class InstallShell(HTMLParser):
         self.header_count = 0
         self.head_count = 0
         self.app_count = 0
+        self.localization_count = 0
+        self.has_localization = False
+        self.has_locale_selector = False
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -114,7 +117,12 @@ class InstallShell(HTMLParser):
             self.navigation_depth += 1
         if tag == "script" and values.get("src") == "./app.js":
             self.app_count += 1
-            self.parts.append('<script src="./localization.js" defer></script>\n  ')
+            if not self.has_localization:
+                self.parts.append('<script src="./localization.js" defer></script>\n  ')
+        if tag == "script" and values.get("src") == "./localization.js":
+            self.localization_count += 1
+        if "data-locale-selector" in values:
+            self.has_locale_selector = True
         updates = {}
         if tag == "a" and values.get("href") in NAVIGATION:
             if self.navigation_depth or values.get("href") == "#about":
@@ -142,9 +150,11 @@ class InstallShell(HTMLParser):
                               'data-i18n="nav.translate">Translate</a>')
             self.navigation_depth -= 1
         self.parts.append("</" + tag + ">")
-        if tag == "header":
+        if tag == "header" and not self.has_locale_selector:
             self.header_count += 1
             self.parts.append(CONTROLS)
+        elif tag == "header":
+            self.header_count += 1
 
     def handle_data(self, data):
         self.parts.append(data)
@@ -163,13 +173,15 @@ class InstallShell(HTMLParser):
 
 
 def install_shell(original: str) -> str:
-    if "data-locale-selector" in original or 'src="./localization.js"' in original:
-        raise BuildError("base site already has locale machinery; supply its original producer output")
     parser = InstallShell()
+    parser.has_localization = 'src="./localization.js"' in original
+    parser.has_locale_selector = "data-locale-selector" in original
     parser.feed(original)
     parser.close()
     if (parser.head_count, parser.header_count, parser.navigation_count, parser.app_count) != (1, 1, 1, 1):
         raise BuildError("expected one head, header, navigation and existing app script in the base site")
+    if parser.localization_count > 1:
+        raise BuildError("base site has duplicate localization scripts")
     return "".join(parser.parts)
 
 
@@ -210,7 +222,16 @@ console.log(JSON.stringify({
             **json.loads(result.stdout)}
 
 
-def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
+def sha_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        while block := source.read(1024 * 1024):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
+          successor_curriculum: Path | None = None, successor_lineage: Path | None = None) -> dict:
     base_site, output, root = base_site.resolve(), output.resolve(), root.resolve()
     if not base_site.is_dir():
         raise BuildError("base site is unavailable")
@@ -228,7 +249,27 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
     base_files = files_at(base_site)
     original = (base_site / "index.html").read_text("utf-8")
     installed = install_shell(original).encode("utf-8")
-    curriculum = json.loads((base_site / "data/curriculum.json").read_bytes())
+    base_curriculum = json.loads((base_site / "data/curriculum.json").read_bytes())
+    curriculum = base_curriculum
+    successor_raw = successor_lineage_raw = None
+    if successor_curriculum is not None:
+        successor_raw = successor_curriculum.read_bytes()
+        curriculum = json.loads(successor_raw)
+        if (curriculum.get("schema") != "uscan_successor_anki_curriculum_0_1"
+                or curriculum.get("edition_binding") != "successor"
+                or curriculum.get("edition_status") != "preview"):
+            raise BuildError("successor curriculum must use the bound preview contract")
+        if successor_lineage is None or curriculum.get("lineage_path") != "./data/lineage.json":
+            raise BuildError("successor curriculum requires its projected lineage input")
+        successor_lineage_raw = successor_lineage.read_bytes()
+        lineage = json.loads(successor_lineage_raw)
+        if (lineage.get("schema") != "uscan_public_learner_lineage_0_1"
+                or lineage.get("counts") != {"historical_unresolved": 20, "ambiguous_relations": 1}
+                or len(lineage.get("historical_unresolved", [])) != 20
+                or len(lineage.get("ambiguous_lineage", [])) != 1):
+            raise BuildError("successor lineage does not meet the public unresolved-link contract")
+    elif successor_lineage is not None:
+        raise BuildError("successor lineage requires a successor curriculum")
     source_files = {name: sha((root / "learner-site" / name).read_bytes()) for name in ASSETS}
     collisions = sorted(set(ASSETS) & set(base_files))
     # The source directory also contains the machinery during development. An
@@ -240,6 +281,11 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
     (output / "provenance").mkdir(exist_ok=True)
     shutil.copyfile(base_site / "index.html", output / BASE_INDEX)
     relocations = {"index.html": BASE_INDEX}
+    if successor_raw is not None:
+        shutil.copyfile(base_site / "data/curriculum.json", output / "provenance/base-curriculum.json")
+        relocations["data/curriculum.json"] = "provenance/base-curriculum.json"
+        (output / "data/curriculum.json").write_bytes(successor_raw)
+        (output / "data/lineage.json").write_bytes(successor_lineage_raw)
     if (base_site / MANIFEST).is_file():
         (output / MANIFEST).rename(output / BASE_MANIFEST)
         relocations[MANIFEST] = BASE_MANIFEST
@@ -248,7 +294,15 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / "learner-site" / name, destination)
     (output / "index.html").write_bytes(installed)
-    (output / ENGLISH_VOCABULARY).write_bytes(english_vocabulary(curriculum, root))
+    (output / ENGLISH_VOCABULARY).write_bytes(english_vocabulary(base_curriculum, root))
+    audio_receipt = None
+    if audio_apkg is not None:
+        from extract_anki_audio import AudioBuildError, extract_anki_audio
+        try:
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media")
+        except (AudioBuildError, OSError) as exc:
+            raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
+        audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -257,15 +311,21 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
                  "files": base_files, "relocations": relocations,
                  "previously_audited_by_this_step": False},
         "installed_assets": source_files, "files": files_at(output),
+        "learner_audio": audio_receipt,
+        "successor_overlay": (None if successor_raw is None else {
+            "curriculum_sha256": sha(successor_raw), "lineage_sha256": sha(successor_lineage_raw),
+            "base_curriculum_path": "provenance/base-curriculum.json"}),
         "manifest_closure": MANIFEST_CLOSURE,
         "capabilities": CAPABILITIES,
         **checked,
     }
     (output / MANIFEST).write_bytes(encoded(manifest))
-    return verify(output, root)
+    return verify(output, root, audio_apkg=audio_apkg,
+                  successor_curriculum=successor_curriculum, successor_lineage=successor_lineage)
 
 
-def verify(output: Path, root: Path = ROOT) -> dict:
+def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
+           successor_curriculum: Path | None = None, successor_lineage: Path | None = None) -> dict:
     output = output.resolve()
     try:
         manifest = json.loads((output / MANIFEST).read_bytes())
@@ -291,14 +351,56 @@ def verify(output: Path, root: Path = ROOT) -> dict:
         if actual.get(location) != expected:
             raise BuildError("packaging changed an existing course file: " + name)
     curriculum = json.loads((output / "data/curriculum.json").read_bytes())
+    overlay = manifest.get("successor_overlay")
+    if overlay is None:
+        if successor_curriculum is not None or successor_lineage is not None:
+            raise BuildError("site manifest does not bind successor overlay inputs")
+        vocabulary_source = curriculum
+    else:
+        if not isinstance(overlay, dict) or successor_curriculum is None or successor_lineage is None:
+            raise BuildError("verification requires the exact successor curriculum and lineage inputs")
+        successor_raw = successor_curriculum.read_bytes()
+        lineage_raw = successor_lineage.read_bytes()
+        if (overlay.get("curriculum_sha256") != sha(successor_raw)
+                or overlay.get("lineage_sha256") != sha(lineage_raw)
+                or overlay.get("base_curriculum_path") != "provenance/base-curriculum.json"
+                or (output / "data/curriculum.json").read_bytes() != successor_raw
+                or (output / "data/lineage.json").read_bytes() != lineage_raw):
+            raise BuildError("successor learner data differs from its hash-bound inputs")
+        vocabulary_source = json.loads((output / overlay["base_curriculum_path"]).read_bytes())
     expected_base = {"edition": curriculum.get("edition"), "schema": curriculum.get("schema"),
                      "inventory_entries": len(curriculum.get("entries", [])),
                      "previously_audited_by_this_step": False}
     if any(manifest["base"].get(key) != value for key, value in expected_base.items()):
         raise BuildError("base site inventory or audit claims differ")
-    if (output / ENGLISH_VOCABULARY).read_bytes() != english_vocabulary(curriculum, root):
-        raise BuildError("English vocabulary differs from its learner entries")
+    if (output / ENGLISH_VOCABULARY).read_bytes() != english_vocabulary(vocabulary_source, root):
+        raise BuildError("English vocabulary differs from its frozen source curriculum")
+    audio_receipt = manifest.get("learner_audio")
+    if audio_receipt is None:
+        if audio_apkg is not None:
+            raise BuildError("site manifest does not bind an APKG audio input")
+    else:
+        if not isinstance(audio_receipt, dict):
+            raise BuildError("site manifest learner audio receipt is invalid")
+        if audio_apkg is None:
+            raise BuildError("verification requires the exact APKG audio input")
+        if audio_receipt.get("apkg_sha256") != sha_file(audio_apkg):
+            raise BuildError("APKG audio input hash differs from site manifest")
+        from extract_anki_audio import AudioBuildError, extract_anki_audio
+        try:
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media")
+        except (AudioBuildError, OSError) as exc:
+            raise BuildError("site audio closure differs from its APKG: " + str(exc)) from exc
+        for key in ("referenced_wav_files", "audio_bytes"):
+            if audio_receipt.get(key) != audio_result.get(key):
+                raise BuildError("APKG audio file closure differs from site manifest")
+        closed_after_audio = files_at(output)
+        closed_after_audio.pop(MANIFEST, None)
+        if closed_after_audio != manifest.get("files"):
+            raise BuildError("site file closure changed while verifying APKG audio")
     expected_relocations = {"index.html": BASE_INDEX}
+    if overlay is not None:
+        expected_relocations["data/curriculum.json"] = "provenance/base-curriculum.json"
     if MANIFEST in manifest["base"]["files"]:
         expected_relocations[MANIFEST] = BASE_MANIFEST
     if manifest["base"]["relocations"] != expected_relocations:
@@ -318,6 +420,9 @@ def verify(output: Path, root: Path = ROOT) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-site", type=Path, help="existing generated learner site")
+    parser.add_argument("--audio-apkg", type=Path, help="fresh APKG whose exact curriculum WAVs are added before manifest creation")
+    parser.add_argument("--successor-curriculum", type=Path, help="reviewed public curriculum installed as the learner-facing data")
+    parser.add_argument("--successor-lineage", type=Path, help="matching bounded public lineage projection")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path, help="fresh development output")
     action.add_argument("--verify", type=Path, help="verify a previously built development output")
@@ -325,7 +430,12 @@ def main(argv=None) -> int:
     try:
         if args.output and not args.base_site:
             parser.error("--base-site is required with --output")
-        manifest = verify(args.verify) if args.verify else build(args.base_site, args.output)
+        manifest = verify(args.verify, audio_apkg=args.audio_apkg,
+                          successor_curriculum=args.successor_curriculum,
+                          successor_lineage=args.successor_lineage) if args.verify else build(
+            args.base_site, args.output, audio_apkg=args.audio_apkg,
+            successor_curriculum=args.successor_curriculum,
+            successor_lineage=args.successor_lineage)
     except (BuildError, OSError, ValueError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 2

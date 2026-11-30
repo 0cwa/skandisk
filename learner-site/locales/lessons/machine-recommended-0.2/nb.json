@@ -1,0 +1,576 @@
+{
+  "edition": "machine-recommended-0.2",
+  "source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "lessons": {
+    "first-words": {
+      "title": "Start med personer",
+      "summary": "Lær subjektspronomenene og én viktig forskjell: ni betyr «dere» (flertall), mens nio er tallet ni (9).",
+      "rules": [
+        "Subjektspronomenene er jeg (jeg), du (du, entall), han (han), hun (hun), vi (vi), ni (dere, flertall) og de (de).",
+        "Bruk ni når du henvender deg til mer enn én person som subjekt.",
+        "Hold ni («dere» i flertall) atskilt fra nio (tallet ni) i både stavemåte og uttale."
+      ],
+      "examples": [
+        {
+          "translation": "Hei! Jeg er Anna.",
+          "note": "Hei sier «hei»; jeg er subjektet; er («er») knytter subjektet til et navn."
+        },
+        {
+          "translation": "Du er Anna.",
+          "note": "Du henvender deg til én person. Verbet er er det samme for alle subjekter."
+        },
+        {
+          "translation": "Dere er Anna og Lars.",
+          "note": "Ni henvender seg til mer enn én person; er endres ikke i flertall."
+        },
+        {
+          "translation": "dere (subjekt i flertall) / ni (tallet)",
+          "note": "To forskjellige ord – hold pronomenet og tallet atskilt."
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket ord henvender seg til mer enn én person som subjekt?",
+        "options": [
+          "ni",
+          "nio",
+          "jer"
+        ],
+        "explanation": "Ni er subjekt i flertall; jer er objekt i flertall, og nio betyr ni (9)."
+      }
+    },
+    "spelling": {
+      "title": "Les alfabetet",
+      "summary": "Skandisk bruker et kompakt og enhetlig alfabet. Behold ordboksstavemåter og egennavn slik de skrives.",
+      "rules": [
+        "Alfabetet er a–z pluss tre ekstra bokstaver: å, ä og ø.",
+        "Norsk/dansk æ tilsvarer ä, og svensk ö tilsvarer ø i skandiske grammatikkformer. Behold egennavn og siterte ord fra kildespråkene i sin opprinnelige stavemåte.",
+        "Behold endingene -tion og -sion. Stavemåten -sjon opptrer bare som innskrivingsalias der den er oppført.",
+        "Følg hvert ords ordboksstavemåte. Stavemåten alene forteller ikke hvordan et ord uttales."
+      ],
+      "examples": [
+        {
+          "translation": "De tre ekstra bokstavene i det skandiske alfabetet.",
+          "note": ""
+        },
+        {
+          "translation": "oppføre seg",
+          "note": "Lær hele ordboksoppføringen, inkludert sig. Svenske, danske og norske former står synlig i ordopplysningene."
+        }
+      ],
+      "quiz": {
+        "question": "Hva bør du gjøre med et egennavn som inneholder æ?",
+        "options": [
+          "Alltid erstatte æ med ä",
+          "Beholde den opprinnelige stavemåten til navnet",
+          "Fjerne bokstaven"
+        ],
+        "explanation": "Egennavn beholder sin opprinnelige stavemåte."
+      }
+    },
+    "simple-clauses": {
+      "title": "Bygg en enkel setning",
+      "summary": "Begynn med hverdagslige utsagn om hjem, eiendeler og mat, og sammenlign deretter det å motta, gi og trenge.",
+      "rules": [
+        "Start med subjekt–verb–objekt (eller et annet ledd som verbet krever). Det finitte verbet uttrykker tid eller modus.",
+        "For en avsluttet overlevering i fortid bruker denne utgaven fikk (mottok) og gav (ga). De viser hvem som mottok eller ga noe, uten å antyde at personen fortsatt har det.",
+        "Lær hva som følger etter hvert verb: trenger tar den tingen man trenger direkte, mens har behov for bruker preposisjonen for.",
+        "Eksempelsetningene nedenfor er skrevet for undervisning med ord og mønstre fra utgave 0.2 – kildeordbøkene støtter disse delene, ikke nødvendigvis hver hele setning."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg bor i et hus.",
+          "note": "Jeg = subjekt; bor = presens av bo; i et hus = stedsledd. Hus er intetkjønn (et)."
+        },
+        {
+          "translation": "Jeg har en bok.",
+          "note": "Har er presens av ha. Bok er felleskjønn (en)."
+        },
+        {
+          "translation": "Jeg spiser mat. / Jeg drikker vann.",
+          "note": "Spiser og drikker står i presens. Mat og vann er mengdeord her, så ingen en/et-artikkel brukes."
+        },
+        {
+          "translation": "Jeg mottok en bok fra Anna.",
+          "note": "En avsluttet overlevering: jeg = mottaker, en bok = gjenstand, fra Anna = giver."
+        },
+        {
+          "translation": "Anna ga meg en bok.",
+          "note": "Samme overlevering sett fra giverens side: Anna = giver, mig = mottaker, en bok = gjenstand."
+        },
+        {
+          "translation": "Jeg trenger vann.",
+          "note": "Trenger tar et substantiv direkte (støttet av norsk språkbruk)."
+        },
+        {
+          "translation": "Jeg har behov for vann.",
+          "note": "Behold for etter behov – har + behov + for + substantiv er hele mønsteret."
+        },
+        {
+          "translation": "Jeg ser en bok på et bord.",
+          "note": "På betyr «på». Bord er intetkjønn og får derfor et."
+        },
+        {
+          "translation": "Jeg kommer fra et hus. / Jeg kommer til et hus med Anna.",
+          "note": "Fra = fra, til = til, med = med."
+        }
+      ],
+      "quiz": {
+        "question": "I setningen «Anna gav mig en bok», hvem mottar boka?",
+        "options": [
+          "Anna",
+          "mig (den som snakker)",
+          "en bok"
+        ],
+        "explanation": "Mig er mottakeren; Anna er giveren, og en bok er boka."
+      }
+    },
+    "verb-second": {
+      "title": "Hold verbet på andreplass",
+      "summary": "En helsetning kan starte med et tids- eller stedsuttrykk i stedet for subjektet, så lenge hovedverbet blir stående på andreplass.",
+      "rules": [
+        "V2 (verb på andreplass) betyr andre setningsledd, ikke nødvendigvis andre ord. Et innledende uttrykk med flere ord teller som én enhet.",
+        "Når du setter et adverb eller en frase først, plasserer du verbet rett etter og flytter subjektet bak verbet.",
+        "Ikke la subjektet bli stående foran verbet etter et fremrykket ledd i en helsetning."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg bor i et hus.",
+          "note": "Subjektet jeg står først; verbet bor står på andreplass."
+        },
+        {
+          "translation": "I et hus bor jeg.",
+          "note": "I et hus teller som ett innledende ledd, så bor kommer rett etter det og foran jeg. Dette framhever hvor den som snakker, bor."
+        },
+        {
+          "translation": "Jeg mottok en bok i dag.",
+          "note": "Vanlig ordstilling med subjektet først."
+        },
+        {
+          "translation": "I dag mottok jeg en bok.",
+          "note": "I dag er ett fremrykket tidsledd, så fikk står på andreplass og kommer foran jeg."
+        }
+      ],
+      "quiz": {
+        "question": "Hvilken setning har verbet på andreplass etter et fremrykket tidsledd?",
+        "options": [
+          "I dag jeg fikk en bok.",
+          "I dag fikk jeg en bok.",
+          "I fikk dag jeg en bok."
+        ],
+        "explanation": "I dag er ett ledd, så fikk kommer rett etter det og foran jeg."
+      }
+    },
+    "questions-negation": {
+      "title": "Still spørsmål og si nei",
+      "summary": "Lag ja/nei-spørsmål og enkle hv-spørsmål, og plasser ikke på riktig sted.",
+      "rules": [
+        "Start et ja/nei-spørsmål med det bøyde verbet etterfulgt av subjektet.",
+        "I en helsetning står ikke etter det bøyde verbet. Et kort objektspronomen står før ikke.",
+        "I en leddsetning som begynner med at eller som, står ikke foran det bøyde verbet. Merk at at også markerer infinitiv («å …»); det er en separat bruk.",
+        "Bruk hvor for «hvor», hva for «hva» og hvem for «hvem». Sett spørreordet først, foran verbet; når hvem er subjekt, står det rett foran verbet."
+      ],
+      "examples": [
+        {
+          "translation": "Bor du i et hus? — Ja.",
+          "note": "Verbet bor står foran du. Ja svarer «ja»."
+        },
+        {
+          "translation": "Har du en bok? — Nei.",
+          "note": "Bruk nej for å svare «nei», og ikke for å nekte for noe i en setning."
+        },
+        {
+          "translation": "Hvor bor du? — Jeg bor i et hus.",
+          "note": "Hvor spør om et sted; bor står foran du."
+        },
+        {
+          "translation": "Hva spiser du? — Jeg spiser brød.",
+          "note": "Hva spør om en ting. Brød brukes som mengdeord her."
+        },
+        {
+          "translation": "Hvem har en bok? — Anna har en bok.",
+          "note": "Hvem er subjektet og står derfor rett foran har."
+        },
+        {
+          "translation": "Jeg har ikke en bok.",
+          "note": "I en helsetning står ikke etter har."
+        },
+        {
+          "translation": "Jeg ser deg ikke.",
+          "note": "Det korte objektspronomenet dig står foran ikke. Ser er presens av se."
+        },
+        {
+          "translation": "at jeg ikke har en bok",
+          "note": "I en leddsetning står ikke foran har."
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket spørsmål spør om hvor noen bor?",
+        "options": [
+          "Hvor bor du?",
+          "Hvem bor du?",
+          "Hva bor du?"
+        ],
+        "explanation": "Hvor spør etter et sted, fulgt av verbet bor og subjektet du."
+      }
+    },
+    "object-pronouns": {
+      "title": "Bruk objektspronomen",
+      "summary": "Pronomen endrer form avhengig av om de fungerer som subjekt eller objekt.",
+      "rules": [
+        "Objektspronomenene er mig (meg), dig (deg, entall), ham (ham), henne (henne), oss (oss), jer (dere, flertall) og dem (dem).",
+        "Bruk ni som subjekt i flertall og jer som objekt i flertall. Eres er possessivet («deres» i 2. person flertall), ikke et objekt.",
+        "Refleksivpronomenet er sig. I forholla sig («oppføre seg / føre seg») er sig en del av det valgte uttrykket.",
+        "Bruk bare refleksivt sig med verb der ordboksoppføringen uttrykkelig inkluderer det – ikke legg det til andre verb eller oversett det mekanisk med «seg selv»."
+      ],
+      "examples": [
+        {
+          "translation": "Anna ga meg en bok.",
+          "note": "Anna er subjektet; mig er mottakerobjektet."
+        },
+        {
+          "translation": "Jeg ser deg. / Du ser meg.",
+          "note": "Pronomenet skifter mellom subjekt- og objektsform; ser forblir det samme."
+        },
+        {
+          "translation": "dere (subjekt i flertall) / dere (objekt i flertall)",
+          "note": "Norsk bruker «dere» i begge tilfeller, så følg med på rollen i setningen."
+        },
+        {
+          "translation": "å oppføre seg; å føre seg",
+          "note": "Fast refleksivt uttrykk: lær hele frasen samlet."
+        }
+      ],
+      "quiz": {
+        "question": "Hvorfor står sig i at forholla sig?",
+        "options": [
+          "Det er en del av akkurat denne ordboksfrasen.",
+          "Hvilket som helst verb kan ta sig.",
+          "Sig er alltid et objekt i flertall."
+        ],
+        "explanation": "Lær refleksive fraser som komplette oppføringer – ikke legg fritt til sig på andre verb."
+      }
+    },
+    "nouns": {
+      "title": "Felleskjønn og intetkjønn",
+      "summary": "Lær en eller et sammen med tellbare substantiver, bruk mengdeord uten artikkel i vanlig bruk, og sjekk flertallsformene i hver oppføring.",
+      "rules": [
+        "Substantiv i felleskjønn entall har en; substantiv i intetkjønn entall har et. Tallordet «én/ett» bruker også en eller et for å samsvare.",
+        "Bestemt entall («boka/huset») får ending på slutten av substantivet: -en (-n etter e) for felleskjønn, -et (-t etter e) for intetkjønn, med mindre ordboka oppgir en uregelmessig form.",
+        "Standardflertall legger til -er (-r etter e) for felleskjønn og ingenting for intetkjønn. Sjekk alltid oppføringen for uregelmessige flertallsformer.",
+        "Hvis kjønn ikke er oppført for et substantiv, skal du ikke gjette artikkel.",
+        "Mengdeord som vann, mat, melk, frukt og brød brukes uten ubestemt artikkel i nybegynner-eksemplene.",
+        "Penger (penger) brukes bare i flertall – ikke sett en eller et foran.",
+        "Bok har uregelmessig flertall: en bok, boken, bøker, bøkene. Lær disse formene i stedet for å skrive boker."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg har en bok. / Jeg bor i et hus.",
+          "note": "Bok er felleskjønn (en); hus er intetkjønn (et)."
+        },
+        {
+          "translation": "en bok → boken → to bøker → bøkene",
+          "note": "Følger ett registrert bokmålsmønster valgt for denne utgaven (uten å hevde at alle tre språkene deler det)."
+        },
+        {
+          "translation": "Jeg drikker vann. / Jeg spiser frukt.",
+          "note": "Mengdeord får ingen ubestemt artikkel her."
+        },
+        {
+          "translation": "Jeg har penger.",
+          "note": "Penger brukes bare i flertall – skriv aldri en penger."
+        },
+        {
+          "translation": "et hus → huset → to hus",
+          "note": "Regelmessig intetkjønnsord: -et i bestemt entall, ingen ending i ubestemt flertall."
+        }
+      ],
+      "quiz": {
+        "question": "Hva er det valgte flertallet av bok i denne utgaven?",
+        "options": [
+          "boker",
+          "bøker",
+          "bokt"
+        ],
+        "explanation": "Flertall av bok er bøker, og bestemt flertall er bøkene."
+      }
+    },
+    "adjectives": {
+      "title": "Bøy adjektiv etter substantiv",
+      "summary": "Adjektiver samsvarsbøyes med substantiver i felleskjønn, intetkjønn og flertall. Lær uregelmessige sett som hele former.",
+      "rules": [
+        "Bruk grunnformen av adjektivet ved et substantiv i felleskjønn entall. I intetkjønn entall er den regelmessige endingen -t.",
+        "I flertall og bestemt form er den regelmessige endingen stamme + -e. Sjekk ordboka for uregelmessige former først.",
+        "Demonstrativer er den (felleskjønn), det (intetkjønn) og de (flertall). Endinger i bestemt flertall varierer fra ord til ord og kan ikke byttes fritt om.",
+        "Når et substantiv har en flertallsform, men ingen oppført ending for bestemt flertall, bruker du de + [adjektiv]-e + [substantiv i flertall].",
+        "Viktige adjektivsett er stor / stort / store (stor), god / godt / gode (god) og uregelmessig liten / lite / små (liten) – ikke skriv litent eller litene."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg har en stor bok.",
+          "note": "Bok i felleskjønn entall får stor."
+        },
+        {
+          "translation": "Jeg bor i et stort hus.",
+          "note": "Hus i intetkjønn entall får stort."
+        },
+        {
+          "translation": "Jeg har to store bøker.",
+          "note": "Bøker i flertall får store."
+        },
+        {
+          "translation": "en god bok / et godt hus / to gode bøker",
+          "note": "God, godt og gode er oppførte former."
+        },
+        {
+          "translation": "en liten bok / et lite hus / små bøker",
+          "note": "Liten → lite → små er uregelmessig; bruk disse oppførte formene i stedet for å legge til -t eller -e."
+        }
+      ],
+      "quiz": {
+        "question": "Hvilken frase bruker riktig intetkjønnsform av liten?",
+        "options": [
+          "et litent hus",
+          "et lite hus",
+          "et små hus"
+        ],
+        "explanation": "Intetkjønn entall av liten er lite; små brukes i flertall."
+      }
+    },
+    "possession": {
+      "title": "Vis eierskap",
+      "summary": "Possessiver viser eieren og samsvarsbøyes med substantivets kjønn og tall der det kreves.",
+      "rules": [
+        "Possessiver med kjønns- og tallbøying: min/mitt/mine (min/mitt/mine), din/ditt/dine (din/ditt/dine, entall), vår/vårt/våre (vår/vårt/våre) og refleksivt sin/sitt/sine (sin/sitt/sine).",
+        "Eres er skandisks ubøyelige «deres» i 2. person flertall (til flere personer). Deres betyr «deres» i 3. person flertall (om dem) og er likt for alle substantiv.",
+        "Etter et possessiv bruker du possessiv + [adjektiv]-e + ubestemt substantiv (ingen bestemt ending på substantivet).",
+        "Legg til -s for vanlig genitiv (som Anna → Annas). Hvis et navn slutter på s, x eller z, bruker du [substantiv] + til + [eier] i stedet."
+      ],
+      "examples": [
+        {
+          "translation": "Det er min bok. / Det er mitt hus.",
+          "note": "Bruk min med felleskjønnsordet bok og mitt med intetkjønnsordet hus."
+        },
+        {
+          "translation": "Det er mine bøker.",
+          "note": "Mine står i flertall og samsvarer med bøker."
+        },
+        {
+          "translation": "Det er Annas bok.",
+          "note": "Vanlig possessiv -s festes til navnet Anna."
+        },
+        {
+          "translation": "Det er en bok som tilhører Lars.",
+          "note": "Fordi Lars slutter på s, bruker du til + Lars i stedet for å legge til enda en -s."
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket ord betyr «deres» i 2. person flertall (til flere personer) på skandisk?",
+        "options": [
+          "jer",
+          "eres",
+          "deres"
+        ],
+        "explanation": "Eres betyr «deres» i 2. person flertall; jer er objektspronomenet i flertall, og deres betyr «deres» i 3. person flertall."
+      }
+    },
+    "verbs-time": {
+      "title": "Bruk verbformer",
+      "summary": "Bruk en oppført presens- eller preteritumsform, eller kombiner et modalverb med en ubøyd infinitiv.",
+      "rules": [
+        "Bruk «at» foran en frittstående infinitiv («å …»). Etter et modalverb som «kan» brukes infinitiven uten «at».",
+        "Regelmessig presens dannes ved å legge -r til infinitiven, med mindre en uregelmessig form er oppført. Presens av väre er er (aldri värer).",
+        "Preteritumsformer hentes fra hver verbs ordboksoppføring (for eksempel fikk og gav) – det finnes ingen universell preteritumsending. For ge (gi) bruker denne utgaven ge / ger / gav.",
+        "Perfektum dannes med har + et oppført perfektum partisipp. Ikke erstatt det med et adjektiv eller presens partisipp.",
+        "Presens partisipp dannes med stamme + -ende (fjern en eventuell slutt-e i regelmessige stammer). La uoppførte preteritums-, perfektums- eller passivformer stå åpne."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg kan lese en bok.",
+          "note": "Kan + ubøyd infinitiv lese – ingen at mellom dem."
+        },
+        {
+          "translation": "å lese / jeg leser",
+          "note": "Lese er infinitiv; leser er presens."
+        },
+        {
+          "translation": "å gi / jeg gir / Anna ga meg en bok.",
+          "note": "Ge / ger / gav er formsettet for «å gi» som er valgt i denne utgaven."
+        },
+        {
+          "translation": "å få / jeg får / jeg fikk en bok.",
+          "note": "Få / får / fikk er det valgte formsettet for «å motta»."
+        },
+        {
+          "translation": "å trenge / jeg trenger vann.",
+          "note": "Trenge / trenger tar tingen man trenger direkte."
+        },
+        {
+          "translation": "har + [perfektum partisipp]",
+          "note": "Bruk bare dette mønsteret når verbet har et oppført perfektum partisipp."
+        }
+      ],
+      "quiz": {
+        "question": "Hvorfor brukes fikk i Jeg fikk en bok?",
+        "options": [
+          "Det er den oppførte, kildebelagte preteritumsformen av få.",
+          "Alle verb danner preteritum ved å legge til -ikk.",
+          "Preteritum betyr alltid at du fortsatt eier gjenstanden."
+        ],
+        "explanation": "Fikk er oppført preteritum av få; det finnes ingen universell regel med -ikk eller -t."
+      }
+    },
+    "comparison": {
+      "title": "Sammenlign ting",
+      "summary": "Bruk mer (mer) og mest (mest) når et adjektiv ikke har noen oppført komparativ- eller superlativform.",
+      "rules": [
+        "For adjektiv som kan gradbøyes, er mer + adjektiv («mer …») og mest + adjektiv («mest …») standardformene.",
+        "Bruk endingene -ere og -est bare når ordboken oppgir helordsstøtte for den formen.",
+        "Viktige adjektiver med oppførte uregelmessige former: god → bedre → best, stor → større → størst og liten → mindre → minst. Ikke overfør disse mønstrene til andre adjektiver.",
+        "Adjektiv som ikke kan gradbøyes, tar ingen komparasjonsformer."
+      ],
+      "examples": [
+        {
+          "translation": "en god bok → en bedre bok",
+          "note": "Bedre er oppført komparativ av god – skriv aldri godere."
+        },
+        {
+          "translation": "et stort hus → et større hus",
+          "note": "Større er oppført komparativ av stor."
+        },
+        {
+          "translation": "et lite hus → et mindre hus",
+          "note": "Mindre er oppført komparativ av liten (intetkjønnsformen lite)."
+        },
+        {
+          "translation": "god / bedre / best",
+          "note": "Alle tre gradformene er oppført for god."
+        },
+        {
+          "translation": "mer tiltrekkende / mest tiltrekkende",
+          "note": "For gradbøyelige adjektiver uten oppførte -ere/-est-former bruker du mer og mest."
+        }
+      ],
+      "quiz": {
+        "question": "Et adjektiv kan gradbøyes, men ingen komparativform er oppført. Hva bør du bruke?",
+        "options": [
+          "Legge til -ere på stammen",
+          "Bruke mer + adjektivet",
+          "Velge en vilkårlig skandinavisk uregelmessig form"
+        ],
+        "explanation": "Bruk mer + adjektivet som trygt standardvalg i stedet for å gjette en ending."
+      }
+    },
+    "passive-wordbuilding": {
+      "title": "Passiv og sammensetninger",
+      "summary": "Hold deg til oppførte passivformer og hele ordboksord i stedet for å sette sammen ukjente kombinasjoner.",
+      "rules": [
+        "Bruk s-passiv bare på verb som uttrykkelig støtter det. Verb som alltid slutter på -s (deponente verb), er egne ordboksoppføringer.",
+        "For en hendelse eller endring bruker du bli + et støttet partisipp; for en resulterende tilstand bruker du väre + et støttet adjektivisk partisipp (med finitt form av bli/väre i en setning).",
+        "Hvis ingen passivform er tilgjengelig, skriver du en aktiv subjekt–verb–objekt-setning som nevner hvem som utfører handlingen.",
+        "Bruk sammensetninger og avledninger som står i ordboken, i stedet for å lage nye av enkeltdeler."
+      ],
+      "examples": [
+        {
+          "translation": "Anna ga meg en bok.",
+          "note": "Når ingen passivform er oppført, bruker du en tydelig aktiv setning."
+        },
+        {
+          "translation": "å bli / være + [partisipp]",
+          "note": "Bruk bare dette mønsteret når verbet har et oppført partisipp."
+        },
+        {
+          "translation": "bokhylle",
+          "note": "Oppført som en egen ordboksoppføring – ikke gå ut fra at hvilke som helst to substantiver kan settes fritt sammen."
+        }
+      ],
+      "quiz": {
+        "question": "Hva bør du gjøre hvis et passivt partisipp ikke er oppført?",
+        "options": [
+          "Finne på en ending på -et",
+          "Skrive en aktiv setning med et uttrykkelig subjekt",
+          "Legge til -s på et hvilket som helst verb"
+        ],
+        "explanation": "Bytt til en aktiv setning i stedet for å finne på en manglende passivform."
+      }
+    },
+    "numbers": {
+      "title": "Tall, datoer og penger",
+      "summary": "Sammensatte tall setter tiere før enere, og datoer, klokkeslett og beløp følger tydelige internasjonale formater.",
+      "rules": [
+        "Null til ti: null, en/et, to, tre, fire, fem, seks, sju, åtte, nio, ti. «Én/ett» samsvarer med substantivets kjønn (en eller et).",
+        "Sett tiere før enere: tjue to (tjueto). Ikke bruk dansk omvendt rekkefølge med enere før tiere.",
+        "Skriv ordenstall som sifre med punktum: 1., 2., 21. Skriv bare ut et ordenstall med bokstaver hvis det står i ordboken.",
+        "Skriv datoer som YYYY-MM-DD eller DD.MM.YYYY (unngå skråstreker). Bruk 24-timers tid med uttrykkelig UTC-forskyvning eller tidssone.",
+        "Bruk desimalkomma, mellomrom som tusenskille og en ISO-valutakode (som NOK). Skrevne formater angir ikke uttale i tale."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg har to bøker.",
+          "note": "To etterfølges av flertallsformen bøker."
+        },
+        {
+          "translation": "tjueto",
+          "note": ""
+        },
+        {
+          "translation": "21. (tjueførste)",
+          "note": "Skriftlig ordenstallsformat."
+        },
+        {
+          "translation": "12 345,67 norske kroner",
+          "note": "Norsk gjengivelse av det skrevne beløpet, ikke en veiledning i talt uttale."
+        },
+        {
+          "translation": "21. oktober 2026",
+          "note": "ISO-datoformat."
+        }
+      ],
+      "quiz": {
+        "question": "Hvordan skrives tjueto på skandisk?",
+        "options": [
+          "to tjue",
+          "tjue to",
+          "nio tjue"
+        ],
+        "explanation": "Tiere kommer alltid før enere: tjue to."
+      }
+    },
+    "study-next": {
+      "title": "Slik fortsetter du å lære",
+      "summary": "Bygg en jevn vane: hold hvert ords betydning, stavemåte og lyd knyttet til ordboksoppføringen.",
+      "rules": [
+        "Øv på en liten gruppe ord rett etter at du har lest den tilhørende grammatikkleksjonen. Rekkefølgen i ordlista er et nyttig utgangspunkt, ikke en empirisk testet rekkefølge.",
+        "Åpne hvert ord for å sjekke betydningen, lytte til det syntetiske lydutkastet og merke ordet som lært når du kan hente det fram fra minnet.",
+        "Hold deg til formene som vises i denne utgaven – lyd for grunnformen dekker ikke bøyninger, og en kjent stavemåte garanterer ikke samme betydning på alle skandinaviske språk.",
+        "Kildenotater og uenigheter vises fortsatt i detaljene for hvert ord og i nedlastingsnotatene; testing med morsmålsbrukere kommer senere."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg bor i et lite hus.",
+          "note": "Kombinerer bo → bor, intetkjønnsordet hus og det uregelmessige intetkjønnsadjektivet lite."
+        },
+        {
+          "translation": "Hva drikker du? — Jeg drikker melk.",
+          "note": "Spørsmål og svar med et verb i presens og et mengdeord."
+        },
+        {
+          "translation": "Jeg trenger vann.",
+          "note": "Kombinerer betydningen av trenge med mønsteret der verbet tar et direkte objekt."
+        },
+        {
+          "translation": "Jeg mottok en bok i dag. → I dag mottok jeg en bok.",
+          "note": "Legg merke til at fikk blir stående på andreplass når i dag flyttes fram."
+        }
+      ],
+      "quiz": {
+        "question": "Hva bør du lære sammen for hvert nye ord?",
+        "options": [
+          "Betydningen, de oppførte formene og lydutkastet for den aktuelle oppføringen.",
+          "Bare stavemåten.",
+          "Alle bøyninger du kan gjette deg til."
+        ],
+        "explanation": "Knytt betydning, grammatiske former og lyd til den samme ordboksoppføringen."
+      }
+    }
+  }
+}

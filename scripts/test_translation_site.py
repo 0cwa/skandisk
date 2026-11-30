@@ -4,10 +4,13 @@
 The fixture is a build-contract example, not evidence of translation quality.
 """
 import json
+from io import BytesIO
 from pathlib import Path
 import tempfile
 import unittest
 import subprocess
+import wave
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from build_translation_site import (
     ASSETS, BASE_INDEX, BASE_MANIFEST, BuildError, ENGLISH_VOCABULARY, MANIFEST, ROOT,
@@ -24,6 +27,24 @@ BASE_HTML = '''<!doctype html>
 
 
 class TranslationSiteTests(unittest.TestCase):
+    @staticmethod
+    def wav(payload=b"fixture"):
+        output = BytesIO()
+        with wave.open(output, "wb") as sample:
+            sample.setnchannels(1)
+            sample.setsampwidth(1)
+            sample.setframerate(8000)
+            sample.writeframes(payload)
+        return output.getvalue()
+
+    def make_audio_apkg(self, path, files, *, payload_suffix=b""):
+        mapping = {str(index): name for index, name in enumerate(files)}
+        with ZipFile(path, "w", ZIP_DEFLATED) as archive:
+            archive.writestr("media", json.dumps(mapping))
+            for index, name in enumerate(files):
+                archive.writestr(str(index), self.wav(name.encode() + payload_suffix))
+        return path
+
     def test_english_word_lookup_preserves_unresolved_input(self):
         curriculum = json.loads((ROOT / "learner-site/data/curriculum.json").read_bytes())
         vocabulary = english_vocabulary(curriculum, ROOT)
@@ -92,6 +113,99 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
             self.assertEqual((output / BASE_MANIFEST).read_bytes(), original[MANIFEST])
             self.assertEqual((output / "index.html").read_text(), install_shell(BASE_HTML))
             self.assertEqual(verify(output), manifest)
+
+    def test_accepts_existing_localization_script_without_duplicating_it(self):
+        localized = BASE_HTML.replace(
+            '<script src="./app.js" defer></script>',
+            '<script src="./localization.js" defer></script>\n<script src="./app.js" defer></script>',
+        )
+        installed = install_shell(localized)
+        self.assertEqual(installed.count('src="./localization.js"'), 1)
+        self.assertEqual(installed.count('data-locale-selector'), 1)
+
+    def test_does_not_duplicate_existing_locale_controls(self):
+        localized = BASE_HTML.replace(
+            '<script src="./app.js" defer></script>',
+            '<script src="./localization.js" defer></script>\n<script src="./app.js" defer></script>',
+        ).replace('</header>', '<select data-locale-selector></select></header>')
+        installed = install_shell(localized)
+        self.assertEqual(installed.count('data-locale-selector'), 1)
+
+    def test_audio_is_extracted_before_manifest_and_bound_to_exact_apkg(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = self.fixture(temp)
+            (base / "media").mkdir()
+            baseline = self.wav(b"baseline")
+            (base / "media/baseline.wav").write_bytes(baseline)
+            (base / "data/curriculum.json").write_bytes(encoded({"edition": "fixture", "entries": [
+                {"candidate_id": "one", "form": "one", "audio_filename": "one.wav",
+                 "audio_url": "./media/one.wav"},
+                {"candidate_id": "two", "form": "two", "audio_filename": "two.wav"},
+            ]}))
+            apkg = self.make_audio_apkg(Path(temp) / "audio.apkg", ["one.wav", "two.wav"])
+            output = Path(temp) / "output"
+
+            manifest = build(base, output, audio_apkg=apkg)
+
+            self.assertEqual(manifest["learner_audio"]["referenced_wav_files"], 2)
+            self.assertEqual(manifest["learner_audio"]["written_wav_files"], 2)
+            self.assertEqual((output / "media/one.wav").read_bytes(), self.wav(b"one.wav"))
+            self.assertEqual((output / "media/two.wav").read_bytes(), self.wav(b"two.wav"))
+            self.assertEqual((output / "media/baseline.wav").read_bytes(), baseline)
+            with self.assertRaisesRegex(BuildError, "requires the exact APKG audio input"):
+                verify(output)
+            self.assertEqual(verify(output, audio_apkg=apkg), manifest)
+
+            changed = self.make_audio_apkg(Path(temp) / "changed.apkg", ["one.wav", "two.wav"],
+                                            payload_suffix=b"changed")
+            with self.assertRaisesRegex(BuildError, "input hash differs"):
+                verify(output, audio_apkg=changed)
+
+    def test_successor_overlay_keeps_frozen_translation_curriculum_and_vocabulary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = self.fixture(temp)
+            successor = Path(temp) / "successor-curriculum.json"
+            lineage = Path(temp) / "lineage.json"
+            successor_value = {
+                "schema": "uscan_successor_anki_curriculum_0_1",
+                "edition": "machine-recommended-0.2", "edition_id": "fixture-successor",
+                "edition_status": "preview", "edition_binding": "successor",
+                "lineage_path": "./data/lineage.json",
+                "entries": [{"candidate_id": "new", "form": "vatn", "pos": "NOUN",
+                             "english_gloss": "water"}],
+            }
+            lineage_value = {"schema": "uscan_public_learner_lineage_0_1",
+                             "counts": {"historical_unresolved": 20, "ambiguous_relations": 1},
+                             "historical_unresolved": [{} for _ in range(20)],
+                             "ambiguous_lineage": [{}]}
+            successor.write_bytes(encoded(successor_value))
+            lineage.write_bytes(encoded(lineage_value))
+            output = Path(temp) / "output"
+            manifest = build(base, output, successor_curriculum=successor, successor_lineage=lineage)
+            self.assertEqual((output / "data/curriculum.json").read_bytes(), successor.read_bytes())
+            self.assertEqual((output / "data/lineage.json").read_bytes(), lineage.read_bytes())
+            self.assertEqual((output / "provenance/base-curriculum.json").read_bytes(),
+                             (base / "data/curriculum.json").read_bytes())
+            self.assertEqual(manifest["base"]["relocations"]["data/curriculum.json"],
+                             "provenance/base-curriculum.json")
+            frozen_vocab = english_vocabulary(json.loads((base / "data/curriculum.json").read_bytes()), ROOT)
+            self.assertEqual((output / ENGLISH_VOCABULARY).read_bytes(), frozen_vocab)
+            with self.assertRaisesRegex(BuildError, "exact successor"):
+                verify(output)
+            self.assertEqual(verify(output, successor_curriculum=successor,
+                                    successor_lineage=lineage), manifest)
+
+    def test_audio_closure_failure_prevents_site_manifest_creation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = self.fixture(temp)
+            (base / "data/curriculum.json").write_bytes(encoded({"edition": "fixture", "entries": [
+                {"candidate_id": "one", "form": "one", "audio_filename": "one.wav"},
+            ]}))
+            apkg = self.make_audio_apkg(Path(temp) / "extra.apkg", ["one.wav", "out-of-scope.wav"])
+            output = Path(temp) / "output"
+            with self.assertRaisesRegex(BuildError, "outside the curriculum"):
+                build(base, output, audio_apkg=apkg)
+            self.assertFalse((output / MANIFEST).exists())
 
     def test_detects_modified_added_missing_files_and_index_replay(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -176,8 +290,9 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
         self.assertIn('data-i18n="nav.words"', installed)
         self.assertIn('data-locale-href="./translation.html"', installed)
         self.assertIn('data-i18n-aria-label="locale.label"', installed)
-        with self.assertRaisesRegex(BuildError, "already has locale"):
-            install_shell(installed)
+        existing_localization = install_shell(installed)
+        self.assertEqual(existing_localization.count('src="./localization.js"'), 1)
+        self.assertEqual(existing_localization.count('data-locale-selector'), 1)
         with self.assertRaisesRegex(BuildError, "expected one"):
             install_shell(BASE_HTML.replace('<script src="./app.js" defer></script>', ""))
 

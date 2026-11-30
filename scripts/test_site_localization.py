@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import unittest
 
 from build_translation_site import ROOT
@@ -63,6 +64,33 @@ class SiteLocalizationTests(unittest.TestCase):
                     self.assertEqual(len(quiz["options"]), len(lesson["quiz"]["options"]))
                     self.assertTrue(all(isinstance(text, str) and text.strip()
                                         for text in [quiz["question"], quiz["explanation"], *quiz["options"]]))
+
+    def test_0_2_locales_are_bound_to_exact_compatible_course_content(self):
+        result = subprocess.run([sys.executable, "scripts/build_0_2_lesson_locales.py", "--check"],
+                                cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+        source_path = ROOT / "learner-site/lessons-0.2.json"
+        source = json.loads(source_path.read_bytes())
+        locale_root = ROOT / "learner-site/locales/lessons/machine-recommended-0.2"
+        self.assertEqual(source["edition"], "machine-recommended-0.2")
+        for locale in ("sv", "da", "nb", "project"):
+            with self.subTest(locale=locale):
+                bundle = json.loads((locale_root / f"{locale}.json").read_bytes())
+                self.assertEqual(bundle["edition"], source["edition"])
+                self.assertEqual(bundle["source_sha256"], hashlib.sha256(source_path.read_bytes()).hexdigest())
+                copies = bundle["lessons"]
+                self.assertEqual(set(copies), {lesson["id"] for lesson in source["lessons"]})
+                self.assertEqual(sum(copy["title"] is not None for copy in copies.values()), 14)
+                self.assertEqual(sum(copy["summary"] is not None for copy in copies.values()),
+                                 9 if locale == "project" else 14)
+                self.assertEqual(sum(value is not None for copy in copies.values()
+                                     for value in copy["rules"]), 35 if locale == "project" else 60)
+                self.assertEqual(sum(copy["quiz"] is not None for copy in copies.values()),
+                                 6 if locale == "project" else 14)
+                for lesson in source["lessons"]:
+                    copy = copies[lesson["id"]]
+                    self.assertEqual(len(copy["rules"]), len(lesson["rules"]))
+                    self.assertEqual(len(copy["examples"]), len(lesson["examples"]))
 
     def test_locale_resolution_preserves_bokmal_nynorsk_distinction(self):
         self.node(r"""

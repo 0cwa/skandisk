@@ -37,6 +37,43 @@ function interfaceNumber(value) {
 function localizedLesson(lesson) {
   const locale = learnerLocale?.locale;
   const copy = lessonTranslations.get(locale)?.[lesson.id];
+  if (state.lessonMeta.edition === 'machine-recommended-0.2') {
+    const bundle = lessonTranslations.get(locale);
+    const boundCopy = bundle?.edition === 'machine-recommended-0.2'
+      ? bundle.lessons?.[lesson.id] : null;
+    if (!boundCopy || !Array.isArray(boundCopy.rules) || boundCopy.rules.length !== lesson.rules.length
+        || !Array.isArray(boundCopy.examples) || boundCopy.examples.length !== lesson.examples.length) {
+      return {...lesson, lang: 'en'};
+    }
+    const htmlLang = window.UscanLocalization.definitions[locale].htmlLang;
+    const quiz = boundCopy.quiz && Array.isArray(boundCopy.quiz.options)
+        && boundCopy.quiz.options.length === lesson.quiz.options.length
+      ? {...boundCopy.quiz, answer: lesson.quiz.answer} : null;
+    return {
+      ...lesson,
+      lang: htmlLang,
+      localeCopy: {
+        htmlLang,
+        title: boundCopy.title !== null,
+        summary: boundCopy.summary !== null,
+        rules: boundCopy.rules.map(value => value !== null),
+        examples: boundCopy.examples.map(example => ({
+          translation: example.translation !== null, note: example.note !== null,
+        })),
+        quiz: Boolean(quiz),
+        quizOptions: quiz ? quiz.options.map(() => true) : [],
+      },
+      title: boundCopy.title ?? lesson.title,
+      summary: boundCopy.summary ?? lesson.summary,
+      rules: lesson.rules.map((value, index) => boundCopy.rules[index] ?? value),
+      examples: lesson.examples.map((example, index) => ({
+        ...example,
+        translation: boundCopy.examples[index].translation ?? example.translation,
+        note: boundCopy.examples[index].note ?? example.note,
+      })),
+      quiz: quiz || lesson.quiz,
+    };
+  }
   if (!copy || typeof copy.title !== 'string' || typeof copy.summary !== 'string'
       || !Array.isArray(copy.rules) || copy.rules.length !== lesson.rules.length
       || !Array.isArray(copy.examples) || copy.examples.length !== lesson.examples.length
@@ -62,9 +99,14 @@ function localizedLesson(lesson) {
 async function refreshLearnerLocale({focus = false} = {}) {
   if (!learnerReady) return;
   const locale = learnerLocale?.locale;
-  if (['sv', 'da', 'nb', 'project'].includes(locale) && state.lessonMeta.edition === 'historical-v1.0-experimental-teaching') {
+  if (['sv', 'da', 'nb', 'project'].includes(locale)
+      && (state.lessonMeta.edition === 'historical-v1.0-experimental-teaching'
+        || state.lessonMeta.edition === 'machine-recommended-0.2' || successorEdition())) {
     if (!lessonTranslations.has(locale)) {
-      lessonTranslations.set(locale, await loadJson(`./locales/lessons/${locale}.json`).catch(() => null));
+      const path = state.lessonMeta.edition === 'machine-recommended-0.2'
+        ? `./locales/lessons/machine-recommended-0.2/${locale}.json`
+        : `./locales/lessons/${locale}.json`;
+      lessonTranslations.set(locale, await loadJson(path).catch(() => null));
     }
     if (learnerLocale.locale !== locale) return;
   }
@@ -102,15 +144,84 @@ const translated = entry => hasEnglishText(entry) && !unresolved(entry);
 const validLessonId = id => ({'first-sentences':'simple-clauses','articles-and-nouns':'nouns','word-order':'verb-second','verbs-and-time':'verbs-time'}[id] || id);
 const studyCount = () => entries().filter(translated).length;
 let progressKey = 'uscan-historical-v1-learning-v1';
+let progressMigrationComplete = false;
 let storageAvailable = true;
-const isCurrent = () => state.curriculum?.schema === 'uscan_learner_edition_0_2' || /^machine-recommended/.test(state.curriculum?.edition || '');
+const successorEdition = () => window.UscanEditionContract?.isSuccessorEdition(state.curriculum) || false;
+const successorDownloads = () => window.UscanEditionContract?.successorDownloads(state.curriculum) || {};
+const isCurrent = () => successorEdition() || state.curriculum?.schema === 'uscan_learner_edition_0_2' || /^machine-recommended/.test(state.curriculum?.edition || '');
 const editionLabel = () => state.curriculum?.edition_label || (isCurrent() ? 'Learner Edition 0.2 (automated)' : interfaceMessage("edition.historical", "Historical Preview · v1.0").text);
-const packageUrl = key => state.curriculum?.downloads?.[key] || ({apkg:'./downloads/universal-skandinavian-preview.apkg',tsv:'./downloads/universal-skandinavian-preview.tsv',readme:'./downloads/README.txt'})[key];
-function restoreProgress() {
-  progressKey = isCurrent() ? 'uscan-' + (state.curriculum.edition_id || state.curriculum.edition) + '-learning-v1' : 'uscan-historical-v1-learning-v1';
-  try { const saved = JSON.parse(localStorage.getItem(progressKey) || '{}'); state.completed = Array.isArray(saved.completed) ? saved.completed : []; state.learned = Array.isArray(saved.learned) ? saved.learned : []; state.quizAnswers = saved.quizAnswers && typeof saved.quizAnswers === 'object' && !Array.isArray(saved.quizAnswers) ? saved.quizAnswers : {}; } catch { storageAvailable = false; }
+const packageUrl = key => successorEdition()
+  ? successorDownloads()[key === 'apkg' ? 'fresh_apkg' : key]
+  : state.curriculum?.downloads?.[key] || ({apkg:'./downloads/universal-skandinavian-preview.apkg',tsv:'./downloads/universal-skandinavian-preview.tsv',readme:'./downloads/README.txt'})[key];
+function migrateLessonProgress(saved, historicalLessons) {
+  const completed = Array.isArray(saved.completed) ? saved.completed : [];
+  const learned = Array.isArray(saved.learned) ? saved.learned : [];
+  const answers = saved.quizAnswers && typeof saved.quizAnswers === 'object' && !Array.isArray(saved.quizAnswers)
+    ? saved.quizAnswers : {};
+  const historicalById = new Map((historicalLessons || []).map(lesson => [lesson.id, lesson]));
+  return {
+    completed: [...new Set(completed)].filter(id => state.lessons.some(lesson => lesson.id === id)),
+    learned,
+    quizAnswers: Object.fromEntries(Object.entries(answers).filter(([id, answer]) => {
+      const previous = historicalById.get(id)?.quiz;
+      const current = state.lessons.find(lesson => lesson.id === id)?.quiz;
+      return Number.isInteger(answer) && answer >= 0 && previous && current
+        && previous.question === current.question
+        && previous.answer === current.answer
+        && previous.explanation === current.explanation
+        && Array.isArray(previous.options) && Array.isArray(current.options)
+        && answer < current.options.length
+        && previous.options.length === current.options.length
+        && previous.options.every((option, index) => option === current.options[index]);
+    })),
+  };
 }
-function saveProgress() { try { localStorage.setItem(progressKey, JSON.stringify({completed: state.completed, learned: state.learned, quizAnswers: state.quizAnswers})); } catch { storageAvailable = false; } }
+
+async function restoreProgress() {
+  progressKey = isCurrent() ? 'uscan-' + (state.curriculum.edition_id || state.curriculum.edition) + '-learning-v1' : 'uscan-historical-v1-learning-v1';
+  try {
+    let encoded = localStorage.getItem(progressKey);
+    progressMigrationComplete = encoded ? JSON.parse(encoded).migrationComplete === true : false;
+    if (successorEdition() && !progressMigrationComplete) {
+      const sources = window.UscanEditionContract.progressMigrationKeys(state.curriculum);
+      let historicalLessons = null;
+      for (const source of sources) {
+        const previousEncoded = localStorage.getItem(source);
+        if (!previousEncoded) continue;
+        if (!historicalLessons) {
+          historicalLessons = await loadJson('./lessons.json').then(data => data.lessons || data)
+            .catch(() => null);
+        }
+        if (!Array.isArray(historicalLessons)) break;
+        const migrated = migrateLessonProgress(JSON.parse(previousEncoded), historicalLessons);
+        const latestEncoded = localStorage.getItem(progressKey);
+        const existing = latestEncoded ? JSON.parse(latestEncoded) : {};
+        if (existing.migrationComplete === true) {
+          progressMigrationComplete = true;
+          encoded = latestEncoded;
+          break;
+        }
+        const merged = {
+          completed: [...new Set([...(migrated.completed || []), ...(existing.completed || [])])],
+          learned: [...new Set([...(migrated.learned || []), ...(existing.learned || [])])],
+          quizAnswers: {...(migrated.quizAnswers || {}), ...(existing.quizAnswers || {})},
+          migrationComplete: true,
+        };
+        encoded = JSON.stringify(merged);
+        if (encoded !== JSON.stringify(existing)) localStorage.setItem(progressKey, encoded);
+        progressMigrationComplete = true;
+        break;
+      }
+    }
+    const saved = JSON.parse(encoded || '{}');
+    progressMigrationComplete = saved.migrationComplete === true;
+    state.completed = Array.isArray(saved.completed) ? saved.completed : [];
+    state.learned = Array.isArray(saved.learned) ? saved.learned : [];
+    state.quizAnswers = saved.quizAnswers && typeof saved.quizAnswers === 'object' && !Array.isArray(saved.quizAnswers) ? saved.quizAnswers : {};
+    if (!localStorage.getItem(progressKey) && (state.completed.length || state.learned.length || Object.keys(state.quizAnswers).length)) saveProgress();
+  } catch { storageAvailable = false; }
+}
+function saveProgress() { try { localStorage.setItem(progressKey, JSON.stringify({completed: state.completed, learned: state.learned, quizAnswers: state.quizAnswers, ...(successorEdition() ? {migrationComplete: progressMigrationComplete} : {})})); } catch { storageAvailable = false; } }
 function storageNote() { return storageAvailable ? interfaceCopy("storage.saved", "Saved locally in this browser.") : interfaceCopy("storage.unavailable", "Browser storage is off — your progress will not be saved after this visit."); }
 function statusLabel(entry) {
   if (unresolved(entry)) return interfaceMessage("words.underReviewDeck", "Meaning under review · excluded from Anki deck").text;
@@ -118,6 +229,10 @@ function statusLabel(entry) {
   if (raw === 'machine_proposed') return interfaceMessage("words.autoDraft", "Automated draft").text;
   if (raw === 'machine_recommended' || raw === 'recommended') return 'Recommended meaning';
   return raw ? raw.replace(/_/g, ' ') : translated(entry) ? 'English draft' : 'No English meaning yet';
+}
+function detailStatusLabel(entry) {
+  return successorEdition() ? statusLabel(entry)
+    : isCurrent() && translated(entry) ? 'Recommended meaning' : statusLabel(entry);
 }
 function heading(kicker, title, description, section) {
   const stats = previewStats();
@@ -144,7 +259,7 @@ function overview() {
     : state.curriculum?.recommended_meaning_preview
     ? `Import the ${stats.packageNotes}-card add-on after Learner Edition 0.2. It adds ${stats.retained + stats.added} entries (${stats.retained} carried over from preview 0.1 and ${stats.added} new) and updates ${stats.updated} existing Edition 0.2 notes. If you already imported preview 0.1, its ${stats.retained} note IDs stay intact and only ${stats.added} new notes are added. Total entries in this preview: ${Number(counts?.total || 0).toLocaleString('en')}.`
     : interfaceMessage("home.practiceIntro", "Download the ready-to-import Anki deck for spaced repetition, or grab the tab-separated wordlist (.tsv) for your own study tools.").text;
-  main.innerHTML = `<section class="hero"><div><span class="eyebrow">${interfaceCopy("home.eyebrow", "A shared Scandinavian language experiment")}</span><h1>${interfaceCopy("home.heading", "Learn Skandisk, one word at a time.")}</h1><p class="lead">${interfaceCopy("home.intro", "Short grammar lessons, a searchable wordlist, and Anki flashcards for exploring a shared language drawn from Swedish, Danish, and Norwegian.")}</p><div class="actions"><a class="button" href="#learn/${esc(next?.id || '')}">${state.completed.length ? interfaceCopy("home.resume", "Continue lessons") : interfaceCopy("home.begin", "Start learning")} ${arrow()}</a><a class="button secondary" href="#words">${interfaceCopy("home.words", "Browse wordlist")}</a></div></div><div class="hero-art" aria-label="${interfaceText("home.exampleLabel", "Example flashcard: ni means you, plural")}"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="study-card"><div class="card-label"><span>${interfaceCopy("home.sampleLabel", "Starter words")}</span><span>01 / 07</span></div><div class="word">ni</div><div class="translation">${interfaceCopy("home.sampleMeaning", "you · plural subject")}</div><div class="card-bottom"><span><i class="dot"></i>${interfaceCopy("home.sampleType", "pronoun")}</span><span>jeg · du · vi · <strong>ni</strong></span></div></div><span class="art-caption">${interfaceCopy("home.sourceLanguages", "Swedish · Danish · Norwegian")}</span></div></section><aside class="edition-note"><strong>${esc(editionLabel())}</strong><p>${isCurrent() ? 'An automated learning edition with source notes and provisional audio.' : interfaceCopy("home.previewNote", "An early automated preview of the v1.0 language rules and vocabulary.")} <a href="#about">${interfaceCopy("home.edition", "About this edition")}</a></p></aside><div class="section-heading"><h2>${interfaceCopy("home.where", "Where to start")}</h2><a class="text-link" href="#learn">${interfaceCopy("home.course", "All lessons →")}</a></div><section class="grid three" aria-label="${interfaceText("home.sections", "Main sections")}"><a class="feature-card" href="#learn"><span class="card-index">01 / ${interfaceCopy("lesson.course", "Grammar course")}</span><h3>${interfaceCopy("home.grammarTitle", "Learn the core patterns")}</h3><p>${interfaceCopy("home.grammarIntro", "Short, plain explanations with clear examples and a quick check at the end of each lesson.")}</p><span class="card-link">${interfaceCopy("home.grammarCount", "{count} guided lessons", {count:interfaceNumber(state.lessons.length)})} →</span></a><a class="feature-card" href="#words"><span class="card-index">02 / ${interfaceCopy("heading.words", "Vocabulary")}</span><h3>${interfaceCopy("home.wordsTitle", "Explore the wordlist")}</h3><p>${interfaceCopy("home.wordsIntro", "Study in suggested order, or search any word to see its meaning, grammar notes, and source links.")}</p><span class="card-link">${counts ? interfaceCopy("home.wordsCount", "{count} entries to explore", {count:interfaceNumber(counts.total)}) : interfaceCopy("home.words", "Browse wordlist")} →</span></a><a class="feature-card" href="#pronunciation"><span class="card-index">03 / ${interfaceCopy("heading.sounds", "Pronunciation")}</span><h3>${interfaceCopy("home.soundsTitle", "Hear the proposed sounds")}</h3><p>${interfaceCopy("home.soundsIntro", "Read the sound guide and listen to synthetic pronunciation drafts alongside native voice references.")}</p><span class="card-link">${interfaceCopy("home.soundsLink", "Open sound guide →")}</span></a></section>${unavailable()}<div class="section-heading"><h2>${interfaceCopy("home.practice", "Study offline with Anki")}</h2><a class="text-link" href="#downloads">${esc(practiceLink)}</a></div><p class="lead" style="font-size:14px">${esc(practiceCopy)}</p>`;
+  main.innerHTML = `<section class="hero"><div><span class="eyebrow">${interfaceCopy("home.eyebrow", "A shared Scandinavian language experiment")}</span><h1>${interfaceCopy("home.heading", "Learn Skandisk, one word at a time.")}</h1><p class="lead">${interfaceCopy("home.intro", "Short grammar lessons, a searchable wordlist, and Anki flashcards for exploring a shared language drawn from Swedish, Danish, and Norwegian.")}</p><div class="actions"><a class="button" href="#learn/${esc(next?.id || '')}">${state.completed.length ? interfaceCopy("home.resume", "Continue lessons") : interfaceCopy("home.begin", "Start learning")} ${arrow()}</a><a class="button secondary" href="#words">${interfaceCopy("home.words", "Browse wordlist")}</a></div></div><div class="hero-art" aria-label="${interfaceText("home.exampleLabel", "Example flashcard: ni means you, plural")}"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="study-card"><div class="card-label"><span>${interfaceCopy("home.sampleLabel", "Starter words")}</span><span>01 / 07</span></div><div class="word">ni</div><div class="translation">${interfaceCopy("home.sampleMeaning", "you · plural subject")}</div><div class="card-bottom"><span><i class="dot"></i>${interfaceCopy("home.sampleType", "pronoun")}</span><span>jeg · du · vi · <strong>ni</strong></span></div></div><span class="art-caption">${interfaceCopy("home.sourceLanguages", "Swedish · Danish · Norwegian")}</span></div></section><aside class="edition-note"><strong>${esc(editionLabel())}</strong><p>${isCurrent() ? 'A model-proposed learner preview with source notes and provisional audio.' : interfaceCopy("home.previewNote", "An early automated preview of the v1.0 language rules and vocabulary.")} <a href="#about">${interfaceCopy("home.edition", "About this edition")}</a></p></aside><div class="section-heading"><h2>${interfaceCopy("home.where", "Where to start")}</h2><a class="text-link" href="#learn">${interfaceCopy("home.course", "All lessons →")}</a></div><section class="grid three" aria-label="${interfaceText("home.sections", "Main sections")}"><a class="feature-card" href="#learn"><span class="card-index">01 / ${interfaceCopy("lesson.course", "Grammar course")}</span><h3>${interfaceCopy("home.grammarTitle", "Learn the core patterns")}</h3><p>${interfaceCopy("home.grammarIntro", "Short, plain explanations with clear examples and a quick check at the end of each lesson.")}</p><span class="card-link">${interfaceCopy("home.grammarCount", "{count} guided lessons", {count:interfaceNumber(state.lessons.length)})} →</span></a><a class="feature-card" href="#words"><span class="card-index">02 / ${interfaceCopy("heading.words", "Vocabulary")}</span><h3>${interfaceCopy("home.wordsTitle", "Explore the wordlist")}</h3><p>${interfaceCopy("home.wordsIntro", "Study in suggested order, or search any word to see its meaning, grammar notes, and source links.")}</p><span class="card-link">${counts ? interfaceCopy("home.wordsCount", "{count} entries to explore", {count:interfaceNumber(counts.total)}) : interfaceCopy("home.words", "Browse wordlist")} →</span></a><a class="feature-card" href="#pronunciation"><span class="card-index">03 / ${interfaceCopy("heading.sounds", "Pronunciation")}</span><h3>${interfaceCopy("home.soundsTitle", "Hear the proposed sounds")}</h3><p>${interfaceCopy("home.soundsIntro", "Read the sound guide and listen to synthetic pronunciation drafts alongside native voice references.")}</p><span class="card-link">${interfaceCopy("home.soundsLink", "Open sound guide →")}</span></a></section>${unavailable()}<div class="section-heading"><h2>${interfaceCopy("home.practice", "Study offline with Anki")}</h2><a class="text-link" href="#downloads">${esc(practiceLink)}</a></div><p class="lead" style="font-size:14px">${esc(practiceCopy)}</p>`;
 }
 function grammarRoute(id, previousAnswer) {
   const lessons = state.lessons.map(localizedLesson);
@@ -154,6 +269,28 @@ function grammarRoute(id, previousAnswer) {
   const done = state.completed.includes(lesson.id);
   const options = lessons.map((l,i) => `<option lang="${l.lang}" value="${esc(l.id)}"${l.id === lesson.id ? ' selected' : ''}>${i+1}. ${esc(l.title)}${state.completed.includes(l.id) ? ' ✓' : ''}</option>`).join('');
   main.innerHTML = `<div class="learning-layout"><aside class="lesson-sidebar"><h2>${interfaceCopy("lesson.course", "Grammar course")}</h2><label class="sr-only" for="lesson-search">${interfaceCopy("lesson.find", "Filter lessons")}</label><input id="lesson-search" type="search" placeholder="${interfaceText("lesson.search", "Filter lessons…")}" value="${esc(state.lessonSearch)}" style="width:100%;margin-bottom:12px"><nav class="lesson-nav" aria-label="${interfaceText("lesson.course", "Grammar course")}">${lessons.map((l,i) => `<a href="#learn/${esc(l.id)}" data-lesson-title="${esc(norm(l.id + ' ' + l.title + ' ' + l.summary))}"${l.id === lesson.id ? ' aria-current="page"' : ''}><span class="lesson-num">${state.completed.includes(l.id) ? '✓' : String(i+1).padStart(2,'0')}</span><span lang="${l.lang}">${esc(l.title)}</span></a>`).join('')}</nav><label class="sr-only" for="lesson-select">${interfaceCopy("lesson.choose", "Choose a lesson")}</label><select id="lesson-select" class="mobile-lesson-select">${options}</select><div class="lesson-progress"><span>${interfaceCopy("lesson.progress", "Completed: {count} of {total}", {count:interfaceNumber(state.completed.length),total:interfaceNumber(state.lessons.length)})}</span><progress max="${state.lessons.length}" value="${state.completed.length}" aria-label="${interfaceText("lesson.progressLabel", "Course completion")}"></progress><span>${storageNote()}</span></div></aside><article class="lesson-main" lang="${lesson.lang}"><span class="eyebrow">${interfaceCopy("lesson.number", "Lesson {count} of {total}", {count:interfaceNumber(idx+1),total:interfaceNumber(state.lessons.length)})} · ${esc(lesson.duration || '5 min')}</span><h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.summary)}</p>${learnerLocale && learnerLocale.locale !== "en" && lesson.lang === "en" ? `<p class="translation-help">${interfaceCopy("lesson.english", "This lesson is shown in English.")}</p>` : ""}<section class="panel"><h2>${interfaceCopy("lesson.rule", "Key rules")}</h2><ul class="rule-list">${lesson.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section><section class="panel"><h2>${interfaceCopy("lesson.example", "Examples")}</h2>${lesson.examples.map(e => `<div class="example">${e.pattern ? `<span class="pattern-tag">${interfaceCopy("lesson.pattern", "Template · brackets mark slots")}</span>` : e.evidence_label ? `<span class="pattern-tag">${esc(e.evidence_label)}</span>` : ''}<p class="example-form" lang="x-skandisk">${esc(e.displayForm ?? e.form)}</p><p class="example-translation">${esc(e.translation)}</p>${e.note ? `<p class="example-note">${esc(e.note)}</p>` : ''}</div>`).join('')}</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">${interfaceCopy("lesson.quiz", "Quick check")}</h2><p style="font-size:14px">${esc(lesson.quiz.question)}</p><div class="quiz-options">${lesson.quiz.options.map((o,i) => `<button data-answer="${i}">${esc(o)}</button>`).join('')}</div><p class="quiz-feedback" role="status" aria-live="polite"></p></section><p class="lesson-source" lang="en">${isCurrent() ? 'Based on Learner Edition 0.2' : interfaceCopy("lesson.historicalSource", "Based on historical v1.0 rules")}: ${esc(lesson.source.join(', '))}. ${interfaceCopy("lesson.sourceNote", "Explanations and full example sentences were written for teaching; source notes cover the underlying forms and rules.")}</p><div class="lesson-actions"><button class="button secondary" id="complete-lesson">${done ? interfaceCopy("lesson.undo", "✓ Completed · undo") : interfaceCopy("lesson.complete", "Mark complete")}</button>${idx < state.lessons.length-1 ? `<a class="button" href="#learn/${esc(state.lessons[idx+1].id)}">${interfaceCopy("lesson.next", "Next lesson →")}</a>` : `<a class="button" href="#words">${interfaceCopy("home.words", "Browse wordlist")} →</a>`}</div></article></div>`;
+  if (lesson.localeCopy) {
+    const tagText = (element, text, lang) => {
+      element.replaceChildren(Object.assign(document.createElement('span'), {lang, textContent: text}));
+    };
+    tagText(document.querySelector('.lesson-main h1'), lesson.title,
+      lesson.localeCopy.title ? lesson.localeCopy.htmlLang : 'en');
+    tagText(document.querySelector('.lesson-main .lead'), lesson.summary,
+      lesson.localeCopy.summary ? lesson.localeCopy.htmlLang : 'en');
+    document.querySelectorAll('.rule-list li').forEach((element, index) =>
+      tagText(element, lesson.rules[index], lesson.localeCopy.rules[index] ? lesson.localeCopy.htmlLang : 'en'));
+    document.querySelectorAll('.lesson-main .example').forEach((element, index) => {
+      tagText(element.querySelector('.example-translation'), lesson.examples[index].translation,
+        lesson.localeCopy.examples[index].translation ? lesson.localeCopy.htmlLang : 'en');
+      const note = element.querySelector('.example-note');
+      if (note) tagText(note, lesson.examples[index].note,
+        lesson.localeCopy.examples[index].note ? lesson.localeCopy.htmlLang : 'en');
+    });
+    tagText(document.querySelector('.quiz-options').previousElementSibling, lesson.quiz.question,
+      lesson.localeCopy.quiz ? lesson.localeCopy.htmlLang : 'en');
+    document.querySelectorAll('.quiz-options button').forEach((button, index) =>
+      tagText(button, lesson.quiz.options[index], lesson.localeCopy.quizOptions[index] ? lesson.localeCopy.htmlLang : 'en'));
+  }
   document.querySelector('#lesson-select').addEventListener('change', e => { location.hash = 'learn/' + e.target.value; });
   const filterLessons = () => { const query = norm(state.lessonSearch); document.querySelectorAll('[data-lesson-title]').forEach(a => { a.hidden = !a.dataset.lessonTitle.includes(query); }); const select = document.querySelector('#lesson-select'); [...select.options].forEach(o => { const l = lessons.find(l => l.id === o.value); o.hidden = !norm(l.id + ' ' + l.title + ' ' + l.summary).includes(query); }); };
   document.querySelector('#lesson-search').addEventListener('input', e => { state.lessonSearch = e.target.value; filterLessons(); }); filterLessons();
@@ -170,7 +307,14 @@ function grammarRoute(id, previousAnswer) {
     const response = correct ? interfaceMessage('lesson.correct', 'Correct.')
       : interfaceMessage('lesson.retry', 'Not quite — try again.');
     const feedback = document.querySelector('.quiz-feedback');
-    feedback.textContent = response.text + ' ' + lesson.quiz.explanation;
+    if (lesson.localeCopy) {
+      const status = Object.assign(document.createElement('span'), {lang: response.lang, textContent: response.text});
+      const explanation = Object.assign(document.createElement('span'), {
+        lang: lesson.localeCopy.quiz ? lesson.localeCopy.htmlLang : 'en',
+        textContent: ' ' + lesson.quiz.explanation,
+      });
+      feedback.replaceChildren(status, explanation);
+    } else feedback.textContent = response.text + ' ' + lesson.quiz.explanation;
   }
   answers.forEach(button => button.addEventListener('click', () => showAnswer(button)));
   const savedAnswer = state.quizAnswers[lesson.id];
@@ -191,7 +335,7 @@ function streamLabel(stream) {
 function wordlist() {
   const positions = [...new Set(entries().map(e => textValue(e.pos)).filter(Boolean))].sort();
   const streams = [...new Set(entries().map(e => textValue(e.stream)).filter(Boolean))].sort();
-  main.innerHTML = `${heading('Vocabulary', 'Wordlist', 'Study in suggested order, starting with core function words, or search for any word or English meaning. Click a word to inspect its forms, sound, and source notes.', "words")}<div class="toolbar"><label class="field search-field" for="word-search">${interfaceCopy("words.find", "Search")}<input id="word-search" type="search" placeholder="${interfaceText("words.searchPlaceholder", "Word, English meaning, or entry ID…")}" value="${esc(state.search)}"></label><label class="field">${interfaceCopy("words.partOfSpeech", "Part of speech")}<select id="pos-filter"><option value="">${interfaceText("words.allTypes", "All types")}</option>${positions.map(p => `<option${state.pos === p ? ' selected' : ''} value="${esc(p)}">${esc(posLabel(p))}</option>`).join('')}</select></label><label class="field">${interfaceCopy("words.coverage", "Status")}<select id="status-filter"><option value="">${interfaceText("words.all", "All entries")}</option><option value="translated"${state.status === 'translated' ? ' selected' : ''}>${isCurrent() ? "Recommended meaning" : interfaceText("words.draft", "Has English draft")}</option><option value="unresolved"${state.status === 'unresolved' ? ' selected' : ''}>${interfaceText("words.unresolved", "Under review")}</option><option value="missing"${state.status === 'missing' ? ' selected' : ''}>${interfaceText("words.noEnglish", "No English yet")}</option><option value="learned"${state.status === 'learned' ? ' selected' : ''}>${interfaceText("words.learned", "Marked learned")}</option></select></label>${streams.length > 1 ? `<label class="field">${interfaceCopy("words.stream", "Section")}<select id="stream-filter"><option value="">${interfaceText("words.allStreams", "All sections")}</option>${streams.map(s => `<option${state.stream === s ? ' selected' : ''} value="${esc(s)}">${esc(streamLabel(s))}</option>`).join('')}</select></label>` : ''}</div>${unavailable()}<div id="word-results" aria-live="polite" aria-atomic="false"></div><p class="storage-note">${interfaceCopy("words.studyNote", "The suggested study order is an automated starting point, not an empirically tested ranking.")} ${storageNote()}</p>`;
+  main.innerHTML = `${heading('Vocabulary', 'Wordlist', 'Study in suggested order, starting with core function words, or search for any word or English meaning. Click a word to inspect its forms, sound, and source notes.', "words")}<div class="toolbar"><label class="field search-field" for="word-search">${interfaceCopy("words.find", "Search")}<input id="word-search" type="search" placeholder="${interfaceText("words.searchPlaceholder", "Word, English meaning, or entry ID…")}" value="${esc(state.search)}"></label><label class="field">${interfaceCopy("words.partOfSpeech", "Part of speech")}<select id="pos-filter"><option value="">${interfaceText("words.allTypes", "All types")}</option>${positions.map(p => `<option${state.pos === p ? ' selected' : ''} value="${esc(p)}">${esc(posLabel(p))}</option>`).join('')}</select></label><label class="field">${interfaceCopy("words.coverage", "Status")}<select id="status-filter"><option value="">${interfaceText("words.all", "All entries")}</option><option value="translated"${state.status === 'translated' ? ' selected' : ''}>${successorEdition() ? interfaceMessage("words.autoDraft", "Automated draft").text : isCurrent() ? "Recommended meaning" : interfaceText("words.draft", "Has English draft")}</option><option value="unresolved"${state.status === 'unresolved' ? ' selected' : ''}>${interfaceText("words.unresolved", "Under review")}</option><option value="missing"${state.status === 'missing' ? ' selected' : ''}>${interfaceText("words.noEnglish", "No English yet")}</option><option value="learned"${state.status === 'learned' ? ' selected' : ''}>${interfaceText("words.learned", "Marked learned")}</option></select></label>${streams.length > 1 ? `<label class="field">${interfaceCopy("words.stream", "Section")}<select id="stream-filter"><option value="">${interfaceText("words.allStreams", "All sections")}</option>${streams.map(s => `<option${state.stream === s ? ' selected' : ''} value="${esc(s)}">${esc(streamLabel(s))}</option>`).join('')}</select></label>` : ''}</div>${unavailable()}<div id="word-results" aria-live="polite" aria-atomic="false"></div><p class="storage-note">${interfaceCopy("words.studyNote", "The suggested study order is an automated starting point, not an empirically tested ranking.")} ${storageNote()}</p>`;
   document.querySelector('#word-search').addEventListener('input', e => {state.search = e.target.value; state.page = 1; renderWords();});
   [['#pos-filter','pos'],['#status-filter','status'],['#stream-filter','stream']].forEach(([selector,key]) => { document.querySelector(selector)?.addEventListener('change',e => {state[key] = e.target.value; state.page = 1; renderWords();}); });
   renderWords();
@@ -262,7 +406,7 @@ function sourceReferenceMarkup(references) {
   return unique.length ? `<ul class="caution-list source-references">${unique.map(ref => {
     const country = ref.language || ref.country;
     const resource = ref.source || ref.resource_id || ref.resource || '';
-    const id = ref.native_id || ref.source_sense_id || ref.member_id || '';
+    const id = ref.native_id || ref.source_sense_id || ref.member_id || ref.sense_id || '';
     const form = ref.form || ref.native_form || '';
     return `<li><strong>${esc(languageName(country))}${resource ? ' · ' + esc(resource) : ''}</strong>${form ? ': ' + esc(form) : ''}${id ? ` <span class="source-id">(${esc(id)})</span>` : ''}${ref.relation_to_intent ? ` · ${esc(ref.relation_to_intent)}` : ''}${ref.selected_definition_paraphrase ? `<br>${esc(ref.selected_definition_paraphrase)}` : ''}</li>`;
   }).join('')}</ul>` : '';
@@ -293,6 +437,10 @@ function formAliasesMarkup(e) {
   ).join('')}</section>`;
 }
 function exampleMarkup(e) {
+  if (successorEdition()) {
+    if (e.example_evidence_class !== 'model_proposed' || !e.example || !e.example_translation) return '';
+    return `<h3>Example sentence</h3><section class="bound-example"><p>${esc(e.example)}</p><p>${esc(e.example_translation)}</p><p class="example-note">Model-proposed for learning; not taken from native texts.</p></section>`;
+  }
   if (!state.curriculum?.context_preview && !state.curriculum?.recommended_meaning_preview) return '';
   const rows = Array.isArray(e.example_bindings) ? e.example_bindings : [];
   if (!rows.length) return `<h3>${interfaceCopy("lesson.example", "Examples")}</h3><p class="example-note">No example sentence is linked to this word yet.</p>`;
@@ -313,7 +461,7 @@ function openWord(id) {
   const cautions = Array.isArray(e.cautions) ? e.cautions : textValue(e.cautions).split(/\s*;\s*/).filter(Boolean);
   const audio = wordAudio(e), ipa = wordIpa(e);
   const support = e.country_support || e.selected_source_basis?.country_support;
-  document.querySelector('#word-content').innerHTML = `<h2 id="word-title" lang="x-skandisk">${esc(e.form)}</h2><span class="tag">${esc(e.pos ? posLabel(e.pos) : 'Type unlisted')}</span> <span class="tag${translated(e) ? '' : ' pending'}">${isCurrent() && translated(e) ? 'Recommended meaning' : esc(statusLabel(e))}</span><h3>${unresolved(e) ? interfaceCopy("words.provisionalMeaning", "Provisional meaning (under review)") : interfaceCopy("words.meaningHeading", "Meaning")}</h3><p class="definition" lang="en">${e.english_gloss ? esc(e.english_gloss) : interfaceCopy("words.noEnglish", "No English yet")}</p>${e.english_definition && e.english_definition !== e.english_gloss ? `<p>${esc(e.english_definition)}</p>` : ''}${formAliasesMarkup(e)}${/\bsig$/.test(e.form) ? '<p><span class="tag">Fixed reflexive phrase</span> <strong>sig</strong> belongs to this specific expression; do not add it freely to other verbs.</p>' : ''}<h3>${interfaceCopy("heading.sounds", "Pronunciation")}</h3>${ipa ? `<p class="ipa">${interfaceCopy("sounds.provisionalIpa", "Provisional IPA")} /${esc(ipa)}/</p>` : e.project_ipa ? `<p class="ipa">${interfaceCopy("sounds.projectIpa", "Project IPA")} /${esc(e.project_ipa)}/</p>` : `<p>${interfaceCopy("sounds.noIpa", "No IPA draft yet.")}</p>`}${audio ? `${audioMarkup(audio,e.form,'Synthetic pronunciation draft')}<p class="example-note">${interfaceCopy("sounds.synthNote", "Synthetic audio approximates the proposed IPA. Rhythm and intonation come from the speech engine.")}</p>` : `<p>${interfaceCopy("sounds.noAudio", "No audio sample for this word yet.")}</p>`}${inflectionMarkup(e)}${exampleMarkup(e)}<h3>${interfaceCopy("words.prerequisites", "Related lessons")}</h3>${Array.isArray(e.prerequisite_lessons) && e.prerequisite_lessons.length ? `<p>${e.prerequisite_lessons.map(validLessonId).filter(id => state.lessons.some(l => l.id === id)).map(id => `<a href="#learn/${esc(id)}">${esc(localizedLesson(state.lessons.find(l => l.id === id)).title)}</a>`).join(' · ') || interfaceCopy("words.noneListed", "None listed.")}</p>` : `<p>${interfaceCopy("words.noneListed", "None listed.")}</p>`}<details class="entry-evidence"><summary>${interfaceCopy("words.meaningNotes", "Sources & word details")}</summary>${e.uncertainty_note ? `<p>${esc(e.uncertainty_note)}</p>` : '<p>This meaning is an automated teaching draft. Native-speaker agreement and learner comprehension have not been tested.</p>'}${support ? `<dl>${Object.entries(support).map(([country,value]) => `<dt>${esc(({sv:'Swedish',da:'Danish',no:'Bokmål',nb:'Bokmål'})[country] || country)}</dt><dd>${esc(textValue(value))}</dd>`).join('')}</dl>` : ''}${meaningEvidenceMarkup(e)}${cautions.length ? `<ul class="caution-list">${cautions.map(c => `<li>${esc(textValue(c))}</li>`).join('')}</ul>` : ''}${isCurrent() ? `<p><a href="${esc(state.curriculum.downloads?.meaning_review || packageUrl('readme'))}">Meaning review</a> · <a href="${esc(state.curriculum.downloads?.meaning_overlay || './data/curriculum.json')}">Versioned meaning choices</a></p>` : unresolved(e) ? '<p><a href="./downloads/native-meaning-review.json">Native meaning review</a> · <a href="./downloads/english-semantic-challenge.json">English meaning notes</a></p>' : ''}<dl><dt>${interfaceCopy("words.gender", "Gender")}</dt><dd>${esc(e.grammatical_number === 'plural' ? 'Plural only' : e.gender || 'Not listed')}</dd><dt>${interfaceCopy("words.inflectionClass", "Inflection class")}</dt><dd>${esc(textValue(e.inflection_class).replace(/_/g, ' ') || 'Not listed')}</dd><dt>${interfaceCopy("words.entryId", "Entry ID")}</dt><dd>${esc(e.candidate_id)}</dd>${e.selected_source_basis?.stable_shared_intent_id ? `<dt>Shared meaning ID</dt><dd>${esc(e.selected_source_basis.stable_shared_intent_id)}</dd>` : ''}<dt>${interfaceCopy("words.order", "Order")}</dt><dd>${esc(e.learning_sequence ?? e.sequence ?? 'Not listed')}</dd><dt>${interfaceCopy("words.stream", "Section")}</dt><dd>${esc(textValue(e.stream) || 'Not listed')}</dd></dl></details>${translated(e) ? `<label class="check-label"><input id="learned-check" type="checkbox"${state.learned.includes(id)?' checked':''}> ${interfaceCopy("words.learnAction", "Mark as learned")}</label>` : '<p class="notice">This word is excluded from the Anki deck while its meaning is under review.</p>'}<p class="storage-note">${storageNote()}</p>`;
+  document.querySelector('#word-content').innerHTML = `<h2 id="word-title" lang="x-skandisk">${esc(e.form)}</h2><span class="tag">${esc(e.pos ? posLabel(e.pos) : 'Type unlisted')}</span> <span class="tag${translated(e) ? '' : ' pending'}">${esc(detailStatusLabel(e))}</span><h3>${unresolved(e) ? interfaceCopy("words.provisionalMeaning", "Provisional meaning (under review)") : interfaceCopy("words.meaningHeading", "Meaning")}</h3><p class="definition" lang="en">${e.english_gloss ? esc(e.english_gloss) : interfaceCopy("words.noEnglish", "No English yet")}</p>${e.english_definition && e.english_definition !== e.english_gloss ? `<p>${esc(e.english_definition)}</p>` : ''}${formAliasesMarkup(e)}${/\bsig$/.test(e.form) ? '<p><span class="tag">Fixed reflexive phrase</span> <strong>sig</strong> belongs to this specific expression; do not add it freely to other verbs.</p>' : ''}<h3>${interfaceCopy("heading.sounds", "Pronunciation")}</h3>${ipa ? `<p class="ipa">${interfaceCopy("sounds.provisionalIpa", "Provisional IPA")} /${esc(ipa)}/</p>` : e.project_ipa ? `<p class="ipa">${interfaceCopy("sounds.projectIpa", "Project IPA")} /${esc(e.project_ipa)}/</p>` : `<p>${interfaceCopy("sounds.noIpa", "No IPA draft yet.")}</p>`}${audio ? `${audioMarkup(audio,e.form,'Synthetic pronunciation draft')}<p class="example-note">${interfaceCopy("sounds.synthNote", "Synthetic audio approximates the proposed IPA. Rhythm and intonation come from the speech engine.")}</p>` : `<p>${interfaceCopy("sounds.noAudio", "No audio sample for this word yet.")}</p>`}${inflectionMarkup(e)}${exampleMarkup(e)}<h3>${interfaceCopy("words.prerequisites", "Related lessons")}</h3>${Array.isArray(e.prerequisite_lessons) && e.prerequisite_lessons.length ? `<p>${e.prerequisite_lessons.map(validLessonId).filter(id => state.lessons.some(l => l.id === id)).map(id => `<a href="#learn/${esc(id)}">${esc(localizedLesson(state.lessons.find(l => l.id === id)).title)}</a>`).join(' · ') || interfaceCopy("words.noneListed", "None listed.")}</p>` : `<p>${interfaceCopy("words.noneListed", "None listed.")}</p>`}<details class="entry-evidence"><summary>${interfaceCopy("words.meaningNotes", "Sources & word details")}</summary>${e.uncertainty_note ? `<p>${esc(e.uncertainty_note)}</p>` : '<p>This meaning is an automated teaching draft. Native-speaker agreement and learner comprehension have not been tested.</p>'}${support ? `<dl>${Object.entries(support).map(([country,value]) => `<dt>${esc(({sv:'Swedish',da:'Danish',no:'Bokmål',nb:'Bokmål'})[country] || country)}</dt><dd>${esc(textValue(value))}</dd>`).join('')}</dl>` : ''}${meaningEvidenceMarkup(e)}${cautions.length ? `<ul class="caution-list">${cautions.map(c => `<li>${esc(textValue(c))}</li>`).join('')}</ul>` : ''}${isCurrent() ? `<p>${state.curriculum.downloads?.meaning_review ? `<a href="${esc(state.curriculum.downloads.meaning_review)}">Meaning review</a> · ` : ''}<a href="${esc(state.curriculum.downloads?.meaning_overlay || './data/curriculum.json')}">Versioned meaning choices</a></p>` : unresolved(e) ? '<p><a href="./downloads/native-meaning-review.json">Native meaning review</a> · <a href="./downloads/english-semantic-challenge.json">English meaning notes</a></p>' : ''}<dl><dt>${interfaceCopy("words.gender", "Gender")}</dt><dd>${esc(e.grammatical_number === 'plural' ? 'Plural only' : e.gender || 'Not listed')}</dd><dt>${interfaceCopy("words.inflectionClass", "Inflection class")}</dt><dd>${esc(textValue(e.inflection_class).replace(/_/g, ' ') || 'Not listed')}</dd><dt>${interfaceCopy("words.entryId", "Entry ID")}</dt><dd>${esc(e.candidate_id)}</dd>${e.selected_source_basis?.stable_shared_intent_id ? `<dt>Shared meaning ID</dt><dd>${esc(e.selected_source_basis.stable_shared_intent_id)}</dd>` : ''}<dt>${interfaceCopy("words.order", "Order")}</dt><dd>${esc(e.learning_sequence ?? e.sequence ?? 'Not listed')}</dd><dt>${interfaceCopy("words.stream", "Section")}</dt><dd>${esc(textValue(e.stream) || 'Not listed')}</dd></dl></details>${translated(e) ? `<label class="check-label"><input id="learned-check" type="checkbox"${state.learned.includes(id)?' checked':''}> ${interfaceCopy("words.learnAction", "Mark as learned")}</label>` : '<p class="notice">This word is excluded from the Anki deck while its meaning is under review.</p>'}<p class="storage-note">${storageNote()}</p>`;
   document.querySelector('#word-content').insertAdjacentHTML('beforeend', successorReadinessMarkup(e));
   document.querySelector('#learned-check')?.addEventListener('change', ev => {state.learned = ev.target.checked ? [...new Set([...state.learned,id])] : state.learned.filter(x => x!==id); saveProgress(); if (location.hash.startsWith('#words')) renderWords();});
   if (wasOpen) {
@@ -368,6 +516,21 @@ function renderPronunciations() {
   document.querySelector('#next-sounds')?.addEventListener('click', () => {state.pronunciationPage++;renderPronunciations();});
 }
 function downloads() {
+  if (successorEdition()) {
+    const files = successorDownloads();
+    const links = [
+      ['fresh_apkg', 'Fresh collection deck', 'Import this deck into a new Anki collection.'],
+      ['upgrade_apkg', 'Upgrade deck', 'Import this deck into the collection named in the package notes.'],
+      ['frequency_preview_upgrade_apkg', 'Earlier frequency preview upgrade', 'For users of the predecessor named in the package notes.'],
+    ].filter(([key]) => files[key]);
+    const deckCards = links.map(([key, title, description]) => `<article class="panel download-card"><span class="eyebrow">${interfaceCopy("downloads.packageKind", "Spaced repetition")}</span><h2>${esc(title)}</h2><p>${esc(description)}</p><a class="button" href="${esc(files[key])}" download>${interfaceCopy("downloads.downloadAnki", "Download .apkg ↓")}</a></article>`).join('');
+    const tsvCard = files.tsv ? `<article class="panel download-card"><span class="eyebrow">${interfaceCopy("downloads.tableKind", "Plain text table")}</span><h2>${interfaceCopy("downloads.wordlistFile", "Wordlist (.tsv)")}</h2><p>${interfaceCopy("downloads.tsvIntro", "A plain table for spreadsheets or custom flashcard tools. Keep the entry IDs and status columns intact if you edit it.")}</p><a class="button secondary" href="${esc(files.tsv)}" download>${interfaceCopy("downloads.downloadTsv", "Download .tsv ↓")}</a></article>` : '';
+    const readmeCard = files.readme ? `<article class="panel download-card"><span class="eyebrow">${interfaceCopy("downloads.docsKind", "Documentation")}</span><h2>${interfaceCopy("downloads.notes", "Package notes")}</h2><p>${interfaceCopy("downloads.notesDetails", "Import instructions, what is included, source attribution, and how missing meanings or audio are handled.")}</p><a class="button secondary" href="${esc(files.readme)}" download>${interfaceCopy("downloads.readNotes", "Read package notes ↓")}</a></article>` : '';
+    const manifest = files.manifest ? `<p><a href="${esc(files.manifest)}">Edition &amp; file manifest</a></p>` : '';
+    const attribution = files.attribution ? `<p><a href="${esc(files.attribution)}">Source attribution</a></p>` : '';
+    main.innerHTML = `${heading('Downloads', 'Study offline with Anki', 'Choose a deck for a new collection or an existing collection, or download the tab-separated wordlist.', "downloads")}<section class="grid three">${deckCards}${tsvCard}${readmeCard}</section><div class="prose"><h2>${interfaceCopy("downloads.included", "What’s in the download")}</h2><p>${esc(editionLabel())}</p>${manifest}${attribution}<p>${interfaceCopy("downloads.progressDetails", "English glosses are teaching aids; source-language senses stay linked to each word. Progress in this browser stays local and does not sync with Anki.")}</p></div>`;
+    return;
+  }
   const total = entries().length.toLocaleString('en');
   const cards = studyCount().toLocaleString('en');
   const successor = state.curriculum?.recommended_meaning_preview === true;
@@ -387,11 +550,14 @@ function downloads() {
 function about() {
   const stats = previewStats();
   const frequency = frequencyPreview();
-  const editionDescription = frequency ? `<p>This is a <strong>local learner preview</strong> with ${frequency.total_entries.toLocaleString('en')} entries. Its ${stats.packageNotes}-card add-on updates ${stats.updated} existing entries and adds ${stats.added} automated meaning drafts on top of the 1,960-entry preview.</p>` : state.curriculum?.recommended_meaning_preview ? `<p>This is a <strong>local meaning preview</strong>. It keeps ${stats.retained} earlier preview entries and adds ${stats.added + stats.updated} reviewed meaning updates (${stats.updated} updates to existing entries and ${stats.added} new entries). The ${stats.packageNotes}-card Anki deck is an add-on to Learner Edition 0.2.</p>` : state.curriculum?.context_preview ? '<p>This is a <strong>local context preview</strong>. It keeps Learner Edition 0.2 meanings, entry IDs, study order, and word audio while adding linked example sentences. Unreleased drafts appear on the separate development page.</p>' : isCurrent() ? '<p>This is <strong>Learner Edition 0.2</strong>: a versioned, automated selection of meanings, grammar rules, and provisional word sounds. It builds on the earlier v1.0 preview with updated meaning choices and source-backed beginner vocabulary, while keeping v1.0 separate.</p>' : `<p>${interfaceCopy("about.historicalDescription", "This is the historical v1.0 preview. Its lessons follow v1.0 grammar. Newer editions may change meanings, spellings, grammar, and pronunciation.")}</p>`;
-  const pronunciationNote = frequency ? 'This add-on introduces no new IPA or audio and leaves existing sound records unchanged.' : state.curriculum?.recommended_meaning_preview ? `${stats.citationTargets} base-word IPA targets are drafted (unverified); other forms remain open and no new audio is included.` : state.curriculum?.context_preview ? 'This preview reuses base-word audio only, with no new sentence audio or native voice clips.' : interfaceCopy("about.nativeClips", "The twelve source-language voice clips are separate from the Skandisk pronunciation drafts.");
+  const editionDescription = successorEdition() ? `<p>${esc(editionLabel())} is a model-proposed learner preview. Source and readiness labels show the available evidence; meanings and examples remain drafts, and pronunciation remains provisional.</p>` : frequency ? `<p>This is a <strong>local learner preview</strong> with ${frequency.total_entries.toLocaleString('en')} entries. Its ${stats.packageNotes}-card add-on updates ${stats.updated} existing entries and adds ${stats.added} automated meaning drafts on top of the 1,960-entry preview.</p>` : state.curriculum?.recommended_meaning_preview ? `<p>This is a <strong>local meaning preview</strong>. It keeps ${stats.retained} earlier preview entries and adds ${stats.added + stats.updated} reviewed meaning updates (${stats.updated} updates to existing entries and ${stats.added} new entries). The ${stats.packageNotes}-card Anki deck is an add-on to Learner Edition 0.2.</p>` : state.curriculum?.context_preview ? '<p>This is a <strong>local context preview</strong>. It keeps Learner Edition 0.2 meanings, entry IDs, study order, and word audio while adding linked example sentences. Unreleased drafts appear on the separate development page.</p>' : isCurrent() ? '<p>This is <strong>Learner Edition 0.2</strong>: a versioned, automated selection of meanings, grammar rules, and provisional word sounds. It builds on the earlier v1.0 preview with updated meaning choices and source-backed beginner vocabulary, while keeping v1.0 separate.</p>' : `<p>${interfaceCopy("about.historicalDescription", "This is the historical v1.0 preview. Its lessons follow v1.0 grammar. Newer editions may change meanings, spellings, grammar, and pronunciation.")}</p>`;
+  const pronunciationNote = successorEdition() ? interfaceMessage("about.ipaDescription", "Provisional IPA describes a proposed pronunciation. Synthetic WAV files approximate it. Rhythm and intonation come from the speech engine. Source SAMPA transcriptions are kept separate from IPA.").text : frequency ? 'This add-on introduces no new IPA or audio and leaves existing sound records unchanged.' : state.curriculum?.recommended_meaning_preview ? `${stats.citationTargets} base-word IPA targets are drafted (unverified); other forms remain open and no new audio is included.` : state.curriculum?.context_preview ? 'This preview reuses base-word audio only, with no new sentence audio or native voice clips.' : interfaceCopy("about.nativeClips", "The twelve source-language voice clips are separate from the Skandisk pronunciation drafts.");
   const progressNote = state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? 'On the same origin, this preview shares your Learner Edition 0.2 browser progress. Progress does not transfer automatically between different hosts.' : 'Each edition stores its browser progress separately.';
-  main.innerHTML = `${heading('About', 'How Skandisk is put together', editionLabel(), "about")}<div class="prose"><h2>${interfaceCopy("home.edition", "About this edition")}</h2>${editionDescription}<p>${interfaceCopy("about.checks", "Automated checks verify source links and build integrity, not native-speaker agreement, naturalness, or teaching effectiveness. Testing with native speakers is a future research step, not something already completed here.")}</p><h2>${interfaceCopy("about.evidence", "Meanings & grammar")}</h2><p>${interfaceCopy("about.meaningDescription", "Glosses, notes and examples are learning aids. Source dictionaries support specific meanings, spellings, or grammatical patterns. Complete examples are composed from those pieces. Word details retain disagreements and earlier entry IDs. Reflexive sig belongs to particular expressions.")}</p><h2>${interfaceCopy("about.sounds", "Pronunciation drafts")}</h2><p>${interfaceCopy("about.ipaDescription", "Provisional IPA describes a proposed pronunciation. Synthetic WAV files approximate it. Rhythm and intonation come from the speech engine. Source SAMPA transcriptions are kept separate from IPA.")} ${pronunciationNote}</p><h2>${interfaceCopy("about.progress", "Study order & local progress")}</h2><p>${interfaceCopy("about.studySequence", "The wordlist introduces core grammar words first, followed by layered vocabulary groups. That sequence is an automated starting point, not a tested optimal order. Anki reviews and browser progress are completely separate.")}</p><p>${storageNote()} ${interfaceCopy("about.localOnly", "You need no account. Progress stays in this browser and is saved separately for each edition.")}${state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? " " + progressNote : ""}</p><button class="reset-button" id="reset-progress">${interfaceCopy("about.reset", "Reset local progress")}</button><p id="reset-status" class="storage-note" role="status"></p><h2>${interfaceCopy("about.sources", "Sources & manifests")}</h2><p>${isCurrent() ? 'All lesson files, grammar policies, wordlists, pronunciation records, and downloads are tied together in the release manifest. The past-tense <em>fikk</em> / <em>gav</em> and <em>trenger</em> / <em>har behov for</em> examples come from bounded source checks in Edition 0.2 — they are not a universal past-tense rule and do not claim identical usage across Sweden, Denmark, and Norway.' : interfaceCopy("about.historicalSources", "The v1.0 lessons follow the historical grammar. Entries retain their original source senses.")}</p><ul><li><a href="${esc(packageUrl('readme'))}">${interfaceCopy("downloads.notes", "Package notes")}</a></li><li><a href="${esc(isCurrent() ? state.curriculum.site_manifest_path || state.curriculum.site_manifest_url || './site-manifest.json' : './downloads/manifest.json')}">${isCurrent() ? 'Site file manifest' : interfaceCopy("about.manifestLink", "Edition & file manifest")}</a></li><li><a href="./downloads/SOURCE_ATTRIBUTION.md">${interfaceCopy("about.attribution", "Source attribution")}</a></li><li><a href="./data/curriculum.json" download>${interfaceCopy("about.wordlistLink", "Full wordlist & metadata (JSON)")}</a></li><li><a href="https://github.com/0cwa/skandisk/blob/main/PROJECT_STATE.md" target="_blank" rel="noopener noreferrer">${interfaceCopy("about.githubLink", "Project state on GitHub")}</a></li></ul></div>`;
-  document.querySelector('#reset-progress').addEventListener('click', () => { state.completed=[]; state.learned=[]; state.quizAnswers={}; saveProgress(); document.querySelector('#reset-status').textContent=interfaceMessage("about.resetDone", "Local progress cleared.").text; });
+  const manifestUrl = successorEdition() ? successorDownloads().manifest : state.curriculum.site_manifest_path || state.curriculum.site_manifest_url || './site-manifest.json';
+  const attributionUrl = successorEdition() ? successorDownloads().attribution : './downloads/SOURCE_ATTRIBUTION.md';
+  const attributionLink = attributionUrl ? `<li><a href="${esc(attributionUrl)}">${interfaceCopy("about.attribution", "Source attribution")}</a></li>` : '';
+  main.innerHTML = `${heading('About', 'How Skandisk is put together', editionLabel(), "about")}<div class="prose"><h2>${interfaceCopy("home.edition", "About this edition")}</h2>${editionDescription}<p>${interfaceCopy("about.checks", "Automated checks verify source links and build integrity, not native-speaker agreement, naturalness, or teaching effectiveness. Testing with native speakers is a future research step, not something already completed here.")}</p><h2>${interfaceCopy("about.evidence", "Meanings & grammar")}</h2><p>${interfaceCopy("about.meaningDescription", "Glosses, notes and examples are learning aids. Source dictionaries support specific meanings, spellings, or grammatical patterns. Complete examples are composed from those pieces. Word details retain disagreements and earlier entry IDs. Reflexive sig belongs to particular expressions.")}</p><h2>${interfaceCopy("about.sounds", "Pronunciation drafts")}</h2><p>${interfaceCopy("about.ipaDescription", "Provisional IPA describes a proposed pronunciation. Synthetic WAV files approximate it. Rhythm and intonation come from the speech engine. Source SAMPA transcriptions are kept separate from IPA.")} ${pronunciationNote}</p><h2>${interfaceCopy("about.progress", "Study order & local progress")}</h2><p>${interfaceCopy("about.studySequence", "The wordlist introduces core grammar words first, followed by layered vocabulary groups. That sequence is an automated starting point, not a tested optimal order. Anki reviews and browser progress are completely separate.")}</p><p>${storageNote()} ${interfaceCopy("about.localOnly", "You need no account. Progress stays in this browser and is saved separately for each edition.")}${state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? " " + progressNote : ""}</p><button class="reset-button" id="reset-progress">${interfaceCopy("about.reset", "Reset local progress")}</button><p id="reset-status" class="storage-note" role="status"></p><h2>${interfaceCopy("about.sources", "Sources & manifests")}</h2><p>${isCurrent() ? 'All lesson files, grammar policies, wordlists, pronunciation records, and downloads are tied together in the release manifest. The past-tense <em>fikk</em> / <em>gav</em> and <em>trenger</em> / <em>har behov for</em> examples come from bounded source checks in Edition 0.2 — they are not a universal past-tense rule and do not claim identical usage across Sweden, Denmark, and Norway.' : interfaceCopy("about.historicalSources", "The v1.0 lessons follow the historical grammar. Entries retain their original source senses.")}</p><ul><li><a href="${esc(packageUrl('readme'))}">${interfaceCopy("downloads.notes", "Package notes")}</a></li><li><a href="${esc(isCurrent() ? manifestUrl : './downloads/manifest.json')}">${isCurrent() ? 'Site file manifest' : interfaceCopy("about.manifestLink", "Edition & file manifest")}</a></li>${attributionLink}<li><a href="./data/curriculum.json" download>${interfaceCopy("about.wordlistLink", "Full wordlist & metadata (JSON)")}</a></li><li><a href="https://github.com/0cwa/skandisk/blob/main/PROJECT_STATE.md" target="_blank" rel="noopener noreferrer">${interfaceCopy("about.githubLink", "Project state on GitHub")}</a></li></ul></div>`;
+  document.querySelector('#reset-progress').addEventListener('click', () => { state.completed=[]; state.learned=[]; state.quizAnswers={}; progressMigrationComplete = true; saveProgress(); document.querySelector('#reset-status').textContent=interfaceMessage("about.resetDone", "Local progress cleared.").text; });
 }
 function route({focus = true} = {}) {
   main.querySelectorAll('audio').forEach(a => a.pause());
@@ -432,7 +598,7 @@ async function init() {
   if (isCurrent() && state.curriculum?.pronunciation_guide_path) {
     state.articulationGuide = await loadJson(state.curriculum.pronunciation_guide_path).catch(() => null);
   }
-  restoreProgress();
+  await restoreProgress();
   state.completed = state.completed.filter(id => state.lessons.some(l => l.id === id));
   state.quizAnswers = Object.fromEntries(Object.entries(state.quizAnswers).filter(([id, answer]) => {
     const lesson = state.lessons.find(item => item.id === id);

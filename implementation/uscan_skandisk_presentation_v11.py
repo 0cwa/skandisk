@@ -290,8 +290,22 @@ def _verify_downloads(manifest, files, source_manifest, originals, identity, tra
             and document.get("legacy_downloads_preserved") is True,
             "download manifest identity mismatch")
     expected_packages, expected_receipts = {}, {}
+    protected_roles = _successor_download_roles(originals)
+    protected_paths = set(protected_roles.values())
+    require(document.get("successor_download_roles") == protected_roles,
+            "successor download roles differ from the bound learner curriculum")
     for name in sorted(originals):
         if not name.startswith("downloads/") or not name.endswith(".apkg"):
+            continue
+        if name in protected_paths:
+            require(name in files and files[name].read_bytes() == originals[name].read_bytes(),
+                    "reviewed successor package bytes were changed: " + name)
+            require(manifest.get("download_names", {}).get(name) == name,
+                    "reviewed successor package path was remapped: " + name)
+            expected_packages[name] = {"sha256": sha(originals[name].read_bytes()),
+                                       "bytes": originals[name].stat().st_size,
+                                       "source_path": name,
+                                       "source_sha256": source_manifest["files"][name]}
             continue
         tsv_name = name[:-5] + ".tsv"
         tsv = originals[tsv_name].read_bytes() if tsv_name in originals else None
@@ -308,9 +322,53 @@ def _verify_downloads(manifest, files, source_manifest, originals, identity, tra
                     "download presentation mapping mismatch")
             expected_packages[new] = {"sha256": sha(data), "bytes": len(data),
                                       "source_path": old, "source_sha256": source_manifest["files"][old]}
+    for role, name in protected_roles.items():
+        require(name in files and files[name].read_bytes() == originals[name].read_bytes(),
+                "reviewed successor download bytes were changed: " + role)
+        require(manifest.get("download_names", {}).get(name) == name,
+                "reviewed successor download path was remapped: " + role)
+        expected_packages[name] = {"sha256": sha(originals[name].read_bytes()),
+                                   "bytes": originals[name].stat().st_size,
+                                   "source_path": name,
+                                   "source_sha256": source_manifest["files"][name]}
     require(document.get("packages") == expected_packages, "nested download hash/size/source binding mismatch")
     require(document.get("anki_migrations") == expected_receipts
             and manifest.get("anki_migrations") == expected_receipts, "Anki migration receipt mismatch")
+
+
+def _successor_download_roles(originals):
+    """Return exact role paths that must survive presentation byte-for-byte."""
+    curriculum_path = originals.get("data/curriculum.json")
+    if curriculum_path is None:
+        return {}
+    curriculum = read_json(curriculum_path.read_bytes())
+    if curriculum.get("edition_binding") != "successor":
+        return {}
+    require(curriculum.get("edition_status") == "preview",
+            "successor download binding must remain visibly marked as a preview")
+    downloads = curriculum.get("downloads")
+    require(isinstance(downloads, dict), "successor download roles are missing")
+    role_keys = ("fresh_apkg", "upgrade_apkg", "frequency_preview_upgrade_apkg",
+                 "tsv", "readme", "attribution")
+    result = {}
+    for role in role_keys:
+        value = downloads.get(role)
+        if value is None and role == "frequency_preview_upgrade_apkg":
+            continue
+        require(isinstance(value, str) and value.startswith("./downloads/"),
+                "successor download role must use a site-relative downloads path: " + role)
+        name = safe_relative(value[2:])
+        require(name in originals, "successor download role is absent from the closed source site: " + role)
+        expected_suffix = {"fresh_apkg": ".apkg", "upgrade_apkg": ".apkg",
+                           "frequency_preview_upgrade_apkg": ".apkg", "tsv": ".tsv",
+                           "readme": ".txt", "attribution": ".md"}[role]
+        require(PurePosixPath(name).suffix.lower() == expected_suffix,
+                "successor download role has the wrong file type: " + role)
+        require(name not in result.values(), "successor download roles must have distinct paths")
+        result[role] = name
+    require({"fresh_apkg", "upgrade_apkg", "tsv", "readme", "attribution"} <= set(result),
+            "successor download roles are incomplete")
+    return result
 
 
 def audit(output: Path, *, source_site: Path | None = None, anki_transform=None) -> dict:
@@ -387,9 +445,18 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
     mapping: dict[str, str] = {}
     receipts = {}
     packages = {}
+    successor_roles = _successor_download_roles(originals)
+    successor_paths = set(successor_roles.values())
     transform = anki_transform or _default_anki_transform
     for name in sorted(originals):
         if not name.startswith("downloads/") or not name.endswith(".apkg"):
+            continue
+        if name in successor_paths:
+            mapping[name] = name
+            packages[name] = {"sha256": sha(originals[name].read_bytes()),
+                              "bytes": originals[name].stat().st_size,
+                              "source_path": name,
+                              "source_sha256": source_manifest["files"][name]}
             continue
         tsv_name = name[:-5] + ".tsv"
         tsv_bytes = originals[tsv_name].read_bytes() if tsv_name in originals else None
@@ -413,8 +480,15 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
                                  "source_path": tsv_name, "source_sha256": source_manifest["files"][tsv_name]}
     # New copies carry current product labels; old receipts and downloaded
     # artifact bytes retain their original paths for compatibility/provenance.
+    for role, name in successor_roles.items():
+        mapping[name] = name
+        packages[name] = {"sha256": sha(originals[name].read_bytes()),
+                          "bytes": originals[name].stat().st_size,
+                          "source_path": name,
+                          "source_sha256": source_manifest["files"][name]}
     for name, path in originals.items():
-        if name.startswith("downloads/") and PurePosixPath(name).suffix in {".md", ".txt"}:
+        if (name not in successor_paths and name.startswith("downloads/")
+                and PurePosixPath(name).suffix in {".md", ".txt"}):
             new_name = _branded_path(name, identity)
             require(new_name not in originals and new_name not in changed, "branded document path collision")
             mapping[name] = new_name
@@ -492,6 +566,7 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
     changed[IDENTITY_INPUT] = identity_raw
     changed[DOWNLOAD_MANIFEST] = json_bytes({"schema": "skandisk_downloads_v1", "name": identity["name"],
         "packages": packages, "anki_migrations": receipts,
+        "successor_download_roles": successor_roles,
         "legacy_downloads_preserved": True, "source_manifest_sha256": sha(changed[UPSTREAM_MANIFEST])})
     changed[IMPORT_GUIDE] = _import_guide(identity, receipts)
     changed["skandisk-icon.svg"] = ("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">"
