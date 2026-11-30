@@ -23,3 +23,9 @@ main:focus{outline:none}
 #word-dialog .caution-list li{min-width:0;overflow-wrap:anywhere}
 
 .download-card{overflow-wrap:anywhere}
+
+.site-footer{align-items:center;flex-wrap:wrap;gap:12px 24px}
+.site-footer p{text-align:start}
+.contribute-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;color:var(--green);background:var(--card);font-size:12px;font-weight:600;text-decoration:none}
+.contribute-link:hover{background:var(--soft);border-color:currentColor}
+.contribute-link img{flex:none}

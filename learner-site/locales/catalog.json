@@ -274,6 +274,12 @@
           "status": "draft",
           "text": "Målform"
         },
+        "footer.contribute": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
+          "status": "draft",
+          "text": "Bidrag på GitHub"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
@@ -2163,6 +2169,12 @@
           "source_sha256": "9525c46431f59b16caba5a0615f1336eb2838710438e58ee462847b2b77b0ec5",
           "status": "source",
           "text": "Target form"
+        },
+        "footer.contribute": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
+          "status": "source",
+          "text": "Contribute on GitHub"
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
@@ -4054,6 +4066,12 @@
           "status": "draft",
           "text": "Målform"
         },
+        "footer.contribute": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
+          "status": "draft",
+          "text": "Bidra på GitHub"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
@@ -5944,6 +5962,12 @@
           "status": "draft",
           "text": "Målform"
         },
+        "footer.contribute": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
+          "status": "draft",
+          "text": "Bidra på GitHub"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
@@ -7833,6 +7857,12 @@
           "source_sha256": "9525c46431f59b16caba5a0615f1336eb2838710438e58ee462847b2b77b0ec5",
           "status": "draft",
           "text": "Målform"
+        },
+        "footer.contribute": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
+          "status": "draft",
+          "text": "Bidra på GitHub"
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
