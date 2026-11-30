@@ -214,11 +214,12 @@ async function testMainViewport(viewport) {
         const coverage = await page.evaluate(async () => (await window.UscanLocalization.ready()).coverage());
         assert.equal(coverage.available, Object.keys(sourceMessages).length);
         assert.equal(coverage.total, Object.keys(catalog.locales.en.messages).length);
+        assert.equal(coverage.fallback, 0);
         assert.equal(coverage.fullSiteContent, false);
         if (locale === 'project') {
-          assert.equal(await page.locator('[data-localization-status]').getAttribute('lang'), 'en');
-          assert.equal(await page.locator('[data-localization-status]').getAttribute('data-translation-fallback'), 'true');
-          assert.equal(await page.locator('[data-i18n="page.heading"]').getAttribute('lang'), 'en');
+          assert.equal(await page.locator('[data-localization-status]').getAttribute('lang'), 'x-skandisk');
+          assert.equal(await page.locator('[data-localization-status]').getAttribute('data-translation-fallback'), 'false');
+          assert.equal(await page.locator('[data-i18n="page.heading"]').getAttribute('lang'), 'x-skandisk');
         }
       }
       await page.goto(origin + '/translation.html?lang=nn&mode=qa#translation-main', {waitUntil: 'domcontentloaded'});
@@ -321,8 +322,8 @@ async function testMainViewport(viewport) {
       await page.locator('[data-locale-selector]').selectOption('project');
       assert.equal(await page.locator('#source-text').inputValue(), input);
       await submit(page, 'sv', input, expected, 'partial', false, 'controlled');
-      assert.equal(await page.locator('#translation-summary').getAttribute('lang'), 'en');
-      assert.equal(await page.locator('#evidence-list [data-reason-code]').first().getAttribute('lang'), 'en');
+      assert.equal(await page.locator('#translation-summary').getAttribute('lang'), 'x-skandisk');
+      assert.equal(await page.locator('#evidence-list [data-reason-code]').first().getAttribute('lang'), 'x-skandisk');
       await page.locator('[data-locale-selector]').selectOption('en');
     });
     await check(viewport.width, 'unknown_text_is_preserved_and_flagged', async () => {
@@ -435,6 +436,36 @@ async function testMainViewport(viewport) {
       assert.equal(new URL(page.url()).searchParams.get('lang'), 'da');
       const back = page.locator('a[data-locale-href="./index.html"]').first();
       assert.equal(new URL(await back.getAttribute('href')).searchParams.get('lang'), 'da');
+    });
+    await check(viewport.width, 'skandisk_reading_covers_public_routes_and_lessons', async () => {
+      await page.goto(origin + '/index.html?lang=x-skandisk#start', {waitUntil: 'domcontentloaded'});
+      const strings = catalog.locales.project.messages;
+      const waitForText = (selector, text) => page.waitForFunction(
+        ({selector, text}) => document.querySelector(selector)?.textContent.trim() === text, {selector, text});
+      for (const [route, key] of [['start', 'home'], ['words', 'words'], ['pronunciation', 'sounds'],
+        ['downloads', 'downloads'], ['about', 'about']]) {
+        await page.evaluate(route => { location.hash = route; }, route);
+        await waitForText('main h1 [lang="x-skandisk"]', strings['learner.' + key + '.heading'].text);
+        await noOverflow(page);
+      }
+      const base = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons;
+      const copy = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/project.json'), 'utf8'));
+      for (const lesson of base) {
+        await page.evaluate(id => { location.hash = 'learn/' + id; }, lesson.id);
+        await waitForText('.lesson-main[lang="x-skandisk"] h1', copy[lesson.id].title);
+        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), copy[lesson.id].rules);
+        assert.deepEqual(await page.locator('.example-form').allTextContents(),
+          lesson.examples.map((example, index) => copy[lesson.id].examples[index].displayForm ?? example.form));
+        assert.deepEqual(await page.locator('[data-answer]').allTextContents(), copy[lesson.id].quiz.options);
+        const answer = page.locator('[data-answer="' + lesson.quiz.answer + '"]');
+        await answer.click();
+        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(copy[lesson.id].quiz.explanation));
+      }
+      await screenshot(page, 'skandisk-lesson-' + viewport.width);
+      await page.locator('nav [data-locale-href="./translation.html"]').click();
+      await ready(page);
+      assert.equal(new URL(page.url()).searchParams.get('lang'), 'project');
+      await waitForText('main h1[lang="x-skandisk"]', strings['page.heading'].text);
     });
     await check(viewport.width, 'no_browser_exceptions_external_requests_or_missing_assets', async () => {
       assert.deepEqual(observed.pageErrors, []);

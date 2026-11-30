@@ -26,8 +26,7 @@ class SiteLocalizationTests(unittest.TestCase):
             expected = hashlib.sha256(message["text"].encode("utf-8")).hexdigest()
             self.assertEqual(message["source_sha256"], expected, key)
         for locale, content in catalog["locales"].items():
-            if locale != "project":
-                self.assertEqual(set(content["messages"]), set(source), locale)
+            self.assertEqual(set(content["messages"]), set(source), locale)
             for key, message in content["messages"].items():
                 self.assertEqual(message["source_sha256"], source[key]["source_sha256"], f"{locale}/{key}")
                 self.assertEqual(message["evidence_class"], "model_proposed")
@@ -36,7 +35,7 @@ class SiteLocalizationTests(unittest.TestCase):
     def test_public_lesson_locales_preserve_exercises_and_examples(self):
         site = ROOT / "learner-site"
         source = json.loads((site / "lessons.json").read_bytes())["lessons"]
-        for locale in ("sv", "da", "nb"):
+        for locale in ("sv", "da", "nb", "project"):
             with self.subTest(locale=locale):
                 copy = json.loads((site / "locales/lessons" / f"{locale}.json").read_bytes())
                 self.assertEqual(set(copy), {lesson["id"] for lesson in source})
@@ -49,8 +48,14 @@ class SiteLocalizationTests(unittest.TestCase):
                     self.assertTrue(all(isinstance(rule, str) and rule.strip() for rule in localized["rules"]))
                     self.assertEqual(len(localized["examples"]), len(lesson["examples"]))
                     for original, example in zip(lesson["examples"], localized["examples"], strict=True):
-                        self.assertEqual(set(example), {"translation", "note"})
-                        for key, value in example.items():
+                        fields = {"translation", "note"}
+                        if locale == "project" and (original["pattern"] or original["form"] == "ni → you (plural subject)"):
+                            fields.add("displayForm")
+                            self.assertTrue(example["displayForm"].strip())
+                            self.assertNotEqual(example["displayForm"], original["form"])
+                        self.assertEqual(set(example), fields)
+                        for key in ("translation", "note"):
+                            value = example[key]
                             self.assertIsInstance(value, str)
                             self.assertEqual(bool(value.strip()), bool(original.get(key, "").strip()))
                     quiz = localized["quiz"]
@@ -92,7 +97,7 @@ const api = require('./learner-site/localization.js');
 const original = require('./learner-site/locales/catalog.json');
 const catalog = api.validateCatalog(structuredClone(original));
 const count = Object.keys(catalog.locales.en.messages).length;
-for (const locale of ['en','sv','da','nb']) {
+for (const locale of ['en','sv','da','nb','project']) {
   assert.equal(api.coverage(catalog, locale).available, count);
   assert.equal(api.coverage(catalog, locale).fallback, 0);
 }
@@ -164,8 +169,8 @@ assert.equal(select.children.length,5);
 assert.equal(localized.lang,'sv');
 controller.setLocale('project');
 assert.equal(controller.locale,'project');
-assert.equal(localized.lang,'en');
-assert.equal(localized.dataset.translationFallback,'true');
+assert.equal(localized.lang,'x-skandisk');
+assert.equal(localized.dataset.translationFallback,'false');
 assert.equal(document.documentElement.lang,'x-skandisk');
 assert.equal(new URL(location.href).hash,'#learn/nouns');
 assert.equal(new URL(location.href).searchParams.get('mode'),'dev');
