@@ -460,6 +460,8 @@ async function testMainViewport(viewport) {
       assert.equal(await page.locator('.lesson-source-names').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lesson-source').getAttribute('lang'), null);
       assert.equal(await page.locator('.lesson-source > span[lang="sv"]').count(), 2);
+      await page.locator('[data-locale-selector]').selectOption('da');
+      await page.locator('nav [data-locale-href="./translation.html"][href*="lang=da"]').waitFor();
       await nav.click();
       await ready(page);
       assert.equal(new URL(page.url()).pathname, '/translation.html');
