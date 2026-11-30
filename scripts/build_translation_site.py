@@ -26,6 +26,8 @@ SCHEMA = "uscan_translation_site_0_1"
 MANIFEST = "site-manifest.json"
 BASE_INDEX = "provenance/base-index.html"
 BASE_MANIFEST = "provenance/base-site-manifest.json"
+ENGLISH_VOCABULARY = "data/english-vocabulary.json"
+CORE_VOCABULARY = "implementation/learner_core_additions_v11_0_2.json"
 ASSETS = (
     "translation.html", "translation.js", "translation-ui.js", "translation.css",
     "localization.js", "locales/catalog.json", "data/translation.json",
@@ -37,6 +39,7 @@ NAVIGATION = {
 }
 CAPABILITIES = {
     "source_languages": ["sv", "da", "nb"], "target_id": "project",
+    "word_lookup_languages": ["sv", "da", "nb", "en"],
     "html_target_tag": "x-skandisk", "ui_locales": ["en", "sv", "da", "nb", "project"],
     "translation_modes": ["lexical", "controlled"], "whole_sentence_abstention": True,
     "general_sentence_translation": False, "full_site_content_localized": False,
@@ -75,6 +78,22 @@ def files_at(directory: Path) -> dict[str, str]:
         if path.is_file():
             files[path.relative_to(directory).as_posix()] = sha(path.read_bytes())
     return files
+
+
+def english_vocabulary(curriculum: dict, root: Path) -> bytes:
+    """Project the current learner glossary without modifying its source records."""
+    core = json.loads((root / CORE_VOCABULARY).read_bytes())
+    entries = {}
+    for source in (curriculum, core):
+        for entry in source.get("entries", []):
+            if (entry.get("text_preview_eligible") is False
+                    or "unresolved" in entry.get("english_status", "").lower()
+                    or not all(entry.get(key) for key in ("candidate_id", "form", "pos", "english_gloss"))):
+                continue
+            entries.setdefault(entry["candidate_id"], {
+                key: entry[key] for key in ("candidate_id", "form", "pos", "english_gloss")
+            })
+    return encoded({"entries": list(entries.values())})
 
 
 class InstallShell(HTMLParser):
@@ -203,7 +222,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
     if (base_site / MANIFEST).is_file():
         if json.loads((base_site / MANIFEST).read_bytes()).get("schema") == SCHEMA:
             raise BuildError("use an unmodified base site, not an already packaged translation site")
-    if any((base_site / path).exists() for path in (BASE_INDEX, BASE_MANIFEST)):
+    if any((base_site / path).exists() for path in (BASE_INDEX, BASE_MANIFEST, ENGLISH_VOCABULARY)):
         raise BuildError("base site conflicts with reserved source-provenance paths")
     checked = source_check(root)
     base_files = files_at(base_site)
@@ -229,6 +248,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / "learner-site" / name, destination)
     (output / "index.html").write_bytes(installed)
+    (output / ENGLISH_VOCABULARY).write_bytes(english_vocabulary(curriculum, root))
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -276,6 +296,8 @@ def verify(output: Path, root: Path = ROOT) -> dict:
                      "previously_audited_by_this_step": False}
     if any(manifest["base"].get(key) != value for key, value in expected_base.items()):
         raise BuildError("base site inventory or audit claims differ")
+    if (output / ENGLISH_VOCABULARY).read_bytes() != english_vocabulary(curriculum, root):
+        raise BuildError("English vocabulary differs from its learner entries")
     expected_relocations = {"index.html": BASE_INDEX}
     if MANIFEST in manifest["base"]["files"]:
         expected_relocations[MANIFEST] = BASE_MANIFEST

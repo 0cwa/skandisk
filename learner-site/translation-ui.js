@@ -13,6 +13,9 @@
   const evidence = document.querySelector('#translation-evidence');
   const evidenceList = document.querySelector('#evidence-list');
   const moreEvidence = document.querySelector('#more-evidence');
+  const matches = document.querySelector('#word-matches');
+  const matchRows = document.querySelector('#word-match-rows');
+  const moreMatches = document.querySelector('#more-word-matches');
   const copyButton = document.querySelector('#copy-output');
   const copyStatus = document.querySelector('#copy-status');
   const MAX = window.UscanTranslation?.MAX_TEXT_LENGTH || 20000;
@@ -22,6 +25,7 @@
   let currentResult = null;
   let resultSource = source.value;
   let evidenceLimit = EVIDENCE_PAGE_SIZE;
+  let matchLimit = EVIDENCE_PAGE_SIZE;
   let stateKey = 'status.loading';
   let copyKey = null;
   let loadFailed = false;
@@ -42,8 +46,8 @@
     'error.bundle': 'Could not load the translation data. Reload the page to try again — your text is still in the box.',
     'error.request': 'Could not process this text. Check the selected language and character limit.',
     'error.tooLong': 'Text is too long. Use at most {max} characters.',
-    'error.unsupported': 'Choose Swedish, Danish, or Norwegian Bokmål. Other source languages are not supported yet.',
-    'source.limit': 'Up to {max} characters. Pick the source language explicitly — Nynorsk and English are not supported here yet.',
+    'error.unsupported': 'Choose English, Swedish, Danish, or Norwegian Bokmål.',
+    'source.limit': 'Up to {max} characters. English supports word lookup.',
     'result.empty': 'Enter some text first',
     'result.draft': 'Word suggestions ready',
     'result.partial': 'Partial draft — some words were not matched',
@@ -175,6 +179,7 @@
     label(document.querySelector('#translation-warning'), controlled ? 'controlled.warning' : 'target.warning');
     label(document.querySelector('#translation-legend'), controlled ? 'controlled.legend' : 'result.legend');
     label(document.querySelector('#evidence-description'), controlled ? 'controlled.evidenceDescription' : 'evidence.description');
+    document.querySelector('[data-i18n="controlled.scope"]').hidden = !controlled;
     const example = document.querySelector('#translation-example');
     example.textContent = examples[source.value] || '';
     example.lang = source.value;
@@ -288,6 +293,29 @@
     moreEvidence.hidden = evidenceLimit >= spans.length;
   }
 
+  function renderMatches() {
+    matchRows.replaceChildren();
+    const lexical = currentResult?.lexicalSuggestions || currentResult;
+    const seen = new Set();
+    let more = false;
+    for (const segment of lexical?.segments || []) {
+      for (const candidate of segment.candidates) {
+        const key = [segment.sourceText.toLocaleLowerCase(resultSource), candidate.id].join('\0');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (matchRows.childElementCount >= matchLimit) { more = true; break; }
+        const row = node('tr');
+        const inputCell = node('th', segment.sourceText, resultSource);
+        inputCell.scope = 'row';
+        row.append(inputCell, node('td', candidate.target_text, 'x-skandisk'), node('td', candidate.meaning, 'en'));
+        matchRows.append(row);
+      }
+      if (more) break;
+    }
+    matches.hidden = !matchRows.childElementCount;
+    moreMatches.hidden = !more;
+  }
+
   function renderResult() {
     renderMode();
     output.replaceChildren();
@@ -320,6 +348,7 @@
       }
     }
     renderEvidence();
+    renderMatches();
     if (copyKey) label(copyStatus, copyKey);
     else copyStatus.textContent = '';
     showStatus(stateKey);
@@ -329,6 +358,7 @@
     currentResult = null;
     copyKey = null;
     evidenceLimit = EVIDENCE_PAGE_SIZE;
+    matchLimit = EVIDENCE_PAGE_SIZE;
     stateKey = nextStatus;
     renderResult();
   }
@@ -340,6 +370,8 @@
   });
   source.addEventListener('change', () => {
     input.lang = source.value;
+    mode.querySelector('[value="controlled"]').disabled = source.value === 'en';
+    if (source.value === 'en') mode.value = 'lexical';
     clearResult(loadFailed ? 'error.bundle' : translator ? 'status.changed' : 'status.loading');
   });
   input.addEventListener('input', () => {
@@ -367,6 +399,7 @@
       resultSource = source.value;
       stateKey = (result.mode === 'controlled_draft' && result.status !== 'empty' ? 'controlled.' : 'result.') + result.status;
       evidenceLimit = EVIDENCE_PAGE_SIZE;
+      matchLimit = EVIDENCE_PAGE_SIZE;
       copyKey = null;
       renderResult();
     } catch (error) {
@@ -378,6 +411,10 @@
   moreEvidence.addEventListener('click', () => {
     evidenceLimit += EVIDENCE_PAGE_SIZE;
     renderEvidence();
+  });
+  moreMatches.addEventListener('click', () => {
+    matchLimit += EVIDENCE_PAGE_SIZE;
+    renderMatches();
   });
   copyButton.addEventListener('click', async () => {
     if (!currentResult) return;
@@ -446,23 +483,34 @@
   }
 
   async function initialize() {
-    const results = await Promise.allSettled([
-      window.UscanLocalization ? window.UscanLocalization.ready() : Promise.reject(new Error('Localization unavailable')),
-      fetch('./data/translation.json').then(response => {
-        if (!response.ok) throw new Error('Translation data unavailable');
-        return response.json();
-      }),
-    ]);
-    if (results[0].status === 'fulfilled') controller = results[0].value;
+    async function loadJson(path) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error('Translation data unavailable');
+      return response.json();
+    }
+    window.UscanLocalization?.ready().then(value => {
+      controller = value;
+      label(document.querySelector('#input-limit'), 'source.limit', {max: number(MAX)});
+      renderResult();
+    }).catch(() => { /* The English labels remain available. */ });
+    const vocabulary = loadJson('./data/english-vocabulary.json').catch(() => null);
     renderMode();
     label(document.querySelector('#input-limit'), 'source.limit', {max: number(MAX)});
     try {
-      if (results[1].status !== 'fulfilled' || !window.UscanTranslation) throw new Error('Translation data unavailable');
-      translator = window.UscanTranslation.createTranslator(results[1].value);
-      examples = discoverExamples(results[1].value, translator);
+      const bundle = await loadJson('./data/translation.json');
+      translator = window.UscanTranslation.createTranslator(bundle);
+      examples = discoverExamples(bundle, translator);
       renderMode();
       submit.disabled = false;
       showStatus('status.ready');
+      const english = await vocabulary;
+      if (english) {
+        try {
+          translator = window.UscanTranslation.createTranslator(bundle, {englishVocabulary: english.entries});
+          examples.en = 'bread, water, sleep';
+          source.querySelector('[value="en"]').disabled = false;
+        } catch { /* The other source languages still work. */ }
+      }
     } catch {
       loadFailed = true;
       submit.disabled = true;

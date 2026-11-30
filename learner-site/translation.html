@@ -31,7 +31,7 @@
     <header class="page-heading">
       <span class="eyebrow" data-i18n="page.kicker">Experimental translator</span>
       <h1 data-i18n="page.heading">Try the Skandisk translator.</h1>
-      <p class="lead" data-i18n="page.intro">Draft a supported short sentence or look up words and phrases from Swedish, Danish, or Norwegian Bokmål into Skandisk. This is an early experiment — review every result before using it.</p>
+      <p class="lead" data-i18n="page.intro">Look up words and phrases from English, Swedish, Danish, or Norwegian Bokmål. You can also try sentence drafts for a few Scandinavian patterns.</p>
     </header>
     <p id="translation-warning" class="notice translation-limit">Short-sentence mode only rewrites a small set of exact patterns — everything else stays untouched. Matches are experimental drafts, not full translations.</p>
     <div class="translation-scope-note">
@@ -47,18 +47,19 @@
               <option value="sv" data-i18n="source.swedish">Swedish</option>
               <option value="da" data-i18n="source.danish">Danish</option>
               <option value="nb" data-i18n="source.bokmal">Norwegian Bokmål</option>
+              <option value="en" disabled data-i18n="source.english">English</option>
             </select>
           </div>
           <div class="translation-mode-control">
             <label for="translation-mode" data-i18n="mode.label">Mode</label>
             <select id="translation-mode" name="translation-mode">
-              <option value="controlled" data-i18n="mode.controlled" selected>Short sentences (limited)</option>
-              <option value="lexical" data-i18n="mode.lexical">Words and phrases</option>
+              <option value="lexical" data-i18n="mode.lexical" selected>Words and phrases</option>
+              <option value="controlled" data-i18n="mode.controlled">Short sentences (limited)</option>
             </select>
           </div>
           <label for="source-text" class="translation-text-label" data-i18n="source.inputLabel">Source text</label>
-          <textarea id="source-text" name="source-text" rows="10" maxlength="20000" lang="sv" autocomplete="off" spellcheck="false" aria-describedby="input-limit input-privacy" data-i18n-placeholder="source.placeholder" placeholder="Write or paste Swedish, Danish, or Bokmål text…"></textarea>
-          <p id="input-limit" class="translation-help">Up to 20,000 characters. Pick the source language explicitly — Nynorsk and English are not supported here yet.</p>
+          <textarea id="source-text" name="source-text" rows="10" maxlength="20000" lang="sv" autocomplete="off" spellcheck="false" aria-describedby="input-limit input-privacy" data-i18n-placeholder="source.placeholder" placeholder="Enter words or paste text…"></textarea>
+          <p id="input-limit" class="translation-help">Up to 20,000 characters. English supports word lookup.</p>
           <div class="translation-actions">
             <button class="button" id="translate-submit" type="submit" disabled data-i18n="action.translate">Create draft</button>
             <button class="button secondary" id="clear-input" type="button" data-i18n="action.clear">Clear</button>
@@ -76,6 +77,20 @@
         <p id="copy-status" class="translation-help" role="status" aria-live="polite"></p>
       </section>
     </div>
+    <section id="word-matches" class="panel translation-evidence" aria-labelledby="word-matches-heading" hidden>
+      <h2 id="word-matches-heading" data-i18n="matches.heading">Word matches</h2>
+      <div class="table-wrap">
+        <table class="word-table translation-matches" aria-labelledby="word-matches-heading">
+          <thead><tr>
+            <th scope="col" data-i18n="matches.input">Input</th>
+            <th scope="col">Skandisk</th>
+            <th scope="col" data-i18n="matches.meaning">English meaning</th>
+          </tr></thead>
+          <tbody id="word-match-rows"></tbody>
+        </table>
+      </div>
+      <button id="more-word-matches" type="button" class="button secondary" data-i18n="matches.more" hidden>Show more words</button>
+    </section>
     <section id="translation-evidence" class="panel translation-evidence" aria-labelledby="evidence-heading" hidden>
       <h2 id="evidence-heading" data-i18n="evidence.heading">Word breakdown &amp; sources</h2>
       <p id="evidence-description" class="translation-help">Each breakdown shows which grammar roles and word forms matched a supported pattern. Underlying dictionary matches and other possible readings are listed below.</p>

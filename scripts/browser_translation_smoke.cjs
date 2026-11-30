@@ -171,6 +171,27 @@ async function testMainViewport(viewport) {
   try {
     await page.goto(origin + '/translation.html?lang=en&mode=qa#translation-main', {waitUntil: 'domcontentloaded'});
     await ready(page);
+    await check(viewport.width, 'english_word_lookup_and_match_table', async () => {
+      assert.equal(await page.locator('#translation-mode').inputValue(), 'lexical');
+      await page.waitForFunction(() => !document.querySelector('#source-language option[value="en"]').disabled);
+      await page.locator('#source-language').selectOption('en');
+      assert.equal(await page.locator('#translation-mode option[value="controlled"]').isDisabled(), true);
+      await page.locator('#source-text').fill('bread, water, sleep');
+      await page.locator('#translate-submit').click();
+      assert.equal(await page.locator('#translation-output').textContent(), 'brød, vann, sove');
+      assert.deepEqual(await page.locator('#word-match-rows tr').evaluateAll(rows =>
+        rows.map(row => Array.from(row.cells).map(cell => cell.textContent))), [
+        ['bread', 'brød', 'bread'], ['water', 'vann', 'water'], ['sleep', 'sove', 'sleep'],
+      ]);
+      await page.locator('#source-text').fill('you');
+      await page.locator('#translate-submit').click();
+      assert.equal(await page.locator('#translation-output').textContent(), 'you');
+      assert.ok(await page.locator('#word-match-rows tr').count() > 1);
+      await page.locator('#source-language').selectOption('sv');
+      assert.equal(await page.locator('#translation-mode option[value="controlled"]').isDisabled(), false);
+      assert.equal(await page.locator('#word-matches').isHidden(), true);
+      await noOverflow(page);
+    });
     await check(viewport.width, 'five_locales_accessible_selection_and_input_preservation', async () => {
       const input = 'sova köpa qzxwprivacyfixture';
       await page.locator('#source-language').selectOption('da');

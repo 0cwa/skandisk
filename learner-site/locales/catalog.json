@@ -144,9 +144,9 @@
         },
         "error.unsupported": {
           "evidence_class": "model_proposed",
-          "source_sha256": "71b03e89560e42742745fc7e90b3f829c729818b07f066a60b3c7d47a12101e1",
+          "source_sha256": "f797992b7f6f5f5e3444c87df8819798c92f1ca40f6535888bb7b0c0a388c34a",
           "status": "draft",
-          "text": "Vælg svensk, dansk eller norsk bokmål. Andre kildesprog understøttes ikke endnu."
+          "text": "Vælg engelsk, svensk, dansk eller norsk bokmål."
         },
         "evidence.alternatives": {
           "evidence_class": "model_proposed",
@@ -310,6 +310,30 @@
           "status": "draft",
           "text": "Lektioner, ordforklaringer og resten af læringssiden er stadig på engelsk. Dette valg oversætter i øjeblikket navigationen og oversættelsessiden."
         },
+        "matches.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52f9fac1db616397ba9b221597d6126f690891ff2819cbbfefaa75d71b64268c",
+          "status": "draft",
+          "text": "Ordfund"
+        },
+        "matches.input": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+          "status": "draft",
+          "text": "Søgeord"
+        },
+        "matches.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35faf18c2240ddbfce24b4ef52c6ba19b71b679646b4a010a0d04ea7b58a48ef",
+          "status": "draft",
+          "text": "Engelsk betydning"
+        },
+        "matches.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "27bc1f614af4e110c33e279a8ec2d461d74d9ca76bf23b03f429ebe92b5ae327",
+          "status": "draft",
+          "text": "Vis flere ord"
+        },
         "mode.controlled": {
           "evidence_class": "model_proposed",
           "source_sha256": "e8b22442f483fa2d8446afc1dbf0eb9fa1ca11949a8651c9be9274489ab22c02",
@@ -384,9 +408,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d94459af840d8fae6b871330fbb6ef18b43deafa492cb4fb30691e89552d8a5",
+          "source_sha256": "982a15d5b6a5d369c1c8a7329a6aef99345028a570bbc8a77f9d0401afb18bf6",
           "status": "draft",
-          "text": "Lav et udkast til en understøttet kort sætning, eller slå ord og udtryk op fra svensk, dansk eller norsk bokmål til skandisk. Dette er et tidligt eksperiment — gennemgå altid resultatet før brug."
+          "text": "Slå ord og udtryk op fra engelsk, svensk, dansk eller norsk bokmål. Du kan også prøve sætningsudkast med nogle få skandinaviske mønstre."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -568,6 +592,12 @@
           "status": "draft",
           "text": "Dansk"
         },
+        "source.english": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "status": "draft",
+          "text": "Engelsk"
+        },
         "source.inputLabel": {
           "evidence_class": "model_proposed",
           "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
@@ -582,15 +612,15 @@
         },
         "source.limit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d6f2ab473e67896586c76a354530c1e9d1313e46b82ff7cd37e234e8ff8fd7b",
+          "source_sha256": "15c2ab318a997bea8da8df7b80082c1552f950b0fef0e0c43def5f239d6e38e2",
           "status": "draft",
-          "text": "Højst {max} tegn. Vælg kildesprog udtrykkeligt — nynorsk og engelsk understøttes ikke her endnu."
+          "text": "Højst {max} tegn. Engelsk understøtter ordopslag."
         },
         "source.placeholder": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f67e85d23424c514f9120dc61bdfb1cfb4ac81502aaabf4bbb7122a52cd2a290",
+          "source_sha256": "6ac48e7c95bdf9b88f6af83b1f240b2cb99960b2b8a7248f5ff32faa5837399b",
           "status": "draft",
-          "text": "Skriv eller indsæt svensk, dansk eller norsk bokmålstekst…"
+          "text": "Skriv ord eller indsæt tekst…"
         },
         "source.privacy": {
           "evidence_class": "model_proposed",
@@ -786,9 +816,9 @@
         },
         "error.unsupported": {
           "evidence_class": "model_proposed",
-          "source_sha256": "71b03e89560e42742745fc7e90b3f829c729818b07f066a60b3c7d47a12101e1",
+          "source_sha256": "f797992b7f6f5f5e3444c87df8819798c92f1ca40f6535888bb7b0c0a388c34a",
           "status": "source",
-          "text": "Choose Swedish, Danish, or Norwegian Bokmål. Other source languages are not supported yet."
+          "text": "Choose English, Swedish, Danish, or Norwegian Bokmål."
         },
         "evidence.alternatives": {
           "evidence_class": "model_proposed",
@@ -952,6 +982,30 @@
           "status": "source",
           "text": "Lessons, word meanings, and the rest of the learning guide are still in English. This setting currently translates the navigation bar and the translator page."
         },
+        "matches.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52f9fac1db616397ba9b221597d6126f690891ff2819cbbfefaa75d71b64268c",
+          "status": "source",
+          "text": "Word matches"
+        },
+        "matches.input": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+          "status": "source",
+          "text": "Input"
+        },
+        "matches.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35faf18c2240ddbfce24b4ef52c6ba19b71b679646b4a010a0d04ea7b58a48ef",
+          "status": "source",
+          "text": "English meaning"
+        },
+        "matches.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "27bc1f614af4e110c33e279a8ec2d461d74d9ca76bf23b03f429ebe92b5ae327",
+          "status": "source",
+          "text": "Show more words"
+        },
         "mode.controlled": {
           "evidence_class": "model_proposed",
           "source_sha256": "e8b22442f483fa2d8446afc1dbf0eb9fa1ca11949a8651c9be9274489ab22c02",
@@ -1026,9 +1080,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d94459af840d8fae6b871330fbb6ef18b43deafa492cb4fb30691e89552d8a5",
+          "source_sha256": "982a15d5b6a5d369c1c8a7329a6aef99345028a570bbc8a77f9d0401afb18bf6",
           "status": "source",
-          "text": "Draft a supported short sentence or look up words and phrases from Swedish, Danish, or Norwegian Bokmål into Skandisk. This is an early experiment — review every result before using it."
+          "text": "Look up words and phrases from English, Swedish, Danish, or Norwegian Bokmål. You can also try sentence drafts for a few Scandinavian patterns."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -1210,6 +1264,12 @@
           "status": "source",
           "text": "Danish"
         },
+        "source.english": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "status": "source",
+          "text": "English"
+        },
         "source.inputLabel": {
           "evidence_class": "model_proposed",
           "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
@@ -1224,15 +1284,15 @@
         },
         "source.limit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d6f2ab473e67896586c76a354530c1e9d1313e46b82ff7cd37e234e8ff8fd7b",
+          "source_sha256": "15c2ab318a997bea8da8df7b80082c1552f950b0fef0e0c43def5f239d6e38e2",
           "status": "source",
-          "text": "Up to {max} characters. Pick the source language explicitly — Nynorsk and English are not supported here yet."
+          "text": "Up to {max} characters. English supports word lookup."
         },
         "source.placeholder": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f67e85d23424c514f9120dc61bdfb1cfb4ac81502aaabf4bbb7122a52cd2a290",
+          "source_sha256": "6ac48e7c95bdf9b88f6af83b1f240b2cb99960b2b8a7248f5ff32faa5837399b",
           "status": "source",
-          "text": "Write or paste Swedish, Danish, or Bokmål text…"
+          "text": "Enter words or paste text…"
         },
         "source.privacy": {
           "evidence_class": "model_proposed",
@@ -1428,9 +1488,9 @@
         },
         "error.unsupported": {
           "evidence_class": "model_proposed",
-          "source_sha256": "71b03e89560e42742745fc7e90b3f829c729818b07f066a60b3c7d47a12101e1",
+          "source_sha256": "f797992b7f6f5f5e3444c87df8819798c92f1ca40f6535888bb7b0c0a388c34a",
           "status": "draft",
-          "text": "Velg svensk, dansk eller norsk bokmål. Andre kildespråk støttes ikke ennå."
+          "text": "Velg engelsk, svensk, dansk eller norsk bokmål."
         },
         "evidence.alternatives": {
           "evidence_class": "model_proposed",
@@ -1594,6 +1654,30 @@
           "status": "draft",
           "text": "Leksjoner, ordforklaringer og resten av læringssiden er fortsatt på engelsk. Dette valget oversetter foreløpig navigasjonen og oversettelsessiden."
         },
+        "matches.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52f9fac1db616397ba9b221597d6126f690891ff2819cbbfefaa75d71b64268c",
+          "status": "draft",
+          "text": "Ordtreff"
+        },
+        "matches.input": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+          "status": "draft",
+          "text": "Søkeord"
+        },
+        "matches.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35faf18c2240ddbfce24b4ef52c6ba19b71b679646b4a010a0d04ea7b58a48ef",
+          "status": "draft",
+          "text": "Engelsk betydning"
+        },
+        "matches.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "27bc1f614af4e110c33e279a8ec2d461d74d9ca76bf23b03f429ebe92b5ae327",
+          "status": "draft",
+          "text": "Vis flere ord"
+        },
         "mode.controlled": {
           "evidence_class": "model_proposed",
           "source_sha256": "e8b22442f483fa2d8446afc1dbf0eb9fa1ca11949a8651c9be9274489ab22c02",
@@ -1668,9 +1752,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d94459af840d8fae6b871330fbb6ef18b43deafa492cb4fb30691e89552d8a5",
+          "source_sha256": "982a15d5b6a5d369c1c8a7329a6aef99345028a570bbc8a77f9d0401afb18bf6",
           "status": "draft",
-          "text": "Lag et utkast til en støttet kort setning, eller slå opp ord og uttrykk fra svensk, dansk eller norsk bokmål til skandisk. Dette er et tidlig eksperiment — se alltid gjennom resultatet før bruk."
+          "text": "Slå opp ord og uttrykk fra engelsk, svensk, dansk eller norsk bokmål. Du kan også prøve setningsutkast for noen skandinaviske mønstre."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -1852,6 +1936,12 @@
           "status": "draft",
           "text": "Dansk"
         },
+        "source.english": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "status": "draft",
+          "text": "Engelsk"
+        },
         "source.inputLabel": {
           "evidence_class": "model_proposed",
           "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
@@ -1866,15 +1956,15 @@
         },
         "source.limit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d6f2ab473e67896586c76a354530c1e9d1313e46b82ff7cd37e234e8ff8fd7b",
+          "source_sha256": "15c2ab318a997bea8da8df7b80082c1552f950b0fef0e0c43def5f239d6e38e2",
           "status": "draft",
-          "text": "Høyst {max} tegn. Velg kildespråk uttrykkelig — nynorsk og engelsk støttes ikke her ennå."
+          "text": "Opptil {max} tegn. For engelsk kan du slå opp ord."
         },
         "source.placeholder": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f67e85d23424c514f9120dc61bdfb1cfb4ac81502aaabf4bbb7122a52cd2a290",
+          "source_sha256": "6ac48e7c95bdf9b88f6af83b1f240b2cb99960b2b8a7248f5ff32faa5837399b",
           "status": "draft",
-          "text": "Skriv eller lim inn svensk, dansk eller norsk bokmålstekst…"
+          "text": "Skriv inn ord eller lim inn tekst…"
         },
         "source.privacy": {
           "evidence_class": "model_proposed",
@@ -2075,9 +2165,9 @@
         },
         "error.unsupported": {
           "evidence_class": "model_proposed",
-          "source_sha256": "71b03e89560e42742745fc7e90b3f829c729818b07f066a60b3c7d47a12101e1",
+          "source_sha256": "f797992b7f6f5f5e3444c87df8819798c92f1ca40f6535888bb7b0c0a388c34a",
           "status": "draft",
-          "text": "Välj svenska, danska eller norskt bokmål. Andra källspråk stöds inte än."
+          "text": "Välj engelska, svenska, danska eller norskt bokmål."
         },
         "evidence.alternatives": {
           "evidence_class": "model_proposed",
@@ -2241,6 +2331,30 @@
           "status": "draft",
           "text": "Lektioner, ordförklaringar och resten av lärsidan är fortfarande på engelska. Det här valet översätter för närvarande navigeringen och översättningssidan."
         },
+        "matches.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52f9fac1db616397ba9b221597d6126f690891ff2819cbbfefaa75d71b64268c",
+          "status": "draft",
+          "text": "Ordträffar"
+        },
+        "matches.input": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+          "status": "draft",
+          "text": "Sökord"
+        },
+        "matches.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35faf18c2240ddbfce24b4ef52c6ba19b71b679646b4a010a0d04ea7b58a48ef",
+          "status": "draft",
+          "text": "Engelsk betydelse"
+        },
+        "matches.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "27bc1f614af4e110c33e279a8ec2d461d74d9ca76bf23b03f429ebe92b5ae327",
+          "status": "draft",
+          "text": "Visa fler ord"
+        },
         "mode.controlled": {
           "evidence_class": "model_proposed",
           "source_sha256": "e8b22442f483fa2d8446afc1dbf0eb9fa1ca11949a8651c9be9274489ab22c02",
@@ -2315,9 +2429,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d94459af840d8fae6b871330fbb6ef18b43deafa492cb4fb30691e89552d8a5",
+          "source_sha256": "982a15d5b6a5d369c1c8a7329a6aef99345028a570bbc8a77f9d0401afb18bf6",
           "status": "draft",
-          "text": "Skapa utkast för korta meningar som stöds eller slå upp ord och fraser från svenska, danska eller norskt bokmål till skandisk. Detta är ett tidigt experiment — granska alltid resultatet innan du använder det."
+          "text": "Slå upp ord och fraser från engelska, svenska, danska eller norskt bokmål. Du kan också prova meningsutkast för några skandinaviska mönster."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -2499,6 +2613,12 @@
           "status": "draft",
           "text": "Danska"
         },
+        "source.english": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "status": "draft",
+          "text": "Engelska"
+        },
         "source.inputLabel": {
           "evidence_class": "model_proposed",
           "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
@@ -2513,15 +2633,15 @@
         },
         "source.limit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1d6f2ab473e67896586c76a354530c1e9d1313e46b82ff7cd37e234e8ff8fd7b",
+          "source_sha256": "15c2ab318a997bea8da8df7b80082c1552f950b0fef0e0c43def5f239d6e38e2",
           "status": "draft",
-          "text": "Högst {max} tecken. Välj källspråk uttryckligen — nynorska och engelska stöds inte här än."
+          "text": "Högst {max} tecken. Engelska stöder orduppslag."
         },
         "source.placeholder": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f67e85d23424c514f9120dc61bdfb1cfb4ac81502aaabf4bbb7122a52cd2a290",
+          "source_sha256": "6ac48e7c95bdf9b88f6af83b1f240b2cb99960b2b8a7248f5ff32faa5837399b",
           "status": "draft",
-          "text": "Skriv eller klistra in svensk, dansk eller norsk bokmålstext…"
+          "text": "Skriv in ord eller klistra in text…"
         },
         "source.privacy": {
           "evidence_class": "model_proposed",
