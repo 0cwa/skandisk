@@ -388,6 +388,12 @@
           "status": "draft",
           "text": "Kom i gang med Anki"
         },
+        "learner.downloads.importGuide": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f7193a709ee4a10488dbd98566dcb22a6791a460b74253e35fbd429c4ec56e7",
+          "status": "draft",
+          "text": "Læs importvejledningen, før du opdaterer."
+        },
         "learner.downloads.included": {
           "evidence_class": "model_proposed",
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
@@ -459,6 +465,12 @@
           "source_sha256": "109c62ecb181f2bf0e32dc8dbe45bc7aafa61008748b6b25b99cc534fedf74ec",
           "status": "draft",
           "text": "Ord under gennemgang"
+        },
+        "learner.downloads.update": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6f581c825eed15a4ffaae096e5f6418f57ded460b58dc5e7515518afe66a08f8",
+          "status": "draft",
+          "text": "Opdaterer du en eksisterende Anki-samling?"
         },
         "learner.edition": {
           "evidence_class": "model_proposed",
@@ -1906,6 +1918,12 @@
           "status": "source",
           "text": "How to import into Anki"
         },
+        "learner.downloads.importGuide": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f7193a709ee4a10488dbd98566dcb22a6791a460b74253e35fbd429c4ec56e7",
+          "status": "source",
+          "text": "Read the import guide before updating."
+        },
         "learner.downloads.included": {
           "evidence_class": "model_proposed",
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
@@ -1977,6 +1995,12 @@
           "source_sha256": "109c62ecb181f2bf0e32dc8dbe45bc7aafa61008748b6b25b99cc534fedf74ec",
           "status": "source",
           "text": "Words under review"
+        },
+        "learner.downloads.update": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6f581c825eed15a4ffaae096e5f6418f57ded460b58dc5e7515518afe66a08f8",
+          "status": "source",
+          "text": "Already using an older Anki deck?"
         },
         "learner.edition": {
           "evidence_class": "model_proposed",
@@ -3424,6 +3448,12 @@
           "status": "draft",
           "text": "Kom i gang med Anki"
         },
+        "learner.downloads.importGuide": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f7193a709ee4a10488dbd98566dcb22a6791a460b74253e35fbd429c4ec56e7",
+          "status": "draft",
+          "text": "Les importveiledningen før du oppdaterer."
+        },
         "learner.downloads.included": {
           "evidence_class": "model_proposed",
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
@@ -3495,6 +3525,12 @@
           "source_sha256": "109c62ecb181f2bf0e32dc8dbe45bc7aafa61008748b6b25b99cc534fedf74ec",
           "status": "draft",
           "text": "Ord under gjennomgang"
+        },
+        "learner.downloads.update": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6f581c825eed15a4ffaae096e5f6418f57ded460b58dc5e7515518afe66a08f8",
+          "status": "draft",
+          "text": "Oppdaterer du en eksisterende Anki-samling?"
         },
         "learner.edition": {
           "evidence_class": "model_proposed",
@@ -4947,6 +4983,12 @@
           "status": "draft",
           "text": "Kom igång med Anki"
         },
+        "learner.downloads.importGuide": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f7193a709ee4a10488dbd98566dcb22a6791a460b74253e35fbd429c4ec56e7",
+          "status": "draft",
+          "text": "Läs importguiden innan du uppdaterar."
+        },
         "learner.downloads.included": {
           "evidence_class": "model_proposed",
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
@@ -5018,6 +5060,12 @@
           "source_sha256": "109c62ecb181f2bf0e32dc8dbe45bc7aafa61008748b6b25b99cc534fedf74ec",
           "status": "draft",
           "text": "Ord som granskas"
+        },
+        "learner.downloads.update": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6f581c825eed15a4ffaae096e5f6418f57ded460b58dc5e7515518afe66a08f8",
+          "status": "draft",
+          "text": "Uppdaterar du en befintlig Anki-samling?"
         },
         "learner.edition": {
           "evidence_class": "model_proposed",

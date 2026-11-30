@@ -424,6 +424,10 @@ async function testMainViewport(viewport) {
       for (const [route, key] of [['pronunciation', 'sounds'], ['downloads', 'downloads'], ['about', 'about']]) {
         await page.evaluate(route => { location.hash = route; }, route);
         await waitForText('main h1', catalog.locales.da.messages['learner.' + key + '.heading'].text);
+        if (route === 'downloads') {
+          await waitForText('#skandisk-import-notice span', catalog.locales.da.messages['learner.downloads.update'].text);
+          await waitForText('#skandisk-import-notice a', catalog.locales.da.messages['learner.downloads.importGuide'].text);
+        }
       }
       await nav.click();
       await ready(page);
