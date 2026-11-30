@@ -12,19 +12,43 @@ PUBLIC_PROGRESS_KEY = "uscan-historical-v1-learning-v1"
 COUNT_FIELDS = frozenset({"total", "translated", "unresolved", "missing", "audio", "project_ipa"})
 ENTRY_SCALAR_FIELDS = frozenset({
     "candidate_id", "form", "pos", "english_gloss", "english_definition", "english_status",
-    "text_preview_eligible", "held_status", "eligibility_status", "anki_export_ready",
-    "semantic_evidence_class", "evidence_class", "english_provenance", "pronunciation_status",
+    "learner_eligible", "text_preview_eligible", "held_status", "eligibility_status", "anki_export_ready",
+    "semantic_evidence_class", "form_evidence_class", "inflection_evidence_class", "evidence_class",
+    "semantic_verification", "human_reviewed", "listener_measured", "verified_ipa",
+    "pronunciation_status", "ipa_proposal", "learning_tier", "example", "example_translation",
+    "example_evidence_class",
     "selected_sense_sv", "selected_sense_da", "selected_sense_nb", "gender", "grammatical_number",
     "inflection_class", "countability", "learning_sequence", "sequence", "stream", "project_ipa", "audio_filename",
     "uncertainty_note", "legacy_candidate_id", "inventory_reference_id", "supersedes_candidate_id",
     "meaning_identity_changed",
 })
-ENTRY_LIST_FIELDS = frozenset({"evidence_refs", "meaning_review_refs", "prerequisite_lessons"})
+ENTRY_LIST_FIELDS = frozenset({"evidence_refs", "prerequisite_lessons"})
 REFERENCE_FIELDS = frozenset({
     "country", "language", "source", "source_id", "sense_id", "reference_id", "native_id",
-    "resource_id",
+    "resource_id", "source_snapshot_sha256", "relation", "selection_status", "evidence_class",
+    "attests_project_form",
 })
 REFERENCE_ID = re.compile(r"(?:sense-\d+|bmdef:\d+(?::\d+)?|[\w'-]+\.\.\d+)$", re.I)
+SHA256 = re.compile(r"[a-f0-9]{64}$", re.I)
+REFERENCE_RELATIONS = frozenset({"selected", "alternative", "supports", "related", "unresolved",
+                                  "model_proposed_replacement", "same_sense", "not_same_sense"})
+REFERENCE_STATUSES = frozenset({"selected", "alternative", "not_selected", "unresolved", "not_applicable",
+                                 "model_proposed"})
+EVIDENCE_CLASSES = frozenset({"source_attested", "model_proposed", "rule_derived", "machine_proposed",
+                              "unverified", "not_evaluated", "not_supplied", "selected_unverified"})
+READINESS_AREAS = frozenset({"meaning", "written_form", "inflection", "pronunciation", "audio", "examples"})
+READINESS_STATUSES = frozenset({
+    "adopted_intent", "citation_target_selected_unverified", "invariant_expression", "machine_recommended",
+    "model_composed", "model_proposed", "model_recommended", "not_assessed", "not_evaluated", "not_supplied",
+    "recommended", "selected", "usable",
+})
+PRONUNCIATION_STATUSES = frozenset({
+    "citation_target_selected_unverified", "not_assessed", "not_evaluated", "synthetic_approximation_unverified",
+})
+PUBLIC_CAUTION_REPLACEMENTS = {
+    "heldout_frozen_pronunciation_calibration_transfer": "pronunciation evidence is limited",
+    "native_synonym_heldout_frozen_calibration_transfer": "native synonym evidence is limited",
+}
 APPROVED_SOURCES = frozenset({"SALDO", "DanNet", "COR", "Bokmålsordboka", "NB Uttale", "WordNet–SALDO", "Apertium"})
 ALIAS_FIELDS = frozenset({"form", "label", "searchable"})
 COUNTRIES = frozenset({"sv", "da", "nb", "no"})
@@ -68,12 +92,27 @@ def _reference(value):
     if isinstance(value, dict):
         result = {}
         for key, child in value.items():
-            if key not in REFERENCE_FIELDS or not isinstance(child, str):
+            if key not in REFERENCE_FIELDS:
+                continue
+            if key == "attests_project_form" and child is False:
+                result[key] = False
+                continue
+            if not isinstance(child, str):
                 continue
             if key in {"country", "language"} and child in COUNTRIES:
                 result[key] = child
             elif key == "source" and child in APPROVED_SOURCES:
                 result[key] = child
+            elif key == "source_snapshot_sha256" and SHA256.fullmatch(child):
+                result[key] = child.lower()
+            elif key == "relation" and child in REFERENCE_RELATIONS:
+                result[key] = child
+            elif key == "selection_status" and child in REFERENCE_STATUSES:
+                result[key] = child
+            elif key == "evidence_class" and child in EVIDENCE_CLASSES:
+                result[key] = child
+            elif key == "attests_project_form" and child == "false":
+                result[key] = False
             elif key.endswith("_id") or key in {"sense_id", "reference_id", "native_id"}:
                 if REFERENCE_ID.fullmatch(child):
                     result[key] = child
@@ -81,7 +120,7 @@ def _reference(value):
     return None
 
 
-def _entry(source):
+def _entry(source, available_audio_assets):
     if not isinstance(source, dict):
         raise ValueError("curriculum entries must be objects")
     result = {key: value for key, value in source.items()
@@ -102,6 +141,21 @@ def _entry(source):
         result["historical_selected_senses"] = {country: value for country, value in senses.items()
                                                 if country in COUNTRIES and isinstance(value, str)
                                                 and REFERENCE_ID.fullmatch(value)}
+    readiness = source.get("successor_readiness")
+    if readiness is None and "successor_readiness" in source:
+        result["successor_readiness"] = None
+    elif isinstance(readiness, dict):
+        result["successor_readiness"] = {}
+        for area, pair in readiness.items():
+            if not isinstance(pair, dict):
+                continue
+            projected_pair = {key: value for key, value in pair.items()
+                              if key in {"status", "evidence_class"}
+                              and (value is None or isinstance(value, (str, bool)))
+                              and (key != "status" or value is None or value in READINESS_STATUSES)
+                              and (key != "evidence_class" or value is None or value in EVIDENCE_CLASSES)}
+            if area in READINESS_AREAS and projected_pair:
+                result["successor_readiness"][area] = projected_pair
     country_support = source.get("country_support")
     if isinstance(country_support, dict):
         result["country_support"] = {country: value for country, value in country_support.items()
@@ -117,19 +171,49 @@ def _entry(source):
         result["project_inflection"] = {key: value for key, value in inflection.items()
                                         if key in INFLECTIONS and isinstance(value, str)}
     audio = result.get("audio_filename")
-    if isinstance(audio, str) and ("/" in audio or "\\" in audio or audio in {".", ".."}):
+    if isinstance(audio, str) and (audio not in available_audio_assets
+                                   or "/" in audio or "\\" in audio or audio in {".", ".."}):
         result.pop("audio_filename", None)
+    audio_url = source.get("audio_url")
+    if isinstance(audio_url, str) and audio_url.startswith("./media/"):
+        filename = audio_url.removeprefix("./media/")
+        if filename in available_audio_assets and "/" not in filename and "\\" not in filename:
+            result["audio_url"] = audio_url
     cautions = source.get("cautions")
     if isinstance(cautions, str):
-        result["cautions"] = [item.strip() for item in re.split(r"[;|]", cautions)
-                              if item.strip() and not HELDOUT_CAUTION.search(item)]
+        raw_cautions = [item.strip() for item in re.split(r"[;|]", cautions) if item.strip()]
     elif isinstance(cautions, list):
-        result["cautions"] = [item for item in cautions
-                              if isinstance(item, str) and item.strip() and not HELDOUT_CAUTION.search(item)]
+        raw_cautions = [item.strip() for item in cautions if isinstance(item, str) and item.strip()]
+    else:
+        raw_cautions = []
+    public_cautions = []
+    for item in raw_cautions:
+        replacement = PUBLIC_CAUTION_REPLACEMENTS.get(item)
+        if replacement:
+            public_cautions.append(replacement)
+        elif not HELDOUT_CAUTION.search(item):
+            public_cautions.append(item)
+    if raw_cautions:
+        result["cautions"] = public_cautions
+    pronunciation_status = result.get("pronunciation_status")
+    if isinstance(pronunciation_status, str) and pronunciation_status not in PRONUNCIATION_STATUSES:
+        result.pop("pronunciation_status", None)
+    for key in ("semantic_evidence_class", "form_evidence_class", "inflection_evidence_class", "evidence_class"):
+        value = result.get(key)
+        if value is not None and value not in EVIDENCE_CLASSES:
+            result.pop(key, None)
+    example_class = result.get("example_evidence_class")
+    if example_class not in EVIDENCE_CLASSES:
+        result.pop("example", None)
+        result.pop("example_translation", None)
+        result.pop("example_evidence_class", None)
+    if "example" in result and not result.get("example_evidence_class"):
+        result.pop("example", None)
+        result.pop("example_translation", None)
     return result
 
 
-def project_curriculum(source, *, metadata, downloads, manifest_paths=None):
+def project_curriculum(source, *, metadata, downloads, manifest_paths=None, available_audio_assets=()):
     """Return a site projection without changing the source curriculum.
 
     The caller supplies the canonical edition metadata and reviewed artifact
@@ -168,7 +252,22 @@ def project_curriculum(source, *, metadata, downloads, manifest_paths=None):
         "progress_migration_from": [PUBLIC_PROGRESS_KEY],
         "downloads": safe_downloads,
         "counts": counts,
-        "entries": [_entry(entry) for entry in source["entries"]],
+        "entries": [_entry(entry, frozenset(available_audio_assets)) for entry in source["entries"]],
     }
+    if counts.get("audio") is not None:
+        counts["audio"] = sum(bool(entry.get("audio_filename") or entry.get("audio_url"))
+                               for entry in result["entries"])
+    for flag in ("published", "human_reviewed", "listener_measured", "verified_ipa"):
+        if flag in metadata and isinstance(metadata[flag], bool):
+            result[flag] = metadata[flag]
+    if isinstance(metadata.get("counts_scope"), str) and metadata["counts_scope"].strip():
+        result["counts_scope"] = metadata["counts_scope"]
+    for key, allowed in {
+        "pronunciation_guide_path": {"./pronunciation-guide.json", "./data/pronunciation.json"},
+        "site_manifest_path": {"./site-manifest.json"},
+    }.items():
+        value = metadata.get(key)
+        if value in allowed:
+            result[key] = value
     _reject_local_provenance(result)
     return result

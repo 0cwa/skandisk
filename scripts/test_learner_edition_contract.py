@@ -29,9 +29,22 @@ class LearnerEditionContractTests(unittest.TestCase):
             "inventory_reference_id": "inventory-ref-fixture",
             "meaning_review_refs": ["bmdef:4546:2", "private-note:fixture", "artifacts/private/matched-record.json"],
             "evidence_refs": [{"source": "DanNet", "country": "da", "sense_id": "sense-21005186",
-                               "source_id": "private-note", "relation_to_intent": "private review rationale"},
+                               "source_id": "private-note", "relation_to_intent": "private review rationale",
+                               "source_snapshot_sha256": "a" * 64, "relation": "model_proposed_replacement",
+                               "selection_status": "model_proposed", "evidence_class": "model_proposed",
+                               "attests_project_form": False},
                               {"source": "private-source", "country": "da", "sense_id": "private-sense"}],
-            "cautions": "Keep this learner note | heldout_calibration_transfer",
+            "cautions": ["Keep this learner note", "heldout_frozen_pronunciation_calibration_transfer",
+                         "native_synonym_heldout_frozen_calibration_transfer"],
+            "successor_readiness": {"meaning": {"status": "model_proposed", "evidence_class": "model_proposed",
+                                                 "private_reason": "must not pass"},
+                                    "audio": {"status": "selected_for_unpublished_preview"},
+                                    "private_area": {"status": "usable"}},
+            "pronunciation_status": "synthetic_approximation_unverified",
+            "audio_filename": "fixture.wav",
+            "audio_url": "./media/fixture.wav",
+            "example": "public fixture example", "example_translation": "fixture translation",
+            "example_evidence_class": "model_proposed",
             "selected_source_basis": {"private_source_record": {"complete": True}},
             "whole_historical_record": {"form": "private historical form", "all_fields": "removed"},
             "heldout_cautions": ["private heldout note"],
@@ -61,7 +74,8 @@ class LearnerEditionContractTests(unittest.TestCase):
             "manifest": "./downloads/manifest.json",
             "attribution": "./downloads/SOURCE_ATTRIBUTION.md",
         }
-        projected = project_curriculum(source, metadata=metadata, downloads=downloads)
+        projected = project_curriculum(source, metadata=metadata, downloads=downloads,
+                                        available_audio_assets={"fixture.wav"})
         projected_entry = next(row for row in projected["entries"] if row["form"] == "barn")
         self.assertEqual(projected_entry["candidate_id"], entry["candidate_id"])
         self.assertEqual(projected_entry["form"], "barn")
@@ -70,10 +84,23 @@ class LearnerEditionContractTests(unittest.TestCase):
         self.assertEqual(projected_entry["held_status"], "under_review")
         self.assertEqual(projected_entry["legacy_candidate_id"], "legacy-id-fixture")
         self.assertEqual(projected_entry["inventory_reference_id"], "inventory-ref-fixture")
-        self.assertEqual(projected_entry["meaning_review_refs"], ["bmdef:4546:2"])
         self.assertEqual(projected_entry["evidence_refs"], [{"source": "DanNet", "country": "da",
-                                                              "sense_id": "sense-21005186"}])
-        self.assertEqual(projected_entry["cautions"], ["Keep this learner note"])
+                                                              "sense_id": "sense-21005186",
+                                                              "source_snapshot_sha256": "a" * 64,
+                                                              "relation": "model_proposed_replacement",
+                                                              "selection_status": "model_proposed",
+                                                              "evidence_class": "model_proposed",
+                                                              "attests_project_form": False}])
+        self.assertEqual(projected_entry["cautions"], ["Keep this learner note",
+                                                        "pronunciation evidence is limited",
+                                                        "native synonym evidence is limited"])
+        self.assertEqual(projected_entry["successor_readiness"],
+                         {"meaning": {"status": "model_proposed", "evidence_class": "model_proposed"}})
+        self.assertEqual(projected_entry["pronunciation_status"], "synthetic_approximation_unverified")
+        self.assertEqual(projected_entry["audio_filename"], "fixture.wav")
+        self.assertEqual(projected_entry["audio_url"], "./media/fixture.wav")
+        self.assertEqual(projected_entry["example"], "public fixture example")
+        self.assertNotIn("meaning_review_refs", projected_entry)
         self.assertEqual(projected_entry["historical_selected_senses"], {"sv": "barn..2"})
         self.assertNotIn("selected_sense_sv", projected_entry)
         self.assertEqual(projected_entry["project_inflection"], {"past": "fixture-past"})
