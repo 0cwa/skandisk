@@ -49,7 +49,7 @@ CONTROLS = """
     <select data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"></select>
   </label>
   <p data-localization-status role="status"></p>
-  <p data-legacy-fallback lang="en">Lesson content and dictionary explanations remain in English.</p>
+  <p data-legacy-fallback lang="en">Lessons, word meanings, and the rest of the learning guide are still in English. This setting currently translates the navigation bar and the translator page.</p>
   <p data-locale-warning role="status" hidden></p>
 </section>
 """

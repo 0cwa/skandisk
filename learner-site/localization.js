@@ -218,7 +218,7 @@
       // Default English HTML remains usable when a catalog request fails.
       root.document.documentElement.lang = 'en';
       root.document.querySelectorAll('[data-localization-status]').forEach(element => {
-        element.textContent = 'Interface translations could not be loaded. English is shown.';
+        element.textContent = 'Could not load interface translations — showing English.';
         element.lang = 'en';
       });
       root.document.querySelectorAll('[data-locale-selector]').forEach(element => { element.disabled = true; });

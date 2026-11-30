@@ -1,16 +1,16 @@
 {
   "edition": "historical-v1.0-experimental-teaching",
-  "description": "Model-authored English explanations of the frozen machine-only operational grammar; schematic slots are explicitly marked.",
+  "description": "Plain-English lessons for the historical v1.0 grammar rules. Placeholder slots are shown in brackets.",
   "lessons": [
     {
       "id": "first-words",
       "title": "Start with people",
-      "summary": "Meet the subject pronouns and a useful distinction: ni is “you” in the plural, while nio is the number nine.",
+      "summary": "Learn the subject pronouns and one key distinction: ni means “you” (plural), while nio is the number nine.",
       "duration": "4–6 min",
       "rules": [
-        "Subject pronouns are jeg (I), du (you, singular), han (he), hun (she), vi (we), ni (you, plural), and de (they).",
-        "The historical system chooses ni for addressing more than one person. There is no additional canonical plural-address construction.",
-        "Nio means nine. Keep this numeral separate from ni in both writing and its entry-specific pronunciation."
+        "The subject pronouns are jeg (I), du (you, singular), han (he), hun (she), vi (we), ni (you, plural), and de (they).",
+        "Use ni whenever you address more than one person as the subject.",
+        "Keep ni (plural “you”) separate from nio (nine) in both spelling and pronunciation."
       ],
       "examples": [
         {
@@ -22,19 +22,19 @@
         {
           "form": "ni / nio",
           "translation": "you (plural) / nine",
-          "note": "These are distinct grammatical roles, not interchangeable variants.",
+          "note": "Two different words — not interchangeable.",
           "pattern": false
         }
       ],
       "quiz": {
-        "question": "Which form addresses several people as the subject?",
+        "question": "Which word addresses more than one person as the subject?",
         "options": [
           "ni",
           "nio",
           "jer"
         ],
         "answer": 0,
-        "explanation": "Ni is the plural subject; jer is the plural object and nio is nine."
+        "explanation": "Ni is the plural subject; jer is the plural object and nio means nine."
       },
       "source": [
         "grammar.json · pronouns.subject",
@@ -44,37 +44,37 @@
     {
       "id": "spelling",
       "title": "Read the alphabet",
-      "summary": "The teaching edition uses a small, explicit spelling system. Keep dictionary spellings and names attached to their entries.",
+      "summary": "Skandisk uses a compact, consistent alphabet. Keep dictionary spellings and proper names as written.",
       "duration": "4–6 min",
       "rules": [
-        "The declared alphabet is a–z plus å, ä, and ø.",
-        "Æ and ö occur as native input aliases. In the closed-class grammar and morphology proposals, æ maps to ä and ö maps to ø; do not globally rewrite native evidence or proper names.",
-        "Keep -tion and -sion. A -sjon spelling is an input alias only where it is listed.",
-        "Dictionary spellings are authoritative for their own lexical entries. A spelling pattern does not establish a pronunciation."
+        "The alphabet is a–z plus three extra letters: å, ä, and ø.",
+        "Norwegian/Danish æ maps to ä, and Swedish ö maps to ø in Skandisk grammar forms. Keep proper names and cited native words in their original spelling.",
+        "Keep -tion and -sion endings. A -sjon spelling only appears as an input alias where listed.",
+        "Follow each word’s dictionary spelling. Spelling alone does not tell you how a word is pronounced."
       ],
       "examples": [
         {
           "form": "å · ä · ø",
-          "translation": "The three additional letters in the declared alphabet.",
+          "translation": "The three extra letters in the Skandisk alphabet.",
           "note": "",
           "pattern": false
         },
         {
           "form": "väre",
           "translation": "to be",
-          "note": "The alphabet-compatible grammar proposal corresponding to historical source notation være; not a claim of majority native spelling.",
+          "note": "Uses ä from the Skandisk alphabet (corresponding to source spelling være), without claiming this is the most common native spelling.",
           "pattern": false
         }
       ],
       "quiz": {
-        "question": "What should happen to a proper name containing æ?",
+        "question": "What should you do with a proper name that contains æ?",
         "options": [
           "Always replace æ with ä",
-          "Preserve the native proper name",
+          "Keep the original spelling of the name",
           "Remove the letter"
         ],
         "answer": 1,
-        "explanation": "Proper names retain their native form."
+        "explanation": "Proper names keep their original native spelling."
       },
       "source": [
         "grammar.json · orthography"
@@ -82,37 +82,37 @@
     },
     {
       "id": "simple-clauses",
-      "title": "Build a simple clause",
-      "summary": "Start with a subject, then a finite verb, then an object or another licensed complement.",
+      "title": "Build a simple sentence",
+      "summary": "Start with a subject, add the conjugated verb, and follow with an object or other complement.",
       "duration": "4–6 min",
       "rules": [
-        "The basic order is subject–verb–object (SVO). A finite verb carries the clause’s tense or mood.",
-        "The historical copula uses er in the present and var in the past. Do not generate its present by adding -r to väre.",
-        "The patterns below use ellipses or bracketed slots. Fill them only with a meaning and grammatical frame supported by the relevant entry."
+        "Basic word order is subject–verb–object (SVO). The finite verb is the one carrying tense or mood.",
+        "The verb väre (to be) uses er in the present and var in the past. Do not add -r to väre.",
+        "In the templates below, brackets mark slots to fill with words whose entries support that grammar pattern."
       ],
       "examples": [
         {
           "form": "jeg er …",
           "translation": "I am …",
-          "note": "A copular fragment; the complement has been left open.",
+          "note": "Present-tense opening with the verb er.",
           "pattern": false
         },
         {
           "form": "[subject] + [finite verb] + [object]",
-          "translation": "The subject comes before the finite verb and object.",
+          "translation": "Subject first, then the conjugated verb, then the object.",
           "note": "",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "Which order is the ordinary starting point?",
+        "question": "What is the standard word order for a basic statement?",
         "options": [
           "Object–subject–verb",
           "Subject–verb–object",
           "Verb–object–subject"
         ],
         "answer": 1,
-        "explanation": "SVO is the basic order; the next lesson shows when the subject moves after the finite verb."
+        "explanation": "Statements start with subject–verb–object; the next lesson covers when the subject moves after the verb."
       },
       "source": [
         "grammar.json · syntax.order",
@@ -122,37 +122,37 @@
     },
     {
       "id": "verb-second",
-      "title": "Keep the finite verb second",
-      "summary": "A main clause can begin with an adverbial or another constituent. The finite verb still occupies the second constituent position.",
+      "title": "Keep the verb second",
+      "summary": "A main sentence can start with a time or place phrase instead of the subject, as long as the main verb stays in second place.",
       "duration": "4–6 min",
       "rules": [
-        "V2 means “verb second constituent,” not necessarily “second word.” A multiword opening phrase can be one constituent.",
-        "When an adverbial is fronted, use adverbial + finite verb + subject.",
-        "Do not leave the subject before the finite verb after a fronted adverbial in this operational main-clause pattern."
+        "Verb-second (V2) means second phrase, not necessarily second word. A multi-word opening phrase counts as one unit.",
+        "When you put an adverb or phrase first, place the verb right after it and move the subject behind the verb.",
+        "Don’t leave the subject in front of the verb after a fronted phrase in a main sentence."
       ],
       "examples": [
         {
           "form": "[adverbial] + [finite verb] + jeg + …",
-          "translation": "[Adverbial] + [finite verb] + I + …",
+          "translation": "[Time/place phrase] + [verb] + I + …",
           "note": "",
           "pattern": true
         },
         {
           "form": "[subject phrase] + [finite verb] + …",
-          "translation": "A subject phrase can itself occupy the first constituent slot.",
+          "translation": "A subject phrase can fill the first slot on its own.",
           "note": "",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "After a fronted adverbial, what comes next?",
+        "question": "When a sentence starts with a time or place phrase, what comes next?",
         "options": [
-          "The subject, then the finite verb",
-          "The finite verb, then the subject",
+          "The subject, then the verb",
+          "The conjugated verb, then the subject",
           "Always ikke"
         ],
         "answer": 1,
-        "explanation": "The fronted phrase is first; the finite verb is second; the subject follows."
+        "explanation": "The opening phrase is first, the conjugated verb is second, and the subject comes right after."
       },
       "source": [
         "grammar.json · syntax.main_clause"
@@ -160,49 +160,49 @@
     },
     {
       "id": "questions-negation",
-      "title": "Ask & say no",
-      "summary": "Questions invert the subject and finite verb. The position of ikke depends on the kind of clause.",
+      "title": "Ask questions & say no",
+      "summary": "Yes/no questions put the verb before the subject. Where ikke (not) goes depends on the type of clause.",
       "duration": "4–6 min",
       "rules": [
-        "A yes/no question begins with the finite verb, followed by its subject.",
-        "In a main clause, ikke follows the finite verb. A weak object pronoun comes before ikke.",
-        "In a subordinate clause introduced by at or som, ikke precedes the finite verb. The word at can also mark an infinitive, a different role."
+        "Start a yes/no question with the conjugated verb, followed by the subject.",
+        "In a main sentence, ikke goes after the conjugated verb. A short object pronoun goes before ikke.",
+        "In a subordinate clause starting with at or som, ikke goes before the conjugated verb. Note that at is also used before infinitives (“to …”), which is a separate use."
       ],
       "examples": [
         {
           "form": "er ni …?",
           "translation": "Are you (plural) …?",
-          "note": "Question fragment with the present copula.",
+          "note": "Yes/no question starting with er.",
           "pattern": false
         },
         {
           "form": "jeg er ikke …",
           "translation": "I am not …",
-          "note": "Main-clause negation.",
+          "note": "Main-sentence negation: ikke follows er.",
           "pattern": false
         },
         {
           "form": "at jeg ikke er …",
           "translation": "that I am not …",
-          "note": "Subordinate-clause fragment; at here introduces a clause.",
+          "note": "Subordinate clause introduced by at: ikke comes before er.",
           "pattern": false
         },
         {
           "form": "jeg + [finite verb] + dig + ikke",
-          "translation": "I + [finite verb] + you + not",
-          "note": "Weak-object placement; choose a verb with a supported object frame.",
+          "translation": "I + [verb] + you + not",
+          "note": "A short object pronoun sits between the verb and ikke.",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "Which fragment shows subordinate negation?",
+        "question": "Which example shows negation inside a subordinate clause?",
         "options": [
           "at jeg er ikke …",
           "at jeg ikke er …",
           "at er jeg ikke …"
         ],
         "answer": 1,
-        "explanation": "Subordinate ikke goes before the finite verb."
+        "explanation": "In a subordinate clause, ikke goes before the conjugated verb."
       },
       "source": [
         "grammar.json · syntax.yes_no_question",
@@ -212,13 +212,13 @@
     },
     {
       "id": "object-pronouns",
-      "title": "Choose the object form",
-      "summary": "The person doing something and the person affected by it may use different pronoun forms.",
+      "title": "Use object pronouns",
+      "summary": "Pronouns change form depending on whether they act as the subject or the object.",
       "duration": "4–6 min",
       "rules": [
-        "Object forms are mig (me), dig (you, singular), ham (him), henne (her), oss (us), jer (you, plural), and dem (them).",
-        "Ni is the second-person plural subject; jer is its object form. Eres is a possessive, not an object.",
-        "The reflexive form is sig. A reflexive must fit the supported grammatical frame and reference of the clause."
+        "The object pronouns are mig (me), dig (you, singular), ham (him), henne (her), oss (us), jer (you, plural), and dem (them).",
+        "Use ni as the plural subject and jer as the plural object. Eres is the possessive (“your”), not an object.",
+        "The reflexive pronoun is sig. Use it only when a verb or phrase calls for a reflexive object."
       ],
       "examples": [
         {
@@ -235,20 +235,20 @@
         },
         {
           "form": "han + [supported reflexive verb] + sig",
-          "translation": "he + [supported reflexive verb] + himself",
+          "translation": "he + [reflexive verb] + himself",
           "note": "",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "Which is the plural object “you”?",
+        "question": "Which word is the plural object form of “you”?",
         "options": [
           "eres",
           "ni",
           "jer"
         ],
         "answer": 2,
-        "explanation": "Use jer for the object and ni for the subject."
+        "explanation": "Use jer as the plural object and ni as the plural subject."
       },
       "source": [
         "grammar.json · pronouns.object",
@@ -257,14 +257,14 @@
     },
     {
       "id": "nouns",
-      "title": "Meet common & neuter nouns",
-      "summary": "Nouns keep two genders. Learn the gender with the individual entry rather than guessing from its spelling.",
+      "title": "Common & neuter nouns",
+      "summary": "Nouns have two grammatical genders: common (en) and neuter (et). Learn each noun’s gender with the word itself.",
       "duration": "4–6 min",
       "rules": [
-        "Common-gender singular nouns take en; neuter singular nouns take et. The numeral “one” also agrees as en or et.",
-        "Definite singular is postposed: common -en (-n after e), neuter -et (-t after e), subject to the entry’s lexical override.",
-        "The productive proposal is common plural -er (-r after e) and neuter plural with no added ending. Native irregular stems block blind regularization.",
-        "An unknown gender stays unknown. Use a licensed construction or another entry instead of inventing an article."
+        "Common singular nouns take en; neuter singular nouns take et. The number “one” also uses en or et to match.",
+        "Definite singular (“the …”) attaches to the end of the noun: -en (-n after e) for common, -et (-t after e) for neuter, unless the dictionary entry lists an irregular form.",
+        "The default plural adds -er (-r after e) for common nouns and nothing for neuter nouns. Always check the entry for irregular plurals.",
+        "If a noun’s gender is not listed in the wordlist, don’t guess an article."
       ],
       "examples": [
         {
@@ -281,20 +281,20 @@
         },
         {
           "form": "[neuter singular noun] → [same written form in plural]",
-          "translation": "The regular neuter plural proposal adds no ending.",
-          "note": "A lexical irregular overrides the proposal.",
+          "translation": "Regular neuter plurals add no ending.",
+          "note": "Irregular dictionary forms override this pattern.",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "A noun has no established gender. What should you do?",
+        "question": "What should you do if a noun’s gender is not listed?",
         "options": [
           "Guess et",
           "Guess en",
-          "Keep the gender unresolved"
+          "Leave the gender open instead of guessing"
         ],
         "answer": 2,
-        "explanation": "Missing gender does not license a guessed article or inflection."
+        "explanation": "When gender is unlisted, don’t invent an article or ending."
       },
       "source": [
         "grammar.json · nouns.indefinite_articles",
@@ -304,14 +304,14 @@
     },
     {
       "id": "adjectives",
-      "title": "Make adjectives agree",
-      "summary": "Adjectives reflect common, neuter, plural, and definite contexts. Lexical irregulars take priority over a suffix pattern.",
+      "title": "Match adjectives to nouns",
+      "summary": "Adjectives change for common, neuter, plural, and definite nouns. Check each entry for irregular forms first.",
       "duration": "4–6 min",
       "rules": [
-        "Use the adjective’s base form with a common singular noun. The productive neuter proposal adds -t.",
-        "The plural/definite proposal uses stem + -e. Check the entry for irregular forms before constructing one.",
-        "Demonstratives are den (common), det (neuter), and de (plural). Definite-plural noun endings are not freely interchangeable.",
-        "When a plural noun is supported but its definite-plural suffix is not, the operational fallback is de + adjective-e + bare plural noun."
+        "Use the base adjective with a common singular noun. For neuter singular, the regular ending adds -t.",
+        "For plural and definite nouns, the regular ending is stem + -e. Check the dictionary for irregular forms before adding an ending.",
+        "Demonstratives are den (common), det (neuter), and de (plural). Definite-plural noun endings vary by word and cannot be swapped freely.",
+        "When a noun has a plural form but no listed definite-plural ending, use de + [adjective]-e + [plural noun]."
       ],
       "examples": [
         {
@@ -329,19 +329,19 @@
         {
           "form": "de + [adjective-e] + [supported bare plural noun]",
           "translation": "the / those + [adjective] + [plural noun]",
-          "note": "Analytic fallback; use only an available plural form.",
+          "note": "Fallback pattern when a noun has no listed definite-plural ending.",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "Can -erne and -ena be swapped freely for definite plurals?",
+        "question": "Can you freely swap -erne and -ena for definite plurals?",
         "options": [
-          "Yes, for every noun",
-          "Only the entry-supported form is available",
-          "Only after every neuter noun"
+          "Yes, on any noun",
+          "No — use only the form listed for that word",
+          "Only on neuter nouns"
         ],
         "answer": 1,
-        "explanation": "Definite-plural endings have lexical coverage limits."
+        "explanation": "Definite-plural endings depend on what is supported for each word."
       },
       "source": [
         "grammar.json · adjectives.proposals",
@@ -352,14 +352,14 @@
     },
     {
       "id": "possession",
-      "title": "Say whose it is",
-      "summary": "Possessives distinguish people and agree where the historical paradigm requires it.",
+      "title": "Show possession",
+      "summary": "Possessives mark the owner and agree with the noun’s gender and number where required.",
       "duration": "4–6 min",
       "rules": [
-        "Common/neuter/plural possessives are min/mitt/mine, din/ditt/dine, vår/vårt/våre, and reflexive sin/sitt/sine.",
-        "Eres is the explicitly novel invariant plural “your.” Deres is invariant “their” in this system.",
-        "A possessive phrase uses possessive + adjective-e + bare noun. It does not require an added definite noun ending.",
-        "Ordinary genitive adds -s. For a possessor ending in s, x, or z, use noun + til + possessor. Use an explicit named possessor when reference would be ambiguous."
+        "Possessives with gender/number agreement: min/mitt/mine (my), din/ditt/dine (your, singular), vår/vårt/våre (our), and reflexive sin/sitt/sine (one’s own).",
+        "Eres is Skandisk’s invariant plural “your.” Deres means “their” and stays the same for all nouns.",
+        "After a possessive, use possessive + [adjective]-e + bare noun (no definite ending on the noun).",
+        "Add -s for ordinary possessives (like Anna → Annas). If a name ends in s, x, or z, use [noun] + til + [owner] instead."
       ],
       "examples": [
         {
@@ -376,20 +376,20 @@
         },
         {
           "form": "[noun] + til + [possessor ending in s/x/z]",
-          "translation": "[noun] belonging to [possessor]",
+          "translation": "[noun] belonging to [owner]",
           "note": "",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "Which form is invariant plural “your” in this edition?",
+        "question": "Which word means plural “your” in Skandisk?",
         "options": [
           "jer",
           "eres",
           "deres"
         ],
         "answer": 1,
-        "explanation": "Eres is the model-proposed possessive; jer is the object, deres is third-person plural possession."
+        "explanation": "Eres is plural “your”; jer is the plural object pronoun, and deres means “their.”"
       },
       "source": [
         "grammar.json · pronouns.possessive",
@@ -399,15 +399,15 @@
     },
     {
       "id": "verbs-time",
-      "title": "Use the available verb forms",
-      "summary": "The present has a productive proposal. Past and perfect forms need their own evidence.",
+      "title": "Use verb forms",
+      "summary": "Regular present tense follows a simple rule. Past and perfect forms come from each verb’s dictionary entry.",
       "duration": "4–6 min",
       "rules": [
-        "A regular present adds -r to the infinitive; native irregular evidence overrides it. The infinitive often ends in -e.",
-        "A marked infinitive uses at. A modal takes a bare infinitive, without at.",
-        "Present participles use stem + -ende. Remove final e to obtain a regular stem, otherwise retain the infinitive.",
-        "Perfect uses har + a supported perfect participle. An adjectival or present participle cannot simply fill that slot.",
-        "Do not invent a regular past or copy the source comparisons for väre, ta, or ge into production. When the perfect is unavailable, use a supported simple past or supported temporal construction."
+        "Regular present tense adds -r to the infinitive (which often ends in -e), unless the dictionary lists an irregular form.",
+        "Use at before a standalone infinitive (“to …”). After a modal verb (like kan), drop at and use the bare infinitive.",
+        "Present participles use stem + -ende (drop a final -e on regular stems; otherwise keep the infinitive).",
+        "Perfect tense uses har + a listed past/perfect participle. Don’t substitute an adjective or -ende participle.",
+        "Don’t invent regular past endings or borrow unlisted forms for väre, ta, or ge. When a perfect form isn’t listed, use a supported past form or time phrase."
       ],
       "examples": [
         {
@@ -424,26 +424,26 @@
         },
         {
           "form": "har + [supported perfect participle]",
-          "translation": "have / has + [supported perfect participle]",
+          "translation": "have / has + [past participle]",
           "note": "",
           "pattern": true
         },
         {
           "form": "var",
           "translation": "was / were",
-          "note": "The supported simple past of the historical copula; this does not license a perfect participle.",
+          "note": "Simple past of väre; does not by itself supply a perfect participle.",
           "pattern": false
         }
       ],
       "quiz": {
-        "question": "What belongs after har in the perfect?",
+        "question": "What follows har in the perfect tense?",
         "options": [
           "Any adjective",
           "A supported perfect participle",
-          "Always a present participle in -ende"
+          "Always a present participle ending in -ende"
         ],
         "answer": 1,
-        "explanation": "The perfect needs the correct supported grammatical slot."
+        "explanation": "The perfect tense requires a verb’s supported perfect participle."
       },
       "source": [
         "grammar.json · verbs",
@@ -453,38 +453,38 @@
     },
     {
       "id": "comparison",
-      "title": "Compare with care",
-      "summary": "Use an analytic comparison when a synthetic comparative or superlative has no supported whole form.",
+      "title": "Compare things",
+      "summary": "Use mer (more) and mest (most) whenever an adjective has no listed comparative or superlative form.",
       "duration": "4–6 min",
       "rules": [
-        "For a gradable sense, mer + adjective and mest + adjective are the operational analytic routes.",
-        "Synthetic -ere and -est require slot-specific native whole-word support. A plausible-looking suffix is insufficient.",
-        "Native comparisons for god, stor, and liten are source comparisons, not permission to select a preferred irregular form.",
-        "An inherently non-gradable sense has no degree merely because it is an adjective."
+        "For adjectives that can be compared, mer + adjective (“more …”) and mest + adjective (“most …”) are the default forms.",
+        "Only use -ere and -est endings when the dictionary lists whole-word support for that slot.",
+        "In v1.0, native comparison notes for god, stor, and liten are reference notes — not an automatic choice of one irregular form.",
+        "Non-gradable adjectives don’t take comparative forms."
       ],
       "examples": [
         {
           "form": "mer + [gradable adjective]",
-          "translation": "more + [gradable adjective]",
+          "translation": "more + [adjective]",
           "note": "",
           "pattern": true
         },
         {
           "form": "mest + [gradable adjective]",
-          "translation": "most + [gradable adjective]",
+          "translation": "most + [adjective]",
           "note": "",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "The comparative slot is unavailable, but the sense is gradable. Which route is proposed?",
+        "question": "An adjective can be compared, but no comparative form is listed. What should you use?",
         "options": [
-          "Invent stem + -ere",
+          "Add -ere to the stem",
           "Use mer + the adjective",
-          "Choose any native irregular"
+          "Pick any Scandinavian irregular form"
         ],
         "answer": 1,
-        "explanation": "Mer is the analytic fallback; it does not create a synthetic form."
+        "explanation": "Use mer + adjective as the safe default instead of guessing an ending."
       },
       "source": [
         "grammar.json · adjectives.comparison_policy",
@@ -493,38 +493,38 @@
     },
     {
       "id": "passive-wordbuilding",
-      "title": "Prefer supported constructions",
-      "summary": "Passive frames and new word formations require more than a familiar-looking ending.",
+      "title": "Passives & compounds",
+      "summary": "Stick to listed passive forms and whole dictionary words instead of assembling unfamiliar combinations.",
       "duration": "4–6 min",
       "rules": [
-        "A generic or process -s passive is available only for an attested passive-capable lexical verb. Lexical deponents are separate entries, not generated passives.",
-        "An event/change passive uses bli + a supported participle; a result-state frame uses väre + a supported adjectival participle. Use the listed finite auxiliary in a clause.",
-        "When a passive frame is unavailable, use active SVO with an explicit agent and a supported argument frame.",
-        "A compound or derivative needs native evidence for its complete meaning. Do not insert a linking -s/-e or infer meaning from an affix alone."
+        "Use the -s passive only on verbs that explicitly support it. Verbs that always end in -s (deponents) are separate dictionary entries.",
+        "For an event or change, use bli + a supported participle; for a resulting state, use väre + a supported adjectival participle (with the finite form of bli/väre in a sentence).",
+        "If no passive form is available, write an active subject–verb–object sentence naming who does the action.",
+        "Use compounds and derived words that are listed in the dictionary rather than inventing new ones from parts."
       ],
       "examples": [
         {
           "form": "[agent] + [supported finite verb] + [object]",
-          "translation": "Active clause: who does what to whom.",
+          "translation": "Active sentence: who does what to whom.",
           "note": "",
           "pattern": true
         },
         {
           "form": "bli + [supported participle]",
-          "translation": "to become / be + [supported participle]",
-          "note": "Infinitival event/change frame; not a complete finite clause.",
+          "translation": "to become / be + [participle]",
+          "note": "Infinitive passive pattern; conjugate bli in a full sentence.",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "A passive participle is unavailable. What is the documented fallback?",
+        "question": "If a passive participle isn’t listed, what should you do?",
         "options": [
-          "Invent -et",
-          "Use an active SVO clause with an explicit agent",
-          "Turn every verb into -s"
+          "Invent an -et ending",
+          "Write an active sentence with an explicit subject",
+          "Add -s to any verb"
         ],
         "answer": 1,
-        "explanation": "Use an available active construction instead of manufacturing a missing passive."
+        "explanation": "Switch to an active sentence instead of inventing a missing passive form."
       },
       "source": [
         "grammar.json · passive",
@@ -533,15 +533,15 @@
     },
     {
       "id": "numbers",
-      "title": "Count & write clearly",
-      "summary": "The number system puts tens before units and uses explicit conventions for dates, times, and money.",
+      "title": "Numbers, dates & money",
+      "summary": "Compound numbers put tens before ones, and dates, times, and amounts follow clear international formats.",
       "duration": "4–6 min",
       "rules": [
-        "The cardinals from zero to ten are null, en/et, to, tre, fire, fem, seks, sju, åtte, nio, ti. One agrees with the noun.",
-        "Tens precede units: tjue to is twenty-two. Do not use Danish-style inverted number composition.",
-        "Productive ordinals use digits followed by a period: 1., 2., 21. A spelled-out ordinal requires its own support.",
-        "Write a date as YYYY-MM-DD or DD.MM.YYYY. Avoid slash dates. Scheduled times use a 24-hour clock and explicit offset or IANA zone.",
-        "Use a decimal comma, spaces for grouping, and an explicit ISO currency. Written notation does not itself establish a spoken pronunciation."
+        "Zero to ten: null, en/et, to, tre, fire, fem, seks, sju, åtte, nio, ti. “One” agrees with the noun’s gender (en or et).",
+        "Put tens before ones: tjue to (twenty-two). Don’t use Danish-style reversed tens.",
+        "Write ordinals as digits with a period: 1., 2., 21. Only spell out an ordinal if it is listed in the dictionary.",
+        "Write dates as YYYY-MM-DD or DD.MM.YYYY (avoid slashes). Use 24-hour time with an explicit UTC offset or time zone.",
+        "Use a decimal comma, spaces to group thousands, and an ISO currency code (like NOK). Written formats don’t specify spoken pronunciation."
       ],
       "examples": [
         {
@@ -553,31 +553,31 @@
         {
           "form": "21.",
           "translation": "21st",
-          "note": "Written ordinal notation.",
+          "note": "Written ordinal format.",
           "pattern": false
         },
         {
           "form": "12 345,67 NOK",
           "translation": "12,345.67 Norwegian kroner",
-          "note": "English rendering of written notation, not a project pronunciation.",
+          "note": "English gloss of the written amount, not a spoken pronunciation guide.",
           "pattern": false
         },
         {
           "form": "2026-10-21",
           "translation": "21 October 2026",
-          "note": "Unambiguous machine date.",
+          "note": "ISO date format.",
           "pattern": false
         }
       ],
       "quiz": {
-        "question": "Which expression follows the historical number composition?",
+        "question": "How is twenty-two written in Skandisk?",
         "options": [
           "to tjue",
           "tjue to",
           "nio tjue"
         ],
         "answer": 1,
-        "explanation": "Tens come first, followed by units."
+        "explanation": "Tens always come before ones: tjue to."
       },
       "source": [
         "grammar.json · numbers"
@@ -585,38 +585,38 @@
     },
     {
       "id": "study-next",
-      "title": "Turn patterns into practice",
-      "summary": "A useful learning habit: keep meaning, written form, and sound availability attached to the same entry.",
+      "title": "How to keep learning",
+      "summary": "Build a steady habit: keep each word’s meaning, spelling, and sound linked to its dictionary entry.",
       "duration": "4–6 min",
       "rules": [
-        "Start with the function prerequisites, then follow the curriculum order or search for a meaning you need. The order is a study hypothesis.",
-        "Open each dictionary entry. Read its selected source senses, English status, and cautions; a familiar spelling can have more than one meaning.",
-        "A missing translation, inflection, or sound target stays missing. Use a documented alternative rather than filling the gap by analogy.",
-        "The lessons describe the frozen historical v1.0 machine-only system. The successor research track may adopt different choices."
+        "Start with the core grammar words, then follow the suggested wordlist order or search for words you want to learn.",
+        "Open each word’s details to check its source notes and cautions — a familiar Scandinavian spelling can carry a specific chosen meaning.",
+        "If a meaning, inflected form, or audio clip is missing, leave it open rather than guessing by analogy.",
+        "These lessons reflect the historical v1.0 preview. Newer editions may update spellings, meanings, or grammar choices."
       ],
       "examples": [
         {
           "form": "ni → you (plural subject)",
-          "translation": "Match a written form to its intended grammatical role.",
+          "translation": "Link each spelling to its exact grammatical role.",
           "note": "",
           "pattern": false
         },
         {
           "form": "[entry] + [selected meaning] + [available form]",
-          "translation": "Keep these three pieces together.",
-          "note": "A surface spelling alone does not identify every sense or grammatical slot.",
+          "translation": "Keep word, meaning, and form together.",
+          "note": "A spelling on its own doesn’t tell you every sense or inflection.",
           "pattern": true
         }
       ],
       "quiz": {
-        "question": "Does an available base pronunciation validate all inflected pronunciations?",
+        "question": "If a word has base-form audio, does that confirm how its inflected forms are pronounced?",
         "options": [
           "Yes",
-          "No, each inflected slot needs its own support",
-          "Only if the spellings look similar"
+          "No — inflected forms need their own pronunciation support",
+          "Only if the spelling looks similar"
         ],
         "answer": 1,
-        "explanation": "Written and spoken availability are separate gates."
+        "explanation": "Having a base-word sound clip does not supply verified pronunciations for inflected forms."
       },
       "source": [
         "grammar.json · nouns.emission_guard",
