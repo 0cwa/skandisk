@@ -21,6 +21,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "implementation"))
 from uscan_translation_bundle_v11 import verify as verify_bundle
+from lesson_pronunciation import INDEX_NAME as LESSON_PRONUNCIATION_INDEX
+from lesson_pronunciation import validate_site as validate_lesson_pronunciation
 
 SCHEMA = "uscan_translation_site_0_1"
 MANIFEST = "site-manifest.json"
@@ -303,6 +305,11 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
         except (AudioBuildError, OSError) as exc:
             raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
         audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
+    if (output / LESSON_PRONUNCIATION_INDEX).is_file():
+        try:
+            validate_lesson_pronunciation(output)
+        except ValueError as exc:
+            raise BuildError("lesson pronunciation index validation failed: " + str(exc)) from exc
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -333,6 +340,11 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
         raise BuildError("translation site manifest is missing or invalid") from exc
     if manifest.get("schema") != SCHEMA:
         raise BuildError("unsupported translation site manifest")
+    if (output / LESSON_PRONUNCIATION_INDEX).is_file():
+        try:
+            validate_lesson_pronunciation(output)
+        except ValueError as exc:
+            raise BuildError("lesson pronunciation index validation failed: " + str(exc)) from exc
     if (manifest.get("producer") != "scripts/build_translation_site.py"
             or manifest.get("capabilities") != CAPABILITIES
             or manifest.get("manifest_closure") != MANIFEST_CLOSURE):

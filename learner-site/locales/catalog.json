@@ -850,6 +850,8 @@
           "status": "draft",
           "text": "Se mønstret"
         },
+        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Syntetisk lyd · uprøvet"},
+        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Ordudtale"},
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -2746,6 +2748,8 @@
           "status": "source",
           "text": "Examples"
         },
+        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "source", "text": "Synthetic approximation · unverified"},
+        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "source", "text": "Word pronunciation"},
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -4642,6 +4646,8 @@
           "status": "draft",
           "text": "Se mønsteret"
         },
+        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Syntetisk lyd · uprøvd"},
+        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Orduttale"},
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -6538,6 +6544,8 @@
           "status": "draft",
           "text": "Eksempler"
         },
+        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Synthetic approximation · unverified"},
+        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Word pronunciation"},
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -8434,6 +8442,8 @@
           "status": "draft",
           "text": "Se mönstret"
         },
+        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Syntetiskt ljud · overifierat"},
+        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Orduttal"},
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
