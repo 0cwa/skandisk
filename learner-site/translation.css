@@ -13,7 +13,7 @@
 .site-header:has(+.locale-bar){flex-wrap:wrap}
 .site-header:has(+.locale-bar) nav{flex-wrap:wrap}
 .translation-header{flex-wrap:wrap}
-.translation-header>a:not(.translation-brand){font-size:13px}
+.translation-header nav{margin:0;justify-content:space-between;flex-wrap:wrap;gap:4px 18px}
 .translation-brand{font-family:var(--serif);font-size:32px;line-height:1;text-decoration:none;margin-right:15px}
 .translation-page main{max-width:1400px;margin:0 auto}
 .translation-page .page-heading{max-width:850px;margin-bottom:25px}
@@ -74,4 +74,4 @@
 .translation-footer{gap:15px;align-items:center}
 .translation-footer p{margin:0}
 @media(max-width:900px){.translation-grid{grid-template-columns:1fr}.translation-page textarea,.translation-output{min-height:210px}.translation-header{gap:15px}}
-@media(max-width:500px){.translation-grid>.panel{padding:18px}.translation-brand{font-size:28px}.translation-header>a:not(.translation-brand){order:3;flex-basis:100%}.translation-header .locale-control{min-width:140px;max-width:65%}.localization-notes{padding:0 6%;font-size:11px}.translation-evidence{padding:18px}.translation-evidence dl{grid-template-columns:1fr;gap:2px}.translation-evidence dd{margin-bottom:7px}.translation-panel-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:500px){.translation-grid>.panel{padding:18px}.translation-brand{font-size:28px}.translation-header .locale-control{min-width:140px;max-width:65%}.localization-notes{padding:0 6%;font-size:11px}.translation-evidence{padding:18px}.translation-evidence dl{grid-template-columns:1fr;gap:2px}.translation-evidence dd{margin-bottom:7px}.translation-panel-heading{align-items:flex-start;flex-direction:column}}
