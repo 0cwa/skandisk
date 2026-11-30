@@ -527,10 +527,10 @@ async function testProgressMigration(viewport) {
       {hash: '#learn/simple-clauses', heading: simpleClausesHeading});
       await page.locator('[data-answer="0"]').click();
       await page.reload({waitUntil: 'domcontentloaded'});
-      await page.waitForFunction(key => {
+      await page.waitForFunction(({key, completed}) => {
         const value = JSON.parse(localStorage.getItem(key) || '{}');
-        return value.migrationComplete === true && value.completed?.length === historical.length;
-      }, currentKey);
+        return value.migrationComplete === true && value.completed?.length === completed;
+      }, {key: currentKey, completed: historical.length});
       const migrated = JSON.parse(await page.evaluate(key => localStorage.getItem(key), currentKey));
       assert.deepEqual(migrated.completed, historical.map(lesson => lesson.id));
       assert.deepEqual(migrated.quizAnswers, {'first-words': 2, 'simple-clauses': 0});
@@ -543,6 +543,7 @@ async function testProgressMigration(viewport) {
       const reset = JSON.parse(await page.evaluate(key => localStorage.getItem(key), currentKey));
       assert.deepEqual(reset, {completed: [], learned: [], quizAnswers: {}, migrationComplete: true});
       await page.reload({waitUntil: 'domcontentloaded'});
+      await page.locator('#reset-progress').waitFor({state: 'visible'});
       await page.waitForFunction(key => JSON.parse(localStorage.getItem(key) || '{}').migrationComplete === true,
         currentKey);
       const afterReload = JSON.parse(await page.evaluate(key => localStorage.getItem(key), currentKey));
@@ -559,7 +560,8 @@ async function testProgressMigrationConcurrentWrite(viewport) {
   const curriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
   const legacyKey = curriculum.progress_migration_from[0];
   const currentKey = 'uscan-' + curriculum.edition_id + '-learning-v1';
-  const legacyValue = JSON.stringify({completed: historical.map(lesson => lesson.id), learned: [],
+  const legacyCompleted = historical.map(lesson => lesson.id).filter(id => id !== 'spelling');
+  const legacyValue = JSON.stringify({completed: legacyCompleted, learned: [],
     quizAnswers: {'first-words': 2, 'questions-negation': 1}});
   const {context} = await newContext(viewport);
   const requestStarted = deferred();
@@ -592,9 +594,9 @@ async function testProgressMigrationConcurrentWrite(viewport) {
       await migratingPage.waitForFunction(({key, completed}) => {
         const value = JSON.parse(localStorage.getItem(key) || '{}');
         return value.completed?.length === completed;
-      }, {key: currentKey, completed: historical.length + 1});
+      }, {key: currentKey, completed: legacyCompleted.length + 1});
       const migrated = JSON.parse(await migratingPage.evaluate(key => localStorage.getItem(key), currentKey));
-      assert.deepEqual(migrated.completed, [...historical.map(lesson => lesson.id), 'spelling']);
+      assert.deepEqual(migrated.completed, [...legacyCompleted, 'spelling']);
       assert.deepEqual(migrated.quizAnswers, {'first-words': 2, 'simple-clauses': 2});
       assert.equal(await migratingPage.evaluate(key => localStorage.getItem(key), legacyKey), legacyValue);
     });
