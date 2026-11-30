@@ -2,7 +2,7 @@
 
 const main = document.querySelector('main');
 const dialog = document.querySelector('#word-dialog');
-const state = { curriculum: null, lessons: [], pronunciation: [], errors: [], page: 1, search: '', pos: '', status: '', stream: '', completed: [], learned: [], lessonSearch: '', pronunciationSearch: '', pronunciationCategory: '', pronunciationPage: 1, pronunciationMeta: {}, lessonMeta: {}, pronunciationById: new Map(), articulationGuide: null };
+const state = { curriculum: null, lessons: [], pronunciation: [], errors: [], page: 1, search: '', pos: '', status: '', stream: '', completed: [], learned: [], quizAnswers: {}, lessonSearch: '', pronunciationSearch: '', pronunciationCategory: '', pronunciationPage: 1, pronunciationMeta: {}, lessonMeta: {}, pronunciationById: new Map(), articulationGuide: null };
 const PAGE_SIZE = 35;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let learnerLocale;
@@ -108,9 +108,9 @@ const editionLabel = () => state.curriculum?.edition_label || (isCurrent() ? 'Le
 const packageUrl = key => state.curriculum?.downloads?.[key] || ({apkg:'./downloads/universal-skandinavian-preview.apkg',tsv:'./downloads/universal-skandinavian-preview.tsv',readme:'./downloads/README.txt'})[key];
 function restoreProgress() {
   progressKey = isCurrent() ? 'uscan-' + (state.curriculum.edition_id || state.curriculum.edition) + '-learning-v1' : 'uscan-historical-v1-learning-v1';
-  try { const saved = JSON.parse(localStorage.getItem(progressKey) || '{}'); state.completed = Array.isArray(saved.completed) ? saved.completed : []; state.learned = Array.isArray(saved.learned) ? saved.learned : []; } catch { storageAvailable = false; }
+  try { const saved = JSON.parse(localStorage.getItem(progressKey) || '{}'); state.completed = Array.isArray(saved.completed) ? saved.completed : []; state.learned = Array.isArray(saved.learned) ? saved.learned : []; state.quizAnswers = saved.quizAnswers && typeof saved.quizAnswers === 'object' && !Array.isArray(saved.quizAnswers) ? saved.quizAnswers : {}; } catch { storageAvailable = false; }
 }
-function saveProgress() { try { localStorage.setItem(progressKey, JSON.stringify({completed: state.completed, learned: state.learned})); } catch { storageAvailable = false; } }
+function saveProgress() { try { localStorage.setItem(progressKey, JSON.stringify({completed: state.completed, learned: state.learned, quizAnswers: state.quizAnswers})); } catch { storageAvailable = false; } }
 function storageNote() { return storageAvailable ? interfaceCopy("storage.saved", "Saved locally in this browser.") : interfaceCopy("storage.unavailable", "Browser storage is off — your progress will not be saved after this visit."); }
 function statusLabel(entry) {
   if (unresolved(entry)) return interfaceMessage("words.underReviewDeck", "Meaning under review · excluded from Anki deck").text;
@@ -158,18 +158,25 @@ function grammarRoute(id, previousAnswer) {
   const filterLessons = () => { const query = norm(state.lessonSearch); document.querySelectorAll('[data-lesson-title]').forEach(a => { a.hidden = !a.dataset.lessonTitle.includes(query); }); const select = document.querySelector('#lesson-select'); [...select.options].forEach(o => { const l = lessons.find(l => l.id === o.value); o.hidden = !norm(l.id + ' ' + l.title + ' ' + l.summary).includes(query); }); };
   document.querySelector('#lesson-search').addEventListener('input', e => { state.lessonSearch = e.target.value; filterLessons(); }); filterLessons();
   const answers = [...document.querySelectorAll('[data-answer]')];
-  function showAnswer(button) {
+  function showAnswer(button, {save = true} = {}) {
+    const answer = Number(button.dataset.answer);
     const correct = Number(button.dataset.answer) === lesson.quiz.answer;
     answers.forEach(answer => answer.classList.remove('correct', 'incorrect'));
     button.classList.add(correct ? 'correct' : 'incorrect');
+    if (save) {
+      state.quizAnswers[lesson.id] = answer;
+      saveProgress();
+    }
     const response = correct ? interfaceMessage('lesson.correct', 'Correct.')
       : interfaceMessage('lesson.retry', 'Not quite — try again.');
     const feedback = document.querySelector('.quiz-feedback');
     feedback.textContent = response.text + ' ' + lesson.quiz.explanation;
   }
   answers.forEach(button => button.addEventListener('click', () => showAnswer(button)));
-  const selected = answers.find(button => button.dataset.answer === previousAnswer);
-  if (selected) showAnswer(selected);
+  const savedAnswer = state.quizAnswers[lesson.id];
+  const selected = answers.find(button => button.dataset.answer === String(savedAnswer))
+    || answers.find(button => button.dataset.answer === previousAnswer);
+  if (selected) showAnswer(selected, {save: false});
   document.querySelector('#complete-lesson').addEventListener('click', () => { state.completed = state.completed.includes(lesson.id) ? state.completed.filter(id => id !== lesson.id) : [...state.completed, lesson.id]; saveProgress(); grammarRoute(lesson.id); });
 }
 function posLabel(pos) {
@@ -384,7 +391,7 @@ function about() {
   const pronunciationNote = frequency ? 'This add-on introduces no new IPA or audio and leaves existing sound records unchanged.' : state.curriculum?.recommended_meaning_preview ? `${stats.citationTargets} base-word IPA targets are drafted (unverified); other forms remain open and no new audio is included.` : state.curriculum?.context_preview ? 'This preview reuses base-word audio only, with no new sentence audio or native voice clips.' : interfaceCopy("about.nativeClips", "The twelve source-language voice clips are separate from the Skandisk pronunciation drafts.");
   const progressNote = state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? 'On the same origin, this preview shares your Learner Edition 0.2 browser progress. Progress does not transfer automatically between different hosts.' : 'Each edition stores its browser progress separately.';
   main.innerHTML = `${heading('About', 'How Skandisk is put together', editionLabel(), "about")}<div class="prose"><h2>${interfaceCopy("home.edition", "About this edition")}</h2>${editionDescription}<p>${interfaceCopy("about.checks", "Automated checks verify source links and build integrity, not native-speaker agreement, naturalness, or teaching effectiveness. Testing with native speakers is a future research step, not something already completed here.")}</p><h2>${interfaceCopy("about.evidence", "Meanings & grammar")}</h2><p>${interfaceCopy("about.meaningDescription", "Glosses, notes and examples are learning aids. Source dictionaries support specific meanings, spellings, or grammatical patterns. Complete examples are composed from those pieces. Word details retain disagreements and earlier entry IDs. Reflexive sig belongs to particular expressions.")}</p><h2>${interfaceCopy("about.sounds", "Pronunciation drafts")}</h2><p>${interfaceCopy("about.ipaDescription", "Provisional IPA describes a proposed pronunciation. Synthetic WAV files approximate it. Rhythm and intonation come from the speech engine. Source SAMPA transcriptions are kept separate from IPA.")} ${pronunciationNote}</p><h2>${interfaceCopy("about.progress", "Study order & local progress")}</h2><p>${interfaceCopy("about.studySequence", "The wordlist introduces core grammar words first, followed by layered vocabulary groups. That sequence is an automated starting point, not a tested optimal order. Anki reviews and browser progress are completely separate.")}</p><p>${storageNote()} ${interfaceCopy("about.localOnly", "You need no account. Progress stays in this browser and is saved separately for each edition.")}${state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? " " + progressNote : ""}</p><button class="reset-button" id="reset-progress">${interfaceCopy("about.reset", "Reset local progress")}</button><p id="reset-status" class="storage-note" role="status"></p><h2>${interfaceCopy("about.sources", "Sources & manifests")}</h2><p>${isCurrent() ? 'All lesson files, grammar policies, wordlists, pronunciation records, and downloads are tied together in the release manifest. The past-tense <em>fikk</em> / <em>gav</em> and <em>trenger</em> / <em>har behov for</em> examples come from bounded source checks in Edition 0.2 — they are not a universal past-tense rule and do not claim identical usage across Sweden, Denmark, and Norway.' : interfaceCopy("about.historicalSources", "The v1.0 lessons follow the historical grammar. Entries retain their original source senses.")}</p><ul><li><a href="${esc(packageUrl('readme'))}">${interfaceCopy("downloads.notes", "Package notes")}</a></li><li><a href="${esc(isCurrent() ? state.curriculum.site_manifest_path || state.curriculum.site_manifest_url || './site-manifest.json' : './downloads/manifest.json')}">${isCurrent() ? 'Site file manifest' : interfaceCopy("about.manifestLink", "Edition & file manifest")}</a></li><li><a href="./downloads/SOURCE_ATTRIBUTION.md">${interfaceCopy("about.attribution", "Source attribution")}</a></li><li><a href="./data/curriculum.json" download>${interfaceCopy("about.wordlistLink", "Full wordlist & metadata (JSON)")}</a></li><li><a href="https://github.com/0cwa/skandisk/blob/main/PROJECT_STATE.md" target="_blank" rel="noopener noreferrer">${interfaceCopy("about.githubLink", "Project state on GitHub")}</a></li></ul></div>`;
-  document.querySelector('#reset-progress').addEventListener('click', () => { state.completed=[]; state.learned=[]; saveProgress(); document.querySelector('#reset-status').textContent=interfaceMessage("about.resetDone", "Local progress cleared.").text; });
+  document.querySelector('#reset-progress').addEventListener('click', () => { state.completed=[]; state.learned=[]; state.quizAnswers={}; saveProgress(); document.querySelector('#reset-status').textContent=interfaceMessage("about.resetDone", "Local progress cleared.").text; });
 }
 function route({focus = true} = {}) {
   main.querySelectorAll('audio').forEach(a => a.pause());
@@ -427,6 +434,10 @@ async function init() {
   }
   restoreProgress();
   state.completed = state.completed.filter(id => state.lessons.some(l => l.id === id));
+  state.quizAnswers = Object.fromEntries(Object.entries(state.quizAnswers).filter(([id, answer]) => {
+    const lesson = state.lessons.find(item => item.id === id);
+    return lesson && Number.isInteger(answer) && answer >= 0 && answer < lesson.quiz.options.length;
+  }));
   state.learned = state.learned.filter(id => entries().some(e => e.candidate_id === id));
   document.querySelector('meta[name="description"]').content = 'Learn Skandisk with short grammar lessons, a searchable wordlist, pronunciation drafts, and Anki decks. ' + editionLabel();
   learnerReady = true;
