@@ -112,7 +112,10 @@ class LearnerEditionContractTests(unittest.TestCase):
         self.assertNotIn("language_batch_report", projected_entry)
         self.assertNotIn("private_audit", projected_entry)
         self.assertEqual(set(projected), {"schema", "edition", "edition_id", "edition_label", "edition_status",
-                                          "lessons_path", "progress_migration_from", "downloads", "counts", "entries"})
+                                          "release_status", "selection_status", "lessons_path",
+                                          "progress_migration_from", "downloads", "counts", "entries"})
+        self.assertEqual(projected["release_status"], "preview")
+        self.assertEqual(projected["selection_status"], "model_proposed")
         self.assertNotIn("note_guid", projected_entry)
         self.assertNotIn("inventory_origin", projected_entry)
         self.assertNotIn("selected_source_basis", projected_entry)
