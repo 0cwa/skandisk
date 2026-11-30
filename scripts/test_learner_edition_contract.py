@@ -53,6 +53,8 @@ console.log('canonical edition contract assertions passed');
         html = (ROOT / "learner-site/index.html").read_text("utf-8")
         self.assertLess(html.index("./edition-contract.js"), html.index("./app.js"))
         self.assertIn("canonicalDownloads()[key === 'apkg' ? 'fresh_apkg' : key]", app)
+        self.assertIn("const manifestUrl = canonicalEdition() ? canonicalDownloads().manifest", app)
+        self.assertNotIn("canonicalDownloads()[key === 'apkg' ? 'fresh_apkg' : key] ||", app)
         self.assertIn("['fresh_apkg', 'Fresh collection deck'", app)
         self.assertIn("['upgrade_apkg', 'Upgrade deck'", app)
         self.assertIn("if (!encoded && canonicalEdition())", app)
