@@ -51,6 +51,7 @@ console.log('canonical edition contract assertions passed');
     def test_app_uses_metadata_routes_and_isolated_progress_key(self):
         app = (ROOT / "learner-site/app.js").read_text("utf-8")
         html = (ROOT / "learner-site/index.html").read_text("utf-8")
+        self.assertLess(html.index("./localization.js"), html.index("./app.js"))
         self.assertLess(html.index("./edition-contract.js"), html.index("./app.js"))
         self.assertIn("canonicalDownloads()[key === 'apkg' ? 'fresh_apkg' : key]", app)
         self.assertIn("const manifestUrl = canonicalEdition() ? canonicalDownloads().manifest", app)
