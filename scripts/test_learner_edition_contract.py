@@ -54,6 +54,10 @@ class LearnerEditionContractTests(unittest.TestCase):
                                             "nb": {"whole": "record"},
                                             "private_country": "private-ref"},
             "selected_sense_sv": "private-sense-label",
+            "selected_sense_da": "sense-12345-67890",
+            "related_candidates": [{"candidate_id": "usl1234567890", "review_status": "candidate_needs_review",
+                                    "relation_to_intent": "Exact retrieval hit only; semantic equivalence and replacement are not adjudicated.",
+                                    "english_gloss": "fixture alternative gloss", "candidate_sha256": "b" * 64}],
             "project_inflection": {"past": "fixture-past", "basis": "private source basis"},
             "form_aliases": [{"form": "fixture-alias", "label": "learner-visible",
                               "searchable": True, "source_refs": [{"whole": "record"}]}],
@@ -103,6 +107,12 @@ class LearnerEditionContractTests(unittest.TestCase):
         self.assertNotIn("meaning_review_refs", projected_entry)
         self.assertEqual(projected_entry["historical_selected_senses"], {"sv": "barn..2"})
         self.assertNotIn("selected_sense_sv", projected_entry)
+        self.assertEqual(projected_entry["selected_sense_da"], "sense-12345-67890")
+        self.assertEqual(projected_entry["related_candidates"], [{
+            "candidate_id": "usl1234567890", "review_status": "candidate_needs_review",
+            "relation": "unresolved_retrieval_match",
+            "reason": "Retrieval match only; equivalence and replacement remain unreviewed.",
+        }])
         self.assertEqual(projected_entry["project_inflection"], {"past": "fixture-past"})
         self.assertEqual(projected_entry["form_aliases"], [{"form": "fixture-alias", "label": "learner-visible",
                                                              "searchable": True}])

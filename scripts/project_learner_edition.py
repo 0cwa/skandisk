@@ -23,7 +23,7 @@ ENTRY_SCALAR_FIELDS = frozenset({
     "meaning_identity_changed",
 })
 ENTRY_LIST_FIELDS = frozenset({"prerequisite_lessons"})
-REFERENCE_ID = re.compile(r"(?:sense-\d+(?:_\d+)*|bmdef:\d+(?::\d+)?|[\w'-]+\.\.\d+)$", re.I)
+REFERENCE_ID = re.compile(r"(?:sense-\d+(?:[_-]\d+)*|bmdef:\d+(?::\d+)?|[\w'-]+\.\.\d+)$", re.I)
 SHA256 = re.compile(r"[a-f0-9]{64}$", re.I)
 EVIDENCE_CLASSES = frozenset({"source_attested", "model_proposed", "rule_derived", "machine_proposed",
                               "unverified", "not_evaluated", "not_supplied", "selected_unverified"})
@@ -41,7 +41,7 @@ RELATED_RELATIONS = frozenset({
     "Exact retrieval hit only; semantic equivalence and replacement are not adjudicated.",
     "Bound identity review link; this row receives a new scoped identity.",
 })
-RELATED_ID = re.compile(r"usc\d+_[a-f0-9]{20,24}$", re.I)
+RELATED_ID = re.compile(r"(?:us[cl][a-z0-9_]{10,32}|[a-z][a-z0-9_.:-]{2,63})$", re.I)
 PRONUNCIATION_STATUSES = frozenset({
     "citation_target_selected_unverified", "not_assessed", "not_evaluated", "synthetic_approximation_unverified",
 })
