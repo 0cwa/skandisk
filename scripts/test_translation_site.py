@@ -114,6 +114,23 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
             self.assertEqual((output / "index.html").read_text(), install_shell(BASE_HTML))
             self.assertEqual(verify(output), manifest)
 
+    def test_accepts_existing_localization_script_without_duplicating_it(self):
+        localized = BASE_HTML.replace(
+            '<script src="./app.js" defer></script>',
+            '<script src="./localization.js" defer></script>\n<script src="./app.js" defer></script>',
+        )
+        installed = install_shell(localized)
+        self.assertEqual(installed.count('src="./localization.js"'), 1)
+        self.assertEqual(installed.count('data-locale-selector'), 1)
+
+    def test_does_not_duplicate_existing_locale_controls(self):
+        localized = BASE_HTML.replace(
+            '<script src="./app.js" defer></script>',
+            '<script src="./localization.js" defer></script>\n<script src="./app.js" defer></script>',
+        ).replace('</header>', '<select data-locale-selector></select></header>')
+        installed = install_shell(localized)
+        self.assertEqual(installed.count('data-locale-selector'), 1)
+
     def test_audio_is_extracted_before_manifest_and_bound_to_exact_apkg(self):
         with tempfile.TemporaryDirectory() as temp:
             base = self.fixture(temp)
@@ -143,6 +160,40 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
                                             payload_suffix=b"changed")
             with self.assertRaisesRegex(BuildError, "input hash differs"):
                 verify(output, audio_apkg=changed)
+
+    def test_successor_overlay_keeps_frozen_translation_curriculum_and_vocabulary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = self.fixture(temp)
+            successor = Path(temp) / "successor-curriculum.json"
+            lineage = Path(temp) / "lineage.json"
+            successor_value = {
+                "schema": "uscan_successor_anki_curriculum_0_1",
+                "edition": "machine-recommended-0.2", "edition_id": "fixture-successor",
+                "edition_status": "preview", "edition_binding": "successor",
+                "lineage_path": "./data/lineage.json",
+                "entries": [{"candidate_id": "new", "form": "vatn", "pos": "NOUN",
+                             "english_gloss": "water"}],
+            }
+            lineage_value = {"schema": "uscan_public_learner_lineage_0_1",
+                             "counts": {"historical_unresolved": 20, "ambiguous_relations": 1},
+                             "historical_unresolved": [{} for _ in range(20)],
+                             "ambiguous_lineage": [{}]}
+            successor.write_bytes(encoded(successor_value))
+            lineage.write_bytes(encoded(lineage_value))
+            output = Path(temp) / "output"
+            manifest = build(base, output, successor_curriculum=successor, successor_lineage=lineage)
+            self.assertEqual((output / "data/curriculum.json").read_bytes(), successor.read_bytes())
+            self.assertEqual((output / "data/lineage.json").read_bytes(), lineage.read_bytes())
+            self.assertEqual((output / "provenance/base-curriculum.json").read_bytes(),
+                             (base / "data/curriculum.json").read_bytes())
+            self.assertEqual(manifest["base"]["relocations"]["data/curriculum.json"],
+                             "provenance/base-curriculum.json")
+            frozen_vocab = english_vocabulary(json.loads((base / "data/curriculum.json").read_bytes()), ROOT)
+            self.assertEqual((output / ENGLISH_VOCABULARY).read_bytes(), frozen_vocab)
+            with self.assertRaisesRegex(BuildError, "exact successor"):
+                verify(output)
+            self.assertEqual(verify(output, successor_curriculum=successor,
+                                    successor_lineage=lineage), manifest)
 
     def test_audio_closure_failure_prevents_site_manifest_creation(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -239,8 +290,9 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
         self.assertIn('data-i18n="nav.words"', installed)
         self.assertIn('data-locale-href="./translation.html"', installed)
         self.assertIn('data-i18n-aria-label="locale.label"', installed)
-        with self.assertRaisesRegex(BuildError, "already has locale"):
-            install_shell(installed)
+        existing_localization = install_shell(installed)
+        self.assertEqual(existing_localization.count('src="./localization.js"'), 1)
+        self.assertEqual(existing_localization.count('data-locale-selector'), 1)
         with self.assertRaisesRegex(BuildError, "expected one"):
             install_shell(BASE_HTML.replace('<script src="./app.js" defer></script>', ""))
 

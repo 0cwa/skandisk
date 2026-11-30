@@ -1,16 +1,17 @@
 'use strict';
 
-// Public site binding for a canonical learner edition. The publisher supplies
-// the identifier and file paths; the site never derives either from a preview.
+// Technical binding for supported successor-preview routes. The visible
+// edition status remains preview and the site never derives a release choice.
 (function (root) {
-  function isCanonicalEdition(curriculum) {
-    return curriculum?.edition_status === 'canonical'
+  function isSuccessorEdition(curriculum) {
+    return curriculum?.edition_binding === 'successor'
+      && curriculum?.edition_status === 'preview'
       && typeof curriculum.edition_id === 'string'
       && curriculum.edition_id.trim().length > 0;
   }
 
-  function canonicalDownloads(curriculum) {
-    if (!isCanonicalEdition(curriculum)) return null;
+  function successorDownloads(curriculum) {
+    if (!isSuccessorEdition(curriculum)) return null;
     const files = curriculum.downloads || {};
     const result = {};
     for (const key of ['fresh_apkg', 'upgrade_apkg', 'frequency_preview_upgrade_apkg', 'tsv', 'readme', 'manifest', 'attribution']) {
@@ -26,7 +27,7 @@
   }
 
   function progressMigrationKeys(curriculum) {
-    if (!isCanonicalEdition(curriculum)) return [];
+    if (!isSuccessorEdition(curriculum)) return [];
     return Array.isArray(curriculum.progress_migration_from)
       ? [...new Set(curriculum.progress_migration_from.filter(value =>
         typeof value === 'string' && value.startsWith('uscan-') && value.endsWith('-learning-v1')
@@ -34,7 +35,7 @@
       : [];
   }
 
-  const api = Object.freeze({isCanonicalEdition, canonicalDownloads, progressMigrationKeys});
+  const api = Object.freeze({isSuccessorEdition, successorDownloads, progressMigrationKeys});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.UscanEditionContract = api;
 })(globalThis);

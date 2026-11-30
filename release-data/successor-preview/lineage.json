@@ -1,0 +1,181 @@
+{
+  "ambiguous_lineage": [
+    {
+      "candidate_ids": [
+        "temporal.day:dag",
+        "intentcand_cc3ad9445a2d0c6a0c1636ae"
+      ],
+      "historical_candidate_id": "temporal.day:dag",
+      "hold_reason": "The historical identity may be a split or an extension; equivalence remains unresolved.",
+      "relation": "unresolved_split_or_extension",
+      "status": "unresolved"
+    }
+  ],
+  "counts": {
+    "ambiguous_relations": 1,
+    "historical_unresolved": 20
+  },
+  "historical_unresolved": [
+    {
+      "historical_candidate_id": "usc4_744f6a22b132d11c7b75",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_744f6a22b132d11c7b75",
+      "replacement_note_guid": "yvaY2/+}vr",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_612605f250ff72c30523",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_612605f250ff72c30523",
+      "replacement_note_guid": "D+,?[73O)A",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_47e5802a38c10506dde5",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_47e5802a38c10506dde5",
+      "replacement_note_guid": "jo,2zTHt2v",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_b36029903838b8756909",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_b36029903838b8756909",
+      "replacement_note_guid": "p.q^Ca=D8$",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_0bc00ccb891776e47274",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_0bc00ccb891776e47274",
+      "replacement_note_guid": "wqaiNA7,Yj",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_e7e1862da65c2d90add0",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_e7e1862da65c2d90add0",
+      "replacement_note_guid": "K:P&vEab;C",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_f1f2c756e591e6c5374c",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_f1f2c756e591e6c5374c",
+      "replacement_note_guid": "Ai|camKuN2",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_f376623349e7ba339893",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_f376623349e7ba339893",
+      "replacement_note_guid": "DW&8XD~>nQ",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_2477d1390965f19e3ffa",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_2477d1390965f19e3ffa",
+      "replacement_note_guid": "CFjSx~g,w`",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_b72b3a1b992fdd2c763c",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_b72b3a1b992fdd2c763c",
+      "replacement_note_guid": "M/0,IXqqK/",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_bf6c88cf00c64f8e59f8",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_bf6c88cf00c64f8e59f8",
+      "replacement_note_guid": "o}>nbe2AwZ",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_760052c6bca100614e0a",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_760052c6bca100614e0a",
+      "replacement_note_guid": "okC4jkM05H",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_bf91aebd8b134f034f8b",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_bf91aebd8b134f034f8b",
+      "replacement_note_guid": "fl[WwW(R;",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_2e8a93bc411d2bb64d44",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_2e8a93bc411d2bb64d44",
+      "replacement_note_guid": "P<jo6y>])D",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_b27869c0c56511c63be2",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_b27869c0c56511c63be2",
+      "replacement_note_guid": "GH:A9rF@]D",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_ee4078aa28c4e69c1cca",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_ee4078aa28c4e69c1cca",
+      "replacement_note_guid": "M7ZemAQdBj",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_d68d1d48ab05e4e2331a",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_d68d1d48ab05e4e2331a",
+      "replacement_note_guid": "OtiREKyluo",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_e6782d7e47636a23997b",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_e6782d7e47636a23997b",
+      "replacement_note_guid": "x`iE~p:[5#",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_471b777e439631c209dc",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_471b777e439631c209dc",
+      "replacement_note_guid": "H+G9nHKA,K",
+      "status": "unresolved"
+    },
+    {
+      "historical_candidate_id": "usc4_8d5e0650c250bbd69729",
+      "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+      "relation": "model_proposed_replacement",
+      "replacement_candidate_id": "usl02_8d5e0650c250bbd69729",
+      "replacement_note_guid": "KgTRq_[Vs",
+      "status": "unresolved"
+    }
+  ],
+  "schema": "uscan_public_learner_lineage_0_1"
+}

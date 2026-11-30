@@ -37,6 +37,11 @@ READINESS_STATUSES = frozenset({
     "recommended", "selected", "usable",
 })
 READINESS_SCOPES = frozenset({"common_indefinite_singular_citation", "invariant_calendar_expression"})
+LESSON_ID = re.compile(r"[a-z][a-z0-9-]{1,63}$")
+LINEAGE_ID = re.compile(r"[a-z][a-z0-9_.:-]{2,63}$", re.I)
+# Anki's generated GUID alphabet includes printable punctuation. Values are
+# retained only after exact membership in the independently parsed active deck.
+NOTE_GUID = re.compile(r"[!-~]{8,64}$")
 RELATED_STATUSES = frozenset({"candidate_needs_review", "reviewed_related_candidate"})
 RELATED_RELATIONS = frozenset({
     "Exact retrieval hit only; semantic equivalence and replacement are not adjudicated.",
@@ -51,12 +56,14 @@ PUBLIC_CAUTION_REPLACEMENTS = {
     "native_synonym_heldout_frozen_calibration_transfer": "native synonym evidence is limited",
     "written_neighbor_collision_events": "Written-form neighbors exist; their meanings remain unresolved.",
     "native_collision_neighbor_semantics_unresolved": "Neighboring native meanings remain unresolved.",
-    "proxy_scores_not_listener_measurements": "Proxy scores are not listener measurements.",
+    "independently_agreed_native_model_semantics": "Independent models agreed on this proposed meaning.",
+    "proxy_scores_not_listener_measurements": "Pronunciation scores come from automated checks. Listener measurements are unavailable for this draft.",
     "high_confusion_risk": "High confusion risk.",
 }
 APPROVED_SOURCES = {
     "saldo": "SALDO", "dannet": "DanNet", "bokmaalsordboka": "Bokmålsordboka",
     "bokmålsordboka": "Bokmålsordboka",
+    "uib_nb_lemma": "UiB Norwegian lemma",
     "saldo_morph": "SALDO Morphology", "dannet_cor": "DanNet/COR", "lexin": "LEXIN",
     "uib_nb_historical": "UiB Norwegian pronunciation dictionary",
     "cor": "COR", "nb_uttale": "NB Uttale", "wordnet_saldo": "WordNet–SALDO",
@@ -112,17 +119,22 @@ def _reference(value):
         return None
     result = {}
     source = value.get("source")
+    if source is None and value.get("resource_id") == "uib_nb_lemma":
+        source = "uib_nb_lemma"
     if isinstance(source, str) and source.lower() in APPROVED_SOURCES:
         result["source"] = APPROVED_SOURCES[source.lower()]
         result["source_alias"] = source.lower()
     country = value.get("country", value.get("language"))
     if isinstance(country, str) and country.lower() in COUNTRIES:
         result["country"] = country.lower()
-    for raw_key in ("source_snapshot_sha256", "source_sha256", "article_source_sha256"):
+    for raw_key in ("source_snapshot_sha256", "source_sha256"):
         digest = value.get(raw_key)
         if isinstance(digest, str) and SHA256.fullmatch(digest):
             result["source_snapshot_sha256"] = digest.lower()
             break
+    article_digest = value.get("article_source_sha256")
+    if isinstance(article_digest, str) and SHA256.fullmatch(article_digest):
+        result["article_source_sha256"] = article_digest.lower()
     for raw_key in ("source_record_sha256", "record_sha256", "article_sha256", "canonical_record_sha256",
                     "member_sha256"):
         digest = value.get(raw_key)
@@ -169,7 +181,7 @@ def _reference(value):
     return None
 
 
-def _entry(source, available_audio_assets):
+def _entry(source, available_audio_assets, available_lesson_ids=None):
     if not isinstance(source, dict):
         raise ValueError("curriculum entries must be objects")
     result = {key: value for key, value in source.items()
@@ -179,18 +191,40 @@ def _entry(source, available_audio_assets):
     for key in ENTRY_LIST_FIELDS:
         values = source.get(key)
         if isinstance(values, list):
-            result[key] = [item for item in values if isinstance(item, str) and re.fullmatch(r"lesson-[\w-]+", item)]
-    evidence_sources = [source.get("evidence_refs"), source.get("meaning_review_refs")]
+            valid = []
+            unmatched = []
+            untyped_count = 0
+            for item in values:
+                if not isinstance(item, str) or not LESSON_ID.fullmatch(item):
+                    untyped_count += 1
+                elif available_lesson_ids is None or item in available_lesson_ids:
+                    valid.append(item)
+                else:
+                    unmatched.append(item)
+            result[key] = valid
+            if unmatched:
+                result["unmatched_prerequisite_lessons"] = unmatched
+            if untyped_count:
+                result["unmatched_prerequisite_lesson_count"] = untyped_count
+    evidence_sources = [("entry_evidence", source.get("evidence_refs")),
+                        ("meaning_review", source.get("meaning_review_refs"))]
     clarification = source.get("source_clarification")
     if isinstance(clarification, dict):
-        evidence_sources.append(clarification.get("evidence_refs"))
+        evidence_sources.append(("source_clarification", clarification.get("evidence_refs")))
     references = []
-    for evidence_source in evidence_sources:
+    for scope, evidence_source in evidence_sources:
         if isinstance(evidence_source, list):
             for item in evidence_source:
                 projected_ref = _reference(item)
-                if projected_ref and projected_ref not in references:
-                    references.append(projected_ref)
+                if projected_ref:
+                    projected_ref["source_scopes"] = [scope]
+                    prior = next((ref for ref in references
+                                  if {key: value for key, value in ref.items() if key != "source_scopes"}
+                                  == {key: value for key, value in projected_ref.items() if key != "source_scopes"}), None)
+                    if prior is None:
+                        references.append(projected_ref)
+                    elif scope not in prior["source_scopes"]:
+                        prior["source_scopes"].append(scope)
     if references:
         result["evidence_refs"] = references
     omissions = {"untyped_reference_withheld": 0, "unscoped_reference_withheld": 0}
@@ -316,7 +350,8 @@ def _entry(source, available_audio_assets):
     return result
 
 
-def project_curriculum(source, *, metadata, downloads, manifest_paths=None, available_audio_assets=()):
+def project_curriculum(source, *, metadata, downloads, manifest_paths=None, available_audio_assets=(),
+                       available_lesson_ids=None):
     """Return a site projection without changing the source curriculum.
 
     The caller supplies the canonical edition metadata and reviewed artifact
@@ -350,14 +385,17 @@ def project_curriculum(source, *, metadata, downloads, manifest_paths=None, avai
         "edition": metadata["edition"],
         "edition_id": metadata["edition_id"],
         "edition_label": metadata["edition_label"],
-        "edition_status": "canonical",
+        "edition_status": "preview",
+        "edition_binding": "successor",
         "release_status": "preview",
         "selection_status": "model_proposed",
         "lessons_path": metadata["lessons_path"],
         "progress_migration_from": [PUBLIC_PROGRESS_KEY],
         "downloads": safe_downloads,
         "counts": counts,
-        "entries": [_entry(entry, frozenset(available_audio_assets)) for entry in source["entries"]],
+        "entries": [_entry(entry, frozenset(available_audio_assets),
+                           frozenset(available_lesson_ids) if available_lesson_ids is not None else None)
+                    for entry in source["entries"]],
     }
     if counts.get("audio") is not None:
         counts["audio"] = sum(bool(entry.get("audio_filename") or entry.get("audio_url"))
@@ -374,5 +412,79 @@ def project_curriculum(source, *, metadata, downloads, manifest_paths=None, avai
         value = metadata.get(key)
         if value in allowed:
             result[key] = value
+    if metadata.get("lineage_path") == "./data/lineage.json":
+        result["lineage_path"] = "./data/lineage.json"
     _reject_local_provenance(result)
     return result
+
+
+def project_lineage(source, *, active_candidate_ids, active_note_guids):
+    """Reduce historical lineage to identity links, unresolved status and holds."""
+    if not isinstance(source, dict):
+        raise ValueError("lineage source must be an object")
+    history = source.get("historical_unresolved")
+    ambiguous = source.get("ambiguous_lineage")
+    if not isinstance(history, list) or not isinstance(ambiguous, list):
+        raise ValueError("lineage source must contain historical and ambiguous lists")
+    if len(history) != 20 or len(ambiguous) != 1:
+        raise ValueError("successor lineage must retain 20 historical links and one unresolved ambiguity")
+    active_ids = frozenset(active_candidate_ids)
+    active_guids = frozenset(active_note_guids)
+    projected_history = []
+    seen_guids = set()
+    for item in history:
+        if not isinstance(item, dict) or not isinstance(item.get("historical_record"), dict):
+            raise ValueError("historical lineage rows must contain an identity record")
+        historical_id = item["historical_record"].get("candidate_id")
+        replacement_id = item.get("replacement_candidate_id")
+        if (not isinstance(historical_id, str) or not LINEAGE_ID.fullmatch(historical_id)
+                or historical_id in active_ids):
+            raise ValueError("historical lineage ID is invalid or active")
+        if (not isinstance(replacement_id, str) or not LINEAGE_ID.fullmatch(replacement_id)
+                or replacement_id not in active_ids):
+            raise ValueError("lineage replacement must point to an active learner ID")
+        if item.get("relation") != "model_proposed_replacement":
+            raise ValueError("historical replacement relation must remain model-proposed")
+        result = {
+            "historical_candidate_id": historical_id,
+            "status": "unresolved",
+            "relation": "model_proposed_replacement",
+            "replacement_candidate_id": replacement_id,
+            "hold_reason": "Historical identity remains unresolved; the model-proposed replacement requires separate review.",
+        }
+        guid = item.get("replacement_note_guid")
+        if guid is not None:
+            if not isinstance(guid, str) or not NOTE_GUID.fullmatch(guid):
+                raise ValueError("replacement note GUID is invalid")
+            if guid not in active_guids or guid in seen_guids:
+                raise ValueError("replacement note GUID is absent or duplicated in the active deck")
+            result["replacement_note_guid"] = guid
+            seen_guids.add(guid)
+        projected_history.append(result)
+    projected_ambiguous = []
+    for item in ambiguous:
+        if not isinstance(item, dict):
+            raise ValueError("ambiguous lineage rows must be objects")
+        historical_id = item.get("historical_candidate_id")
+        candidate_ids = item.get("candidate_ids")
+        if (not isinstance(historical_id, str) or not LINEAGE_ID.fullmatch(historical_id)
+                or not isinstance(candidate_ids, list) or len(candidate_ids) != 2
+                or any(not isinstance(value, str) or not LINEAGE_ID.fullmatch(value)
+                       or value not in active_ids for value in candidate_ids)
+                or len(set(candidate_ids)) != 2):
+            raise ValueError("ambiguous lineage must link two distinct active candidate IDs")
+        if item.get("relation") != "unresolved_split_or_extension":
+            raise ValueError("ambiguous lineage relation must remain unresolved")
+        projected_ambiguous.append({
+            "historical_candidate_id": historical_id,
+            "candidate_ids": list(candidate_ids),
+            "status": "unresolved",
+            "relation": "unresolved_split_or_extension",
+            "hold_reason": "The historical identity may be a split or an extension; equivalence remains unresolved.",
+        })
+    return {
+        "schema": "uscan_public_learner_lineage_0_1",
+        "counts": {"historical_unresolved": len(projected_history), "ambiguous_relations": len(projected_ambiguous)},
+        "historical_unresolved": projected_history,
+        "ambiguous_lineage": projected_ambiguous,
+    }

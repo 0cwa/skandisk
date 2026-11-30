@@ -166,6 +166,38 @@ const packageUrl = './downloads/universal-skandinavian-learner.apkg';
         self.assertEqual(curriculum["downloads"]["manifest"], "./downloads/skandisk-package-manifest.json")
         self.assertEqual(curriculum["entries"], self.curriculum["entries"])
 
+    def test_successor_download_roles_keep_exact_bytes_and_paths(self):
+        roles = {
+            "fresh_apkg": "downloads/successor/successor-fresh.apkg",
+            "upgrade_apkg": "downloads/successor/successor-upgrade.apkg",
+            "frequency_preview_upgrade_apkg": "downloads/successor/successor-upgrade-prior-preview.apkg",
+            "tsv": "downloads/successor/successor.tsv",
+            "readme": "downloads/successor/README.txt",
+            "attribution": "downloads/successor/SOURCE_ATTRIBUTION.md",
+        }
+        for name in roles.values():
+            self.fixtures[name] = ("exact reviewed artifact: " + name).encode()
+            presentation._write(self.source, name, self.fixtures[name])
+        self.curriculum["edition_status"] = "preview"
+        self.curriculum["edition_binding"] = "successor"
+        self.curriculum["downloads"] = {key: "./" + name for key, name in roles.items()}
+        (self.source / "data/curriculum.json").write_bytes(presentation.json_bytes(self.curriculum))
+        self.fixtures["data/curriculum.json"] = (self.source / "data/curriculum.json").read_bytes()
+        self.write_manifest()
+
+        output, manifest = self.build()
+        package_manifest = json.loads((output / presentation.DOWNLOAD_MANIFEST).read_bytes())
+        self.assertEqual(package_manifest["successor_download_roles"], roles)
+        for name in roles.values():
+            self.assertEqual((output / name).read_bytes(), self.fixtures[name])
+            self.assertEqual(manifest["download_names"][name], name)
+            self.assertEqual(package_manifest["packages"][name]["sha256"], presentation.sha(self.fixtures[name]))
+        result = json.loads((output / "data/curriculum.json").read_bytes())
+        self.assertEqual(result["edition_status"], "preview")
+        self.assertEqual(result["edition_binding"], "successor")
+        self.assertEqual(result["downloads"]["fresh_apkg"], "./downloads/successor/successor-fresh.apkg")
+        self.assertEqual(result["downloads"]["upgrade_apkg"], "./downloads/successor/successor-upgrade.apkg")
+
     def test_translation_stage_preserves_provenance_catalog_and_runtime_bytes(self):
         retained = {
             "provenance/base-index.html": self.fixtures["index.html"],
