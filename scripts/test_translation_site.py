@@ -169,7 +169,9 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
     def test_shell_hooks_preserve_exact_existing_app_seam_and_language_scopes(self):
         installed = install_shell(BASE_HTML)
         self.assertEqual(installed.count('<script src="./app.js" defer></script>'), 1)
-        self.assertIn('<body lang="en">', installed)
+        self.assertIn('<body>', installed)
+        self.assertIn('<main id="main" lang="en">', installed)
+        self.assertLess(installed.index('src="./localization.js"'), installed.index('src="./app.js"'))
         self.assertIn('<a class="brand" href="#start">Unchanged brand</a>', installed)
         self.assertIn('data-i18n="nav.words"', installed)
         self.assertIn('data-locale-href="./translation.html"', installed)

@@ -47,12 +47,12 @@ CAPABILITIES = {
 }
 MANIFEST_CLOSURE = {"excluded": [MANIFEST], "base": "site-root"}
 CONTROLS = """
-<section class="locale-bar" aria-label="Interface language">
+<section class="locale-bar" aria-label="Interface language" data-i18n-aria-label="locale.label">
   <label><span data-i18n="locale.label">Interface language</span>
     <select data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"></select>
   </label>
   <p data-localization-status role="status"></p>
-  <p data-legacy-fallback lang="en">Lessons, word meanings, and the rest of the learning guide are still in English. This setting currently translates the navigation bar and the translator page.</p>
+  <p data-legacy-fallback lang="en">Dictionary glosses and source records are in English.</p>
   <p data-locale-warning role="status" hidden></p>
 </section>
 """
@@ -114,11 +114,12 @@ class InstallShell(HTMLParser):
             self.navigation_depth += 1
         if tag == "script" and values.get("src") == "./app.js":
             self.app_count += 1
+            self.parts.append('<script src="./localization.js" defer></script>\n  ')
         updates = {}
         if tag == "a" and values.get("href") in NAVIGATION:
             if self.navigation_depth or values.get("href") == "#about":
                 updates["data-i18n"] = NAVIGATION[values["href"]]
-        if tag in {"body", "main", "dialog", "footer"}:
+        if tag in {"main", "dialog"}:
             updates["lang"] = "en"
         if not updates:
             self.parts.append(self.get_starttag_text())
@@ -134,8 +135,7 @@ class InstallShell(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "head":
             self.head_count += 1
-            self.parts.append('<link rel="stylesheet" href="./translation.css">\n'
-                              '  <script src="./localization.js" defer></script>\n')
+            self.parts.append('<link rel="stylesheet" href="./translation.css">\n')
         if tag == "nav" and self.navigation_depth:
             self.navigation_count += 1
             self.parts.append('<a href="./translation.html" data-locale-href="./translation.html" '

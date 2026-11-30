@@ -371,14 +371,30 @@ async function testMainViewport(viewport) {
       await noOverflow(page);
       await screenshot(page, 'controlled-translation-' + viewport.width);
     });
-    await check(viewport.width, 'legacy_shell_preserves_locale_hash_and_english_regions', async () => {
+    await check(viewport.width, 'learner_routes_use_the_selected_language', async () => {
       await page.goto(origin + '/index.html?lang=sv&mode=qa#words', {waitUntil: 'domcontentloaded'});
       await page.locator('#word-search').waitFor({state: 'visible'});
       await page.waitForFunction(() => document.querySelector('[data-locale-selector]').value === 'sv');
       assert.equal(await page.locator('main').getAttribute('lang'), 'en');
       assert.equal(await page.locator('#word-dialog').getAttribute('lang'), 'en');
-      assert.equal(await page.locator('footer').getAttribute('lang'), 'en');
       assert.ok((await page.locator('[data-legacy-fallback]').textContent()).trim());
+      const waitForText = (selector, text) => page.waitForFunction(
+        ({selector, text}) => document.querySelector(selector)?.textContent.trim() === text, {selector, text});
+      await waitForText('main h1', catalog.locales.sv.messages['learner.words.heading'].text);
+      await page.locator('#word-search').fill('purchase');
+      await page.locator('[data-locale-selector]').selectOption('da');
+      await waitForText('main h1', catalog.locales.da.messages['learner.words.heading'].text);
+      assert.equal(await page.locator('#word-search').inputValue(), 'purchase');
+      assert.equal(await page.locator('#word-results tbody [lang="en"]').first().isVisible(), true);
+      await page.locator('#word-results [data-word]').first().click();
+      const entryTitle = await page.locator('#word-title').textContent();
+      await page.locator('#word-dialog .entry-evidence summary').click();
+      await page.evaluate(async () => (await window.UscanLocalization.ready()).setLocale('sv'));
+      await waitForText('main h1', catalog.locales.sv.messages['learner.words.heading'].text);
+      assert.equal(await page.locator('#word-dialog').isVisible(), true);
+      assert.equal(await page.locator('#word-title').textContent(), entryTitle);
+      assert.equal(await page.locator('#word-dialog .entry-evidence').evaluate(details => details.open), true);
+      await page.locator('#close-word').click();
       await page.locator('[data-locale-selector]').selectOption('da');
       const url = new URL(page.url());
       assert.equal(url.hash, '#words');
@@ -387,7 +403,28 @@ async function testMainViewport(viewport) {
       const nav = page.locator('nav [data-locale-href="./translation.html"]');
       assert.equal(new URL(await nav.getAttribute('href')).searchParams.get('lang'), 'da');
       await noOverflow(page);
-      await screenshot(page, 'legacy-shell-' + viewport.width);
+      await screenshot(page, 'localized-words-' + viewport.width);
+
+      const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons[0];
+      await page.evaluate(id => { location.hash = 'learn/' + id; }, baseLesson.id);
+      for (const locale of ['sv', 'da', 'nb']) {
+        await page.locator('[data-locale-selector]').selectOption(locale);
+        const copy = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/' + locale + '.json'), 'utf8'))[baseLesson.id];
+        await waitForText('.lesson-main h1', copy.title);
+        assert.equal(await page.locator('.lesson-main').getAttribute('lang'), locale);
+        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), copy.rules);
+        assert.deepEqual(await page.locator('.lesson-main .example-form').allTextContents(), baseLesson.examples.map(example => example.form));
+        const answer = page.locator('[data-answer="' + baseLesson.quiz.answer + '"]');
+        if (locale === 'sv') await answer.click();
+        assert.equal(await answer.evaluate(button => button.classList.contains('correct')), true);
+        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(copy.quiz.explanation));
+      }
+      await noOverflow(page);
+      await page.locator('[data-locale-selector]').selectOption('da');
+      for (const [route, key] of [['pronunciation', 'sounds'], ['downloads', 'downloads'], ['about', 'about']]) {
+        await page.evaluate(route => { location.hash = route; }, route);
+        await waitForText('main h1', catalog.locales.da.messages['learner.' + key + '.heading'].text);
+      }
       await nav.click();
       await ready(page);
       assert.equal(new URL(page.url()).pathname, '/translation.html');
@@ -428,10 +465,11 @@ async function testFailureMode(viewport, kind) {
       await page.goto(origin + '/translation.html?lang=sv', {waitUntil: 'domcontentloaded'});
       await waitDeferred(reached);
       await page.locator('#source-text').fill('sova');
+      if (kind === 'catalog') await ready(page);
       gate.resolve();
       assert.equal(intercepted, true);
       if (kind === 'catalog') {
-        await ready(page);
+        await page.waitForFunction(() => document.querySelector('[data-locale-selector]').disabled);
         assert.equal(await page.locator('[data-locale-selector]').isDisabled(), true);
         assert.equal(await page.locator('[data-localization-status]').getAttribute('lang'), 'en');
         assert.ok((await page.locator('[data-localization-status]').textContent()).trim());

@@ -185,7 +185,7 @@ def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, mai
         result, count = re.subn(r"<title>.*?</title>", f"<title>{name} · Learning guide</title>",
                                 result, flags=re.DOTALL | re.IGNORECASE)
         require(count == 1, "site title seam changed")
-        brand = (f'<a class="brand" href="#start" aria-label="{name} home">'
+        brand = (f'<a class="brand" href="#start" aria-label="{name} home" data-i18n-aria-label="learner.homeLink">'
                  f'<span class="brand-mark" aria-hidden="true">{name[0]}</span>'
                  f'<span><strong>{name}</strong></span></a>')
         result, count = re.subn(r'<a\b[^>]*class=[\"\']brand[\"\'][^>]*>.*?</a>', brand,
@@ -471,9 +471,11 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
                 "  if (!location.hash.startsWith('#downloads') || document.getElementById('skandisk-import-notice')) return;\n"
                 "  const host = document.querySelector('main'); if (!host) return;\n"
                 "  const notice = document.createElement('aside'); notice.id = 'skandisk-import-notice'; notice.className = 'notice';\n"
-                "  notice.append('Already using an older Anki deck? '); const link = document.createElement('a');\n"
+                "  const label = document.createElement('span'); label.dataset.i18n = 'learner.downloads.update';\n"
+                "  label.textContent = 'Already using an older Anki deck?'; const link = document.createElement('a');\n"
                 "  link.href = './downloads/skandisk-import-guide.txt'; link.textContent = 'Read the import guide before updating.';\n"
-                "  notice.append(link); host.prepend(notice);\n"
+                "  link.dataset.i18n = 'learner.downloads.importGuide'; notice.append(label, ' ', link); host.prepend(notice);\n"
+                "  window.UscanLocalization?.ready().then(locale => locale.apply(notice)).catch(() => {});\n"
                 "}\nwindow.addEventListener('hashchange', () => setTimeout(skandiskImportNotice, 0));\n"
                 "new MutationObserver(skandiskImportNotice).observe(document.querySelector('main'), {childList:true});\n"
                 "skandiskImportNotice();\n")
