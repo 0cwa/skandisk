@@ -55,6 +55,7 @@ class LearnerEditionContractTests(unittest.TestCase):
                                             "private_country": "private-ref"},
             "selected_sense_sv": "private-sense-label",
             "selected_sense_da": "sense-12345-67890",
+            "selected_sense_nb": "sense-12345-i67890",
             "related_candidates": [{"candidate_id": "usl1234567890", "review_status": "candidate_needs_review",
                                     "relation_to_intent": "Exact retrieval hit only; semantic equivalence and replacement are not adjudicated.",
                                     "english_gloss": "fixture alternative gloss", "candidate_sha256": "b" * 64}],
@@ -108,6 +109,7 @@ class LearnerEditionContractTests(unittest.TestCase):
         self.assertEqual(projected_entry["historical_selected_senses"], {"sv": "barn..2"})
         self.assertNotIn("selected_sense_sv", projected_entry)
         self.assertEqual(projected_entry["selected_sense_da"], "sense-12345-67890")
+        self.assertEqual(projected_entry["selected_sense_nb"], "sense-12345-i67890")
         self.assertEqual(projected_entry["related_candidates"], [{
             "candidate_id": "usl1234567890", "review_status": "candidate_needs_review",
             "relation": "unresolved_retrieval_match",
