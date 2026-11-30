@@ -27,15 +27,20 @@ class LearnerEditionContractTests(unittest.TestCase):
             "held_status": "under_review",
             "legacy_candidate_id": "legacy-id-fixture",
             "inventory_reference_id": "inventory-ref-fixture",
-            "meaning_review_refs": ["safe-sense-ref:fixture", "artifacts/private/matched-record.json"],
+            "meaning_review_refs": ["bmdef:4546:2", "private-note:fixture", "artifacts/private/matched-record.json"],
+            "evidence_refs": [{"source": "DanNet", "country": "da", "sense_id": "sense-21005186",
+                               "source_id": "private-note", "relation_to_intent": "private review rationale"},
+                              {"source": "private-source", "country": "da", "sense_id": "private-sense"}],
             "cautions": "Keep this learner note | heldout_calibration_transfer",
             "selected_source_basis": {"private_source_record": {"complete": True}},
             "whole_historical_record": {"form": "private historical form", "all_fields": "removed"},
             "heldout_cautions": ["private heldout note"],
             "language_batch_report": {"path": "language-batch-report.json"},
             "private_audit": {"decision": "do not copy"},
-            "historical_selected_senses": {"sv": "approved-sense-ref", "da": {"whole": "record"},
+            "historical_selected_senses": {"sv": "barn..2", "da": "private-sense-label",
+                                            "nb": {"whole": "record"},
                                             "private_country": "private-ref"},
+            "selected_sense_sv": "private-sense-label",
             "project_inflection": {"past": "fixture-past", "basis": "private source basis"},
             "form_aliases": [{"form": "fixture-alias", "label": "learner-visible",
                               "searchable": True, "source_refs": [{"whole": "record"}]}],
@@ -65,9 +70,12 @@ class LearnerEditionContractTests(unittest.TestCase):
         self.assertEqual(projected_entry["held_status"], "under_review")
         self.assertEqual(projected_entry["legacy_candidate_id"], "legacy-id-fixture")
         self.assertEqual(projected_entry["inventory_reference_id"], "inventory-ref-fixture")
-        self.assertEqual(projected_entry["meaning_review_refs"], ["safe-sense-ref:fixture"])
+        self.assertEqual(projected_entry["meaning_review_refs"], ["bmdef:4546:2"])
+        self.assertEqual(projected_entry["evidence_refs"], [{"source": "DanNet", "country": "da",
+                                                              "sense_id": "sense-21005186"}])
         self.assertEqual(projected_entry["cautions"], ["Keep this learner note"])
-        self.assertEqual(projected_entry["historical_selected_senses"], {"sv": "approved-sense-ref"})
+        self.assertEqual(projected_entry["historical_selected_senses"], {"sv": "barn..2"})
+        self.assertNotIn("selected_sense_sv", projected_entry)
         self.assertEqual(projected_entry["project_inflection"], {"past": "fixture-past"})
         self.assertEqual(projected_entry["form_aliases"], [{"form": "fixture-alias", "label": "learner-visible",
                                                              "searchable": True}])

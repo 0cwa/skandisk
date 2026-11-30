@@ -22,8 +22,10 @@ ENTRY_SCALAR_FIELDS = frozenset({
 ENTRY_LIST_FIELDS = frozenset({"evidence_refs", "meaning_review_refs", "prerequisite_lessons"})
 REFERENCE_FIELDS = frozenset({
     "country", "language", "source", "source_id", "sense_id", "reference_id", "native_id",
-    "resource_id", "relation", "relation_to_intent", "evidence_class",
+    "resource_id",
 })
+REFERENCE_ID = re.compile(r"(?:sense-\d+|bmdef:\d+(?::\d+)?|[\w'-]+\.\.\d+)$", re.I)
+APPROVED_SOURCES = frozenset({"SALDO", "DanNet", "COR", "Bokmålsordboka", "NB Uttale", "WordNet–SALDO", "Apertium"})
 ALIAS_FIELDS = frozenset({"form", "label", "searchable"})
 COUNTRIES = frozenset({"sv", "da", "nb", "no"})
 INFLECTIONS = frozenset({
@@ -62,11 +64,20 @@ def _reject_local_provenance(value):
 
 def _reference(value):
     if isinstance(value, str):
-        return value if value and "/" not in value and "\\" not in value else None
+        return value if REFERENCE_ID.fullmatch(value) else None
     if isinstance(value, dict):
-        return {key: child for key, child in value.items()
-                if key in REFERENCE_FIELDS and isinstance(child, (str, int, bool))
-                and "/" not in str(child) and "\\" not in str(child)}
+        result = {}
+        for key, child in value.items():
+            if key not in REFERENCE_FIELDS or not isinstance(child, str):
+                continue
+            if key in {"country", "language"} and child in COUNTRIES:
+                result[key] = child
+            elif key == "source" and child in APPROVED_SOURCES:
+                result[key] = child
+            elif key.endswith("_id") or key in {"sense_id", "reference_id", "native_id"}:
+                if REFERENCE_ID.fullmatch(child):
+                    result[key] = child
+        return result if any(key in result for key in {"source", "source_id", "sense_id", "reference_id", "native_id", "resource_id"}) else None
     return None
 
 
@@ -82,10 +93,15 @@ def _entry(source):
         if isinstance(values, list):
             kept = [_reference(item) for item in values]
             result[key] = [item for item in kept if item is not None and item]
+    for key in ("selected_sense_sv", "selected_sense_da", "selected_sense_nb"):
+        value = result.get(key)
+        if isinstance(value, str) and value and not REFERENCE_ID.fullmatch(value):
+            result.pop(key, None)
     senses = source.get("historical_selected_senses")
     if isinstance(senses, dict):
         result["historical_selected_senses"] = {country: value for country, value in senses.items()
-                                                if country in COUNTRIES and isinstance(value, str)}
+                                                if country in COUNTRIES and isinstance(value, str)
+                                                and REFERENCE_ID.fullmatch(value)}
     country_support = source.get("country_support")
     if isinstance(country_support, dict):
         result["country_support"] = {country: value for country, value in country_support.items()
