@@ -13,7 +13,7 @@
     if (!isCanonicalEdition(curriculum)) return null;
     const files = curriculum.downloads || {};
     const result = {};
-    for (const key of ['fresh_apkg', 'upgrade_apkg', 'tsv', 'readme', 'manifest']) {
+    for (const key of ['fresh_apkg', 'upgrade_apkg', 'frequency_preview_upgrade_apkg', 'tsv', 'readme', 'manifest', 'attribution']) {
       const value = files[key];
       if (typeof value !== 'string' || !value.trim()) continue;
       // Downloads are same-site published artifacts. Never turn curriculum
