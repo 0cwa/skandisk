@@ -12,12 +12,15 @@ from extract_anki_audio import AudioBuildError, anki_media_filenames, extract_an
 
 
 def wav(label: bytes) -> bytes:
+    frames = label or b"\x80"
+    if len(frames) % 2:
+        frames += b"\x80"
     output = BytesIO()
     with wave.open(output, "wb") as sample:
         sample.setnchannels(1)
         sample.setsampwidth(1)
         sample.setframerate(8000)
-        sample.writeframes(label or b"\x80")
+        sample.writeframes(frames)
     return output.getvalue()
 
 
