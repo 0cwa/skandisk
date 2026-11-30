@@ -2,7 +2,7 @@
 
 // Dependency-free browser/Node translation assistance. API:
 // validateBundle(bundle) returns an immutable, structurally validated snapshot;
-// createTranslator(bundle).translate({sourceLanguage: 'sv'|'da'|'nb', text,
+// createTranslator(bundle, {englishVocabulary}).translate({sourceLanguage: 'sv'|'da'|'nb'|'en', text,
 //   mode: 'lexical'|'controlled'}) (omitting mode preserves lexical behavior)
 // and translate(request, bundle) return plain text and auditable source spans.
 // Offsets are UTF-16 offsets into the ORIGINAL input, including decomposed text.
@@ -240,7 +240,39 @@
     return target;
   }
 
-  function createTranslator(bundle) {
+  function indexEnglish(entries) {
+    require(Array.isArray(entries) && entries.length > 0 && entries.length <= MAX_MAPPINGS,
+      'An English vocabulary must contain a bounded list of entries.');
+    const index = new Map();
+    for (const entry of entries) {
+      require(record(entry) && ['candidate_id', 'form', 'pos', 'english_gloss'].every(key => nonempty(entry[key])),
+        'Invalid English vocabulary entry.');
+      const aliases = new Set(entry.english_gloss.split(/\s+(?:\/)\s+|;\s*/u)
+        .map(part => part.replace(/\s*\([^()]*\)\s*$/u, '').trim().replace(/\s+/gu, ' '))
+        .flatMap(part => entry.pos === 'VERB' && part.startsWith('to ') ? [part, part.slice(3)] : [part])
+        .map(part => normalize(part, 'en')));
+      for (const alias of aliases) {
+        const tokens = tokenize(alias);
+        if (!tokens.length || tokens.length % 2 === 0 || tokens.length > 63
+            || !tokens.every((token, i) => token.type === (i % 2 === 0 ? 'word' : 'space'))) continue;
+        const row = Object.freeze({
+          id: 'english:' + entry.candidate_id,
+          candidate_id: entry.candidate_id,
+          target_text: entry.form,
+          pos: entry.pos,
+          meaning: entry.english_gloss,
+          evidence_class: 'model_proposed',
+          origin: 'learner_english_gloss',
+        });
+        const first = tokens[0].text;
+        if (!index.has(first)) index.set(first, []);
+        index.get(first).push({row, words: (tokens.length + 1) / 2, key: alias});
+      }
+    }
+    return index;
+  }
+
+  function createTranslator(bundle, {englishVocabulary} = {}) {
     const snapshot = validateBundle(bundle);
     const indexes = new Map(LANGUAGES.map(language => [language, new Map()]));
     for (const row of snapshot.mappings) {
@@ -250,12 +282,15 @@
       if (!index.has(first)) index.set(first, []);
       index.get(first).push({row, words: words.length, key: normalize(row.source_text, row.source_language)});
     }
+    if (englishVocabulary !== undefined) indexes.set('en', indexEnglish(englishVocabulary));
     for (const index of indexes.values()) for (const choices of index.values()) {
       choices.sort((a, b) => b.words - a.words || (a.row.id < b.row.id ? -1 : a.row.id > b.row.id ? 1 : 0));
     }
     function lexicalTranslate(request) {
       require(record(request) && typeof request.text === 'string', 'Supply text and an explicit source language.', 'invalid_request');
-      require(LANGUAGES.includes(request.sourceLanguage), 'Choose Swedish (sv), Danish (da) or Norwegian Bokmål (nb).', 'unsupported_language');
+      require(indexes.has(request.sourceLanguage), 'Choose an available source language.', 'unsupported_language');
+      require(request.sourceLanguage !== 'en' || request.mode !== 'controlled',
+        'English supports word lookup only.', 'invalid_request');
       require(request.text.length <= MAX_TEXT_LENGTH, 'Input exceeds the 20,000-character limit.', 'input_too_long');
       const text = request.text;
       const language = request.sourceLanguage;
@@ -285,7 +320,8 @@
           // Match exact horizontal whitespace. No phrase can jump punctuation,
           // a line break, a protected span, or an unrecognized compound boundary.
           const original = text.slice(token.start, tokens[last].end);
-          if (normalize(original, language) !== choice.key) continue;
+          const key = normalize(language === 'en' ? original.replace(/\s+/gu, ' ') : original, language);
+          if (key !== choice.key) continue;
           longest = choice.words;
           end = last;
           candidates.push(choice.row);
@@ -299,7 +335,8 @@
         const original = text.slice(token.start, tokens[end].end);
         const ambiguous = candidates.length > 1;
         segments.push({sourceStart: token.start, sourceEnd: tokens[end].end, sourceText: original,
-          targetText: ambiguous ? original : caseTarget(original, candidates[0].target_text, language),
+          targetText: ambiguous ? original : language === 'en' ? candidates[0].target_text
+            : caseTarget(original, candidates[0].target_text, language),
           status: ambiguous ? 'ambiguous' : 'mapped',
           reason: ambiguous ? 'multiple_candidate_meanings_or_analyses' : 'lexical_match_requires_context',
           candidates});

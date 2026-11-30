@@ -13,6 +13,9 @@
   const evidence = document.querySelector('#translation-evidence');
   const evidenceList = document.querySelector('#evidence-list');
   const moreEvidence = document.querySelector('#more-evidence');
+  const matches = document.querySelector('#word-matches');
+  const matchRows = document.querySelector('#word-match-rows');
+  const moreMatches = document.querySelector('#more-word-matches');
   const copyButton = document.querySelector('#copy-output');
   const copyStatus = document.querySelector('#copy-status');
   const MAX = window.UscanTranslation?.MAX_TEXT_LENGTH || 20000;
@@ -22,6 +25,7 @@
   let currentResult = null;
   let resultSource = source.value;
   let evidenceLimit = EVIDENCE_PAGE_SIZE;
+  let matchLimit = EVIDENCE_PAGE_SIZE;
   let stateKey = 'status.loading';
   let copyKey = null;
   let loadFailed = false;
@@ -37,64 +41,64 @@
   // interface. Static labels already exist in HTML; these are its dynamic peers.
   const emergencyEnglish = {
     'status.loading': 'Loading translation data…',
-    'status.ready': 'Choose a source language and enter text to begin.',
-    'status.changed': 'The input changed. Create a new draft to see the current result.',
-    'error.bundle': 'Translation data could not be loaded or validated. Reload the page to try again. Your input is still available.',
-    'error.request': 'This request could not be processed. Check the source language and text length.',
-    'error.tooLong': 'The input is too long. Use at most {max} characters.',
-    'error.unsupported': 'Choose Swedish, Danish, or Norwegian Bokmål. Other source languages are not supported.',
-    'source.limit': 'Up to {max} characters. Choose the source language explicitly; Nynorsk is not supported in this version.',
-    'result.empty': 'No text entered',
-    'result.draft': 'Draft suggestions available',
-    'result.partial': 'Partial draft — review unresolved text',
-    'result.ambiguous': 'Alternative meanings need review',
-    'result.unsupported': 'No supported replacement found',
-    'result.summary': 'Suggested replacements: {mapped}. Unresolved spans: {unresolved}.',
-    'result.mapped': 'Proposed mapping',
-    'result.unknown': 'Unsupported — kept unchanged',
-    'result.ambiguousSpan': 'Ambiguous — kept unchanged',
-    'result.preserved': 'Preserved text',
-    'evidence.meaning': 'Meaning scope',
+    'status.ready': 'Pick a source language and enter text to start.',
+    'status.changed': 'Text changed. Click “Create draft” to update the result.',
+    'error.bundle': 'Could not load the translation data. Reload the page to try again — your text is still in the box.',
+    'error.request': 'Could not process this text. Check the selected language and character limit.',
+    'error.tooLong': 'Text is too long. Use at most {max} characters.',
+    'error.unsupported': 'Choose English, Swedish, Danish, or Norwegian Bokmål.',
+    'source.limit': 'Up to {max} characters. English supports word lookup.',
+    'result.empty': 'Enter some text first',
+    'result.draft': 'Word suggestions ready',
+    'result.partial': 'Partial draft — some words were not matched',
+    'result.ambiguous': 'Needs review — multiple possible meanings',
+    'result.unsupported': 'No matching words found',
+    'result.summary': 'Matched words: {mapped}. Unmatched or ambiguous: {unresolved}.',
+    'result.mapped': 'Suggested match',
+    'result.unknown': 'Not in dictionary — left unchanged',
+    'result.ambiguousSpan': 'Multiple meanings — left unchanged',
+    'result.preserved': 'Kept as written',
+    'evidence.meaning': 'Meaning',
     'evidence.entry': 'Entry ID',
-    'evidence.intent': 'Intent ID',
+    'evidence.intent': 'Meaning ID',
     'evidence.pos': 'Part of speech',
-    'evidence.sourceSlot': 'Source form slot',
-    'evidence.targetSlot': 'Target form slot',
-    'evidence.provenance': 'Source records and hashes',
-    'evidence.machine': 'Machine-proposed mapping',
-    'evidence.none': 'No candidate is available for this span.',
-    'evidence.count': 'Showing {shown} of {total} text spans.',
-    'copy.success': 'Draft copied. Review unresolved text before use.',
-    'copy.failure': 'Copying is unavailable. Select and copy the draft manually.',
-    'target.heading': 'Lexical draft',
-    'target.warning': 'This is a lexical drafting tool. A matched word does not establish the intended sense, sentence grammar, or a complete translation. Unresolved text stays unchanged.',
-    'result.legend': 'Highlighted spans need review. See the choices below for meanings and provenance.',
-    'evidence.description': 'Mappings are machine-proposed and tied to versioned source records. An alternative shown here has not been selected from sentence context. Meaning descriptions below are in English.',
-    'controlled.heading': 'Controlled sentence draft',
-    'controlled.warning': 'Only explicitly supported clause patterns are rewritten. Other sentences stay wholly unchanged. A matched pattern is a machine draft, not a claim of complete translation or general understanding.',
-    'controlled.draft': 'Drafted within supported clause patterns',
-    'controlled.partial': 'Partial sentence draft — review unchanged sentences',
+    'evidence.sourceSlot': 'Source form',
+    'evidence.targetSlot': 'Target form',
+    'evidence.provenance': 'Source records & hashes',
+    'evidence.machine': 'Automated match',
+    'evidence.none': 'No match found for this word.',
+    'evidence.count': 'Showing {shown} of {total} items.',
+    'copy.success': 'Copied. Check any unchanged or highlighted text before using it.',
+    'copy.failure': 'Could not copy automatically. Select the text and copy it manually.',
+    'target.heading': 'Words & phrases draft',
+    'target.warning': 'Words-and-phrases mode matches individual words and fixed phrases without sentence grammar or context. Unmatched or ambiguous words stay unchanged.',
+    'result.legend': 'Highlighted words were left unchanged or have more than one meaning. See the breakdown below for options and sources.',
+    'evidence.description': 'Word suggestions are automated matches linked to versioned dictionary records. They do not read sentence context, so check alternative meanings below. Meanings are shown in English.',
+    'controlled.heading': 'Sentence draft',
+    'controlled.warning': 'Short-sentence mode only rewrites a small set of exact patterns — everything else stays untouched. Matches are experimental drafts, not full translations.',
+    'controlled.draft': 'Matched supported sentence patterns',
+    'controlled.partial': 'Partial draft — some sentences were left unchanged',
     'controlled.unsupported': 'No sentence matched a supported pattern',
-    'controlled.summary': 'Drafted sentences: {drafted}. Sentences left unchanged: {abstained}.',
-    'controlled.sentenceDraft': 'Matched a supported clause pattern',
-    'controlled.sentenceAbstained': 'Sentence left unchanged',
-    'controlled.legend': 'Highlighted sentences were left unchanged. Sentence checks explain the matched pattern or why the tool abstained.',
-    'controlled.evidenceDescription': 'These checks select grammatical roles and existing forms within a small set of patterns. They do not establish general sense disambiguation. Lexical evidence and alternatives remain attached to each choice.',
+    'controlled.summary': 'Drafted sentences: {drafted}. Left unchanged: {abstained}.',
+    'controlled.sentenceDraft': 'Matched a supported pattern',
+    'controlled.sentenceAbstained': 'Left unchanged',
+    'controlled.legend': 'Highlighted sentences were left unchanged. Open the breakdown below to see why a sentence matched or was skipped.',
+    'controlled.evidenceDescription': 'Each breakdown shows which grammar roles and word forms matched a supported pattern. Underlying dictionary matches and other possible readings are listed below.',
     'controlled.evidenceCount': 'Showing {shown} of {total} sentences.',
-    'evidence.contextDecisions': 'Context choices',
-    'evidence.selected': 'Selected for this clause pattern',
-    'evidence.alternatives': 'Retained lexical alternatives',
-    'evidence.clauseDetails': 'Pattern rules and decision details',
-    'reason.grammarContract': 'The required grammar rules are unavailable in this data version.',
-    'reason.protected': 'This sentence contains protected content, such as a link or code.',
-    'reason.punctuation': 'The punctuation or sentence type is outside the supported patterns.',
-    'reason.shape': 'The word order or clause structure is outside the supported patterns.',
-    'reason.unknown': 'At least one source word has no supported analysis.',
-    'reason.ambiguity': 'More than one clause analysis remains possible.',
-    'reason.predicate': 'This verb or argument pattern is not licensed for sentence transfer.',
-    'reason.fallback': 'This sentence is outside the supported transfer rules.',
+    'evidence.contextDecisions': 'Matched parts',
+    'evidence.selected': 'Used in this sentence',
+    'evidence.alternatives': 'Other dictionary matches',
+    'evidence.clauseDetails': 'Rule & technical details',
+    'reason.grammarContract': 'The sentence rules are missing from this data file.',
+    'reason.protected': 'This sentence contains a link, number, email, or code, so it was left untouched.',
+    'reason.punctuation': 'This punctuation or sentence type is not supported in sentence mode.',
+    'reason.shape': 'This word order or clause shape is not supported in sentence mode.',
+    'reason.unknown': 'At least one word in this sentence is not in the supported vocabulary yet.',
+    'reason.ambiguity': 'More than one grammar reading is possible, so this sentence was skipped.',
+    'reason.predicate': 'This verb or sentence pattern is not supported in sentence mode yet.',
+    'reason.fallback': 'This sentence does not match a supported rule.',
     'slot.subject': 'Subject', 'slot.predicate': 'Verb', 'slot.negation': 'Negation',
-    'slot.time': 'Time expression', 'slot.object': 'Object', 'slot.fallback': 'Grammatical role',
+    'slot.time': 'Time phrase', 'slot.object': 'Object', 'slot.fallback': 'Grammar role',
   };
 
   function translation(key, params = {}) {
@@ -175,6 +179,7 @@
     label(document.querySelector('#translation-warning'), controlled ? 'controlled.warning' : 'target.warning');
     label(document.querySelector('#translation-legend'), controlled ? 'controlled.legend' : 'result.legend');
     label(document.querySelector('#evidence-description'), controlled ? 'controlled.evidenceDescription' : 'evidence.description');
+    document.querySelector('[data-i18n="controlled.scope"]').hidden = !controlled;
     const example = document.querySelector('#translation-example');
     example.textContent = examples[source.value] || '';
     example.lang = source.value;
@@ -288,6 +293,29 @@
     moreEvidence.hidden = evidenceLimit >= spans.length;
   }
 
+  function renderMatches() {
+    matchRows.replaceChildren();
+    const lexical = currentResult?.lexicalSuggestions || currentResult;
+    const seen = new Set();
+    let more = false;
+    for (const segment of lexical?.segments || []) {
+      for (const candidate of segment.candidates) {
+        const key = [segment.sourceText.toLocaleLowerCase(resultSource), candidate.id].join('\0');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (matchRows.childElementCount >= matchLimit) { more = true; break; }
+        const row = node('tr');
+        const inputCell = node('th', segment.sourceText, resultSource);
+        inputCell.scope = 'row';
+        row.append(inputCell, node('td', candidate.target_text, 'x-skandisk'), node('td', candidate.meaning, 'en'));
+        matchRows.append(row);
+      }
+      if (more) break;
+    }
+    matches.hidden = !matchRows.childElementCount;
+    moreMatches.hidden = !more;
+  }
+
   function renderResult() {
     renderMode();
     output.replaceChildren();
@@ -320,6 +348,7 @@
       }
     }
     renderEvidence();
+    renderMatches();
     if (copyKey) label(copyStatus, copyKey);
     else copyStatus.textContent = '';
     showStatus(stateKey);
@@ -329,6 +358,7 @@
     currentResult = null;
     copyKey = null;
     evidenceLimit = EVIDENCE_PAGE_SIZE;
+    matchLimit = EVIDENCE_PAGE_SIZE;
     stateKey = nextStatus;
     renderResult();
   }
@@ -340,6 +370,8 @@
   });
   source.addEventListener('change', () => {
     input.lang = source.value;
+    mode.querySelector('[value="controlled"]').disabled = source.value === 'en';
+    if (source.value === 'en') mode.value = 'lexical';
     clearResult(loadFailed ? 'error.bundle' : translator ? 'status.changed' : 'status.loading');
   });
   input.addEventListener('input', () => {
@@ -367,6 +399,7 @@
       resultSource = source.value;
       stateKey = (result.mode === 'controlled_draft' && result.status !== 'empty' ? 'controlled.' : 'result.') + result.status;
       evidenceLimit = EVIDENCE_PAGE_SIZE;
+      matchLimit = EVIDENCE_PAGE_SIZE;
       copyKey = null;
       renderResult();
     } catch (error) {
@@ -378,6 +411,10 @@
   moreEvidence.addEventListener('click', () => {
     evidenceLimit += EVIDENCE_PAGE_SIZE;
     renderEvidence();
+  });
+  moreMatches.addEventListener('click', () => {
+    matchLimit += EVIDENCE_PAGE_SIZE;
+    renderMatches();
   });
   copyButton.addEventListener('click', async () => {
     if (!currentResult) return;
@@ -446,23 +483,34 @@
   }
 
   async function initialize() {
-    const results = await Promise.allSettled([
-      window.UscanLocalization ? window.UscanLocalization.ready() : Promise.reject(new Error('Localization unavailable')),
-      fetch('./data/translation.json').then(response => {
-        if (!response.ok) throw new Error('Translation data unavailable');
-        return response.json();
-      }),
-    ]);
-    if (results[0].status === 'fulfilled') controller = results[0].value;
+    async function loadJson(path) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error('Translation data unavailable');
+      return response.json();
+    }
+    window.UscanLocalization?.ready().then(value => {
+      controller = value;
+      label(document.querySelector('#input-limit'), 'source.limit', {max: number(MAX)});
+      renderResult();
+    }).catch(() => { /* The English labels remain available. */ });
+    const vocabulary = loadJson('./data/english-vocabulary.json').catch(() => null);
     renderMode();
     label(document.querySelector('#input-limit'), 'source.limit', {max: number(MAX)});
     try {
-      if (results[1].status !== 'fulfilled' || !window.UscanTranslation) throw new Error('Translation data unavailable');
-      translator = window.UscanTranslation.createTranslator(results[1].value);
-      examples = discoverExamples(results[1].value, translator);
+      const bundle = await loadJson('./data/translation.json');
+      translator = window.UscanTranslation.createTranslator(bundle);
+      examples = discoverExamples(bundle, translator);
       renderMode();
       submit.disabled = false;
       showStatus('status.ready');
+      const english = await vocabulary;
+      if (english) {
+        try {
+          translator = window.UscanTranslation.createTranslator(bundle, {englishVocabulary: english.entries});
+          examples.en = 'bread, water, sleep';
+          source.querySelector('[value="en"]').disabled = false;
+        } catch { /* The other source languages still work. */ }
+      }
     } catch {
       loadFailed = true;
       submit.disabled = true;

@@ -33,6 +33,32 @@ class SiteLocalizationTests(unittest.TestCase):
                 self.assertEqual(message["evidence_class"], "model_proposed")
         self.assertFalse(catalog["scope"]["full_site_content"])
 
+    def test_public_lesson_locales_preserve_exercises_and_examples(self):
+        site = ROOT / "learner-site"
+        source = json.loads((site / "lessons.json").read_bytes())["lessons"]
+        for locale in ("sv", "da", "nb"):
+            with self.subTest(locale=locale):
+                copy = json.loads((site / "locales/lessons" / f"{locale}.json").read_bytes())
+                self.assertEqual(set(copy), {lesson["id"] for lesson in source})
+                for lesson in source:
+                    localized = copy[lesson["id"]]
+                    self.assertEqual(set(localized), {"title", "summary", "rules", "examples", "quiz"})
+                    self.assertTrue(all(isinstance(localized[key], str) and localized[key].strip()
+                                        for key in ("title", "summary")))
+                    self.assertEqual(len(localized["rules"]), len(lesson["rules"]))
+                    self.assertTrue(all(isinstance(rule, str) and rule.strip() for rule in localized["rules"]))
+                    self.assertEqual(len(localized["examples"]), len(lesson["examples"]))
+                    for original, example in zip(lesson["examples"], localized["examples"], strict=True):
+                        self.assertEqual(set(example), {"translation", "note"})
+                        for key, value in example.items():
+                            self.assertIsInstance(value, str)
+                            self.assertEqual(bool(value.strip()), bool(original.get(key, "").strip()))
+                    quiz = localized["quiz"]
+                    self.assertEqual(set(quiz), {"question", "options", "explanation"})
+                    self.assertEqual(len(quiz["options"]), len(lesson["quiz"]["options"]))
+                    self.assertTrue(all(isinstance(text, str) and text.strip()
+                                        for text in [quiz["question"], quiz["explanation"], *quiz["options"]]))
+
     def test_locale_resolution_preserves_bokmal_nynorsk_distinction(self):
         self.node(r"""
 const assert = require('node:assert/strict');

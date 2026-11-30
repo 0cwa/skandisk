@@ -26,6 +26,8 @@ SCHEMA = "uscan_translation_site_0_1"
 MANIFEST = "site-manifest.json"
 BASE_INDEX = "provenance/base-index.html"
 BASE_MANIFEST = "provenance/base-site-manifest.json"
+ENGLISH_VOCABULARY = "data/english-vocabulary.json"
+CORE_VOCABULARY = "implementation/learner_core_additions_v11_0_2.json"
 ASSETS = (
     "translation.html", "translation.js", "translation-ui.js", "translation.css",
     "localization.js", "locales/catalog.json", "data/translation.json",
@@ -37,6 +39,7 @@ NAVIGATION = {
 }
 CAPABILITIES = {
     "source_languages": ["sv", "da", "nb"], "target_id": "project",
+    "word_lookup_languages": ["sv", "da", "nb", "en"],
     "html_target_tag": "x-skandisk", "ui_locales": ["en", "sv", "da", "nb", "project"],
     "translation_modes": ["lexical", "controlled"], "whole_sentence_abstention": True,
     "general_sentence_translation": False, "full_site_content_localized": False,
@@ -44,12 +47,12 @@ CAPABILITIES = {
 }
 MANIFEST_CLOSURE = {"excluded": [MANIFEST], "base": "site-root"}
 CONTROLS = """
-<section class="locale-bar" aria-label="Interface language">
+<section class="locale-bar" aria-label="Interface language" data-i18n-aria-label="locale.label">
   <label><span data-i18n="locale.label">Interface language</span>
     <select data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"></select>
   </label>
   <p data-localization-status role="status"></p>
-  <p data-legacy-fallback lang="en">Lesson content and dictionary explanations remain in English.</p>
+  <p data-legacy-fallback lang="en">Dictionary glosses and source records are in English.</p>
   <p data-locale-warning role="status" hidden></p>
 </section>
 """
@@ -77,6 +80,22 @@ def files_at(directory: Path) -> dict[str, str]:
     return files
 
 
+def english_vocabulary(curriculum: dict, root: Path) -> bytes:
+    """Project the current learner glossary without modifying its source records."""
+    core = json.loads((root / CORE_VOCABULARY).read_bytes())
+    entries = {}
+    for source in (curriculum, core):
+        for entry in source.get("entries", []):
+            if (entry.get("text_preview_eligible") is False
+                    or "unresolved" in entry.get("english_status", "").lower()
+                    or not all(entry.get(key) for key in ("candidate_id", "form", "pos", "english_gloss"))):
+                continue
+            entries.setdefault(entry["candidate_id"], {
+                key: entry[key] for key in ("candidate_id", "form", "pos", "english_gloss")
+            })
+    return encoded({"entries": list(entries.values())})
+
+
 class InstallShell(HTMLParser):
     """Attach stable hooks while preserving existing app script and route bytes."""
 
@@ -95,11 +114,12 @@ class InstallShell(HTMLParser):
             self.navigation_depth += 1
         if tag == "script" and values.get("src") == "./app.js":
             self.app_count += 1
+            self.parts.append('<script src="./localization.js" defer></script>\n  ')
         updates = {}
         if tag == "a" and values.get("href") in NAVIGATION:
             if self.navigation_depth or values.get("href") == "#about":
                 updates["data-i18n"] = NAVIGATION[values["href"]]
-        if tag in {"body", "main", "dialog", "footer"}:
+        if tag in {"main", "dialog"}:
             updates["lang"] = "en"
         if not updates:
             self.parts.append(self.get_starttag_text())
@@ -115,8 +135,7 @@ class InstallShell(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "head":
             self.head_count += 1
-            self.parts.append('<link rel="stylesheet" href="./translation.css">\n'
-                              '  <script src="./localization.js" defer></script>\n')
+            self.parts.append('<link rel="stylesheet" href="./translation.css">\n')
         if tag == "nav" and self.navigation_depth:
             self.navigation_count += 1
             self.parts.append('<a href="./translation.html" data-locale-href="./translation.html" '
@@ -203,7 +222,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
     if (base_site / MANIFEST).is_file():
         if json.loads((base_site / MANIFEST).read_bytes()).get("schema") == SCHEMA:
             raise BuildError("use an unmodified base site, not an already packaged translation site")
-    if any((base_site / path).exists() for path in (BASE_INDEX, BASE_MANIFEST)):
+    if any((base_site / path).exists() for path in (BASE_INDEX, BASE_MANIFEST, ENGLISH_VOCABULARY)):
         raise BuildError("base site conflicts with reserved source-provenance paths")
     checked = source_check(root)
     base_files = files_at(base_site)
@@ -229,6 +248,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT) -> dict:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / "learner-site" / name, destination)
     (output / "index.html").write_bytes(installed)
+    (output / ENGLISH_VOCABULARY).write_bytes(english_vocabulary(curriculum, root))
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -276,6 +296,8 @@ def verify(output: Path, root: Path = ROOT) -> dict:
                      "previously_audited_by_this_step": False}
     if any(manifest["base"].get(key) != value for key, value in expected_base.items()):
         raise BuildError("base site inventory or audit claims differ")
+    if (output / ENGLISH_VOCABULARY).read_bytes() != english_vocabulary(curriculum, root):
+        raise BuildError("English vocabulary differs from its learner entries")
     expected_relocations = {"index.html": BASE_INDEX}
     if MANIFEST in manifest["base"]["files"]:
         expected_relocations[MANIFEST] = BASE_MANIFEST

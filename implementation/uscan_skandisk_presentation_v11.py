@@ -182,10 +182,10 @@ def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, mai
     name = html.escape(identity["name"], quote=True)
     description = html.escape(identity["description"], quote=True)
     if main:
-        result, count = re.subn(r"<title>.*?</title>", f"<title>{name} · Learning studio</title>",
+        result, count = re.subn(r"<title>.*?</title>", f"<title>{name} · Learning guide</title>",
                                 result, flags=re.DOTALL | re.IGNORECASE)
         require(count == 1, "site title seam changed")
-        brand = (f'<a class="brand" href="#start" aria-label="{name} home">'
+        brand = (f'<a class="brand" href="#start" aria-label="{name} home" data-i18n-aria-label="learner.homeLink">'
                  f'<span class="brand-mark" aria-hidden="true">{name[0]}</span>'
                  f'<span><strong>{name}</strong></span></a>')
         result, count = re.subn(r'<a\b[^>]*class=[\"\']brand[\"\'][^>]*>.*?</a>', brand,
@@ -255,24 +255,24 @@ def _import_guide(identity: dict, receipts: dict) -> bytes:
         for row in migration.get("notetypes", []):
             if row.get("from") and row.get("to"):
                 note_types.add((row["from"], row["to"]))
-    lines = [identity["name"] + " Anki import guide", "", "New collections", "",
-        "Import the APKG first. It installs the matching note type and any included media.",
-        "Follow the package's content-specific prerequisite imports; an add-on is not a complete deck.",
-        "", "Existing collections", "",
-        "1. Back up your collection and finish any prerequisite package imports.",
-        "2. In the deck list, rename the existing root deck as follows. Keep its subdecks and cards:"]
+    lines = [identity["name"] + " — Anki import guide", "", "New collections", "",
+        "Import the .apkg file first. It installs the matching note type and any bundled audio.",
+        "If you are installing an add-on deck, import its prerequisite decks first — an add-on is not a standalone deck.",
+        "", "Updating an existing collection", "",
+        "1. Back up your Anki collection and finish any prerequisite deck imports.",
+        "2. In the deck list, rename your existing root deck (keep all subdecks and cards):"]
     lines.extend("   " + old + " -> " + new for old, new in sorted(prefixes))
     lines.append("3. In Manage Note Types, rename the existing note type without changing its fields or templates:")
     lines.extend("   " + old + " -> " + new for old, new in sorted(note_types))
     lines.extend([
-        "4. Import the " + identity["name"] + " APKG with the package's declared update settings. Keep your existing notes and cards.",
-        "5. Check that your existing cards, study schedules and review history are still present.",
-        "", "A package import does not itself rename an installed deck or note type. If a destination name already exists, resolve that name conflict before continuing; do not delete notes to make room for a rename.",
-        "The branding package preserves note GUIDs, IDs, field order, card templates, modification times and media. It does not change meanings or advance the semantic publication revision.",
-        "", "TSV fallback", "",
-        "Install the matching APKG first, then import the TSV with HTML and its declared GUID column. TSV alone does not install the note type or audio. A differently named existing note type must be renamed before TSV import.",
-        "In the TSV import screen, confirm that the selected note type exactly matches the " + identity["name"] + " name listed above. If Anki selects Basic instead, choose the installed matching note type before importing.",
-        "", "The accompanying package manifest contains the exact source/output hashes and structural migration audit. Backend checks are reported separately from that structural audit.", ""])
+        "4. Import the " + identity["name"] + " .apkg using the package's update settings, keeping your existing notes and cards.",
+        "5. Confirm that your existing cards, schedules, and review history are intact.",
+        "", "Importing a package does not rename an existing deck or note type automatically. If the new name already exists, resolve the conflict first — do not delete notes to make room for a rename.",
+        "This rebranded package keeps all note GUIDs, IDs, field order, card templates, modification times, and media unchanged. It does not alter meanings or bump the package revision.",
+        "", "Importing the TSV file", "",
+        "Import the matching .apkg first, then import the .tsv with HTML enabled and the declared GUID column. A TSV file alone does not install the note type or audio. Rename any older note type before importing a TSV.",
+        "On Anki's TSV import screen, make sure the selected note type matches the " + identity["name"] + " name above. If Anki defaults to Basic, switch it to the installed matching note type before importing.",
+        "", "Exact file hashes and migration receipts are recorded in the accompanying package manifest.", ""])
     return "\n".join(lines).encode("utf-8")
 
 
@@ -471,9 +471,11 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
                 "  if (!location.hash.startsWith('#downloads') || document.getElementById('skandisk-import-notice')) return;\n"
                 "  const host = document.querySelector('main'); if (!host) return;\n"
                 "  const notice = document.createElement('aside'); notice.id = 'skandisk-import-notice'; notice.className = 'notice';\n"
-                "  notice.append('Updating an existing Anki collection? '); const link = document.createElement('a');\n"
+                "  const label = document.createElement('span'); label.dataset.i18n = 'learner.downloads.update';\n"
+                "  label.textContent = 'Already using an older Anki deck?'; const link = document.createElement('a');\n"
                 "  link.href = './downloads/skandisk-import-guide.txt'; link.textContent = 'Read the import guide before updating.';\n"
-                "  notice.append(link); host.prepend(notice);\n"
+                "  link.dataset.i18n = 'learner.downloads.importGuide'; notice.append(label, ' ', link); host.prepend(notice);\n"
+                "  window.UscanLocalization?.ready().then(locale => locale.apply(notice)).catch(() => {});\n"
                 "}\nwindow.addEventListener('hashchange', () => setTimeout(skandiskImportNotice, 0));\n"
                 "new MutationObserver(skandiskImportNotice).observe(document.querySelector('main'), {childList:true});\n"
                 "skandiskImportNotice();\n")

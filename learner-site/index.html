@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#193d37">
-  <meta name="description" content="Learn Universal Skandinavian with grammar, vocabulary, pronunciation and Anki practice.">
-  <title>Universal Skandinavian · Learning studio</title>
+  <meta name="description" content="Learn Skandisk, a shared Scandinavian language experiment, with short grammar lessons, a searchable wordlist, pronunciation drafts, and Anki decks.">
+  <title>Skandisk · Learning guide</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./search.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" data-i18n="learner.skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#start" aria-label="Universal Skandinavian home"><span class="brand-mark" aria-hidden="true">u<span>s</span></span><span>Universal<br><strong>Skandinavian</strong></span></a>
-    <nav aria-label="Main navigation"><a href="#start">Overview</a><a href="#learn">Grammar</a><a href="#words">Wordlist</a><a href="#pronunciation">Pronunciation</a><a href="#downloads">Downloads</a></nav>
-    <span class="edition-label">Learning studio</span>
+    <a class="brand" href="#start" aria-label="Skandisk home"><span class="brand-mark" aria-hidden="true">S</span><span><strong>Skandisk</strong></span></a>
+    <nav data-i18n-aria-label="learner.navigation" aria-label="Main navigation"><a href="#start">Overview</a><a href="#learn">Grammar</a><a href="#words">Wordlist</a><a href="#pronunciation">Pronunciation</a><a href="#downloads">Downloads</a></nav>
+    <span class="edition-label" data-i18n="learner.edition">Learning guide</span>
   </header>
-  <main id="main" tabindex="-1"><div class="loading">Opening the learning studio…</div></main>
-  <footer><div><strong>Universal Skandinavian</strong><br>A shared Scandinavian language experiment.</div><p>Machine-authored learning materials<br><a href="#about">About this edition & sources</a> <span aria-hidden="true">↗</span></p></footer>
-  <noscript><p class="notice">This learning studio needs JavaScript to load its lessons and searchable wordlist. The <a href="./downloads/universal-skandinavian-preview.tsv">tab-separated wordlist</a> can be opened directly.</p></noscript>
-  <dialog id="word-dialog" aria-labelledby="word-title"><div class="dialog-top"><span class="eyebrow">Dictionary entry</span><button id="close-word" class="icon-button" aria-label="Close dictionary entry">✕</button></div><div id="word-content"></div></dialog>
+  <main id="main" tabindex="-1"><div class="loading" data-i18n="learner.loading">Loading lessons and wordlist…</div></main>
+  <footer><div><strong>Skandisk</strong><br><span data-i18n="learner.footDesc">A shared Scandinavian language experiment.</span></div><p>Automated learning preview<br><a href="#about">About &amp; sources</a> <span aria-hidden="true">↗</span></p></footer>
+  <noscript><p class="notice">JavaScript is required to browse the lessons and searchable wordlist. You can still open the <a href="./downloads/universal-skandinavian-preview.tsv">wordlist file (.tsv)</a> directly.</p></noscript>
+  <dialog id="word-dialog" aria-labelledby="word-title"><div class="dialog-top"><span class="eyebrow" data-i18n="learner.dictionary">Word details</span><button id="close-word" data-i18n-aria-label="learner.closeDictionary" class="icon-button" aria-label="Close word details">✕</button></div><div id="word-content"></div></dialog>
 </body>
 </html>

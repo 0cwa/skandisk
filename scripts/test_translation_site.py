@@ -7,10 +7,11 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import subprocess
 
 from build_translation_site import (
-    ASSETS, BASE_INDEX, BASE_MANIFEST, BuildError, MANIFEST, ROOT,
-    build, encoded, install_shell, sha, verify,
+    ASSETS, BASE_INDEX, BASE_MANIFEST, BuildError, ENGLISH_VOCABULARY, MANIFEST, ROOT,
+    build, encoded, english_vocabulary, install_shell, sha, verify,
 )
 
 BASE_HTML = '''<!doctype html>
@@ -23,6 +24,30 @@ BASE_HTML = '''<!doctype html>
 
 
 class TranslationSiteTests(unittest.TestCase):
+    def test_english_word_lookup_preserves_unresolved_input(self):
+        curriculum = json.loads((ROOT / "learner-site/data/curriculum.json").read_bytes())
+        vocabulary = english_vocabulary(curriculum, ROOT)
+        subprocess.run(["node", "-e", r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const api = require('./learner-site/translation.js');
+const bundle = require('./learner-site/data/translation.json');
+const glossary = JSON.parse(fs.readFileSync(0)).entries;
+const translator = api.createTranslator(bundle, {englishVocabulary:glossary});
+const lookup = text => translator.translate({sourceLanguage:'en', text});
+assert.equal(lookup('bread, water, sleep').text, 'brød, vann, sove');
+assert.equal(lookup('to  buy').text, 'køpa');
+assert.equal(lookup('bread qzxwunknown').status, 'partial');
+assert.equal(lookup('bread qzxwunknown').text, 'brød qzxwunknown');
+const ambiguous = lookup('you');
+assert.equal(ambiguous.text, 'you');
+assert.equal(ambiguous.status, 'ambiguous');
+assert.ok(ambiguous.segments[0].candidates.some(candidate => candidate.target_text === 'ni'));
+assert.ok(ambiguous.segments[0].candidates.some(candidate => candidate.target_text === 'du'));
+assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', mode:'controlled'}),
+  error => error.code === 'invalid_request');
+"""], cwd=ROOT, check=True, input=vocabulary)
+
     def fixture(self, parent):
         base = Path(parent) / "base"
         (base / "data").mkdir(parents=True)
@@ -48,6 +73,8 @@ class TranslationSiteTests(unittest.TestCase):
             self.assertFalse(manifest["capabilities"]["general_sentence_translation"])
             self.assertFalse(manifest["capabilities"]["full_site_content_localized"])
             self.assertEqual(manifest["capabilities"]["translation_modes"], ["lexical", "controlled"])
+            self.assertIn("en", manifest["capabilities"]["word_lookup_languages"])
+            self.assertTrue((output / ENGLISH_VOCABULARY).is_file())
             self.assertTrue(manifest["capabilities"]["whole_sentence_abstention"])
             scope = manifest["controlled_clause_scope"]
             self.assertEqual(scope["predicates"], ["usl02_core_eat", "usl02_core_sleep"])
@@ -142,7 +169,9 @@ class TranslationSiteTests(unittest.TestCase):
     def test_shell_hooks_preserve_exact_existing_app_seam_and_language_scopes(self):
         installed = install_shell(BASE_HTML)
         self.assertEqual(installed.count('<script src="./app.js" defer></script>'), 1)
-        self.assertIn('<body lang="en">', installed)
+        self.assertIn('<body>', installed)
+        self.assertIn('<main id="main" lang="en">', installed)
+        self.assertLess(installed.index('src="./localization.js"'), installed.index('src="./app.js"'))
         self.assertIn('<a class="brand" href="#start">Unchanged brand</a>', installed)
         self.assertIn('data-i18n="nav.words"', installed)
         self.assertIn('data-locale-href="./translation.html"', installed)
