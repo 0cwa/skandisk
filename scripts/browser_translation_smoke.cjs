@@ -216,9 +216,8 @@ async function testMainViewport(viewport) {
         assert.equal(coverage.total, Object.keys(catalog.locales.en.messages).length);
         assert.equal(coverage.fallback, 0);
         assert.equal(coverage.fullSiteContent, false);
+        assert.equal(await page.locator('[data-localization-status]').isVisible(), false);
         if (locale === 'project') {
-          assert.equal(await page.locator('[data-localization-status]').getAttribute('lang'), 'x-skandisk');
-          assert.equal(await page.locator('[data-localization-status]').getAttribute('data-translation-fallback'), 'false');
           assert.equal(await page.locator('[data-i18n="page.heading"]').getAttribute('lang'), 'x-skandisk');
         }
       }
@@ -379,6 +378,7 @@ async function testMainViewport(viewport) {
       assert.equal(await page.locator('main').getAttribute('lang'), 'en');
       assert.equal(await page.locator('#word-dialog').getAttribute('lang'), 'en');
       assert.ok((await page.locator('[data-legacy-fallback]').textContent()).trim());
+      assert.equal(await page.locator('[data-localization-status]').isVisible(), false);
       const waitForText = (selector, text) => page.waitForFunction(
         ({selector, text}) => document.querySelector(selector)?.textContent.trim() === text, {selector, text});
       await waitForText('main h1', catalog.locales.sv.messages['learner.words.heading'].text);
@@ -678,6 +678,7 @@ async function testFailureMode(viewport, kind) {
       if (kind === 'catalog') {
         await page.waitForFunction(() => document.querySelector('[data-locale-selector]').disabled);
         assert.equal(await page.locator('[data-locale-selector]').isDisabled(), true);
+        assert.equal(await page.locator('[data-localization-status]').isVisible(), true);
         assert.equal(await page.locator('[data-localization-status]').getAttribute('lang'), 'en');
         assert.ok((await page.locator('[data-localization-status]').textContent()).trim());
         assert.equal(await page.locator('#source-text').inputValue(), 'sova');

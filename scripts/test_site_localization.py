@@ -176,12 +176,12 @@ class Element {
 }
 const localized = new Element(); localized.dataset.i18n = 'nav.words';
 const select = new Element();
-const coverage = new Element();
+const status = new Element();
 const legacy = new Element();
 const warning = new Element();
 const link = new Element(); link.dataset.localeHref = './index.html#words';
 const groups = {'[data-i18n]':[localized],'[data-locale-selector]':[select],
- '[data-localization-status]':[coverage],'[data-legacy-fallback]':[legacy],
+ '[data-localization-status]':[status],'[data-legacy-fallback]':[legacy],
  '[data-locale-warning]':[warning],'[data-locale-href]':[link]};
 const events = [];
 const document = {documentElement:{dataset:{}}, baseURI:'https://example.test/studio/translation.html',
@@ -193,10 +193,12 @@ const environment = {document,location,history,navigator:{languages:['sv-SE']},
  CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},addEventListener(){}};
 const controller = api.createController(catalog,environment);
 assert.equal(controller.locale,'sv');
+assert.equal(status.hidden,true, 'a loaded catalog should not show a site translation count');
 assert.equal(select.children.length,5);
 assert.equal(localized.lang,'sv');
 controller.setLocale('project');
 assert.equal(controller.locale,'project');
+assert.equal(status.hidden,true);
 assert.equal(localized.lang,'x-skandisk');
 assert.equal(localized.dataset.translationFallback,'false');
 assert.equal(document.documentElement.lang,'x-skandisk');
