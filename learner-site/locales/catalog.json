@@ -298,11 +298,59 @@
           "status": "draft",
           "text": "Kilder til betydning og grammatik"
         },
+        "learner.about.githubLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7092f76e0b9e43ef9139533862ec1b65a1ca60f46d7474483039ff5a3b46ab2",
+          "status": "draft",
+          "text": "Projektstatus på GitHub"
+        },
         "learner.about.heading": {
           "evidence_class": "model_proposed",
           "source_sha256": "3c65b8c3c173ebb916d06f2f452ca8b969a211f09bce4f68ed15349485833620",
           "status": "draft",
           "text": "Om Skandisk"
+        },
+        "learner.about.historicalDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3cc28935f49d4cd30f5ec53c1898919bd2d2cfb65960d227e74187cbc589e6e6",
+          "status": "draft",
+          "text": "Dette er den historiske prøveudgave v1.0. Lektionerne følger v1.0-grammatikken. Nyere udgaver kan ændre betydning, stavning, grammatik og udtale."
+        },
+        "learner.about.historicalSources": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f09c5fb5158ae3cd75ec4ed0833a384ba35ba419cfe175b03f05140d9dd72253",
+          "status": "draft",
+          "text": "Lektionerne i v1.0 følger den historiske grammatik. Opslagene beholder de oprindelige kildebetydninger."
+        },
+        "learner.about.ipaDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cf0fc1c701ae344fe94f6e936e51a73dc0233a13113e8a2b887ab3a063f99921",
+          "status": "draft",
+          "text": "Foreløbig IPA beskriver en foreslået udtale. Syntetiske WAV-filer efterligner den. Stemmeprogrammet styrer rytme og intonation. Kildernes SAMPA holdes adskilt fra IPA."
+        },
+        "learner.about.localOnly": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fec744c0c61229832df2eda0c1cad5818e2f1d2cb5523bf4efa9a42005b680e2",
+          "status": "draft",
+          "text": "Du behøver ingen konto. Fremskridt gemmes i denne browser, særskilt for hver udgave."
+        },
+        "learner.about.manifestLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3c036314078fd7484af5882a73a7902680bed9111a4cce25e237a12076bc430f",
+          "status": "draft",
+          "text": "Oversigt over udgave og filer"
+        },
+        "learner.about.meaningDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "25e71252e729ed61130dbe48bd2bf1950858e219d40122f9d43072516b2c09ca",
+          "status": "draft",
+          "text": "Gloser, noter og eksempler er lærehjælp. Kildeordbøger understøtter bestemte betydninger, stavemåder eller grammatiske mønstre. Hele eksempler bygges af delene. Opslagene bevarer uenigheder og tidligere ID'er. Refleksivt sig hører til bestemte udtryk."
+        },
+        "learner.about.nativeClips": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "05ee636e4f362b4e04695599d9f291a98d538da947a1c807835f5f31e9687d93",
+          "status": "draft",
+          "text": "De tolv lydklip på kildesprogene er adskilt fra Skandisks udtaleudkast."
         },
         "learner.about.progress": {
           "evidence_class": "model_proposed",
@@ -340,6 +388,12 @@
           "status": "draft",
           "text": "Ordlisten begynder med grundlæggende grammatiske ord og går derefter videre til ord i forskellige grupper. Rækkefølgen er et maskinelt forslag. Fremskridt i Anki og browseren gemmes hver for sig."
         },
+        "learner.about.wordlistLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7fc0b0b211219d9c42777715fb36f8c51be0150406ef6ff8d5562c24511ff255",
+          "status": "draft",
+          "text": "Hele ordlisten og metadata (JSON)"
+        },
         "learner.closeDictionary": {
           "evidence_class": "model_proposed",
           "source_sha256": "860ab7334e42bf2f14819a422fe8f63bfa38b4357761622903f030b16de11237",
@@ -357,6 +411,12 @@
           "source_sha256": "8bd1f80bc1cd991e85460c3031caae33ac36b09753403e5a11920f407c81a1cb",
           "status": "draft",
           "text": "Importér kortpakken i Anki, og følg den foreslåede studierækkefølge. På hvert kort står status for den engelske betydning og noter om ordet."
+        },
+        "learner.downloads.deck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0068aaee4e72c10715a2cc67497f4e75aedb8abdf8df819f99165ae5dccb96c",
+          "status": "draft",
+          "text": "Anki-kortpakke"
         },
         "learner.downloads.docsKind": {
           "evidence_class": "model_proposed",
@@ -382,11 +442,23 @@
           "status": "draft",
           "text": "Studiemateriale til download"
         },
+        "learner.downloads.historicalInclusion": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a1a7907c39f3aadda1d620976ca486eb485b17ef67f8e4c1610c9ffbee9a50a9",
+          "status": "draft",
+          "text": "Ordlisten har {total} opslag, og Anki-kortpakken har {cards} genkendelseskort. Betydninger, IPA og lyd er automatiske udkast. Modersmålstaleres enighed og forståelse er ikke testet."
+        },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
           "source_sha256": "87d5f7cbbf38e87482881820f1907335e4d41b5511afecddb1497391b976ffe4",
           "status": "draft",
           "text": "Kom i gang med Anki"
+        },
+        "learner.downloads.importFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35cc71df847224f4244afc8dfc88e90e2a10dafe0395f3c2c62acce51b2c2038",
+          "status": "draft",
+          "text": "Vælg Fil → Importér i Anki, og vælg .apkg-filen."
         },
         "learner.downloads.importGuide": {
           "evidence_class": "model_proposed",
@@ -399,6 +471,18 @@
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
           "status": "draft",
           "text": "Det får du med"
+        },
+        "learner.downloads.installAnki": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "22907396845d15374e5c13f4ed80a5a0e3d5199a21e2bb9957d917d3337c5562",
+          "status": "draft",
+          "text": "Installér Anki"
+        },
+        "learner.downloads.installFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "32dec53d3b165540cda35b0b0200312edef25a5b3791db880445f11d01a72653",
+          "status": "draft",
+          "text": "Hent .apkg-filen ovenfor."
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
@@ -448,6 +532,30 @@
           "status": "draft",
           "text": "Læs noterne til pakken"
         },
+        "learner.downloads.recognitionCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bd9c000b4805e9a5775f6c6e239a1ba01484793bfddae1aa631595f154553351",
+          "status": "draft",
+          "text": "Genkendelseskort: {count}"
+        },
+        "learner.downloads.reviewDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9f86bcf3228db2b0663d3847f71f4511a774550ad4c939f0f8631f77bcdc9bf",
+          "status": "draft",
+          "text": "Opslag under gennemgang, som er udeladt af Anki: {count}. Brug filteret ”Under gennemgang” i ordlisten."
+        },
+        "learner.downloads.startDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "80164afd6be81f61cc2e52da6f51c034acee87a0c7219bd78c5853eda809e5d2",
+          "status": "draft",
+          "text": "Øv de nye kort i den angivne rækkefølge. Historik og tidsplan bevares ved opdatering. Se noterne til pakken."
+        },
+        "learner.downloads.studyCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f8856fdc608b912f165e62b2321c9952d6acde27f6ff0e8abb0fec8b4e2c73a",
+          "status": "draft",
+          "text": "Øveord: {count}"
+        },
         "learner.downloads.tableKind": {
           "evidence_class": "model_proposed",
           "source_sha256": "5ae9c81f4a7bbc85302fbfd92ba5b8e0c457b05b515dca234bcc55bcbef74d66",
@@ -472,17 +580,59 @@
           "status": "draft",
           "text": "Opdaterer du en eksisterende Anki-samling?"
         },
+        "learner.downloads.wordlistFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3fd89a75e1bd4f51143fa02a010cb14c8a2c07a8dd3e9401551f85fe20303a8",
+          "status": "draft",
+          "text": "Ordliste (.tsv)"
+        },
         "learner.edition": {
           "evidence_class": "model_proposed",
           "source_sha256": "907f15bb4381eaaab91641798aea6809d7abb3efede4051f3b6815a1a437588a",
           "status": "draft",
           "text": "Studievejledning"
         },
+        "learner.edition.historical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2b4fdc8621b77cdbd6031be99480b559d866898009e3f01bb1d52f08543f69b3",
+          "status": "draft",
+          "text": "Historisk prøveudgave · v1.0"
+        },
         "learner.footDesc": {
           "evidence_class": "model_proposed",
           "source_sha256": "04d0fb3fab7dab90a5b6a19cb94f1b52b7dc69ac26bcbbad3ce0bf4e8af9326e",
           "status": "draft",
           "text": "Et eksperiment med et fælles skandinavisk sprog."
+        },
+        "learner.footStatus": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "dd7e83213ed460d9fc035b7dd2618a2e06631405d210a69de0b5ce0ce63a4a98",
+          "status": "draft",
+          "text": "Automatisk fremstillet undervisningsmateriale"
+        },
+        "learner.heading.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "status": "draft",
+          "text": "Om"
+        },
+        "learner.heading.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Downloads"
+        },
+        "learner.heading.sounds": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Udtale"
+        },
+        "learner.heading.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eebd90a046c64b823eb6d2789792eab47af9a9493d21c37b3ab477e30453f0b8",
+          "status": "draft",
+          "text": "Ordforråd"
         },
         "learner.home.begin": {
           "evidence_class": "model_proposed",
@@ -507,6 +657,18 @@
           "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
           "status": "draft",
           "text": "Læs om udgaven"
+        },
+        "learner.home.exampleLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f7c2ec0192173a3b53fc0d00a00d62bdaee19a3117b7197a4815b037c27bedd",
+          "status": "draft",
+          "text": "Eksempel på øvekort: ni er flertalsformen"
+        },
+        "learner.home.eyebrow": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7c1dc4ff9ae6574ecfe21c61f77b274b8aa82b8f0a93a601aad1c669526cf956",
+          "status": "draft",
+          "text": "Et forsøg med et fælles skandinavisk sprog"
         },
         "learner.home.grammarCount": {
           "evidence_class": "model_proposed",
@@ -579,6 +741,12 @@
           "source_sha256": "d890b4d728276df31edf7f3e1d8397405436730ba5d2b3581aa8528f3f55435a",
           "status": "draft",
           "text": "personligt stedord"
+        },
+        "learner.home.sections": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8e22de7fdda5c257ff6ff2050f34596fcc517649ddd592d517b840778a95eea2",
+          "status": "draft",
+          "text": "Hovedafsnit"
         },
         "learner.home.soundsIntro": {
           "evidence_class": "model_proposed",
@@ -682,6 +850,12 @@
           "status": "draft",
           "text": "Find en lektion"
         },
+        "learner.lesson.historicalSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5a8f64cd3bd12354b51753867a4d74b69c0e936b7dc59e9ecc51d7623db00190",
+          "status": "draft",
+          "text": "Bygger på historiske v1.0-regler"
+        },
         "learner.lesson.next": {
           "evidence_class": "model_proposed",
           "source_sha256": "5186503b25e6f9ea4f949ff64b3d8c2cb9063595d226b3e4f9da41332c1ae31d",
@@ -699,6 +873,18 @@
           "source_sha256": "079e1c52135d9472c138ad29b7d656cc9a88bbae69d4fb9c01fba35fc4993093",
           "status": "draft",
           "text": "Mønster · erstat teksten i kantede parenteser"
+        },
+        "learner.lesson.progress": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "359ec3d0b6a28f8539960243ee458ff885189820a1044e019043ebedf3d0b5f0",
+          "status": "draft",
+          "text": "Gennemført: {count} af {total}"
+        },
+        "learner.lesson.progressLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4018ed63511ce4bab3f148e6951bbb02ee290d8bac65c458fbcf786f27d32eaf",
+          "status": "draft",
+          "text": "Fremskridt i kurset"
         },
         "learner.lesson.quiz": {
           "evidence_class": "model_proposed",
@@ -723,6 +909,12 @@
           "source_sha256": "c5b567691e9a50a3038a94e3616279c162073d0daca7b08fe0ea1fc8e0bf608d",
           "status": "draft",
           "text": "Søg efter en lektion…"
+        },
+        "learner.lesson.sourceNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "617f87c8452cac6d5dd95b8cc2bcb25be24cd500beb1e16d1c5cb60965c1b52f",
+          "status": "draft",
+          "text": "Forklaringerne og eksempelsætningerne er skrevet til undervisning. Kildenoterne gælder formerne og reglerne."
         },
         "learner.lesson.undo": {
           "evidence_class": "model_proposed",
@@ -784,6 +976,12 @@
           "status": "draft",
           "text": "Lydkategori"
         },
+        "learner.sounds.clipCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "149ba30952ef4a6a72352629656e7d4d81c7350bc3d06abef4acaff74b27cb40",
+          "status": "draft",
+          "text": "Klip: {count}"
+        },
         "learner.sounds.consonantDetails": {
           "evidence_class": "model_proposed",
           "source_sha256": "b12f24ec9abcb06bfd35f7ca67cbe64c44b385ebb35f52b2572fdecf0f832c97",
@@ -844,6 +1042,18 @@
           "status": "draft",
           "text": "Syntetiske standardstemmer for svensk, dansk og norsk viser kildeordene og forskelle mellem stemmerne. Referencestemmerne er adskilt fra Skandisks lydeksempler."
         },
+        "learner.sounds.noAudio": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "729a2c0bd5585fa916d089670fca355c42cb677e0431479dcf4bd8f62a27584b",
+          "status": "draft",
+          "text": "Lydeksempel mangler for ordet."
+        },
+        "learner.sounds.noIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "502b483ae77807d9f2133e0b94bb175a804c2d3d0882020b25939fa5f5611166",
+          "status": "draft",
+          "text": "IPA-udkast mangler."
+        },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
           "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
@@ -868,6 +1078,42 @@
           "status": "draft",
           "text": "Sproglyde i Skandisk"
         },
+        "learner.sounds.projectIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c86884af540451471e1ef064e9d19bbc4f9a05d1041a2b95eb78403c157e0f86",
+          "status": "draft",
+          "text": "Projektets IPA"
+        },
+        "learner.sounds.provisionalIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9b3cddafdc5fc707fc7252d72be8770ba8f3a36ddb64d88d9d3110bd48298b0c",
+          "status": "draft",
+          "text": "Foreløbig IPA"
+        },
+        "learner.sounds.resultCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cafdec0a439297c81bf36882f1ba09e693d9c290ebaebe832d506a92b7c745c5",
+          "status": "draft",
+          "text": "Ord: {count}"
+        },
+        "learner.sounds.resultRange": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "18359c02bf25a5e93c664d9f53f4ee63dbc6469fdd0ec25555ce8505b9f752fb",
+          "status": "draft",
+          "text": "Viser {first}–{last}"
+        },
+        "learner.sounds.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa20dee3a11e2e6f48992bc9276c77fee2a5f8e99e975c57d1fab2dddd052ae3",
+          "status": "draft",
+          "text": "Ord, engelsk betydning, IPA eller opslags-ID…"
+        },
+        "learner.sounds.sourceNotation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9bc600080b2e745b2a67e2689cbd880a4629c7f974357cc08fd037d3a2e5f6b",
+          "status": "draft",
+          "text": "Kildetransskription"
+        },
         "learner.sounds.stress": {
           "evidence_class": "model_proposed",
           "source_sha256": "126548e9803ece3ca991e679e2ec200c6e24f1f6f9e502cb14e4cf49802f4c26",
@@ -879,6 +1125,12 @@
           "source_sha256": "b2a028f0867a570e4bda0e46fa6fad91f84f558085e57ccd338b16d04e6fa5cb",
           "status": "draft",
           "text": "Længdetegnet ː står efter en lang lyd. Tegnet ˈ markerer hovedtryk, hvor det er angivet. Umarkeret tryk eller længde er ikke uafhængigt bekræftet."
+        },
+        "learner.sounds.synthNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e20ca7a18671a319b85270bfa7f6051805414686fbb9d371a9992f65e42a37d2",
+          "status": "draft",
+          "text": "Syntetisk lyd efterligner foreslået IPA. Stemmeprogrammet styrer rytme og intonation."
         },
         "learner.sounds.vowelDetails": {
           "evidence_class": "model_proposed",
@@ -934,6 +1186,12 @@
           "status": "draft",
           "text": "Alle ordklasser"
         },
+        "learner.words.autoDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b563870f9dbdd3b7ea6d9825eda33b6d92b7cc1cb2991c059435c9792eeedad9",
+          "status": "draft",
+          "text": "Automatisk udkast"
+        },
         "learner.words.coverage": {
           "evidence_class": "model_proposed",
           "source_sha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
@@ -964,11 +1222,23 @@
           "status": "draft",
           "text": "Engelsk"
         },
+        "learner.words.entryId": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Opslags-ID"
+        },
         "learner.words.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
           "status": "draft",
           "text": "Find et ord eller en betydning"
+        },
+        "learner.words.gender": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+          "status": "draft",
+          "text": "Køn"
         },
         "learner.words.grammarRole": {
           "evidence_class": "model_proposed",
@@ -981,6 +1251,12 @@
           "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
           "status": "draft",
           "text": "Ordliste"
+        },
+        "learner.words.inflectionClass": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "117035de0dba2465355d8d4af063d5ab9d1628ea4a8f4bb5f6e05d26eaf0afaa",
+          "status": "draft",
+          "text": "Bøjningsklasse"
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
@@ -1030,6 +1306,12 @@
           "status": "draft",
           "text": "Resultater: {count}"
         },
+        "learner.words.meaningHeading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1f5d64b92820f8238635b90ae69a38c12661a7b03c6d0d7f689711f12af7b7f9",
+          "status": "draft",
+          "text": "Betydning"
+        },
         "learner.words.meaningNotes": {
           "evidence_class": "model_proposed",
           "source_sha256": "7cb94e330186062cf06db67ea5d8fdaa70b2df83abca3d6649ee2939f8824d5f",
@@ -1047,6 +1329,12 @@
           "source_sha256": "28d057845502170ca070465feeb1273f8adffea1a55bf0f821b6be65b874b8ae",
           "status": "draft",
           "text": "Ingen opslag matcher. Søg kortere, eller skift filtre."
+        },
+        "learner.words.noneListed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "79575cdd56093f9505159d7d6318e15b863f32f89f013cdb509199146f670b2f",
+          "status": "draft",
+          "text": "Ingen angivet."
         },
         "learner.words.order": {
           "evidence_class": "model_proposed",
@@ -1096,6 +1384,18 @@
           "status": "draft",
           "text": "Anbefalede forkundskaber"
         },
+        "learner.words.provisionalMeaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7786ae427fdac7522c58791b2e73008a39471525f1c75faf32dda8065565268d",
+          "status": "draft",
+          "text": "Foreløbig betydning (under gennemgang)"
+        },
+        "learner.words.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "01d4afe99f4eeb96c23a55184dd50660774602592cdbe0afaf6fc5713cad059d",
+          "status": "draft",
+          "text": "Ord, engelsk betydning eller opslags-ID…"
+        },
         "learner.words.stream": {
           "evidence_class": "model_proposed",
           "source_sha256": "dfca5da56b8cdb627309e2aa5a45e17b0e3e3e09e729209216b4fb0684ad8bae",
@@ -1120,11 +1420,23 @@
           "status": "draft",
           "text": "Studie"
         },
+        "learner.words.studyNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2dc671533d190dff593b0ef84cf272e685eb9bb7ffab8e6be9c950db4cd1c137",
+          "status": "draft",
+          "text": "Studierækkefølgen er et automatisk forslag og er ikke testet empirisk."
+        },
         "learner.words.type": {
           "evidence_class": "model_proposed",
           "source_sha256": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
           "status": "draft",
           "text": "Ordklasse"
+        },
+        "learner.words.underReviewDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b622848d8eb6e5dd27c609aeb2d23bea2e5249c64899e19a3a0f94cf4ffb8f37",
+          "status": "draft",
+          "text": "Betydningen gennemgås · udeladt af Anki-kortpakken"
         },
         "learner.words.unresolved": {
           "evidence_class": "model_proposed",
@@ -1146,9 +1458,9 @@
         },
         "locale.draftNotice": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b9ea6a14a0b3285120584e26708e8796c925a44d1a762640015564b050744a7c",
+          "source_sha256": "879709df3f1d460e596fef474846b9a004f71b17ed666a031d78dd97a87a58d6",
           "status": "draft",
-          "text": "Oversættelserne af grænsefladen er automatiske udkast. Skandisk-valget falder i øjeblikket tilbage på engelsk."
+          "text": "Oversættelserne af grænsefladen er udkast."
         },
         "locale.invalid": {
           "evidence_class": "model_proposed",
@@ -1828,11 +2140,59 @@
           "status": "source",
           "text": "Meanings & grammar"
         },
+        "learner.about.githubLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7092f76e0b9e43ef9139533862ec1b65a1ca60f46d7474483039ff5a3b46ab2",
+          "status": "source",
+          "text": "Project state on GitHub"
+        },
         "learner.about.heading": {
           "evidence_class": "model_proposed",
           "source_sha256": "3c65b8c3c173ebb916d06f2f452ca8b969a211f09bce4f68ed15349485833620",
           "status": "source",
           "text": "How Skandisk is put together"
+        },
+        "learner.about.historicalDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3cc28935f49d4cd30f5ec53c1898919bd2d2cfb65960d227e74187cbc589e6e6",
+          "status": "source",
+          "text": "This is the historical v1.0 preview. Its lessons follow v1.0 grammar. Newer editions may change meanings, spellings, grammar, and pronunciation."
+        },
+        "learner.about.historicalSources": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f09c5fb5158ae3cd75ec4ed0833a384ba35ba419cfe175b03f05140d9dd72253",
+          "status": "source",
+          "text": "The v1.0 lessons follow the historical grammar. Entries retain their original source senses."
+        },
+        "learner.about.ipaDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cf0fc1c701ae344fe94f6e936e51a73dc0233a13113e8a2b887ab3a063f99921",
+          "status": "source",
+          "text": "Provisional IPA describes a proposed pronunciation. Synthetic WAV files approximate it. Rhythm and intonation come from the speech engine. Source SAMPA transcriptions are kept separate from IPA."
+        },
+        "learner.about.localOnly": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fec744c0c61229832df2eda0c1cad5818e2f1d2cb5523bf4efa9a42005b680e2",
+          "status": "source",
+          "text": "You need no account. Progress stays in this browser and is saved separately for each edition."
+        },
+        "learner.about.manifestLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3c036314078fd7484af5882a73a7902680bed9111a4cce25e237a12076bc430f",
+          "status": "source",
+          "text": "Edition & file manifest"
+        },
+        "learner.about.meaningDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "25e71252e729ed61130dbe48bd2bf1950858e219d40122f9d43072516b2c09ca",
+          "status": "source",
+          "text": "Glosses, notes and examples are learning aids. Source dictionaries support specific meanings, spellings, or grammatical patterns. Complete examples are composed from those pieces. Word details retain disagreements and earlier entry IDs. Reflexive sig belongs to particular expressions."
+        },
+        "learner.about.nativeClips": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "05ee636e4f362b4e04695599d9f291a98d538da947a1c807835f5f31e9687d93",
+          "status": "source",
+          "text": "The twelve source-language voice clips are separate from the Skandisk pronunciation drafts."
         },
         "learner.about.progress": {
           "evidence_class": "model_proposed",
@@ -1870,6 +2230,12 @@
           "status": "source",
           "text": "The wordlist introduces core grammar words first, followed by layered vocabulary groups. That sequence is an automated starting point, not a tested optimal order. Anki reviews and browser progress are completely separate."
         },
+        "learner.about.wordlistLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7fc0b0b211219d9c42777715fb36f8c51be0150406ef6ff8d5562c24511ff255",
+          "status": "source",
+          "text": "Full wordlist & metadata (JSON)"
+        },
         "learner.closeDictionary": {
           "evidence_class": "model_proposed",
           "source_sha256": "860ab7334e42bf2f14819a422fe8f63bfa38b4357761622903f030b16de11237",
@@ -1887,6 +2253,12 @@
           "source_sha256": "8bd1f80bc1cd991e85460c3031caae33ac36b09753403e5a11920f407c81a1cb",
           "status": "source",
           "text": "Import the deck into Anki and study in the suggested order. Each card includes its English draft status and word notes."
+        },
+        "learner.downloads.deck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0068aaee4e72c10715a2cc67497f4e75aedb8abdf8df819f99165ae5dccb96c",
+          "status": "source",
+          "text": "Anki deck"
         },
         "learner.downloads.docsKind": {
           "evidence_class": "model_proposed",
@@ -1912,11 +2284,23 @@
           "status": "source",
           "text": "Study offline with Anki"
         },
+        "learner.downloads.historicalInclusion": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a1a7907c39f3aadda1d620976ca486eb485b17ef67f8e4c1610c9ffbee9a50a9",
+          "status": "source",
+          "text": "The wordlist has {total} entries and the Anki deck has {cards} recognition cards. Meanings, IPA and audio are automated drafts. Native-speaker agreement and comprehension have not been tested."
+        },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
           "source_sha256": "87d5f7cbbf38e87482881820f1907335e4d41b5511afecddb1497391b976ffe4",
           "status": "source",
           "text": "How to import into Anki"
+        },
+        "learner.downloads.importFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35cc71df847224f4244afc8dfc88e90e2a10dafe0395f3c2c62acce51b2c2038",
+          "status": "source",
+          "text": "In Anki, choose File → Import and select the .apkg file."
         },
         "learner.downloads.importGuide": {
           "evidence_class": "model_proposed",
@@ -1929,6 +2313,18 @@
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
           "status": "source",
           "text": "What’s in the download"
+        },
+        "learner.downloads.installAnki": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "22907396845d15374e5c13f4ed80a5a0e3d5199a21e2bb9957d917d3337c5562",
+          "status": "source",
+          "text": "Install Anki"
+        },
+        "learner.downloads.installFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "32dec53d3b165540cda35b0b0200312edef25a5b3791db880445f11d01a72653",
+          "status": "source",
+          "text": "Download the .apkg file above."
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
@@ -1978,6 +2374,30 @@
           "status": "source",
           "text": "Read package notes ↓"
         },
+        "learner.downloads.recognitionCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bd9c000b4805e9a5775f6c6e239a1ba01484793bfddae1aa631595f154553351",
+          "status": "source",
+          "text": "Recognition cards: {count}"
+        },
+        "learner.downloads.reviewDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9f86bcf3228db2b0663d3847f71f4511a774550ad4c939f0f8631f77bcdc9bf",
+          "status": "source",
+          "text": "Entries held out of Anki while their meanings are under review: {count}. Filter the wordlist by “Under review” to see them."
+        },
+        "learner.downloads.startDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "80164afd6be81f61cc2e52da6f51c034acee87a0c7219bd78c5853eda809e5d2",
+          "status": "source",
+          "text": "Study new cards in the supplied order. When updating a deck, your review history and schedules are kept. See the package notes."
+        },
+        "learner.downloads.studyCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f8856fdc608b912f165e62b2321c9952d6acde27f6ff0e8abb0fec8b4e2c73a",
+          "status": "source",
+          "text": "Study words: {count}"
+        },
         "learner.downloads.tableKind": {
           "evidence_class": "model_proposed",
           "source_sha256": "5ae9c81f4a7bbc85302fbfd92ba5b8e0c457b05b515dca234bcc55bcbef74d66",
@@ -2002,17 +2422,59 @@
           "status": "source",
           "text": "Already using an older Anki deck?"
         },
+        "learner.downloads.wordlistFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3fd89a75e1bd4f51143fa02a010cb14c8a2c07a8dd3e9401551f85fe20303a8",
+          "status": "source",
+          "text": "Wordlist (.tsv)"
+        },
         "learner.edition": {
           "evidence_class": "model_proposed",
           "source_sha256": "907f15bb4381eaaab91641798aea6809d7abb3efede4051f3b6815a1a437588a",
           "status": "source",
           "text": "Learning guide"
         },
+        "learner.edition.historical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2b4fdc8621b77cdbd6031be99480b559d866898009e3f01bb1d52f08543f69b3",
+          "status": "source",
+          "text": "Historical Preview · v1.0"
+        },
         "learner.footDesc": {
           "evidence_class": "model_proposed",
           "source_sha256": "04d0fb3fab7dab90a5b6a19cb94f1b52b7dc69ac26bcbbad3ce0bf4e8af9326e",
           "status": "source",
           "text": "A shared Scandinavian language experiment."
+        },
+        "learner.footStatus": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "dd7e83213ed460d9fc035b7dd2618a2e06631405d210a69de0b5ce0ce63a4a98",
+          "status": "source",
+          "text": "Automated learning preview"
+        },
+        "learner.heading.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "status": "source",
+          "text": "About"
+        },
+        "learner.heading.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "source",
+          "text": "Downloads"
+        },
+        "learner.heading.sounds": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "source",
+          "text": "Pronunciation"
+        },
+        "learner.heading.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eebd90a046c64b823eb6d2789792eab47af9a9493d21c37b3ab477e30453f0b8",
+          "status": "source",
+          "text": "Vocabulary"
         },
         "learner.home.begin": {
           "evidence_class": "model_proposed",
@@ -2037,6 +2499,18 @@
           "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
           "status": "source",
           "text": "About this edition"
+        },
+        "learner.home.exampleLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f7c2ec0192173a3b53fc0d00a00d62bdaee19a3117b7197a4815b037c27bedd",
+          "status": "source",
+          "text": "Example flashcard: ni means you, plural"
+        },
+        "learner.home.eyebrow": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7c1dc4ff9ae6574ecfe21c61f77b274b8aa82b8f0a93a601aad1c669526cf956",
+          "status": "source",
+          "text": "A shared Scandinavian language experiment"
         },
         "learner.home.grammarCount": {
           "evidence_class": "model_proposed",
@@ -2109,6 +2583,12 @@
           "source_sha256": "d890b4d728276df31edf7f3e1d8397405436730ba5d2b3581aa8528f3f55435a",
           "status": "source",
           "text": "pronoun"
+        },
+        "learner.home.sections": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8e22de7fdda5c257ff6ff2050f34596fcc517649ddd592d517b840778a95eea2",
+          "status": "source",
+          "text": "Main sections"
         },
         "learner.home.soundsIntro": {
           "evidence_class": "model_proposed",
@@ -2212,6 +2692,12 @@
           "status": "source",
           "text": "Filter lessons"
         },
+        "learner.lesson.historicalSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5a8f64cd3bd12354b51753867a4d74b69c0e936b7dc59e9ecc51d7623db00190",
+          "status": "source",
+          "text": "Based on historical v1.0 rules"
+        },
         "learner.lesson.next": {
           "evidence_class": "model_proposed",
           "source_sha256": "5186503b25e6f9ea4f949ff64b3d8c2cb9063595d226b3e4f9da41332c1ae31d",
@@ -2229,6 +2715,18 @@
           "source_sha256": "079e1c52135d9472c138ad29b7d656cc9a88bbae69d4fb9c01fba35fc4993093",
           "status": "source",
           "text": "Template · brackets mark slots"
+        },
+        "learner.lesson.progress": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "359ec3d0b6a28f8539960243ee458ff885189820a1044e019043ebedf3d0b5f0",
+          "status": "source",
+          "text": "Completed: {count} of {total}"
+        },
+        "learner.lesson.progressLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4018ed63511ce4bab3f148e6951bbb02ee290d8bac65c458fbcf786f27d32eaf",
+          "status": "source",
+          "text": "Course completion"
         },
         "learner.lesson.quiz": {
           "evidence_class": "model_proposed",
@@ -2253,6 +2751,12 @@
           "source_sha256": "c5b567691e9a50a3038a94e3616279c162073d0daca7b08fe0ea1fc8e0bf608d",
           "status": "source",
           "text": "Filter lessons…"
+        },
+        "learner.lesson.sourceNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "617f87c8452cac6d5dd95b8cc2bcb25be24cd500beb1e16d1c5cb60965c1b52f",
+          "status": "source",
+          "text": "Explanations and full example sentences were written for teaching; source notes cover the underlying forms and rules."
         },
         "learner.lesson.undo": {
           "evidence_class": "model_proposed",
@@ -2314,6 +2818,12 @@
           "status": "source",
           "text": "Sound"
         },
+        "learner.sounds.clipCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "149ba30952ef4a6a72352629656e7d4d81c7350bc3d06abef4acaff74b27cb40",
+          "status": "source",
+          "text": "Clips: {count}"
+        },
         "learner.sounds.consonantDetails": {
           "evidence_class": "model_proposed",
           "source_sha256": "b12f24ec9abcb06bfd35f7ca67cbe64c44b385ebb35f52b2572fdecf0f832c97",
@@ -2374,6 +2884,18 @@
           "status": "source",
           "text": "Standard Swedish, Danish, and Norwegian synthetic voices are included below for comparison. These illustrate native source words, not proposed Skandisk pronunciations."
         },
+        "learner.sounds.noAudio": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "729a2c0bd5585fa916d089670fca355c42cb677e0431479dcf4bd8f62a27584b",
+          "status": "source",
+          "text": "No audio sample for this word yet."
+        },
+        "learner.sounds.noIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "502b483ae77807d9f2133e0b94bb175a804c2d3d0882020b25939fa5f5611166",
+          "status": "source",
+          "text": "No IPA draft yet."
+        },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
           "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
@@ -2398,6 +2920,42 @@
           "status": "source",
           "text": "Proposed Skandisk sounds"
         },
+        "learner.sounds.projectIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c86884af540451471e1ef064e9d19bbc4f9a05d1041a2b95eb78403c157e0f86",
+          "status": "source",
+          "text": "Project IPA"
+        },
+        "learner.sounds.provisionalIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9b3cddafdc5fc707fc7252d72be8770ba8f3a36ddb64d88d9d3110bd48298b0c",
+          "status": "source",
+          "text": "Provisional IPA"
+        },
+        "learner.sounds.resultCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cafdec0a439297c81bf36882f1ba09e693d9c290ebaebe832d506a92b7c745c5",
+          "status": "source",
+          "text": "Words: {count}"
+        },
+        "learner.sounds.resultRange": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "18359c02bf25a5e93c664d9f53f4ee63dbc6469fdd0ec25555ce8505b9f752fb",
+          "status": "source",
+          "text": "Showing {first}–{last}"
+        },
+        "learner.sounds.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa20dee3a11e2e6f48992bc9276c77fee2a5f8e99e975c57d1fab2dddd052ae3",
+          "status": "source",
+          "text": "Word, English meaning, IPA, or entry ID…"
+        },
+        "learner.sounds.sourceNotation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9bc600080b2e745b2a67e2689cbd880a4629c7f974357cc08fd037d3a2e5f6b",
+          "status": "source",
+          "text": "Source transcription"
+        },
         "learner.sounds.stress": {
           "evidence_class": "model_proposed",
           "source_sha256": "126548e9803ece3ca991e679e2ec200c6e24f1f6f9e502cb14e4cf49802f4c26",
@@ -2409,6 +2967,12 @@
           "source_sha256": "b2a028f0867a570e4bda0e46fa6fad91f84f558085e57ccd338b16d04e6fa5cb",
           "status": "source",
           "text": "A colon (ː) marks a long sound; ˈ marks primary stress where shown. Unmarked stress or length has not been finalized."
+        },
+        "learner.sounds.synthNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e20ca7a18671a319b85270bfa7f6051805414686fbb9d371a9992f65e42a37d2",
+          "status": "source",
+          "text": "Synthetic audio approximates the proposed IPA. Rhythm and intonation come from the speech engine."
         },
         "learner.sounds.vowelDetails": {
           "evidence_class": "model_proposed",
@@ -2464,6 +3028,12 @@
           "status": "source",
           "text": "All types"
         },
+        "learner.words.autoDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b563870f9dbdd3b7ea6d9825eda33b6d92b7cc1cb2991c059435c9792eeedad9",
+          "status": "source",
+          "text": "Automated draft"
+        },
         "learner.words.coverage": {
           "evidence_class": "model_proposed",
           "source_sha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
@@ -2494,11 +3064,23 @@
           "status": "source",
           "text": "English"
         },
+        "learner.words.entryId": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "source",
+          "text": "Entry ID"
+        },
         "learner.words.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
           "status": "source",
           "text": "Search"
+        },
+        "learner.words.gender": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+          "status": "source",
+          "text": "Gender"
         },
         "learner.words.grammarRole": {
           "evidence_class": "model_proposed",
@@ -2511,6 +3093,12 @@
           "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
           "status": "source",
           "text": "Wordlist"
+        },
+        "learner.words.inflectionClass": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "117035de0dba2465355d8d4af063d5ab9d1628ea4a8f4bb5f6e05d26eaf0afaa",
+          "status": "source",
+          "text": "Inflection class"
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
@@ -2560,6 +3148,12 @@
           "status": "source",
           "text": "Matches: {count}"
         },
+        "learner.words.meaningHeading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1f5d64b92820f8238635b90ae69a38c12661a7b03c6d0d7f689711f12af7b7f9",
+          "status": "source",
+          "text": "Meaning"
+        },
         "learner.words.meaningNotes": {
           "evidence_class": "model_proposed",
           "source_sha256": "7cb94e330186062cf06db67ea5d8fdaa70b2df83abca3d6649ee2939f8824d5f",
@@ -2577,6 +3171,12 @@
           "source_sha256": "28d057845502170ca070465feeb1273f8adffea1a55bf0f821b6be65b874b8ae",
           "status": "source",
           "text": "No words match these filters. Try a shorter search or clear a filter."
+        },
+        "learner.words.noneListed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "79575cdd56093f9505159d7d6318e15b863f32f89f013cdb509199146f670b2f",
+          "status": "source",
+          "text": "None listed."
         },
         "learner.words.order": {
           "evidence_class": "model_proposed",
@@ -2626,6 +3226,18 @@
           "status": "source",
           "text": "Related lessons"
         },
+        "learner.words.provisionalMeaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7786ae427fdac7522c58791b2e73008a39471525f1c75faf32dda8065565268d",
+          "status": "source",
+          "text": "Provisional meaning (under review)"
+        },
+        "learner.words.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "01d4afe99f4eeb96c23a55184dd50660774602592cdbe0afaf6fc5713cad059d",
+          "status": "source",
+          "text": "Word, English meaning, or entry ID…"
+        },
         "learner.words.stream": {
           "evidence_class": "model_proposed",
           "source_sha256": "dfca5da56b8cdb627309e2aa5a45e17b0e3e3e09e729209216b4fb0684ad8bae",
@@ -2650,11 +3262,23 @@
           "status": "source",
           "text": "Progress"
         },
+        "learner.words.studyNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2dc671533d190dff593b0ef84cf272e685eb9bb7ffab8e6be9c950db4cd1c137",
+          "status": "source",
+          "text": "The suggested study order is an automated starting point, not an empirically tested ranking."
+        },
         "learner.words.type": {
           "evidence_class": "model_proposed",
           "source_sha256": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
           "status": "source",
           "text": "Type"
+        },
+        "learner.words.underReviewDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b622848d8eb6e5dd27c609aeb2d23bea2e5249c64899e19a3a0f94cf4ffb8f37",
+          "status": "source",
+          "text": "Meaning under review · excluded from Anki deck"
         },
         "learner.words.unresolved": {
           "evidence_class": "model_proposed",
@@ -2676,9 +3300,9 @@
         },
         "locale.draftNotice": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b9ea6a14a0b3285120584e26708e8796c925a44d1a762640015564b050744a7c",
+          "source_sha256": "879709df3f1d460e596fef474846b9a004f71b17ed666a031d78dd97a87a58d6",
           "status": "source",
-          "text": "Interface translations are automated drafts. The Skandisk option currently falls back to English."
+          "text": "Interface translations are drafts."
         },
         "locale.invalid": {
           "evidence_class": "model_proposed",
@@ -3358,11 +3982,59 @@
           "status": "draft",
           "text": "Kilder til betydning og grammatikk"
         },
+        "learner.about.githubLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7092f76e0b9e43ef9139533862ec1b65a1ca60f46d7474483039ff5a3b46ab2",
+          "status": "draft",
+          "text": "Prosjektstatus på GitHub"
+        },
         "learner.about.heading": {
           "evidence_class": "model_proposed",
           "source_sha256": "3c65b8c3c173ebb916d06f2f452ca8b969a211f09bce4f68ed15349485833620",
           "status": "draft",
           "text": "Om Skandisk"
+        },
+        "learner.about.historicalDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3cc28935f49d4cd30f5ec53c1898919bd2d2cfb65960d227e74187cbc589e6e6",
+          "status": "draft",
+          "text": "Dette er den historiske prøveutgaven v1.0. Leksjonene følger v1.0-grammatikken. Nyere utgaver kan endre betydning, skrivemåte, grammatikk og uttale."
+        },
+        "learner.about.historicalSources": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f09c5fb5158ae3cd75ec4ed0833a384ba35ba419cfe175b03f05140d9dd72253",
+          "status": "draft",
+          "text": "Leksjonene i v1.0 følger den historiske grammatikken. Oppslagene beholder de opprinnelige kildebetydningene."
+        },
+        "learner.about.ipaDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cf0fc1c701ae344fe94f6e936e51a73dc0233a13113e8a2b887ab3a063f99921",
+          "status": "draft",
+          "text": "Foreløpig IPA beskriver en foreslått uttale. Syntetiske WAV-filer etterligner den. Taleprogrammet styrer rytme og intonasjon. Kildens SAMPA holdes atskilt fra IPA."
+        },
+        "learner.about.localOnly": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fec744c0c61229832df2eda0c1cad5818e2f1d2cb5523bf4efa9a42005b680e2",
+          "status": "draft",
+          "text": "Du trenger ingen konto. Framdrift lagres i nettleseren, separat for hver utgave."
+        },
+        "learner.about.manifestLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3c036314078fd7484af5882a73a7902680bed9111a4cce25e237a12076bc430f",
+          "status": "draft",
+          "text": "Oversikt over utgave og filer"
+        },
+        "learner.about.meaningDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "25e71252e729ed61130dbe48bd2bf1950858e219d40122f9d43072516b2c09ca",
+          "status": "draft",
+          "text": "Gloser, notater og eksempler er læringshjelp. Kildeordbøker støtter bestemte betydninger, skrivemåter eller grammatiske mønstre. Hele eksempler bygges av delene. Oppslagene beholder uenigheter og tidligere ID-er. Refleksivt sig hører til bestemte uttrykk."
+        },
+        "learner.about.nativeClips": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "05ee636e4f362b4e04695599d9f291a98d538da947a1c807835f5f31e9687d93",
+          "status": "draft",
+          "text": "De tolv lydklippene på kildespråkene er atskilt fra uttaleutkastene på Skandisk."
         },
         "learner.about.progress": {
           "evidence_class": "model_proposed",
@@ -3400,6 +4072,12 @@
           "status": "draft",
           "text": "Ordlisten begynner med grunnleggende grammatikkord og går videre til ord i ulike grupper. Rekkefølgen er et maskinelt forslag. Framdrift i Anki og nettleseren lagres hver for seg."
         },
+        "learner.about.wordlistLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7fc0b0b211219d9c42777715fb36f8c51be0150406ef6ff8d5562c24511ff255",
+          "status": "draft",
+          "text": "Hele ordlisten og metadata (JSON)"
+        },
         "learner.closeDictionary": {
           "evidence_class": "model_proposed",
           "source_sha256": "860ab7334e42bf2f14819a422fe8f63bfa38b4357761622903f030b16de11237",
@@ -3417,6 +4095,12 @@
           "source_sha256": "8bd1f80bc1cd991e85460c3031caae33ac36b09753403e5a11920f407c81a1cb",
           "status": "draft",
           "text": "Importer kortpakken i Anki og følg den foreslåtte studierekkefølgen. Hvert kort viser statusen til den engelske betydningen og merknader om ordet."
+        },
+        "learner.downloads.deck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0068aaee4e72c10715a2cc67497f4e75aedb8abdf8df819f99165ae5dccb96c",
+          "status": "draft",
+          "text": "Anki-kortpakke"
         },
         "learner.downloads.docsKind": {
           "evidence_class": "model_proposed",
@@ -3442,11 +4126,23 @@
           "status": "draft",
           "text": "Studiemateriell til nedlasting"
         },
+        "learner.downloads.historicalInclusion": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a1a7907c39f3aadda1d620976ca486eb485b17ef67f8e4c1610c9ffbee9a50a9",
+          "status": "draft",
+          "text": "Ordlisten har {total} oppslag, og Anki-kortpakken har {cards} gjenkjenningskort. Betydninger, IPA og lyd er automatiske utkast. Morsmålsbrukeres enighet og forståelse er ikke testet."
+        },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
           "source_sha256": "87d5f7cbbf38e87482881820f1907335e4d41b5511afecddb1497391b976ffe4",
           "status": "draft",
           "text": "Kom i gang med Anki"
+        },
+        "learner.downloads.importFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35cc71df847224f4244afc8dfc88e90e2a10dafe0395f3c2c62acce51b2c2038",
+          "status": "draft",
+          "text": "Velg Fil → Importer i Anki, og åpne .apkg-filen."
         },
         "learner.downloads.importGuide": {
           "evidence_class": "model_proposed",
@@ -3459,6 +4155,18 @@
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
           "status": "draft",
           "text": "Dette følger med"
+        },
+        "learner.downloads.installAnki": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "22907396845d15374e5c13f4ed80a5a0e3d5199a21e2bb9957d917d3337c5562",
+          "status": "draft",
+          "text": "Installer Anki"
+        },
+        "learner.downloads.installFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "32dec53d3b165540cda35b0b0200312edef25a5b3791db880445f11d01a72653",
+          "status": "draft",
+          "text": "Last ned .apkg-filen ovenfor."
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
@@ -3508,6 +4216,30 @@
           "status": "draft",
           "text": "Les merknadene til pakken"
         },
+        "learner.downloads.recognitionCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bd9c000b4805e9a5775f6c6e239a1ba01484793bfddae1aa631595f154553351",
+          "status": "draft",
+          "text": "Gjenkjenningskort: {count}"
+        },
+        "learner.downloads.reviewDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9f86bcf3228db2b0663d3847f71f4511a774550ad4c939f0f8631f77bcdc9bf",
+          "status": "draft",
+          "text": "Oppslag under gjennomgang som er utelatt fra Anki: {count}. Bruk filteret «Under gjennomgang» i ordlisten."
+        },
+        "learner.downloads.startDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "80164afd6be81f61cc2e52da6f51c034acee87a0c7219bd78c5853eda809e5d2",
+          "status": "draft",
+          "text": "Øv på de nye kortene i den oppgitte rekkefølgen. Historikk og tidsplan beholdes ved oppdatering. Se merknadene til pakken."
+        },
+        "learner.downloads.studyCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f8856fdc608b912f165e62b2321c9952d6acde27f6ff0e8abb0fec8b4e2c73a",
+          "status": "draft",
+          "text": "Øvingsord: {count}"
+        },
         "learner.downloads.tableKind": {
           "evidence_class": "model_proposed",
           "source_sha256": "5ae9c81f4a7bbc85302fbfd92ba5b8e0c457b05b515dca234bcc55bcbef74d66",
@@ -3532,17 +4264,59 @@
           "status": "draft",
           "text": "Oppdaterer du en eksisterende Anki-samling?"
         },
+        "learner.downloads.wordlistFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3fd89a75e1bd4f51143fa02a010cb14c8a2c07a8dd3e9401551f85fe20303a8",
+          "status": "draft",
+          "text": "Ordliste (.tsv)"
+        },
         "learner.edition": {
           "evidence_class": "model_proposed",
           "source_sha256": "907f15bb4381eaaab91641798aea6809d7abb3efede4051f3b6815a1a437588a",
           "status": "draft",
           "text": "Studieveiledning"
         },
+        "learner.edition.historical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2b4fdc8621b77cdbd6031be99480b559d866898009e3f01bb1d52f08543f69b3",
+          "status": "draft",
+          "text": "Historisk prøveutgave · v1.0"
+        },
         "learner.footDesc": {
           "evidence_class": "model_proposed",
           "source_sha256": "04d0fb3fab7dab90a5b6a19cb94f1b52b7dc69ac26bcbbad3ce0bf4e8af9326e",
           "status": "draft",
           "text": "Et forsøk med et felles skandinavisk språk."
+        },
+        "learner.footStatus": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "dd7e83213ed460d9fc035b7dd2618a2e06631405d210a69de0b5ce0ce63a4a98",
+          "status": "draft",
+          "text": "Automatisk laget læringsutkast"
+        },
+        "learner.heading.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "status": "draft",
+          "text": "Om"
+        },
+        "learner.heading.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Last ned"
+        },
+        "learner.heading.sounds": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Uttale"
+        },
+        "learner.heading.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eebd90a046c64b823eb6d2789792eab47af9a9493d21c37b3ab477e30453f0b8",
+          "status": "draft",
+          "text": "Ordforråd"
         },
         "learner.home.begin": {
           "evidence_class": "model_proposed",
@@ -3567,6 +4341,18 @@
           "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
           "status": "draft",
           "text": "Les om utgaven"
+        },
+        "learner.home.exampleLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f7c2ec0192173a3b53fc0d00a00d62bdaee19a3117b7197a4815b037c27bedd",
+          "status": "draft",
+          "text": "Eksempel på øvingskort: ni er flertallsformen"
+        },
+        "learner.home.eyebrow": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7c1dc4ff9ae6574ecfe21c61f77b274b8aa82b8f0a93a601aad1c669526cf956",
+          "status": "draft",
+          "text": "Et forsøk med et felles skandinavisk språk"
         },
         "learner.home.grammarCount": {
           "evidence_class": "model_proposed",
@@ -3639,6 +4425,12 @@
           "source_sha256": "d890b4d728276df31edf7f3e1d8397405436730ba5d2b3581aa8528f3f55435a",
           "status": "draft",
           "text": "personlig pronomen"
+        },
+        "learner.home.sections": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8e22de7fdda5c257ff6ff2050f34596fcc517649ddd592d517b840778a95eea2",
+          "status": "draft",
+          "text": "Hoveddeler"
         },
         "learner.home.soundsIntro": {
           "evidence_class": "model_proposed",
@@ -3742,6 +4534,12 @@
           "status": "draft",
           "text": "Finn en leksjon"
         },
+        "learner.lesson.historicalSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5a8f64cd3bd12354b51753867a4d74b69c0e936b7dc59e9ecc51d7623db00190",
+          "status": "draft",
+          "text": "Bygger på historiske regler for v1.0"
+        },
         "learner.lesson.next": {
           "evidence_class": "model_proposed",
           "source_sha256": "5186503b25e6f9ea4f949ff64b3d8c2cb9063595d226b3e4f9da41332c1ae31d",
@@ -3759,6 +4557,18 @@
           "source_sha256": "079e1c52135d9472c138ad29b7d656cc9a88bbae69d4fb9c01fba35fc4993093",
           "status": "draft",
           "text": "Mønster · erstatt teksten i hakeparentesene"
+        },
+        "learner.lesson.progress": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "359ec3d0b6a28f8539960243ee458ff885189820a1044e019043ebedf3d0b5f0",
+          "status": "draft",
+          "text": "Fullført: {count} av {total}"
+        },
+        "learner.lesson.progressLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4018ed63511ce4bab3f148e6951bbb02ee290d8bac65c458fbcf786f27d32eaf",
+          "status": "draft",
+          "text": "Kursframdrift"
         },
         "learner.lesson.quiz": {
           "evidence_class": "model_proposed",
@@ -3783,6 +4593,12 @@
           "source_sha256": "c5b567691e9a50a3038a94e3616279c162073d0daca7b08fe0ea1fc8e0bf608d",
           "status": "draft",
           "text": "Søk etter en leksjon…"
+        },
+        "learner.lesson.sourceNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "617f87c8452cac6d5dd95b8cc2bcb25be24cd500beb1e16d1c5cb60965c1b52f",
+          "status": "draft",
+          "text": "Forklaringene og eksempelsetningene er skrevet for undervisning. Kildenotatene gjelder formene og reglene."
         },
         "learner.lesson.undo": {
           "evidence_class": "model_proposed",
@@ -3844,6 +4660,12 @@
           "status": "draft",
           "text": "Lydkategori"
         },
+        "learner.sounds.clipCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "149ba30952ef4a6a72352629656e7d4d81c7350bc3d06abef4acaff74b27cb40",
+          "status": "draft",
+          "text": "Klipp: {count}"
+        },
         "learner.sounds.consonantDetails": {
           "evidence_class": "model_proposed",
           "source_sha256": "b12f24ec9abcb06bfd35f7ca67cbe64c44b385ebb35f52b2572fdecf0f832c97",
@@ -3904,6 +4726,18 @@
           "status": "draft",
           "text": "Syntetiske standardstemmer for svensk, dansk og norsk viser kildeordene og forskjeller mellom stemmene. Referansestemmene er atskilt fra lydeksemplene i Skandisk."
         },
+        "learner.sounds.noAudio": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "729a2c0bd5585fa916d089670fca355c42cb677e0431479dcf4bd8f62a27584b",
+          "status": "draft",
+          "text": "Lydeksempel mangler for ordet."
+        },
+        "learner.sounds.noIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "502b483ae77807d9f2133e0b94bb175a804c2d3d0882020b25939fa5f5611166",
+          "status": "draft",
+          "text": "IPA-utkast mangler."
+        },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
           "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
@@ -3928,6 +4762,42 @@
           "status": "draft",
           "text": "Språklyder i Skandisk"
         },
+        "learner.sounds.projectIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c86884af540451471e1ef064e9d19bbc4f9a05d1041a2b95eb78403c157e0f86",
+          "status": "draft",
+          "text": "Prosjektets IPA"
+        },
+        "learner.sounds.provisionalIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9b3cddafdc5fc707fc7252d72be8770ba8f3a36ddb64d88d9d3110bd48298b0c",
+          "status": "draft",
+          "text": "Foreløpig IPA"
+        },
+        "learner.sounds.resultCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cafdec0a439297c81bf36882f1ba09e693d9c290ebaebe832d506a92b7c745c5",
+          "status": "draft",
+          "text": "Ord: {count}"
+        },
+        "learner.sounds.resultRange": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "18359c02bf25a5e93c664d9f53f4ee63dbc6469fdd0ec25555ce8505b9f752fb",
+          "status": "draft",
+          "text": "Viser {first}–{last}"
+        },
+        "learner.sounds.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa20dee3a11e2e6f48992bc9276c77fee2a5f8e99e975c57d1fab2dddd052ae3",
+          "status": "draft",
+          "text": "Ord, engelsk betydning, IPA eller oppslags-ID…"
+        },
+        "learner.sounds.sourceNotation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9bc600080b2e745b2a67e2689cbd880a4629c7f974357cc08fd037d3a2e5f6b",
+          "status": "draft",
+          "text": "Kildetranskripsjon"
+        },
         "learner.sounds.stress": {
           "evidence_class": "model_proposed",
           "source_sha256": "126548e9803ece3ca991e679e2ec200c6e24f1f6f9e502cb14e4cf49802f4c26",
@@ -3939,6 +4809,12 @@
           "source_sha256": "b2a028f0867a570e4bda0e46fa6fad91f84f558085e57ccd338b16d04e6fa5cb",
           "status": "draft",
           "text": "Lengdetegnet ː står etter en lang lyd. Tegnet ˈ viser hovedtrykk der det er oppgitt. Umerket trykk eller lengde er ikke uavhengig bekreftet."
+        },
+        "learner.sounds.synthNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e20ca7a18671a319b85270bfa7f6051805414686fbb9d371a9992f65e42a37d2",
+          "status": "draft",
+          "text": "Syntetisk lyd etterligner foreslått IPA. Taleprogrammet styrer rytme og intonasjon."
         },
         "learner.sounds.vowelDetails": {
           "evidence_class": "model_proposed",
@@ -3994,6 +4870,12 @@
           "status": "draft",
           "text": "Alle ordklasser"
         },
+        "learner.words.autoDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b563870f9dbdd3b7ea6d9825eda33b6d92b7cc1cb2991c059435c9792eeedad9",
+          "status": "draft",
+          "text": "Automatisk utkast"
+        },
         "learner.words.coverage": {
           "evidence_class": "model_proposed",
           "source_sha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
@@ -4024,11 +4906,23 @@
           "status": "draft",
           "text": "Engelsk"
         },
+        "learner.words.entryId": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Oppslags-ID"
+        },
         "learner.words.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
           "status": "draft",
           "text": "Finn et ord eller en betydning"
+        },
+        "learner.words.gender": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+          "status": "draft",
+          "text": "Kjønn"
         },
         "learner.words.grammarRole": {
           "evidence_class": "model_proposed",
@@ -4041,6 +4935,12 @@
           "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
           "status": "draft",
           "text": "Ordliste"
+        },
+        "learner.words.inflectionClass": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "117035de0dba2465355d8d4af063d5ab9d1628ea4a8f4bb5f6e05d26eaf0afaa",
+          "status": "draft",
+          "text": "Bøyningsklasse"
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
@@ -4090,6 +4990,12 @@
           "status": "draft",
           "text": "Treff: {count}"
         },
+        "learner.words.meaningHeading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1f5d64b92820f8238635b90ae69a38c12661a7b03c6d0d7f689711f12af7b7f9",
+          "status": "draft",
+          "text": "Betydning"
+        },
         "learner.words.meaningNotes": {
           "evidence_class": "model_proposed",
           "source_sha256": "7cb94e330186062cf06db67ea5d8fdaa70b2df83abca3d6649ee2939f8824d5f",
@@ -4107,6 +5013,12 @@
           "source_sha256": "28d057845502170ca070465feeb1273f8adffea1a55bf0f821b6be65b874b8ae",
           "status": "draft",
           "text": "Ingen oppslag samsvarer. Søk kortere eller endre filtrene."
+        },
+        "learner.words.noneListed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "79575cdd56093f9505159d7d6318e15b863f32f89f013cdb509199146f670b2f",
+          "status": "draft",
+          "text": "Ingen oppført."
         },
         "learner.words.order": {
           "evidence_class": "model_proposed",
@@ -4156,6 +5068,18 @@
           "status": "draft",
           "text": "Anbefalte forkunnskaper"
         },
+        "learner.words.provisionalMeaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7786ae427fdac7522c58791b2e73008a39471525f1c75faf32dda8065565268d",
+          "status": "draft",
+          "text": "Foreløpig betydning (under gjennomgang)"
+        },
+        "learner.words.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "01d4afe99f4eeb96c23a55184dd50660774602592cdbe0afaf6fc5713cad059d",
+          "status": "draft",
+          "text": "Ord, engelsk betydning eller oppslags-ID…"
+        },
         "learner.words.stream": {
           "evidence_class": "model_proposed",
           "source_sha256": "dfca5da56b8cdb627309e2aa5a45e17b0e3e3e09e729209216b4fb0684ad8bae",
@@ -4180,11 +5104,23 @@
           "status": "draft",
           "text": "Studier"
         },
+        "learner.words.studyNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2dc671533d190dff593b0ef84cf272e685eb9bb7ffab8e6be9c950db4cd1c137",
+          "status": "draft",
+          "text": "Studierekkefølgen er et automatisk forslag og er ikke prøvd empirisk."
+        },
         "learner.words.type": {
           "evidence_class": "model_proposed",
           "source_sha256": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
           "status": "draft",
           "text": "Ordklasse"
+        },
+        "learner.words.underReviewDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b622848d8eb6e5dd27c609aeb2d23bea2e5249c64899e19a3a0f94cf4ffb8f37",
+          "status": "draft",
+          "text": "Betydningen gjennomgås · utelatt fra Anki-kortpakken"
         },
         "learner.words.unresolved": {
           "evidence_class": "model_proposed",
@@ -4206,9 +5142,9 @@
         },
         "locale.draftNotice": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b9ea6a14a0b3285120584e26708e8796c925a44d1a762640015564b050744a7c",
+          "source_sha256": "879709df3f1d460e596fef474846b9a004f71b17ed666a031d78dd97a87a58d6",
           "status": "draft",
-          "text": "Oversettelsene av grensesnittet er automatiske utkast. Skandisk-valget faller foreløpig tilbake på engelsk."
+          "text": "Oversettelsene av grensesnittet er utkast."
         },
         "locale.invalid": {
           "evidence_class": "model_proposed",
@@ -4593,7 +5529,1844 @@
     "project": {
       "html_lang": "x-skandisk",
       "label": "Skandisk",
-      "messages": {}
+      "messages": {
+        "action.clear": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "83b12c2216efb4fdc924e1deb5182e905e4926ed0c1c324d467107f46d5a26a9",
+          "status": "draft",
+          "text": "Tøm"
+        },
+        "action.copy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c467973d015e9cb72b4e3a39d8b304099974fe9b6cb67f3f6f66a328069179a6",
+          "status": "draft",
+          "text": "Kopier resultatet"
+        },
+        "action.reload": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "437d0d63bfbd97326878414b17d443b5cf971bb426262793732682a828c0a442",
+          "status": "draft",
+          "text": "Last siden på nytt"
+        },
+        "action.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "07d07af207607fd083498abc929abaebc73825db5f3a2b3e02783dee6c0c2d8e",
+          "status": "draft",
+          "text": "Lag et utkast"
+        },
+        "controlled.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c1e2d76c0be37a0f9c95c8224fc45902a311b172a58d4f8a868c9d91e1841c0e",
+          "status": "draft",
+          "text": "Setningene passer til kjente mønster"
+        },
+        "controlled.evidenceCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b8bb5b44da5d2c06f96b1905937856efb8acb8a0530ab96060a111ba77c0aee0",
+          "status": "draft",
+          "text": "Viser {shown} av {total} setninger."
+        },
+        "controlled.evidenceDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d0bcf047147bf33dc12386c3048b8903b6dc64a4318c66b583a25418760a5c83",
+          "status": "draft",
+          "text": "Her ser du hvilke ordformer og grammatiske roller som passer til mønsteret. Ordboktreff og andre tolkninger står nedenfor."
+        },
+        "controlled.example": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+          "status": "draft",
+          "text": "Eksempel"
+        },
+        "controlled.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "95fe835342a89ce6de0daa99e032d5effc99263f0c938e87ccd41e8f603675da",
+          "status": "draft",
+          "text": "Setningsutkast"
+        },
+        "controlled.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4990c6651364abf5ab201d8891bd817f678ccd5ecb059496ede2104b366570ea",
+          "status": "draft",
+          "text": "Markerte setninger står som før. Se forklaringen nedenfor."
+        },
+        "controlled.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8fdbfe4e7c3c502e2534d3c4de14c8f2353bd825b880e4d2b01bfb95d4816848",
+          "status": "draft",
+          "text": "Delvis utkast · noen setninger står som før"
+        },
+        "controlled.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a360009e2e3a405a17783a043417cde53d814135b398cce4be1fd5fa50a32c30",
+          "status": "draft",
+          "text": "Setningsmodus bruker bare noen faste mønster. Velg «Ord og uttrykk» for at slå opp andre ord."
+        },
+        "controlled.sentenceAbstained": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c9f7a6a5b7e4a549d9177defc77f809f848c2df26e09ab3bb310d5cff5103a75",
+          "status": "draft",
+          "text": "Står som før"
+        },
+        "controlled.sentenceDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "61536d24bf59793ffa250ab7942596388df9ba5c5ae991d2cc487883315fb550",
+          "status": "draft",
+          "text": "Passer til et kjent mønster"
+        },
+        "controlled.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cda33b56a35d1167e9a71f82b7318386740806983d3c5f4c71d11db16404942d",
+          "status": "draft",
+          "text": "Setninger i utkastet: {drafted}. Setninger som står som før: {abstained}."
+        },
+        "controlled.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e9aaec9e8da7f2500a44b4a9089191b6db0abe2fc0b915568e012b8976e67d82",
+          "status": "draft",
+          "text": "Ingen setning passer til et kjent mønster"
+        },
+        "controlled.useExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "67f25bbd7321d04414675c0a003e6da87b8ffb5d4debd45465afda8aa9cb9872",
+          "status": "draft",
+          "text": "Prøv dette eksempelet"
+        },
+        "controlled.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c3c893c8c7f25b355be5fe03fce413397707ffeabe251077bfcd46f23d665c0b",
+          "status": "draft",
+          "text": "Setningsmodus ändrer bare setninger som passer til faste mønster. Resultatet er et utkast."
+        },
+        "copy.failure": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "114bc1311455ff43e489e88adcbca90b72175607949bdea0a98490857a81b2da",
+          "status": "draft",
+          "text": "Automatisk kopiering gikk ikke. Marker teksten og kopier den selv."
+        },
+        "copy.success": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ea873abfa5caad0060dc5b94ec352596b225aaf80a74ee8b5f601386cd2ab75d",
+          "status": "draft",
+          "text": "Resultatet er kopiert. Se over markerte ord og tekst som står som før."
+        },
+        "error.bundle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a0cf1a71bba8ed7792c76eeacb42f521da3cedb2ede8475d57e1dc10b193acca",
+          "status": "draft",
+          "text": "Vi kan ikke laste oversättingsdata. Last siden på nytt. Din tekst står ennå i feltet."
+        },
+        "error.request": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a34922952b2c947488ab714a607c4f405f3eb70804fa5de4ea6aa33bd7787384",
+          "status": "draft",
+          "text": "Vi kan ikke behandle teksten. Kontroller språk og tekstlengde."
+        },
+        "error.tooLong": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "82faf25bf91d61c1498426b03ee9a1915c0eb09a32a14e420ac88be029e0f30c",
+          "status": "draft",
+          "text": "Teksten er for lang. Bruk høyst {max} tegn."
+        },
+        "error.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f797992b7f6f5f5e3444c87df8819798c92f1ca40f6535888bb7b0c0a388c34a",
+          "status": "draft",
+          "text": "Velg engelsk, svensk, dansk eller norsk bokmål."
+        },
+        "evidence.alternatives": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3de9f5bc23ef69920dc62abc442fcf2a2e7aa2a7536159f37799c0f5155cdd21",
+          "status": "draft",
+          "text": "Andre ordboktreff"
+        },
+        "evidence.clauseDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35292bd6c19a3a5571d9106aa9bcd7d26d852620c82a0e1e470e7434e9660f70",
+          "status": "draft",
+          "text": "Regel og tekniske detaljer"
+        },
+        "evidence.contextDecisions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d89c211b1c9a8a4f74e1fec63cf39fead19d816432fa44e7282632305c07db0c",
+          "status": "draft",
+          "text": "Deler som passer"
+        },
+        "evidence.count": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "db91ac3975bfd859003ef65e14ff9339de58444b2a3304ffbabde779dc4645ec",
+          "status": "draft",
+          "text": "Viser {shown} av {total} poster."
+        },
+        "evidence.description": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7295172f0ccf996b38c65804d717f902851babeb2a48dcab0971823bbea9837c",
+          "status": "draft",
+          "text": "Ordforslag kommer fra poster i ordboken. Se under for andre mulige betydninger. Ordforklaringer står på engelsk."
+        },
+        "evidence.entry": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Post-ID"
+        },
+        "evidence.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "65362544528a9e8dafa4343c5a0ee3bf5bb0a8b952cbeabd7857284d2697a497",
+          "status": "draft",
+          "text": "Ord, forklaringer og kilder"
+        },
+        "evidence.intent": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f846721754a15bd977e19f734997c1b06dd5b23187375eb4c00d96cc8b397c8",
+          "status": "draft",
+          "text": "Betydnings-ID"
+        },
+        "evidence.lexicalNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "29e14595652b2301aa671e381378196db306793c5135ba9f80a5a9abcfe4f02f",
+          "status": "draft",
+          "text": "Disse forslagene gjelder enkelte ord. Setningene ovenfor står som før. Velg «Ord og uttrykk» for at se alle forslag."
+        },
+        "evidence.lexicalSuggestions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ebf5d918edb965fd9a3aa9fdc6669e66faa0096b8952c64e64869f8862078336",
+          "status": "draft",
+          "text": "Forslag ord for ord"
+        },
+        "evidence.machine": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "224530a19ab1bbe6946b23325a9b73d0ee87e0eb107beef6b20a41401f2772da",
+          "status": "draft",
+          "text": "Automatisk treff"
+        },
+        "evidence.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1f5d64b92820f8238635b90ae69a38c12661a7b03c6d0d7f689711f12af7b7f9",
+          "status": "draft",
+          "text": "Betydning"
+        },
+        "evidence.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f5c9bd131486e793ee105bd81f001fc25cdc2dac9c1d9f636ac7d43a10efc7e6",
+          "status": "draft",
+          "text": "Vis mer"
+        },
+        "evidence.none": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e5fdf22bbb8c4611edb1144eb1c4a2474ee298cd6f1b4bc9f6ec0e9c3fb8b51e",
+          "status": "draft",
+          "text": "Ingen treff for dette ordet."
+        },
+        "evidence.pos": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2584e4aa49060c27647d02309874ed475209c5687ee126d70e79cb304e2e8caf",
+          "status": "draft",
+          "text": "Ordklasse"
+        },
+        "evidence.provenance": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0ab63219f16a9d81ebdc1c08900fc7b5f5673b0d74a965139c01652a2fd5267b",
+          "status": "draft",
+          "text": "Kildeposter og kontrollsummer"
+        },
+        "evidence.selected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ee9d45ceab208ba138dbe1420beef95b2e1f94cf88876239bb4e3ff91680057f",
+          "status": "draft",
+          "text": "Brukt i setningen"
+        },
+        "evidence.source": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
+          "status": "draft",
+          "text": "Kildetekst"
+        },
+        "evidence.sourceSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "faf72bc3acbf41b2d37f2b16bd3b556e36023e2772985e3c3386325da0970c32",
+          "status": "draft",
+          "text": "Kildeform"
+        },
+        "evidence.target": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "87c94db71d768f8d800e77c40b2e037f395177169713d36b4704bd7a8d55c67c",
+          "status": "draft",
+          "text": "Foreslått form"
+        },
+        "evidence.targetSlot": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9525c46431f59b16caba5a0615f1336eb2838710438e58ee462847b2b77b0ec5",
+          "status": "draft",
+          "text": "Målform"
+        },
+        "footer.scope": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
+          "status": "draft",
+          "text": "Forsøk på oversättelse til Skandisk."
+        },
+        "learner.about.attribution": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "40d6582fd8aa07a492d444c50dce707549835b0231049b24c3d6df10543bfccd",
+          "status": "draft",
+          "text": "Kildehenvisninger"
+        },
+        "learner.about.checks": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2b74624cb1490837f59bf7acaa63438c726123a35beadf1a5c89c3b3eb9c641d",
+          "status": "draft",
+          "text": "Automatiske kontroller ser på kildelenker og bygging av siden. Vi har ennå ikke prøvd hvor naturlig språket lyder, om modersmålstalere er enige, eller hvor godt det fungerer i undervisning."
+        },
+        "learner.about.evidence": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1866dca8bd3da74b24e4f96a58901e1c79b5d21d274b75c1db8017d8e7e48b88",
+          "status": "draft",
+          "text": "Betydning og grammatikk"
+        },
+        "learner.about.githubLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7092f76e0b9e43ef9139533862ec1b65a1ca60f46d7474483039ff5a3b46ab2",
+          "status": "draft",
+          "text": "Prosjektstatus på GitHub"
+        },
+        "learner.about.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3c65b8c3c173ebb916d06f2f452ca8b969a211f09bce4f68ed15349485833620",
+          "status": "draft",
+          "text": "Sådan er Skandisk bygd opp"
+        },
+        "learner.about.historicalDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3cc28935f49d4cd30f5ec53c1898919bd2d2cfb65960d227e74187cbc589e6e6",
+          "status": "draft",
+          "text": "Dette er den historiske prøveutgaven v1.0. Leksjonene følger grammatikken for v1.0. Nyere utgaver kan ändre betydning, skrivemåte, grammatikk og uttale."
+        },
+        "learner.about.historicalSources": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f09c5fb5158ae3cd75ec4ed0833a384ba35ba419cfe175b03f05140d9dd72253",
+          "status": "draft",
+          "text": "Leksjonene i v1.0 følger den historiske grammatikken. Postene beholder de opprinnelige betydningene fra kildene."
+        },
+        "learner.about.ipaDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cf0fc1c701ae344fe94f6e936e51a73dc0233a13113e8a2b887ab3a063f99921",
+          "status": "draft",
+          "text": "Foreløpig IPA viser en foreslått uttale. Syntetiske WAV-filer etterligner den. Taleprogrammet styrer rytme og intonasjon. SAMPA fra kildene holdes atskilt fra IPA."
+        },
+        "learner.about.localOnly": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fec744c0c61229832df2eda0c1cad5818e2f1d2cb5523bf4efa9a42005b680e2",
+          "status": "draft",
+          "text": "Du trenger ingen konto. Framgangen blir i denne nettleseren og lagres for hver utgave for seg."
+        },
+        "learner.about.manifestLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3c036314078fd7484af5882a73a7902680bed9111a4cce25e237a12076bc430f",
+          "status": "draft",
+          "text": "Oversikt over utgave og filer"
+        },
+        "learner.about.meaningDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "25e71252e729ed61130dbe48bd2bf1950858e219d40122f9d43072516b2c09ca",
+          "status": "draft",
+          "text": "Glosser, notater og eksempler er til hjälp. Kildeordbøker støtter bestemte betydninger, skrivemåter eller grammatikkmønster. Vi bygger hele eksempler av de delene. Postene beholder uenighet i kildene og tidligere ID-er. Refleksivt sig hører til bestemte uttrykk."
+        },
+        "learner.about.nativeClips": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "05ee636e4f362b4e04695599d9f291a98d538da947a1c807835f5f31e9687d93",
+          "status": "draft",
+          "text": "De tolv lydklippene på kildespråkene er atskilt fra uttaleforslagene i Skandisk."
+        },
+        "learner.about.progress": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0a173d767b46b83933aa119a41537560f473d0d97b69eb2037c542e9844e1a52",
+          "status": "draft",
+          "text": "Läringsrekkefølge og din framgang"
+        },
+        "learner.about.reset": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7ca56a63dd9bdbc51d0e8932a914a0438069aae4e6cf21ea1051509505ffc133",
+          "status": "draft",
+          "text": "Nullstill din framgang"
+        },
+        "learner.about.resetDone": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b7ca80b33a9c9f134e40ce645118311cf0257b07d45340d84873b6f736d016e2",
+          "status": "draft",
+          "text": "Din framgang er nullstilt."
+        },
+        "learner.about.sounds": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d399e6a1d3215f1540d2042351a8a791252bff3f18c28e51f03e273045043713",
+          "status": "draft",
+          "text": "Utkast til uttale"
+        },
+        "learner.about.sources": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cd09f4de3190088eccb06fccc8ab813ec08dc8f642d3855ca51a296de7e5752b",
+          "status": "draft",
+          "text": "Kilder og manifest"
+        },
+        "learner.about.studySequence": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "02782cd5a8a29b597c66353a92f0f006e313920229d54b1f3f0693e803132c07",
+          "status": "draft",
+          "text": "Ordlisten begynner med grammatiske småord og fortsetter med grupper av ord. Rekkefølgen er et forslag. Anki og nettleseren lagrer framgang hver for sig."
+        },
+        "learner.about.wordlistLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7fc0b0b211219d9c42777715fb36f8c51be0150406ef6ff8d5562c24511ff255",
+          "status": "draft",
+          "text": "Hele ordlisten og metadata (JSON)"
+        },
+        "learner.closeDictionary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "860ab7334e42bf2f14819a422fe8f63bfa38b4357761622903f030b16de11237",
+          "status": "draft",
+          "text": "Lukk ordforklaringen"
+        },
+        "learner.dictionary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d4a6bf99c09ccbc3fafee8315c8928c9f3547a8b08b4939b11d7495f4a7a6f68",
+          "status": "draft",
+          "text": "Om ordet"
+        },
+        "learner.downloads.ankiIntro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8bd1f80bc1cd991e85460c3031caae33ac36b09753403e5a11920f407c81a1cb",
+          "status": "draft",
+          "text": "Importer kortpakken i Anki og øv i foreslått rekkefølge. Hvert kort viser status for den engelske betydningen og notater om ordet."
+        },
+        "learner.downloads.deck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0068aaee4e72c10715a2cc67497f4e75aedb8abdf8df819f99165ae5dccb96c",
+          "status": "draft",
+          "text": "Anki-kortpakke"
+        },
+        "learner.downloads.docsKind": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c205924de0fe636ccdde4ed616fef66f75b78e98b03620637965c033fd161141",
+          "status": "draft",
+          "text": "Dokumentasjon"
+        },
+        "learner.downloads.downloadAnki": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b3b0790c97a5b1ed2d213a4020095f4766992c1dadde2ebfc4b901d88d811e4f",
+          "status": "draft",
+          "text": "Last ned .apkg ↓"
+        },
+        "learner.downloads.downloadTsv": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "96386382af898b0f2719c860eee604e054ee07ec8c556b9e6c56ddeef8a318f7",
+          "status": "draft",
+          "text": "Last ned .tsv ↓"
+        },
+        "learner.downloads.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c952b704e7f76cc0a2c3ee8e0c6a5a9f26a6d2548632f3668ab695f8e7f75f21",
+          "status": "draft",
+          "text": "Øv uten nett med Anki"
+        },
+        "learner.downloads.historicalInclusion": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a1a7907c39f3aadda1d620976ca486eb485b17ef67f8e4c1610c9ffbee9a50a9",
+          "status": "draft",
+          "text": "Ordlisten har {total} poster. Anki-kortpakken har {cards} kort for gjenkjenning. Betydninger, IPA og lyd er automatiske utkast. Enighet og forståelse blant modersmålstalere er ikke prøvd."
+        },
+        "learner.downloads.import": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "87d5f7cbbf38e87482881820f1907335e4d41b5511afecddb1497391b976ffe4",
+          "status": "draft",
+          "text": "Sådan importerer du til Anki"
+        },
+        "learner.downloads.importFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35cc71df847224f4244afc8dfc88e90e2a10dafe0395f3c2c62acce51b2c2038",
+          "status": "draft",
+          "text": "Velg Fil → Importer i Anki, og åpne .apkg-filen."
+        },
+        "learner.downloads.importGuide": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f7193a709ee4a10488dbd98566dcb22a6791a460b74253e35fbd429c4ec56e7",
+          "status": "draft",
+          "text": "Les importveiledningen før du oppdaterer."
+        },
+        "learner.downloads.included": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
+          "status": "draft",
+          "text": "Hva er med?"
+        },
+        "learner.downloads.installAnki": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "22907396845d15374e5c13f4ed80a5a0e3d5199a21e2bb9957d917d3337c5562",
+          "status": "draft",
+          "text": "Installer Anki"
+        },
+        "learner.downloads.installFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "32dec53d3b165540cda35b0b0200312edef25a5b3791db880445f11d01a72653",
+          "status": "draft",
+          "text": "Last ned .apkg-filen ovenfor."
+        },
+        "learner.downloads.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "903787fd410b989e5bbceeebfc784b7bfe0e60c8106bd1ddc7f407ff1998fab3",
+          "status": "draft",
+          "text": "Importer kortene i Anki eller last ned ordlisten til dine egne verktøy."
+        },
+        "learner.downloads.meaningNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "93df37ce1a667ce4dda51ad7e9865ad92976c9ee5365a920b3eba7d5cc880678",
+          "status": "draft",
+          "text": "Hver post har en valgt betydning til undervisning. Åpne posten for at se kilder, notater og ändringer fra tidligere utgaver."
+        },
+        "learner.downloads.notes": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5953a016ca9c8a5dcb3e9ccb4855574700daaf76e6c7ac311b5a4a097e812321",
+          "status": "draft",
+          "text": "Om kortpakken"
+        },
+        "learner.downloads.notesDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0d527d3d2e159545f41bd00f49ec0cb4c502ae00c83b8088f95c8aef9b4ac119",
+          "status": "draft",
+          "text": "Les om import, innhold og kilder, og om betydninger eller lyd som mangler."
+        },
+        "learner.downloads.packText": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a2d16322cb4c34e1088cd2b193a6913301bd1136bad6c090b2c218b7b6f10de2",
+          "status": "draft",
+          "text": "Ren tekst · følger med kortpakken"
+        },
+        "learner.downloads.packageKind": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b44e84fc23d60e89d6f5cd6d9da1c46c4aeeec0d15fc2eaecc93382f05e1e81b",
+          "status": "draft",
+          "text": "Gjentakelse med mellomrom"
+        },
+        "learner.downloads.progressDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d62158da7854d769bcbac2a2dc265ed9a8b29cfdb21d39ca7f9bd8d391254e38",
+          "status": "draft",
+          "text": "Engelske forklaringer er til hjälp. Betydninger fra kildespråkene hører til hvert ord. Framgang her blir i nettleseren og blir ikke synkronisert med Anki."
+        },
+        "learner.downloads.readNotes": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "930cc49cc6e81b9b37fbf39aead735d99267fac6221f82f50184eddb05cb90b2",
+          "status": "draft",
+          "text": "Les om kortpakken ↓"
+        },
+        "learner.downloads.recognitionCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bd9c000b4805e9a5775f6c6e239a1ba01484793bfddae1aa631595f154553351",
+          "status": "draft",
+          "text": "Kort for gjenkjenning: {count}"
+        },
+        "learner.downloads.reviewDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9f86bcf3228db2b0663d3847f71f4511a774550ad4c939f0f8631f77bcdc9bf",
+          "status": "draft",
+          "text": "Poster utenfor Anki mens betydningen undersøkes: {count}. Velg «Under gjennomgang» i ordlisten."
+        },
+        "learner.downloads.startDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "80164afd6be81f61cc2e52da6f51c034acee87a0c7219bd78c5853eda809e5d2",
+          "status": "draft",
+          "text": "Øv på nye kort i rekkefølgen som følger med. Tidligere øving og tidsplan beholdes ved oppdatering. Les om kortpakken."
+        },
+        "learner.downloads.studyCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f8856fdc608b912f165e62b2321c9952d6acde27f6ff0e8abb0fec8b4e2c73a",
+          "status": "draft",
+          "text": "Ord til øving: {count}"
+        },
+        "learner.downloads.tableKind": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5ae9c81f4a7bbc85302fbfd92ba5b8e0c457b05b515dca234bcc55bcbef74d66",
+          "status": "draft",
+          "text": "Tabell i ren tekst"
+        },
+        "learner.downloads.tsvIntro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "594a0948ed04f0aeeefa3b8eb6aad4a2d56a1ef0d5b8f3a5e549ee9d27514b1c",
+          "status": "draft",
+          "text": "Bruk tabellen i et regneark eller til egne øvingskort. Behold post-ID og statusfelt hvis du ändrer den."
+        },
+        "learner.downloads.underReview": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "109c62ecb181f2bf0e32dc8dbe45bc7aafa61008748b6b25b99cc534fedf74ec",
+          "status": "draft",
+          "text": "Ord vi ennå undersøker"
+        },
+        "learner.downloads.update": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6f581c825eed15a4ffaae096e5f6418f57ded460b58dc5e7515518afe66a08f8",
+          "status": "draft",
+          "text": "Bruker du allerede en eldre Anki-kortpakke?"
+        },
+        "learner.downloads.wordlistFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3fd89a75e1bd4f51143fa02a010cb14c8a2c07a8dd3e9401551f85fe20303a8",
+          "status": "draft",
+          "text": "Ordliste (.tsv)"
+        },
+        "learner.edition": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "907f15bb4381eaaab91641798aea6809d7abb3efede4051f3b6815a1a437588a",
+          "status": "draft",
+          "text": "Läringsguide"
+        },
+        "learner.edition.historical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2b4fdc8621b77cdbd6031be99480b559d866898009e3f01bb1d52f08543f69b3",
+          "status": "draft",
+          "text": "Historisk prøveutgave · v1.0"
+        },
+        "learner.footDesc": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "04d0fb3fab7dab90a5b6a19cb94f1b52b7dc69ac26bcbbad3ce0bf4e8af9326e",
+          "status": "draft",
+          "text": "Et forsøk med et felles skandinavisk språk."
+        },
+        "learner.footStatus": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "dd7e83213ed460d9fc035b7dd2618a2e06631405d210a69de0b5ce0ce63a4a98",
+          "status": "draft",
+          "text": "Automatisk laget läringsutkast"
+        },
+        "learner.heading.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "status": "draft",
+          "text": "Om"
+        },
+        "learner.heading.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Last ned"
+        },
+        "learner.heading.sounds": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Uttale"
+        },
+        "learner.heading.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eebd90a046c64b823eb6d2789792eab47af9a9493d21c37b3ab477e30453f0b8",
+          "status": "draft",
+          "text": "Ordforråd"
+        },
+        "learner.home.begin": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ac1796280ca0f3c1cde0883e9bf82901393b7816878e56a97af1969f982e5e64",
+          "status": "draft",
+          "text": "Begynn at läre"
+        },
+        "learner.home.course": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7260dd9754ef77f0b52461db076a677bdd674858dcc7b0bd4fc7e7bfac116a78",
+          "status": "draft",
+          "text": "Alle leksjoner →"
+        },
+        "learner.home.deck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4ca217c2c9ae4ff70a6dd0adfb5bb3e3885b87addce3a965b66d8e35cc97ae10",
+          "status": "draft",
+          "text": "Hent Anki-kortpakken →"
+        },
+        "learner.home.edition": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
+          "status": "draft",
+          "text": "Om denne utgaven"
+        },
+        "learner.home.exampleLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f7c2ec0192173a3b53fc0d00a00d62bdaee19a3117b7197a4815b037c27bedd",
+          "status": "draft",
+          "text": "Eksempel på øvingskort: ni er subjekt i flertall"
+        },
+        "learner.home.eyebrow": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7c1dc4ff9ae6574ecfe21c61f77b274b8aa82b8f0a93a601aad1c669526cf956",
+          "status": "draft",
+          "text": "Et forsøk med et felles skandinavisk språk"
+        },
+        "learner.home.grammarCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3482d46d379f8765828f200a45e5573f20c4ce0d4747c5a94c83b0321a97ba62",
+          "status": "draft",
+          "text": "{count} leksjoner med veiledning"
+        },
+        "learner.home.grammarIntro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7b9794f0da36ca95b45f775c7ba3b9666629b3acbd25e5756a8936e458a9bc",
+          "status": "draft",
+          "text": "Korte forklaringer, tydelige eksempler og et spørsmål til slutt i hver leksjon."
+        },
+        "learner.home.grammarTitle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2493d56cd96f4f893aa1a6fe662da720a5c93fb3826132f00e3cc323bb4f668b",
+          "status": "draft",
+          "text": "Lär de grunnleggende mønstrene"
+        },
+        "learner.home.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "268bfbfe1f01e18168419e9456664a437209846488a52d0b6832d31229811c1a",
+          "status": "draft",
+          "text": "Lär Skandisk, et ord om gangen."
+        },
+        "learner.home.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cb4eb2c4f27cd1569da8b6da5570264d6c35dbdb5b7869bacc91fc70fff8a05e",
+          "status": "draft",
+          "text": "Bruk korte grammatikkleksjoner, en søkbar ordliste og Anki-kort for at läre et felles språk med røtter i svensk, dansk og norsk."
+        },
+        "learner.home.practice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c952b704e7f76cc0a2c3ee8e0c6a5a9f26a6d2548632f3668ab695f8e7f75f21",
+          "status": "draft",
+          "text": "Øv uten nett med Anki"
+        },
+        "learner.home.practiceIntro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d0dd0de18c932170a692de3f6696746a21a85bc6a41c7de4c9fe83c46d09855c",
+          "status": "draft",
+          "text": "Last ned Anki-kortpakken for at øve igjen senere, eller bruk ordlisten (.tsv) i dine egne verktøy."
+        },
+        "learner.home.previewNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1650c66ec5250748a79ded33e32dfa70560f9d3a72a6281e7c64848bd44e0bab",
+          "status": "draft",
+          "text": "En tidlig, automatisk laget utgave av språkreglene og ordlisten for v1.0."
+        },
+        "learner.home.resume": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1611d296791d7bfce56da20044cb57d5d308715dd3f5f68060c6efa3f1bb4b5e",
+          "status": "draft",
+          "text": "Fortsett med leksjonene"
+        },
+        "learner.home.sampleLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "def100d51570a961723b4d7dac586c4819786d048b64ad504db81f053c47973b",
+          "status": "draft",
+          "text": "Dine første ord"
+        },
+        "learner.home.sampleMeaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2c2e5268b8f3ef507256d72687dbaced3e0cfe50a5363ea0ddbe6807ced438de",
+          "status": "draft",
+          "text": "ni · subjekt i flertall"
+        },
+        "learner.home.sampleType": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d890b4d728276df31edf7f3e1d8397405436730ba5d2b3581aa8528f3f55435a",
+          "status": "draft",
+          "text": "pronomen"
+        },
+        "learner.home.sections": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8e22de7fdda5c257ff6ff2050f34596fcc517649ddd592d517b840778a95eea2",
+          "status": "draft",
+          "text": "Hoveddeler"
+        },
+        "learner.home.soundsIntro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4571699a52bdf1dd68b30ec4dc0dddde7a8edb28a704aa159ea5625cc3979274",
+          "status": "draft",
+          "text": "Les om uttale og lytt til syntetiske uttaleprøver og stemmer på kildespråkene."
+        },
+        "learner.home.soundsLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0f52f81c6f9abb3d547f215a36ba60335f87b39285505139983221d5c8318392",
+          "status": "draft",
+          "text": "Åpne uttaleguiden →"
+        },
+        "learner.home.soundsTitle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "06adb08530e3d31f75c0224ca99a0474c16df84c779096ba5df3cd50049d61ad",
+          "status": "draft",
+          "text": "Hør uttaleforslagene"
+        },
+        "learner.home.sourceLanguages": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "81471d54ecf4f974f6e551354c013e376b7f0aa1991db4a8627737b0b355f877",
+          "status": "draft",
+          "text": "Svensk · dansk · norsk"
+        },
+        "learner.home.where": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a08cf344721d119e0f757aaf54fd700580be0a6f869a17c1ab669750c1bc67d6",
+          "status": "draft",
+          "text": "Hvor kan du begynne?"
+        },
+        "learner.home.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "801de210fa6ce8003004f6a32c3e9ac7fd2637f2a5df6e581e81c37f9ec10bf2",
+          "status": "draft",
+          "text": "Se ordlisten"
+        },
+        "learner.home.wordsCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0b137c04d9aad3fc0dbda64a8fc9bbea19423bbfca070f7914c5c0d1b7b19569",
+          "status": "draft",
+          "text": "{count} poster at lese"
+        },
+        "learner.home.wordsIntro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ffb976528df26b22026fd5b6bda1ec94c7daf1796c4487abf1d515b45516d172",
+          "status": "draft",
+          "text": "Følg foreslått rekkefølge eller søk etter et ord. Du kan se betydning, grammatikk og kilder for hvert ord."
+        },
+        "learner.home.wordsTitle": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a85a7ca8dd571c8fc6289f438d6262645af07dfb5deaeaf1e13da5b5ddd105a5",
+          "status": "draft",
+          "text": "Utforsk ordlisten"
+        },
+        "learner.homeLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6a0a79df096e171a8a4c587fd5fb52bc5d3b04ad9956b062d68b79039dc184fc",
+          "status": "draft",
+          "text": "Startsiden til Skandisk"
+        },
+        "learner.lesson.choose": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c55753c3e36ca2ebe7321047d1cafe5b3cdcfdcb0551c5ff292e127a57ec9b94",
+          "status": "draft",
+          "text": "Velg en leksjon"
+        },
+        "learner.lesson.complete": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6470f48e43eca0a799f37990024275afbbae18f8a3205a5ad84b64a00ddccafa",
+          "status": "draft",
+          "text": "Marker som ferdig"
+        },
+        "learner.lesson.correct": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f6c1472e9afbf083ea771ea9e015424f580d1cebc7a2d70185559afcf5e9aef1",
+          "status": "draft",
+          "text": "Riktig."
+        },
+        "learner.lesson.course": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c4b9de5b4f6990ed3801dc011bb38ef157385981ed790660918a2bd9233159b2",
+          "status": "draft",
+          "text": "Grammatikkurs"
+        },
+        "learner.lesson.english": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4137a393601175a77de64c746a94de0b5875b0d8438de8eab84dfcd0f168969e",
+          "status": "draft",
+          "text": "Denne leksjonen står på engelsk."
+        },
+        "learner.lesson.example": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e68ee04dff59551b7d1ae07a2f8a00dc61d841628948da3d2781630706a05e92",
+          "status": "draft",
+          "text": "Eksempler"
+        },
+        "learner.lesson.find": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
+          "status": "draft",
+          "text": "Finn en leksjon"
+        },
+        "learner.lesson.historicalSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5a8f64cd3bd12354b51753867a4d74b69c0e936b7dc59e9ecc51d7623db00190",
+          "status": "draft",
+          "text": "Bygger på de historiske reglene for v1.0"
+        },
+        "learner.lesson.next": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5186503b25e6f9ea4f949ff64b3d8c2cb9063595d226b3e4f9da41332c1ae31d",
+          "status": "draft",
+          "text": "Neste leksjon →"
+        },
+        "learner.lesson.number": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d7dbe72694f2e3595c91b20a91f31389659ae387f9d9c390704c5ccbd97f4c11",
+          "status": "draft",
+          "text": "Leksjon {count} av {total}"
+        },
+        "learner.lesson.pattern": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "079e1c52135d9472c138ad29b7d656cc9a88bbae69d4fb9c01fba35fc4993093",
+          "status": "draft",
+          "text": "Mønster · fyll i feltene i hakeparentes"
+        },
+        "learner.lesson.progress": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "359ec3d0b6a28f8539960243ee458ff885189820a1044e019043ebedf3d0b5f0",
+          "status": "draft",
+          "text": "Ferdig: {count} av {total}"
+        },
+        "learner.lesson.progressLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4018ed63511ce4bab3f148e6951bbb02ee290d8bac65c458fbcf786f27d32eaf",
+          "status": "draft",
+          "text": "Framgang i kurset"
+        },
+        "learner.lesson.quiz": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c1502c6a02e67c77f1849850b2ac808c2ffdc4297ac13ccff8d15941456e5869",
+          "status": "draft",
+          "text": "Prøv selv"
+        },
+        "learner.lesson.retry": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cdb330a9f74fb2f9cd9da0ee2ef9a35775385862b47e70c15f728da760a482f2",
+          "status": "draft",
+          "text": "Ikke helt. Prøv igjen."
+        },
+        "learner.lesson.rule": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e281baa165a7289d9860a48435fb863cecfdd831aa7c13926ac301bac07b4713",
+          "status": "draft",
+          "text": "Viktige regler"
+        },
+        "learner.lesson.search": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c5b567691e9a50a3038a94e3616279c162073d0daca7b08fe0ea1fc8e0bf608d",
+          "status": "draft",
+          "text": "Søk etter leksjoner…"
+        },
+        "learner.lesson.sourceNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "617f87c8452cac6d5dd95b8cc2bcb25be24cd500beb1e16d1c5cb60965c1b52f",
+          "status": "draft",
+          "text": "Forklaringene og eksempelsetningene er skrevet for undervisning. Kildenotatene gjelder formene og reglene."
+        },
+        "learner.lesson.undo": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1c548e45d15f3d0cccc6079eac701dc110aa6f75032ba06154fad4a61f288162",
+          "status": "draft",
+          "text": "✓ Ferdig · angre"
+        },
+        "learner.loading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "44676fc7fd3990eba5a407c537734e0fb175574b9cd21dbb90a8907b116cac9e",
+          "status": "draft",
+          "text": "Laster leksjoner og ordliste…"
+        },
+        "learner.navigation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eb355944b92d10582856f8aea34b3e319ba465b8aa4c294973cf53f665399a2c",
+          "status": "draft",
+          "text": "Hovedmeny"
+        },
+        "learner.page.next": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bcf0489a7b45328d3015041f98600c51355fca1bcbbaf50bd20f712726c576db",
+          "status": "draft",
+          "text": "Neste →"
+        },
+        "learner.page.number": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "19f64bb6f3be72103111f2f247296893601fa86bc18fa77c6252dc376c8661c1",
+          "status": "draft",
+          "text": "Side {count} av {total}"
+        },
+        "learner.page.previous": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "435567b142898cc2ba3e8c44bfe72cba4698dcab72c33c96e7f352ac7b6fbf60",
+          "status": "draft",
+          "text": "← Forrige"
+        },
+        "learner.skip": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ac576a66d4563e600314a2ce6e731725e9826fd88baf2399e05f60bfb177dbc0",
+          "status": "draft",
+          "text": "Gå til innholdet"
+        },
+        "learner.sounds.all": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4548a4f0d6f9fca7cb2ed1d77f88db364d9d794a76ca205407580f951853d6d5",
+          "status": "draft",
+          "text": "Alle lyd"
+        },
+        "learner.sounds.audioCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5bc3b4a23cc9c9a08a9802fc943a905b9ce92a4454d51b08dac9acea189dd35d",
+          "status": "draft",
+          "text": "Med lyd: {count}"
+        },
+        "learner.sounds.category": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "46124e023603420f8670526e3eb9a603935e8916cb8e0428ea84bbe42d85d297",
+          "status": "draft",
+          "text": "Lyd"
+        },
+        "learner.sounds.clipCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "149ba30952ef4a6a72352629656e7d4d81c7350bc3d06abef4acaff74b27cb40",
+          "status": "draft",
+          "text": "Klipp: {count}"
+        },
+        "learner.sounds.consonantDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b12f24ec9abcb06bfd35f7ca67cbe64c44b385ebb35f52b2572fdecf0f832c97",
+          "status": "draft",
+          "text": "Les konsonantene en etter en. SJ (/ʃ/) og TJ/KJ (/ç/) gjelder bare visse ord. Bruk dem ikke for hvert sk eller k."
+        },
+        "learner.sounds.consonants": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "182d0cc13b077416004a1f38ba80de704bc253c8cde4804bc5c339ca301c23cb",
+          "status": "draft",
+          "text": "Konsonanter"
+        },
+        "learner.sounds.draftNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4c916b7108c1e2151ec1952884cc3cea72bb049094dd18b20c1ec1525e5eea80",
+          "status": "draft",
+          "text": "IPA og lydklipp er automatiske utkast. Kildens transkripsjon, foreslått IPA og syntetisk lyd er ulike ting. Ingen av dem er bekreftet som modersmålsuttale."
+        },
+        "learner.sounds.find": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d8a8cd56565787fa5c3dd15ec363d87027ddbc2c324aad06cdaae08c5b34931e",
+          "status": "draft",
+          "text": "Søk etter lyd"
+        },
+        "learner.sounds.guide": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8df31ff4b8ed0b58e7287e74edcf7055d4384de487f8283cd124fead27ee2409",
+          "status": "draft",
+          "text": "Sådan leser du lydene"
+        },
+        "learner.sounds.guideIntro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "74d3a65977bd637b344a463fdf5fd8c56765640d4071ee66a85b24271c64b1d3",
+          "status": "draft",
+          "text": "IPA mellom skråstreker viser de foreslåtte lydene for et ord. Lytt, sammenlign med skrivemåten og begynn med korte ord."
+        },
+        "learner.sounds.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "935487498204a8aa8c19095b140b85bc81b893cf4c90ac46d7fab3141001ab01",
+          "status": "draft",
+          "text": "Uttaleguide og lyd"
+        },
+        "learner.sounds.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "10d26320fbf9ec83d717b77a0e182274e69e54d1288fe3f7a375bdad93ea3ce6",
+          "status": "draft",
+          "text": "Lytt til syntetiske lydprøver, se foreslått IPA og sammenlign med svenske, danske og norske stemmer."
+        },
+        "learner.sounds.native": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bae76ad02142fc99533dfd07249415bd1ee1f08d9ad47fca2fe977f536d03c15",
+          "status": "draft",
+          "text": "Stemmer på kildespråkene"
+        },
+        "learner.sounds.nativeDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3d296539b0e615ed3bc3c5efe25bbbb7daa78da77a7d6ea521522d02f793b995",
+          "status": "draft",
+          "text": "Her kan du sammenligne syntetiske stemmer på svensk, dansk og norsk. De leser ordene på kildespråkene."
+        },
+        "learner.sounds.noAudio": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "729a2c0bd5585fa916d089670fca355c42cb677e0431479dcf4bd8f62a27584b",
+          "status": "draft",
+          "text": "Lydprøve mangler for ordet."
+        },
+        "learner.sounds.noIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "502b483ae77807d9f2133e0b94bb175a804c2d3d0882020b25939fa5f5611166",
+          "status": "draft",
+          "text": "IPA-utkast mangler."
+        },
+        "learner.sounds.noNative": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
+          "status": "draft",
+          "text": "Ingen kildestemmer er med."
+        },
+        "learner.sounds.none": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "803b756409cb199b2f41de8faf9e16ba73024449c079616354cacad4b87ace8f",
+          "status": "draft",
+          "text": "Ingen ord passer. Prøv et annet søk eller fjern lydfilteret."
+        },
+        "learner.sounds.openNative": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "175929f82f63a4dfecab87670ef2b975bd85cb13bd1e1a91e69cb2d68eec8f70",
+          "status": "draft",
+          "text": "Vis lydklipp på kildespråkene"
+        },
+        "learner.sounds.project": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b56ec6e9a6cd2fcba1dd609c7dc00473e32f9fd05c30804a1c0f3b36170d1d0d",
+          "status": "draft",
+          "text": "Foreslåtte lyder i Skandisk"
+        },
+        "learner.sounds.projectIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c86884af540451471e1ef064e9d19bbc4f9a05d1041a2b95eb78403c157e0f86",
+          "status": "draft",
+          "text": "Skandisk IPA"
+        },
+        "learner.sounds.provisionalIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9b3cddafdc5fc707fc7252d72be8770ba8f3a36ddb64d88d9d3110bd48298b0c",
+          "status": "draft",
+          "text": "Foreløpig IPA"
+        },
+        "learner.sounds.resultCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cafdec0a439297c81bf36882f1ba09e693d9c290ebaebe832d506a92b7c745c5",
+          "status": "draft",
+          "text": "Ord: {count}"
+        },
+        "learner.sounds.resultRange": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "18359c02bf25a5e93c664d9f53f4ee63dbc6469fdd0ec25555ce8505b9f752fb",
+          "status": "draft",
+          "text": "Viser {first}–{last}"
+        },
+        "learner.sounds.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa20dee3a11e2e6f48992bc9276c77fee2a5f8e99e975c57d1fab2dddd052ae3",
+          "status": "draft",
+          "text": "Ord, engelsk betydning, IPA eller post-ID…"
+        },
+        "learner.sounds.sourceNotation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9bc600080b2e745b2a67e2689cbd880a4629c7f974357cc08fd037d3a2e5f6b",
+          "status": "draft",
+          "text": "Kildens transkripsjon"
+        },
+        "learner.sounds.stress": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "126548e9803ece3ca991e679e2ec200c6e24f1f6f9e502cb14e4cf49802f4c26",
+          "status": "draft",
+          "text": "Lengde og trykk"
+        },
+        "learner.sounds.stressDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b2a028f0867a570e4bda0e46fa6fad91f84f558085e57ccd338b16d04e6fa5cb",
+          "status": "draft",
+          "text": "Tegnet ː står etter en lang lyd. Tegnet ˈ viser hovedtrykk der det er angitt. Umerket trykk og lengde er ennå åpne."
+        },
+        "learner.sounds.synthNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e20ca7a18671a319b85270bfa7f6051805414686fbb9d371a9992f65e42a37d2",
+          "status": "draft",
+          "text": "Syntetisk lyd etterligner foreslått IPA. Taleprogrammet styrer rytme og intonasjon."
+        },
+        "learner.sounds.vowelDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "559aeef89fdacd8a7aa0f0104d0496ffcfd92be7c23eab0d84c4e7cbfd733af6",
+          "status": "draft",
+          "text": "Legg merke til tungens plass og om leppene er rundet. Kontroller alltid ordets IPA selv om du kjenner bokstavene å, ä og ø."
+        },
+        "learner.sounds.vowels": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8d1ecf74ebb01fea6125c3e88304439e3486f1026b6ea710f4d83d34375713d2",
+          "status": "draft",
+          "text": "Vokaler"
+        },
+        "learner.sounds.whole": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bdf26e5bbd4ce6e13e3c0c83fe4dd99c790fb1917bc6f4908bf3a3fdf0ad0c3d",
+          "status": "draft",
+          "text": "Bare grunnformer"
+        },
+        "learner.sounds.wordDetails": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e422011848b082a39cfaea62b79181cd17de8e089a7ef862edb899a9b6432b2f",
+          "status": "draft",
+          "text": "Hvert uttaleforslag gjelder ett ord i ordlisten. Lyd for grunnformen viser ikke uttalen av bøyde former."
+        },
+        "learner.storage.saved": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7ca5b1d0983c1ef5845a43e22cfe722d174a07e15b268ce4ccbb405ef003786c",
+          "status": "draft",
+          "text": "Din framgang lagres her i nettleseren."
+        },
+        "learner.storage.unavailable": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3543436828fee4a9801a489c530266a24878c215e7884bd5d2187c845a1474af",
+          "status": "draft",
+          "text": "Lagring er slått av. Din framgang blir borte etter dette besøket."
+        },
+        "learner.words.all": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75a00fa7761b2774ae7a850a3a7eff3fe1fb83b89c57418ea16b4ce63a92e08d",
+          "status": "draft",
+          "text": "Alle poster"
+        },
+        "learner.words.allStreams": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1fb871c02fb1127a9fe26ffe947722b8a18b32a81cd26a450f3468e457bbc027",
+          "status": "draft",
+          "text": "Alle deler"
+        },
+        "learner.words.allTypes": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f10988e79e8d9a49f45a71ecf3f4ebe143a96eb9d83272156ab54101b3777046",
+          "status": "draft",
+          "text": "Alle ordklasser"
+        },
+        "learner.words.autoDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b563870f9dbdd3b7ea6d9825eda33b6d92b7cc1cb2991c059435c9792eeedad9",
+          "status": "draft",
+          "text": "Automatisk utkast"
+        },
+        "learner.words.coverage": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+          "status": "draft",
+          "text": "Status"
+        },
+        "learner.words.direct": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0ab9d9212f7fd6df7c98f9f830e3469c5817f21048924cb0af05e8a199c84eb7",
+          "status": "draft",
+          "text": "Ingen eksakte treff på ord, engelsk betydning eller post-ID. Treffene nedenfor inneholder lignende tekst."
+        },
+        "learner.words.done": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8e9679cf309c50a5902d3ba8eba99730a85a12235c71fb369e4dc57fa4a9fdf2",
+          "status": "draft",
+          "text": "Lärt ✓"
+        },
+        "learner.words.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e960165474ee28b9fde9c5f8ae6cdcc55f8d3f951bd47d3a0ce28c60d71a957f",
+          "status": "draft",
+          "text": "Har engelsk utkast"
+        },
+        "learner.words.english": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "status": "draft",
+          "text": "Engelsk"
+        },
+        "learner.words.entryId": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Post-ID"
+        },
+        "learner.words.find": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
+          "status": "draft",
+          "text": "Søk"
+        },
+        "learner.words.gender": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+          "status": "draft",
+          "text": "Kjønn"
+        },
+        "learner.words.grammarRole": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f93bfa0af6fda573947962bc1d581a2a96b6fb5c39682b869607c7c6ffe302b6",
+          "status": "draft",
+          "text": "Grunnleggende grammatikk"
+        },
+        "learner.words.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
+          "status": "draft",
+          "text": "Ordliste"
+        },
+        "learner.words.inflectionClass": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "117035de0dba2465355d8d4af063d5ab9d1628ea4a8f4bb5f6e05d26eaf0afaa",
+          "status": "draft",
+          "text": "Bøyningsklasse"
+        },
+        "learner.words.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "704a22371ac6d55134892a6eb6dac9eaee013a3c987a0f7a71a5a7603767fd4d",
+          "status": "draft",
+          "text": "Begynn med småordene og følg rekkefølgen, eller søk etter et ord eller en engelsk betydning. Åpne et ord for at se former, uttale og kilder."
+        },
+        "learner.words.items": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "af233760bfe39024bec07b68d9d31b7325869d7a320f4e257a4603371d969775",
+          "status": "draft",
+          "text": "Poster: {count}"
+        },
+        "learner.words.learnAction": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0636c7c8e922940228c8486f9ba763e6064228e1869f7adc40d23acaa809c842",
+          "status": "draft",
+          "text": "Marker som lärt"
+        },
+        "learner.words.learned": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a9b46e99abbcbf20475ffc9040742fc32032b41848b063657c74d26a95aa4a60",
+          "status": "draft",
+          "text": "Markert som lärt"
+        },
+        "learner.words.listen": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "98c13027c6205f19c6fed2335a44a7a35b73928018c51dd9ed4d05d89e9b89b1",
+          "status": "draft",
+          "text": "Lytt"
+        },
+        "learner.words.listenTo": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "65ebe98aadc118a6a95d1c392e892e736ac34fd4beee38254c45b0eddfab01b9",
+          "status": "draft",
+          "text": "Lytt til {word}"
+        },
+        "learner.words.marked": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f620977b1b93ce1b9d675d3cd226d27b4e22c8d199c4afb4721fa10261aee3b",
+          "status": "draft",
+          "text": "Markert som lärt: {count}"
+        },
+        "learner.words.matchCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "71c822d0f409d5a0501f383f2d0d0418cc948083973d413c9d442f578efeff44",
+          "status": "draft",
+          "text": "Treff: {count}"
+        },
+        "learner.words.meaningHeading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1f5d64b92820f8238635b90ae69a38c12661a7b03c6d0d7f689711f12af7b7f9",
+          "status": "draft",
+          "text": "Betydning"
+        },
+        "learner.words.meaningNotes": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7cb94e330186062cf06db67ea5d8fdaa70b2df83abca3d6649ee2939f8824d5f",
+          "status": "draft",
+          "text": "Kilder og opplysninger om ordet"
+        },
+        "learner.words.noEnglish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9607c7971f534d503def9f54582709af0f53c0b8ba88e8a398a36856056d8465",
+          "status": "draft",
+          "text": "Engelsk betydning mangler"
+        },
+        "learner.words.none": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "28d057845502170ca070465feeb1273f8adffea1a55bf0f821b6be65b874b8ae",
+          "status": "draft",
+          "text": "Ingen ord passer. Prøv et kortere søk eller fjern et filter."
+        },
+        "learner.words.noneListed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "79575cdd56093f9505159d7d6318e15b863f32f89f013cdb509199146f670b2f",
+          "status": "draft",
+          "text": "Ingen oppført."
+        },
+        "learner.words.order": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6be090825c9971035aee21d9ac0fc9c32f279b921e956026460e4cc1eb611dd6",
+          "status": "draft",
+          "text": "Rekkefølge"
+        },
+        "learner.words.partOfSpeech": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2584e4aa49060c27647d02309874ed475209c5687ee126d70e79cb304e2e8caf",
+          "status": "draft",
+          "text": "Ordklasse"
+        },
+        "learner.words.pending": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a9549d7d06368d83960c3a2e8172032a860f86e3e840a467cff021759e0e1ba0",
+          "status": "draft",
+          "text": "Ennå ikke"
+        },
+        "learner.words.pos.ADJ": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0e0b7cb82545c356df5c95171e6aa6555d14b2a0e503d1bb29b70b39326392f0",
+          "status": "draft",
+          "text": "Adjektiv"
+        },
+        "learner.words.pos.FUNCTION": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c89257085fe55e291678f03c58149eb77f8fc69233c794220bff69bce3c3183e",
+          "status": "draft",
+          "text": "Småord"
+        },
+        "learner.words.pos.NOUN": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1263f8820673262a93eea5f33bf5e2705abbda7745d7a88041d9285064db5232",
+          "status": "draft",
+          "text": "Substantiv"
+        },
+        "learner.words.pos.VERB": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4405911001ce921421527486758e45e9213792d21f84ec1cbf075f2327eca2de",
+          "status": "draft",
+          "text": "Verb"
+        },
+        "learner.words.prerequisites": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "771f86a0176acb006ae8d0b3c09332385fdb3fdd48b81425b5f722bec9e9c63b",
+          "status": "draft",
+          "text": "Leksjoner som hører til"
+        },
+        "learner.words.provisionalMeaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7786ae427fdac7522c58791b2e73008a39471525f1c75faf32dda8065565268d",
+          "status": "draft",
+          "text": "Foreløpig betydning (under gjennomgang)"
+        },
+        "learner.words.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "01d4afe99f4eeb96c23a55184dd50660774602592cdbe0afaf6fc5713cad059d",
+          "status": "draft",
+          "text": "Ord, engelsk betydning eller post-ID…"
+        },
+        "learner.words.stream": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "dfca5da56b8cdb627309e2aa5a45e17b0e3e3e09e729209216b4fb0684ad8bae",
+          "status": "draft",
+          "text": "Del"
+        },
+        "learner.words.stream.grammarFunctions": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f93bfa0af6fda573947962bc1d581a2a96b6fb5c39682b869607c7c6ffe302b6",
+          "status": "draft",
+          "text": "Grunnleggende grammatikk"
+        },
+        "learner.words.stream.lexicon": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eebd90a046c64b823eb6d2789792eab47af9a9493d21c37b3ab477e30453f0b8",
+          "status": "draft",
+          "text": "Ordforråd"
+        },
+        "learner.words.study": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4664827f8e89019280ba99cd889f9ea31eaeecf6fc1bb7541c4a0e546685599f",
+          "status": "draft",
+          "text": "Framgang"
+        },
+        "learner.words.studyNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2dc671533d190dff593b0ef84cf272e685eb9bb7ffab8e6be9c950db4cd1c137",
+          "status": "draft",
+          "text": "Läringsrekkefølgen er et automatisk forslag. Den er ikke prøvd i en studie."
+        },
+        "learner.words.type": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+          "status": "draft",
+          "text": "Ordklasse"
+        },
+        "learner.words.underReviewDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b622848d8eb6e5dd27c609aeb2d23bea2e5249c64899e19a3a0f94cf4ffb8f37",
+          "status": "draft",
+          "text": "Betydningen undersøkes · står utenfor Anki-kortpakken"
+        },
+        "learner.words.unresolved": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9e8a3b648cf757885af77a7982ed6201e59ba5f76e8ff062f79a38b2ff4a9ecd",
+          "status": "draft",
+          "text": "Under gjennomgang"
+        },
+        "learner.words.word": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3a2860ece5a4ee0b48b41ee96dd8054cf9bc6f113249ec601478b2582d72ead4",
+          "status": "draft",
+          "text": "Ord"
+        },
+        "locale.coverage": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9ae72aedac8fd91ad8181ac8268895c1204ab88b8f905dd6d5ecf4b77d0237e",
+          "status": "draft",
+          "text": "Oversatte tekster: {available}/{total}. På engelsk: {missing}."
+        },
+        "locale.draftNotice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "879709df3f1d460e596fef474846b9a004f71b17ed666a031d78dd97a87a58d6",
+          "status": "draft",
+          "text": "Teksten på Skandisk er et utkast til dette språkforsøket."
+        },
+        "locale.invalid": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "23aa42810257b569f3b6b830b3e3a02dc4da22ccc502cb4a7919c2d790e0cc42",
+          "status": "draft",
+          "text": "Dette språket er ikke tilgjengelig. Siden vises på engelsk."
+        },
+        "locale.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8027f432a7fb7c273a1a0fde87de4212b6738673e1d06213c02b5a191eaf8ab4",
+          "status": "draft",
+          "text": "Språk på siden"
+        },
+        "locale.legacyFallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f9cc936a00efda0a7230b5184b86e33d3616d9947087bbf0949d1770aa77f09f",
+          "status": "draft",
+          "text": "Engelske ordglosser og kildeopplysninger står på engelsk."
+        },
+        "matches.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "52f9fac1db616397ba9b221597d6126f690891ff2819cbbfefaa75d71b64268c",
+          "status": "draft",
+          "text": "Ordtreff"
+        },
+        "matches.input": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+          "status": "draft",
+          "text": "Din tekst"
+        },
+        "matches.meaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35faf18c2240ddbfce24b4ef52c6ba19b71b679646b4a010a0d04ea7b58a48ef",
+          "status": "draft",
+          "text": "Engelsk betydning"
+        },
+        "matches.more": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "27bc1f614af4e110c33e279a8ec2d461d74d9ca76bf23b03f429ebe92b5ae327",
+          "status": "draft",
+          "text": "Vis flere ord"
+        },
+        "mode.controlled": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e8b22442f483fa2d8446afc1dbf0eb9fa1ca11949a8651c9be9274489ab22c02",
+          "status": "draft",
+          "text": "Korte setninger (begrenset)"
+        },
+        "mode.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5e23ec6a300dc60a79641769017e16e9bf042cbd8fd0a54586a048ab9da972ff",
+          "status": "draft",
+          "text": "Modus"
+        },
+        "mode.lexical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "41e3506dc73fe083e1481de3c9fb6046d8b5a9878edfd39cbf402212da4aa3e0",
+          "status": "draft",
+          "text": "Ord og uttrykk"
+        },
+        "nav.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "status": "draft",
+          "text": "Om Skandisk"
+        },
+        "nav.back": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7fa09cf2603e72277c6db7d474dfdb8f1e48f2c464ca284f0facc5cb05e54a3",
+          "status": "draft",
+          "text": "Tilbake til läringsguiden"
+        },
+        "nav.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Last ned"
+        },
+        "nav.grammar": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1325f21d338c7796beb256d78668ae04e2f8f0c6e0a1093a9d2b75d74a9bda7c",
+          "status": "draft",
+          "text": "Grammatikk"
+        },
+        "nav.overview": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+          "status": "draft",
+          "text": "Start"
+        },
+        "nav.pronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Uttale"
+        },
+        "nav.translate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8fe147696fbf47f30d37aeb7ba669ce027c1a598e0d260cbbf0532c64f88a57e",
+          "status": "draft",
+          "text": "Oversätte"
+        },
+        "nav.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
+          "status": "draft",
+          "text": "Ordliste"
+        },
+        "page.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eefeffd72b567b37324fb1da8f4eb8b79991ed32f9d3f0ef61a5662529ecc95f",
+          "status": "draft",
+          "text": "Prøv at oversätte til Skandisk."
+        },
+        "page.intro": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "982a15d5b6a5d369c1c8a7329a6aef99345028a570bbc8a77f9d0401afb18bf6",
+          "status": "draft",
+          "text": "Slå opp ord og uttrykk fra engelsk, svensk, dansk eller norsk bokmål. Du kan også prøve korte setninger i noen skandinaviske mønster."
+        },
+        "page.kicker": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f1c5007188a6fc579008d59d639eb89345be472cbc5e785052586ac91ffcd914",
+          "status": "draft",
+          "text": "Oversättingsforsøk"
+        },
+        "page.title": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9b17fa6b32c9beaf54a0645f5c0b1bca9fe8c04ead084168181ceab42e1bae13",
+          "status": "draft",
+          "text": "Oversätte · Skandisk"
+        },
+        "reason.ambiguity": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0adcb12d0885e34af18671c7aff53769243bee52e648dba62bcb6aff5a5e8d9f",
+          "status": "draft",
+          "text": "Setningen kan tolkes på flere måter og står som før."
+        },
+        "reason.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b1ec7c8d6d67fe6eb9522a81286447d038e6cc70b16ee171d422bb93a68e0d92",
+          "status": "draft",
+          "text": "Setningen passer ikke til en kjent regel."
+        },
+        "reason.grammarContract": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75210cac3595ffcadbe9fcdc69ac933fc5e33e6597580220e527688681cbf041",
+          "status": "draft",
+          "text": "Setningsreglene mangler i denne datafilen."
+        },
+        "reason.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bd008939e587b4c01cffe51ec86b8762205db6dbf565fe75151b0498ac1d2b40",
+          "status": "draft",
+          "text": "Dette verbet eller mønsteret er ennå ikke med i setningsmodus."
+        },
+        "reason.protected": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2f56a5ed0cee1c83836a3239de4cb1f4e6be36d9b1c61beeb5c270545af428f9",
+          "status": "draft",
+          "text": "Setningen har en lenke, et tall, en e-postadresse eller kode og står som før."
+        },
+        "reason.punctuation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7f3f581f4327402a3ac1d41e3685a33f3a28fc836be8417cd0aaf02f68950188",
+          "status": "draft",
+          "text": "Disse tegnene eller denne setningstypen er ennå ikke med."
+        },
+        "reason.shape": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ab2b5756148e08b20113dd6b8cdad437996ed16c49c9ebff979de476259668a1",
+          "status": "draft",
+          "text": "Denne ordrekkefølgen eller setningstypen er ennå ikke med."
+        },
+        "reason.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1a99005aaef50d7d40714022fb574b5272b8a7e2ac1fa44c18aa73f7698460d7",
+          "status": "draft",
+          "text": "Minst et ord mangler i ordlisten til oversätteren."
+        },
+        "result.ambiguous": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f96ec55090a69ca275a6079cd26e5b4dc1516b29212bdea8ac29550441b4021c",
+          "status": "draft",
+          "text": "Se over resultatet · flere mulige betydninger"
+        },
+        "result.ambiguousSpan": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0c157ecdab686be0651a35d3235f9b52a0971cc0241dcb2f6591aaf98d868f69",
+          "status": "draft",
+          "text": "Flere mulige betydninger · står som før"
+        },
+        "result.draft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f10eb8d728179f8847818a683d54086d52885d328fbc44ecc759da645b6f5a6b",
+          "status": "draft",
+          "text": "Ordforslagene er klare"
+        },
+        "result.empty": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9034a5022016eea15c9b16ffd0f40e106578f643a7f8a043e1b050dc3e62e3a7",
+          "status": "draft",
+          "text": "Skriv tekst først"
+        },
+        "result.legend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1c143be81c9950a927a34987fe7cf60e1b4f4f16b3b2c1f1777efead18146e2b",
+          "status": "draft",
+          "text": "Markerte ord står som før eller har flere betydninger. Se forslag og kilder nedenfor."
+        },
+        "result.mapped": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "654ac0db00b9662bf04baad086b873a6c13f1886399810d7d7527658d7d1bd8a",
+          "status": "draft",
+          "text": "Foreslått treff"
+        },
+        "result.partial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8a2fbb98a3c2b6d6ee9a7be234be0d600b8fc4d0088e67b673c9dcb1e37274c8",
+          "status": "draft",
+          "text": "Delvis utkast · noen ord mangler treff"
+        },
+        "result.preserved": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4ce0566ebdbb93884dbf90f854d4d8c3c38146c97fcc17068ebd30da5574b931",
+          "status": "draft",
+          "text": "Står som skrevet"
+        },
+        "result.summary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9d1abe364bb46668ef41dc6acc430fca7b3567e26f21377232e2823f49db2b17",
+          "status": "draft",
+          "text": "Ord med treff: {mapped}. Uten treff eller med flere betydninger: {unresolved}."
+        },
+        "result.unknown": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c4f5d60361fee1f73290fc0e5b64bbe4713a553dedb72b619088210eb6c06647",
+          "status": "draft",
+          "text": "Mangler i ordlisten · står som før"
+        },
+        "result.unsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8296beef9b439c3988523efd899f02fe760ac3b7b253ce3328c01009f7a51a5c",
+          "status": "draft",
+          "text": "Ingen ord med treff"
+        },
+        "skip.content": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ac576a66d4563e600314a2ce6e731725e9826fd88baf2399e05f60bfb177dbc0",
+          "status": "draft",
+          "text": "Gå til innholdet"
+        },
+        "slot.fallback": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "355da365d5423d1ae40960a2a6626e54272324181737edd2a5ca1bad48e30f01",
+          "status": "draft",
+          "text": "Grammatisk rolle"
+        },
+        "slot.negation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "849bc3ea2c32e0402fb2170b412c0a3f790b1559846551c6bd921345a4fda1cc",
+          "status": "draft",
+          "text": "Negasjon"
+        },
+        "slot.object": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "62a6da8735c18e2d66fe5de3dc5440252a1da49e3cbaa7c1d2d5068ad73ffba0",
+          "status": "draft",
+          "text": "Objekt"
+        },
+        "slot.predicate": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4405911001ce921421527486758e45e9213792d21f84ec1cbf075f2327eca2de",
+          "status": "draft",
+          "text": "Verb"
+        },
+        "slot.subject": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+          "status": "draft",
+          "text": "Subjekt"
+        },
+        "slot.time": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7b87b5c9eb577a0931684a30bbc46a8efabbfa04dff6ecbb948b48cb38326ef7",
+          "status": "draft",
+          "text": "Tidsuttrykk"
+        },
+        "source.bokmal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f0b866955dca9404c8ec2548ea3dc42c8da48f2aaea708ec9ad86ef5acfdc7aa",
+          "status": "draft",
+          "text": "Norsk bokmål"
+        },
+        "source.danish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fe4338ad620c8d7c4905e0b4b350ca7d8b9d84cc9fc9055574f2d16362fdbc6a",
+          "status": "draft",
+          "text": "Dansk"
+        },
+        "source.english": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+          "status": "draft",
+          "text": "Engelsk"
+        },
+        "source.inputLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a155f1ea2dfd022fddd0019e52f6b6e4c2a372b4ad467cb3f7c36a2f9b5eb604",
+          "status": "draft",
+          "text": "Kildetekst"
+        },
+        "source.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "088b23e3327d5658099678d18df2614248d0341a0478e9e1f9469803b21f0842",
+          "status": "draft",
+          "text": "Kildespråk"
+        },
+        "source.limit": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "15c2ab318a997bea8da8df7b80082c1552f950b0fef0e0c43def5f239d6e38e2",
+          "status": "draft",
+          "text": "Høyst {max} tegn. For engelsk kan du slå opp ord og uttrykk."
+        },
+        "source.placeholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ac48e7c95bdf9b88f6af83b1f240b2cb99960b2b8a7248f5ff32faa5837399b",
+          "status": "draft",
+          "text": "Skriv inn ord eller lim inn tekst…"
+        },
+        "source.privacy": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4450f0f56ab25e5c825ee600c6d973988f6d292e0e815a88be7eea33c8d5b53f",
+          "status": "draft",
+          "text": "Alt går i din nettleser. Teksten din blir ikke sendt eller lagret."
+        },
+        "source.swedish": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a89a9329d3d41ad2a7a622a7018bb94175d5e9003ada3a903b124e859c27c9bd",
+          "status": "draft",
+          "text": "Svensk"
+        },
+        "status.changed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "0f57bd227a0226022aa249e98a63cb5fec0376e62a84d51205789903019e29e1",
+          "status": "draft",
+          "text": "Teksten er ändret. Velg «Lag et utkast» for at oppdatere resultatet."
+        },
+        "status.loading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7d4835a31a47d091782f28f0d46279cbf014bdec0f55d5b3aeeab0e0d1a2537e",
+          "status": "draft",
+          "text": "Laster oversättingsdata…"
+        },
+        "status.ready": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e9edd6dd263545b23b8f76d416a094df44a47d54447164d19abf8b3b83d38423",
+          "status": "draft",
+          "text": "Velg kildespråk og skriv tekst."
+        },
+        "target.heading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b6699736760bbf40816ade88eb31854b49f893e089bfa817ab37a95e25c09807",
+          "status": "draft",
+          "text": "Utkast for ord og uttrykk"
+        },
+        "target.label": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7e18378a4c25fb5ec9a13202ac455ae7e3f9cd002ca7b8b5c761e233084c2506",
+          "status": "draft",
+          "text": "Til Skandisk"
+        },
+        "target.warning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "48c70d3ed6339d11b3c58d958f2ad6f6257b5a0b9e02e5fc748856d8fec9bf50",
+          "status": "draft",
+          "text": "Modusen slår opp ord og faste uttrykk uten at tolke setningen. Ord uten treff eller med flere mulige betydninger står som før."
+        }
+      }
     },
     "sv": {
       "html_lang": "sv",
@@ -4893,11 +7666,59 @@
           "status": "draft",
           "text": "Källor till betydelser och grammatik"
         },
+        "learner.about.githubLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c7092f76e0b9e43ef9139533862ec1b65a1ca60f46d7474483039ff5a3b46ab2",
+          "status": "draft",
+          "text": "Projektstatus på GitHub"
+        },
         "learner.about.heading": {
           "evidence_class": "model_proposed",
           "source_sha256": "3c65b8c3c173ebb916d06f2f452ca8b969a211f09bce4f68ed15349485833620",
           "status": "draft",
           "text": "Om Skandisk"
+        },
+        "learner.about.historicalDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3cc28935f49d4cd30f5ec53c1898919bd2d2cfb65960d227e74187cbc589e6e6",
+          "status": "draft",
+          "text": "Det här är den historiska förhandsversionen v1.0. Lektionerna följer grammatiken för v1.0. Nyare utgåvor kan ändra betydelser, stavning, grammatik och uttal."
+        },
+        "learner.about.historicalSources": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f09c5fb5158ae3cd75ec4ed0833a384ba35ba419cfe175b03f05140d9dd72253",
+          "status": "draft",
+          "text": "Lektionerna i v1.0 följer den historiska grammatiken. Uppslagen behåller de ursprungliga betydelserna från källorna."
+        },
+        "learner.about.ipaDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cf0fc1c701ae344fe94f6e936e51a73dc0233a13113e8a2b887ab3a063f99921",
+          "status": "draft",
+          "text": "Preliminär IPA beskriver ett föreslaget uttal. Syntetiska WAV-filer efterliknar det. Talprogrammet styr rytm och intonation. Källornas SAMPA hålls åtskild från IPA."
+        },
+        "learner.about.localOnly": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "fec744c0c61229832df2eda0c1cad5818e2f1d2cb5523bf4efa9a42005b680e2",
+          "status": "draft",
+          "text": "Inget konto behövs. Framstegen sparas i den här webbläsaren, separat för varje utgåva."
+        },
+        "learner.about.manifestLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "3c036314078fd7484af5882a73a7902680bed9111a4cce25e237a12076bc430f",
+          "status": "draft",
+          "text": "Förteckning över utgåva och filer"
+        },
+        "learner.about.meaningDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "25e71252e729ed61130dbe48bd2bf1950858e219d40122f9d43072516b2c09ca",
+          "status": "draft",
+          "text": "Glosor, anteckningar och exempel är studiehjälp. Källordböcker stöder vissa betydelser, stavningar eller grammatiska mönster. Hela exempel byggs av de delarna. Uppslagen bevarar källornas oenighet och äldre ID. Reflexivt sig hör till vissa uttryck."
+        },
+        "learner.about.nativeClips": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "05ee636e4f362b4e04695599d9f291a98d538da947a1c807835f5f31e9687d93",
+          "status": "draft",
+          "text": "De tolv ljudklippen på källspråken är åtskilda från Skandisks uttalsutkast."
         },
         "learner.about.progress": {
           "evidence_class": "model_proposed",
@@ -4935,6 +7756,12 @@
           "status": "draft",
           "text": "Ordlistan börjar med grundläggande grammatiska ord och går sedan vidare till ord i olika grupper. Ordningen är ett maskinellt förslag. Framstegen i Anki och webbläsaren sparas var för sig."
         },
+        "learner.about.wordlistLink": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7fc0b0b211219d9c42777715fb36f8c51be0150406ef6ff8d5562c24511ff255",
+          "status": "draft",
+          "text": "Hela ordlistan och metadata (JSON)"
+        },
         "learner.closeDictionary": {
           "evidence_class": "model_proposed",
           "source_sha256": "860ab7334e42bf2f14819a422fe8f63bfa38b4357761622903f030b16de11237",
@@ -4952,6 +7779,12 @@
           "source_sha256": "8bd1f80bc1cd991e85460c3031caae33ac36b09753403e5a11920f407c81a1cb",
           "status": "draft",
           "text": "Importera kortleken i Anki och följ den föreslagna studieordningen. På varje kort finns statusen för den engelska betydelsen och anteckningar om ordet."
+        },
+        "learner.downloads.deck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b0068aaee4e72c10715a2cc67497f4e75aedb8abdf8df819f99165ae5dccb96c",
+          "status": "draft",
+          "text": "Anki-kortlek"
         },
         "learner.downloads.docsKind": {
           "evidence_class": "model_proposed",
@@ -4977,11 +7810,23 @@
           "status": "draft",
           "text": "Studiematerial att ladda ner"
         },
+        "learner.downloads.historicalInclusion": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a1a7907c39f3aadda1d620976ca486eb485b17ef67f8e4c1610c9ffbee9a50a9",
+          "status": "draft",
+          "text": "Ordlistan har {total} uppslag och Anki-kortleken har {cards} igenkänningskort. Betydelser, IPA och ljud är maskinella utkast. Modersmålstalares samstämmighet och förståelse har inte testats."
+        },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
           "source_sha256": "87d5f7cbbf38e87482881820f1907335e4d41b5511afecddb1497391b976ffe4",
           "status": "draft",
           "text": "Kom igång med Anki"
+        },
+        "learner.downloads.importFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "35cc71df847224f4244afc8dfc88e90e2a10dafe0395f3c2c62acce51b2c2038",
+          "status": "draft",
+          "text": "Välj Arkiv → Importera i Anki och öppna .apkg-filen."
         },
         "learner.downloads.importGuide": {
           "evidence_class": "model_proposed",
@@ -4994,6 +7839,18 @@
           "source_sha256": "228e80d45f3760e4e1f8e20cf35d8da46f6d33df9f87f6ec1ea052c6801e5648",
           "status": "draft",
           "text": "Det här ingår"
+        },
+        "learner.downloads.installAnki": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "22907396845d15374e5c13f4ed80a5a0e3d5199a21e2bb9957d917d3337c5562",
+          "status": "draft",
+          "text": "Installera Anki"
+        },
+        "learner.downloads.installFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "32dec53d3b165540cda35b0b0200312edef25a5b3791db880445f11d01a72653",
+          "status": "draft",
+          "text": "Ladda ner .apkg-filen ovan."
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
@@ -5043,6 +7900,30 @@
           "status": "draft",
           "text": "Läs paketinformationen"
         },
+        "learner.downloads.recognitionCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bd9c000b4805e9a5775f6c6e239a1ba01484793bfddae1aa631595f154553351",
+          "status": "draft",
+          "text": "Igenkänningskort: {count}"
+        },
+        "learner.downloads.reviewDescription": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9f86bcf3228db2b0663d3847f71f4511a774550ad4c939f0f8631f77bcdc9bf",
+          "status": "draft",
+          "text": "Uppslag som väntar på granskning och saknas i Anki: {count}. Använd filtret ”Under granskning” i ordlistan."
+        },
+        "learner.downloads.startDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "80164afd6be81f61cc2e52da6f51c034acee87a0c7219bd78c5853eda809e5d2",
+          "status": "draft",
+          "text": "Studera nya kort i den angivna ordningen. När du uppdaterar kortleken bevaras repetitionshistorik och schema. Se paketinformationen."
+        },
+        "learner.downloads.studyCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f8856fdc608b912f165e62b2321c9952d6acde27f6ff0e8abb0fec8b4e2c73a",
+          "status": "draft",
+          "text": "Studieord: {count}"
+        },
         "learner.downloads.tableKind": {
           "evidence_class": "model_proposed",
           "source_sha256": "5ae9c81f4a7bbc85302fbfd92ba5b8e0c457b05b515dca234bcc55bcbef74d66",
@@ -5067,17 +7948,59 @@
           "status": "draft",
           "text": "Uppdaterar du en befintlig Anki-samling?"
         },
+        "learner.downloads.wordlistFile": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f3fd89a75e1bd4f51143fa02a010cb14c8a2c07a8dd3e9401551f85fe20303a8",
+          "status": "draft",
+          "text": "Ordlista (.tsv)"
+        },
         "learner.edition": {
           "evidence_class": "model_proposed",
           "source_sha256": "907f15bb4381eaaab91641798aea6809d7abb3efede4051f3b6815a1a437588a",
           "status": "draft",
           "text": "Studieguide"
         },
+        "learner.edition.historical": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2b4fdc8621b77cdbd6031be99480b559d866898009e3f01bb1d52f08543f69b3",
+          "status": "draft",
+          "text": "Historisk förhandsversion · v1.0"
+        },
         "learner.footDesc": {
           "evidence_class": "model_proposed",
           "source_sha256": "04d0fb3fab7dab90a5b6a19cb94f1b52b7dc69ac26bcbbad3ce0bf4e8af9326e",
           "status": "draft",
           "text": "Ett experiment med ett gemensamt skandinaviskt språk."
+        },
+        "learner.footStatus": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "dd7e83213ed460d9fc035b7dd2618a2e06631405d210a69de0b5ce0ce63a4a98",
+          "status": "draft",
+          "text": "Maskinellt framtaget studiematerial"
+        },
+        "learner.heading.about": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+          "status": "draft",
+          "text": "Om"
+        },
+        "learner.heading.downloads": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d5fdc1af021e2d360ff80496c4c5d698e77fc3015a157ea08e8e60cf81690a46",
+          "status": "draft",
+          "text": "Hämta filer"
+        },
+        "learner.heading.sounds": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
+          "status": "draft",
+          "text": "Uttal"
+        },
+        "learner.heading.words": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "eebd90a046c64b823eb6d2789792eab47af9a9493d21c37b3ab477e30453f0b8",
+          "status": "draft",
+          "text": "Ordförråd"
         },
         "learner.home.begin": {
           "evidence_class": "model_proposed",
@@ -5102,6 +8025,18 @@
           "source_sha256": "f86b9bb218d4c14d1c2f7c16e2c28cbb9a1bfed98ec69ba24c935ad5a3dc789e",
           "status": "draft",
           "text": "Läs om utgåvan"
+        },
+        "learner.home.exampleLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9f7c2ec0192173a3b53fc0d00a00d62bdaee19a3117b7197a4815b037c27bedd",
+          "status": "draft",
+          "text": "Exempel på studiekort: ni är pluralformen"
+        },
+        "learner.home.eyebrow": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7c1dc4ff9ae6574ecfe21c61f77b274b8aa82b8f0a93a601aad1c669526cf956",
+          "status": "draft",
+          "text": "Ett experiment med ett gemensamt skandinaviskt språk"
         },
         "learner.home.grammarCount": {
           "evidence_class": "model_proposed",
@@ -5174,6 +8109,12 @@
           "source_sha256": "d890b4d728276df31edf7f3e1d8397405436730ba5d2b3581aa8528f3f55435a",
           "status": "draft",
           "text": "personligt pronomen"
+        },
+        "learner.home.sections": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8e22de7fdda5c257ff6ff2050f34596fcc517649ddd592d517b840778a95eea2",
+          "status": "draft",
+          "text": "Huvudavsnitt"
         },
         "learner.home.soundsIntro": {
           "evidence_class": "model_proposed",
@@ -5277,6 +8218,12 @@
           "status": "draft",
           "text": "Hitta en lektion"
         },
+        "learner.lesson.historicalSource": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5a8f64cd3bd12354b51753867a4d74b69c0e936b7dc59e9ecc51d7623db00190",
+          "status": "draft",
+          "text": "Bygger på historiska regler för v1.0"
+        },
         "learner.lesson.next": {
           "evidence_class": "model_proposed",
           "source_sha256": "5186503b25e6f9ea4f949ff64b3d8c2cb9063595d226b3e4f9da41332c1ae31d",
@@ -5294,6 +8241,18 @@
           "source_sha256": "079e1c52135d9472c138ad29b7d656cc9a88bbae69d4fb9c01fba35fc4993093",
           "status": "draft",
           "text": "Mönster · ersätt texten inom hakparenteserna"
+        },
+        "learner.lesson.progress": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "359ec3d0b6a28f8539960243ee458ff885189820a1044e019043ebedf3d0b5f0",
+          "status": "draft",
+          "text": "Klara: {count} av {total}"
+        },
+        "learner.lesson.progressLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4018ed63511ce4bab3f148e6951bbb02ee290d8bac65c458fbcf786f27d32eaf",
+          "status": "draft",
+          "text": "Kursframsteg"
         },
         "learner.lesson.quiz": {
           "evidence_class": "model_proposed",
@@ -5318,6 +8277,12 @@
           "source_sha256": "c5b567691e9a50a3038a94e3616279c162073d0daca7b08fe0ea1fc8e0bf608d",
           "status": "draft",
           "text": "Sök efter en lektion…"
+        },
+        "learner.lesson.sourceNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "617f87c8452cac6d5dd95b8cc2bcb25be24cd500beb1e16d1c5cb60965c1b52f",
+          "status": "draft",
+          "text": "Förklaringarna och exempelmeningarna är skrivna för undervisning. Källanteckningarna gäller formerna och reglerna."
         },
         "learner.lesson.undo": {
           "evidence_class": "model_proposed",
@@ -5379,6 +8344,12 @@
           "status": "draft",
           "text": "Ljudkategori"
         },
+        "learner.sounds.clipCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "149ba30952ef4a6a72352629656e7d4d81c7350bc3d06abef4acaff74b27cb40",
+          "status": "draft",
+          "text": "Klipp: {count}"
+        },
         "learner.sounds.consonantDetails": {
           "evidence_class": "model_proposed",
           "source_sha256": "b12f24ec9abcb06bfd35f7ca67cbe64c44b385ebb35f52b2572fdecf0f832c97",
@@ -5439,6 +8410,18 @@
           "status": "draft",
           "text": "Syntetiska standardröster för svenska, danska och norska visar källorden och skillnader mellan rösterna. Referensrösterna är åtskilda från Skandisks ljudprov."
         },
+        "learner.sounds.noAudio": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "729a2c0bd5585fa916d089670fca355c42cb677e0431479dcf4bd8f62a27584b",
+          "status": "draft",
+          "text": "Ljudprov saknas för ordet."
+        },
+        "learner.sounds.noIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "502b483ae77807d9f2133e0b94bb175a804c2d3d0882020b25939fa5f5611166",
+          "status": "draft",
+          "text": "IPA-utkast saknas."
+        },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
           "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
@@ -5463,6 +8446,42 @@
           "status": "draft",
           "text": "Språkljud i Skandisk"
         },
+        "learner.sounds.projectIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c86884af540451471e1ef064e9d19bbc4f9a05d1041a2b95eb78403c157e0f86",
+          "status": "draft",
+          "text": "Projektets IPA"
+        },
+        "learner.sounds.provisionalIpa": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9b3cddafdc5fc707fc7252d72be8770ba8f3a36ddb64d88d9d3110bd48298b0c",
+          "status": "draft",
+          "text": "Preliminär IPA"
+        },
+        "learner.sounds.resultCount": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "cafdec0a439297c81bf36882f1ba09e693d9c290ebaebe832d506a92b7c745c5",
+          "status": "draft",
+          "text": "Ord: {count}"
+        },
+        "learner.sounds.resultRange": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "18359c02bf25a5e93c664d9f53f4ee63dbc6469fdd0ec25555ce8505b9f752fb",
+          "status": "draft",
+          "text": "Visar {first}–{last}"
+        },
+        "learner.sounds.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "aa20dee3a11e2e6f48992bc9276c77fee2a5f8e99e975c57d1fab2dddd052ae3",
+          "status": "draft",
+          "text": "Ord, engelsk betydelse, IPA eller uppslags-ID…"
+        },
+        "learner.sounds.sourceNotation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d9bc600080b2e745b2a67e2689cbd880a4629c7f974357cc08fd037d3a2e5f6b",
+          "status": "draft",
+          "text": "Källtranskription"
+        },
         "learner.sounds.stress": {
           "evidence_class": "model_proposed",
           "source_sha256": "126548e9803ece3ca991e679e2ec200c6e24f1f6f9e502cb14e4cf49802f4c26",
@@ -5474,6 +8493,12 @@
           "source_sha256": "b2a028f0867a570e4bda0e46fa6fad91f84f558085e57ccd338b16d04e6fa5cb",
           "status": "draft",
           "text": "Längdtecknet ː står efter ett långt ljud. Tecknet ˈ visar huvudbetoningen när den anges. Betoning och längd som saknar markering är inte oberoende bekräftade."
+        },
+        "learner.sounds.synthNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e20ca7a18671a319b85270bfa7f6051805414686fbb9d371a9992f65e42a37d2",
+          "status": "draft",
+          "text": "Syntetiskt ljud efterliknar föreslagen IPA. Talprogrammet styr rytm och intonation."
         },
         "learner.sounds.vowelDetails": {
           "evidence_class": "model_proposed",
@@ -5529,6 +8554,12 @@
           "status": "draft",
           "text": "Alla ordklasser"
         },
+        "learner.words.autoDraft": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b563870f9dbdd3b7ea6d9825eda33b6d92b7cc1cb2991c059435c9792eeedad9",
+          "status": "draft",
+          "text": "Maskinellt utkast"
+        },
         "learner.words.coverage": {
           "evidence_class": "model_proposed",
           "source_sha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
@@ -5559,11 +8590,23 @@
           "status": "draft",
           "text": "Engelska"
         },
+        "learner.words.entryId": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ae7df5696d613240d34b6de256ec75ece5a5afe856128fdbd84a844ceb7c0bbd",
+          "status": "draft",
+          "text": "Uppslags-ID"
+        },
         "learner.words.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
           "status": "draft",
           "text": "Hitta ett ord eller en betydelse"
+        },
+        "learner.words.gender": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+          "status": "draft",
+          "text": "Genus"
         },
         "learner.words.grammarRole": {
           "evidence_class": "model_proposed",
@@ -5576,6 +8619,12 @@
           "source_sha256": "842c15c206f78b76ed3b45659177aae716040e4ef0102b29fa20d29230af516d",
           "status": "draft",
           "text": "Ordlista"
+        },
+        "learner.words.inflectionClass": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "117035de0dba2465355d8d4af063d5ab9d1628ea4a8f4bb5f6e05d26eaf0afaa",
+          "status": "draft",
+          "text": "Böjningsklass"
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
@@ -5625,6 +8674,12 @@
           "status": "draft",
           "text": "Träffar: {count}"
         },
+        "learner.words.meaningHeading": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1f5d64b92820f8238635b90ae69a38c12661a7b03c6d0d7f689711f12af7b7f9",
+          "status": "draft",
+          "text": "Betydelse"
+        },
         "learner.words.meaningNotes": {
           "evidence_class": "model_proposed",
           "source_sha256": "7cb94e330186062cf06db67ea5d8fdaa70b2df83abca3d6649ee2939f8824d5f",
@@ -5642,6 +8697,12 @@
           "source_sha256": "28d057845502170ca070465feeb1273f8adffea1a55bf0f821b6be65b874b8ae",
           "status": "draft",
           "text": "Inga uppslag matchar. Sök kortare eller ändra filtren."
+        },
+        "learner.words.noneListed": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "79575cdd56093f9505159d7d6318e15b863f32f89f013cdb509199146f670b2f",
+          "status": "draft",
+          "text": "Inga angivna."
         },
         "learner.words.order": {
           "evidence_class": "model_proposed",
@@ -5691,6 +8752,18 @@
           "status": "draft",
           "text": "Rekommenderade förkunskaper"
         },
+        "learner.words.provisionalMeaning": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "7786ae427fdac7522c58791b2e73008a39471525f1c75faf32dda8065565268d",
+          "status": "draft",
+          "text": "Preliminär betydelse (granskas)"
+        },
+        "learner.words.searchPlaceholder": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "01d4afe99f4eeb96c23a55184dd50660774602592cdbe0afaf6fc5713cad059d",
+          "status": "draft",
+          "text": "Ord, engelsk betydelse eller uppslags-ID…"
+        },
         "learner.words.stream": {
           "evidence_class": "model_proposed",
           "source_sha256": "dfca5da56b8cdb627309e2aa5a45e17b0e3e3e09e729209216b4fb0684ad8bae",
@@ -5715,11 +8788,23 @@
           "status": "draft",
           "text": "Studier"
         },
+        "learner.words.studyNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2dc671533d190dff593b0ef84cf272e685eb9bb7ffab8e6be9c950db4cd1c137",
+          "status": "draft",
+          "text": "Studieordningen är ett automatiskt förslag och har inte prövats empiriskt."
+        },
         "learner.words.type": {
           "evidence_class": "model_proposed",
           "source_sha256": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
           "status": "draft",
           "text": "Ordklass"
+        },
+        "learner.words.underReviewDeck": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b622848d8eb6e5dd27c609aeb2d23bea2e5249c64899e19a3a0f94cf4ffb8f37",
+          "status": "draft",
+          "text": "Betydelsen granskas · ingår ej i Anki-kortleken"
         },
         "learner.words.unresolved": {
           "evidence_class": "model_proposed",
@@ -5741,9 +8826,9 @@
         },
         "locale.draftNotice": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b9ea6a14a0b3285120584e26708e8796c925a44d1a762640015564b050744a7c",
+          "source_sha256": "879709df3f1d460e596fef474846b9a004f71b17ed666a031d78dd97a87a58d6",
           "status": "draft",
-          "text": "Översättningarna av gränssnittet är automatiska utkast. Skandisk-läget faller för närvarande tillbaka på engelska."
+          "text": "Gränssnittets översättningar är utkast."
         },
         "locale.invalid": {
           "evidence_class": "model_proposed",
@@ -6132,7 +9217,7 @@
     "learner_interface": true,
     "legacy_content_locale": "en",
     "legacy_content_status": "source_content_partially_localized",
-    "project_content_status": "english_fallback",
+    "project_content_status": "interface_and_public_lessons_draft",
     "shared_navigation": true,
     "translation_page": true
   },

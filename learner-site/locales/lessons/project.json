@@ -1,0 +1,467 @@
+{
+  "first-words": {
+    "title": "Begynn med pronomen",
+    "summary": "Lär subjektspronomenene. Ni er subjekt når du taler til flere personer. Nio er tallet 9.",
+    "rules": [
+      "Subjektspronomenene er jeg, du, han, hun, vi, ni og de.",
+      "Bruk ni som subjekt når du taler til flere personer.",
+      "Hold ni og nio fra hverandre i både skrift og uttale."
+    ],
+    "examples": [
+      {
+        "translation": "Fire subjektspronomen: jeg, du, vi og ni.",
+        "note": ""
+      },
+      {
+        "translation": "Ni er et pronomen. Nio er et tall.",
+        "note": "Ordene kan ikke byttes om."
+      }
+    ],
+    "quiz": {
+      "question": "Hvilket ord bruker du som subjekt når du taler til flere personer?",
+      "options": [
+        "ni",
+        "nio",
+        "jer"
+      ],
+      "explanation": "Ni er subjekt i flertall. Jer er objekt i flertall. Nio er tallet 9."
+    }
+  },
+  "spelling": {
+    "title": "Les alfabetet",
+    "summary": "Skandisk bruker et fast alfabet. Behold skrivemåten i ordlisten og i egennavn.",
+    "rules": [
+      "Alfabetet har bokstavene a–z og tre til: å, ä og ø.",
+      "I Skandisk grammatikk skrives norsk og dansk æ som ä, og svensk ö som ø. Behold skrivemåten i egennavn og siterte kildeord.",
+      "Behold endelsene -tion og -sion. Skrivemåten -sjon er bare en søkeform der ordlisten sier det.",
+      "Følg skrivemåten i ordlisten. Skrivemåten alene viser ikke hvordan et ord lyder."
+    ],
+    "examples": [
+      {
+        "translation": "De tre ekstra bokstavene i alfabetet.",
+        "note": ""
+      },
+      {
+        "translation": "Infinitiven til er og var.",
+        "note": "Väre har ä i Skandisk. Kilden skriver være. Det betyr ikke at dette er den vanligste skrivemåten i kildespråkene."
+      }
+    ],
+    "quiz": {
+      "question": "Hva gør du med et egennavn som har æ?",
+      "options": [
+        "Bytt alltid æ til ä",
+        "Behold navnets skrivemåte",
+        "Ta bort bokstaven"
+      ],
+      "explanation": "Egennavn beholder sin opprinnelige skrivemåte."
+    }
+  },
+  "simple-clauses": {
+    "title": "Bygg en enkel setning",
+    "summary": "Begynn med subjektet. Sett det bøyde verbet etter subjektet, og legg til et objekt eller en annen del.",
+    "rules": [
+      "Grunnrekkefølgen er subjekt–verb–objekt (SVO). Det finitte verbet viser tid eller modus.",
+      "Verbet väre har formen er i presens og var i fortid. Legg ikke -r til väre.",
+      "Hakeparentes viser felt i mønstrene. Fyll feltene med ord som ifølge ordlisten kan brukes slik."
+    ],
+    "examples": [
+      {
+        "translation": "Begynn med jeg er.",
+        "note": "Er er formen i presens."
+      },
+      {
+        "translation": "Subjekt først, så det finitte verbet og så objektet.",
+        "note": "",
+        "displayForm": "[subjekt] + [finitt verb] + [objekt]"
+      }
+    ],
+    "quiz": {
+      "question": "Hva er grunnrekkefølgen i en enkel påstand?",
+      "options": [
+        "Objekt–subjekt–verb",
+        "Subjekt–verb–objekt",
+        "Verb–objekt–subjekt"
+      ],
+      "explanation": "En enkel påstand begynner med subjekt–verb–objekt. Neste leksjon viser når subjektet kommer etter verbet."
+    }
+  },
+  "verb-second": {
+    "title": "Sett verbet på andre plass",
+    "summary": "En hovedsetning kan begynne med tid eller sted. Da står det finitte verbet på andre plass.",
+    "rules": [
+      "V2 betyr at verbet står som andre ledd. Første ledd kan ha flere ord.",
+      "Når et tids- eller stedsledd står først, kommer verbet rett etter. Subjektet kommer deretter.",
+      "Sett ikke subjektet foran verbet etter et annet innledende ledd i en hovedsetning."
+    ],
+    "examples": [
+      {
+        "translation": "[Tid eller sted] + [finitt verb] + jeg + …",
+        "note": "",
+        "displayForm": "[tids- eller stedsledd] + [finitt verb] + jeg + …"
+      },
+      {
+        "translation": "Et subjektsledd kan stå først alene.",
+        "note": "",
+        "displayForm": "[subjektsledd] + [finitt verb] + …"
+      }
+    ],
+    "quiz": {
+      "question": "Hva kommer etter et tids- eller stedsledd først i setningen?",
+      "options": [
+        "Subjektet, så verbet",
+        "Det finitte verbet, så subjektet",
+        "Alltid ikke"
+      ],
+      "explanation": "Tids- eller stedsleddet står først. Verbet står på andre plass, og subjektet følger rett etter."
+    }
+  },
+  "questions-negation": {
+    "title": "Still spørsmål og si nej",
+    "summary": "I ja- og nej-spørsmål står verbet foran subjektet. Plassen til ikke avhenger av setningstypen.",
+    "rules": [
+      "Begynn et ja- og nej-spørsmål med det finitte verbet. Sett subjektet rett etter.",
+      "I en hovedsetning står ikke etter det finitte verbet. Et kort objektspronomen kommer foran ikke.",
+      "I en leddsetning som begynner med at eller som, står ikke foran det finitte verbet. At kan også stå foran en infinitiv."
+    ],
+    "examples": [
+      {
+        "translation": "Et spørsmål til flere personer.",
+        "note": "Ja- og nej-spørsmålet begynner med er."
+      },
+      {
+        "translation": "Negasjon i en hovedsetning.",
+        "note": "Ikke står etter er."
+      },
+      {
+        "translation": "Negasjon i en leddsetning.",
+        "note": "Etter at står ikke foran er."
+      },
+      {
+        "translation": "Jeg + [verb] + dig + ikke.",
+        "note": "Et kort objektspronomen står mellom verbet og ikke.",
+        "displayForm": "jeg + [finitt verb] + dig + ikke"
+      }
+    ],
+    "quiz": {
+      "question": "Hvilket eksempel har negasjon i en leddsetning?",
+      "options": [
+        "at jeg er ikke …",
+        "at jeg ikke er …",
+        "at er jeg ikke …"
+      ],
+      "explanation": "I en leddsetning står ikke foran det finitte verbet."
+    }
+  },
+  "object-pronouns": {
+    "title": "Bruk objektspronomen",
+    "summary": "Pronomen har ulike former for subjekt og objekt.",
+    "rules": [
+      "Objektspronomenene er mig, dig, ham, henne, oss, jer og dem.",
+      "Bruk ni som subjekt og jer som objekt i flertall. Eres viser hvem som eier noe.",
+      "Det refleksive pronomenet er sig. Bruk det bare når verbet eller uttrykket krever et refleksivt objekt."
+    ],
+    "examples": [
+      {
+        "translation": "Subjekt og objekt: jeg og mig, vi og oss.",
+        "note": ""
+      },
+      {
+        "translation": "Ni er subjekt. Jer er objekt.",
+        "note": ""
+      },
+      {
+        "translation": "Han + [refleksivt verb] + sig.",
+        "note": "",
+        "displayForm": "han + [refleksivt verb fra ordlisten] + sig"
+      }
+    ],
+    "quiz": {
+      "question": "Hvilket pronomen er objekt når du taler til flere personer?",
+      "options": [
+        "eres",
+        "ni",
+        "jer"
+      ],
+      "explanation": "Bruk jer som objekt i flertall og ni som subjekt i flertall."
+    }
+  },
+  "nouns": {
+    "title": "Bruk en og et",
+    "summary": "Substantiv har to kjønn: felleskjønn (en) og intetkjønn (et). Lär kjønnet sammen med hvert ord.",
+    "rules": [
+      "Bruk en ved felleskjønn i entall og et ved intetkjønn i entall. Tallet en eller et følger samme mønster.",
+      "I bestemt entall får felleskjønn -en (-n etter e). Intetkjønn får -et (-t etter e). Se ordlisten for uregelmessige former.",
+      "I flertall får felleskjønn vanligvis -er (-r etter e). Intetkjønn får vanligvis ingen endelse. Se ordlisten for unntak.",
+      "Hvis ordlisten ikke viser kjønnet, la artikkelen stå åpen."
+    ],
+    "examples": [
+      {
+        "translation": "En + [substantiv i felleskjønn, entall].",
+        "note": "",
+        "displayForm": "en + [substantiv i felleskjønn, entall]"
+      },
+      {
+        "translation": "Et + [substantiv i intetkjønn, entall].",
+        "note": "",
+        "displayForm": "et + [substantiv i intetkjønn, entall]"
+      },
+      {
+        "translation": "Regelmessige substantiv i intetkjønn har samme form i entall og flertall.",
+        "note": "Følg ordlisten hvis ordet har en uregelmessig form.",
+        "displayForm": "[substantiv i intetkjønn, entall] → [samme form i flertall]"
+      }
+    ],
+    "quiz": {
+      "question": "Hva gør du hvis ordlisten ikke viser kjønnet til et substantiv?",
+      "options": [
+        "Gjett et",
+        "Gjett en",
+        "La kjønnet stå åpent"
+      ],
+      "explanation": "Når kjønnet er ukjent, skal du ikke finne på en artikkel eller endelse."
+    }
+  },
+  "adjectives": {
+    "title": "Bøy adjektivet etter substantivet",
+    "summary": "Adjektiv har former for felleskjønn, intetkjønn, flertall og bestemt form. Se først etter unntak i ordlisten.",
+    "rules": [
+      "Bruk grunnformen med et substantiv i felleskjønn entall. I intetkjønn entall kommer vanligvis -t til.",
+      "I flertall og bestemt form får stammen vanligvis -e. Se etter unntak i ordlisten før du legger til en endelse.",
+      "Pekeordene er den (felleskjønn), det (intetkjønn) og de (flertall). Endelsen i bestemt flertall varierer fra ord til ord.",
+      "Når ordlisten viser flertall, men ingen bestemt flertallsform, bruk de + [adjektiv med -e] + [substantiv i ubestemt flertall]."
+    ],
+    "examples": [
+      {
+        "translation": "En + [adjektiv i felleskjønn] + [substantiv i felleskjønn].",
+        "note": "",
+        "displayForm": "en + [adjektiv i felleskjønn] + [substantiv i felleskjønn]"
+      },
+      {
+        "translation": "Et + [adjektiv i intetkjønn] + [substantiv i intetkjønn].",
+        "note": "",
+        "displayForm": "et + [adjektiv i intetkjønn] + [substantiv i intetkjønn]"
+      },
+      {
+        "translation": "De + [adjektiv med -e] + [substantiv i ubestemt flertall].",
+        "note": "Bruk mønsteret hvis ordlisten ikke viser en bestemt flertallsform.",
+        "displayForm": "de + [adjektiv med -e] + [substantiv i ubestemt flertall fra ordlisten]"
+      }
+    ],
+    "quiz": {
+      "question": "Kan du bytte -erne og -ena fritt i bestemt flertall?",
+      "options": [
+        "Ja, på alle substantiv",
+        "Nej, bruk formen i ordlisten",
+        "Bare i intetkjønn"
+      ],
+      "explanation": "Bestemt flertall har ulike endelser. Se hvilken form ordlisten viser for hvert ord."
+    }
+  },
+  "possession": {
+    "title": "Vis hvem som eier noe",
+    "summary": "Eiendomsord viser hvem noe hører til. Noen former følger substantivets kjønn og tall.",
+    "rules": [
+      "Formene min/mitt/mine, din/ditt/dine og vår/vårt/våre følger kjønn og tall. Det gør også de refleksive formene sin/sitt/sine.",
+      "Eres viser at noe hører til flere personer du taler til. Deres viser at det hører til dem du taler om. Begge former står uendret.",
+      "Bruk [eiendomsord] + [adjektiv med -e] + [substantiv uten bestemt endelse].",
+      "Legg -s til eieren som i Anna → Annas. Hvis navnet ender på s, x eller z, bruk [substantiv] + til + [eier]."
+    ],
+    "examples": [
+      {
+        "translation": "Vår for felleskjønn, vårt for intetkjønn og våre for flertall.",
+        "note": ""
+      },
+      {
+        "translation": "Eres + [adjektiv med -e] + [substantiv uten bestemt endelse].",
+        "note": "",
+        "displayForm": "eres + [adjektiv med -e] + [substantiv uten bestemt endelse]"
+      },
+      {
+        "translation": "[Substantiv] + til + [eier].",
+        "note": "",
+        "displayForm": "[substantiv] + til + [eier med navn som ender på s, x eller z]"
+      }
+    ],
+    "quiz": {
+      "question": "Hvilket ord viser eierskap for flere personer du taler til?",
+      "options": [
+        "jer",
+        "eres",
+        "deres"
+      ],
+      "explanation": "Eres viser eierskap for flere du taler til. Jer er objektspronomen, og deres viser eierskap for personer du taler om."
+    }
+  },
+  "verbs-time": {
+    "title": "Bruk verbformene",
+    "summary": "Presens har et fast mønster. Finn fortids- og perfektumsformer i ordlisten.",
+    "rules": [
+      "Legg vanligvis -r til infinitiven for at få presens. Infinitiven ender ofte på -e. Følg ordlisten hvis den viser en annen form.",
+      "Sett at foran en frittstående infinitiv. Etter et modalverb som kan bruker du infinitiven uten at.",
+      "Presens partisipp har stammen og -ende. Ta bort den siste -e i en regelmessig stamme. Behold ellers infinitiven.",
+      "Perfektum bruker har og en form for perfektum partisipp fra ordlisten. Sett ikke et adjektiv eller et partisipp med -ende der.",
+      "Finn ikke på fortidsendelser eller former for väre, ta eller ge. Bruk en fortidsform fra ordlisten eller et tidsuttrykk hvis perfektumsformen mangler."
+    ],
+    "examples": [
+      {
+        "translation": "At + [infinitiv].",
+        "note": "",
+        "displayForm": "at + [infinitiv]"
+      },
+      {
+        "translation": "[Modalverb] + [infinitiv uten at].",
+        "note": "",
+        "displayForm": "[modalverb] + [infinitiv uten at]"
+      },
+      {
+        "translation": "Har + [perfektum partisipp fra ordlisten].",
+        "note": "",
+        "displayForm": "har + [perfektum partisipp fra ordlisten]"
+      },
+      {
+        "translation": "Fortidsformen av väre.",
+        "note": "Var er enkel fortid. Formen viser ikke hvordan perfektum partisipp bøyes."
+      }
+    ],
+    "quiz": {
+      "question": "Hva kommer etter har i perfektum?",
+      "options": [
+        "Et hvilket som helst adjektiv",
+        "Et perfektum partisipp fra ordlisten",
+        "Alltid et presens partisipp med -ende"
+      ],
+      "explanation": "Bruk verbets perfektum partisipp når ordlisten viser formen."
+    }
+  },
+  "comparison": {
+    "title": "Sammenlign med mer og mest",
+    "summary": "Bruk mer og mest når ordlisten ikke viser en komparativ eller superlativ.",
+    "rules": [
+      "For adjektiv som kan sammenlignes, er mer + adjektiv og mest + adjektiv de vanlige mønstrene.",
+      "Bruk bare -ere og -est når ordlisten bekrefter hele formen.",
+      "I v1.0 er kildenes former for god, stor og liten opplysninger. De velger ikke automatisk en uregelmessig form i Skandisk.",
+      "Adjektiv uten grad kan ikke sammenlignes."
+    ],
+    "examples": [
+      {
+        "translation": "Mer + [adjektiv som kan sammenlignes].",
+        "note": "",
+        "displayForm": "mer + [adjektiv som kan sammenlignes]"
+      },
+      {
+        "translation": "Mest + [adjektiv som kan sammenlignes].",
+        "note": "",
+        "displayForm": "mest + [adjektiv som kan sammenlignes]"
+      }
+    ],
+    "quiz": {
+      "question": "Et adjektiv kan sammenlignes, men ordlisten viser ingen komparativ. Hva bruker du?",
+      "options": [
+        "Legg -ere til stammen",
+        "Bruk mer og adjektivet",
+        "Velg en vilkårlig skandinavisk form"
+      ],
+      "explanation": "Bruk mer og adjektivet når endelsen er usikker."
+    }
+  },
+  "passive-wordbuilding": {
+    "title": "Bruk passiv og sammensatte ord",
+    "summary": "Bruk passive former og sammensatte ord som står i ordlisten.",
+    "rules": [
+      "Bruk passiv på -s bare når ordlisten støtter formen. Verb som alltid ender på -s, har egne poster.",
+      "For en handling eller forandring bruk bli og et partisipp fra ordlisten. For en tilstand bruk väre og et adjektivisk partisipp fra ordlisten. Bøy bli eller väre i en full setning.",
+      "Hvis passivformen mangler, skriv aktivt: si hvem som gør hva med subjekt–verb–objekt.",
+      "Bruk hele sammensatte og avledede ord fra ordlisten. Finn ikke på nye ord av løse deler."
+    ],
+    "examples": [
+      {
+        "translation": "Aktiv setning: hvem gør hva med hvem?",
+        "note": "",
+        "displayForm": "[den som handler] + [finitt verb fra ordlisten] + [objekt]"
+      },
+      {
+        "translation": "Bli + [partisipp fra ordlisten].",
+        "note": "Dette er infinitivmønsteret. Bøy bli i en full setning.",
+        "displayForm": "bli + [partisipp fra ordlisten]"
+      }
+    ],
+    "quiz": {
+      "question": "Hva gør du hvis ordlisten ikke viser et passivt partisipp?",
+      "options": [
+        "Finn på en endelse med -et",
+        "Skriv en aktiv setning som sier hvem som handler",
+        "Legg -s til et hvilket som helst verb"
+      ],
+      "explanation": "Skriv en aktiv setning når passivformen mangler."
+    }
+  },
+  "numbers": {
+    "title": "Tall, datoer og penger",
+    "summary": "Sett tiere foran enere. Skriv datoer, klokkeslett og beløp etter faste regler.",
+    "rules": [
+      "Fra null til ti: null, en/et, to, tre, fire, fem, seks, sju, åtte, nio, ti. Velg en eller et etter substantivets kjønn.",
+      "Skriv tiere før enere: tjue to. Bruk ikke dansk omvendt rekkefølge.",
+      "Skriv ordenstall med siffer og punktum: 1., 2., 21. Skriv tallet med ord bare hvis det står i ordlisten.",
+      "Skriv dato som YYYY-MM-DD eller DD.MM.YYYY. Bruk ikke skråstrek. Bruk 24-timers klokke med tidssone eller avvik fra UTC.",
+      "Bruk desimalkomma, mellomrom mellom tusengrupper og en ISO-valutakode, som NOK. Skrivemåten gir ingen uttaleregel."
+    ],
+    "examples": [
+      {
+        "translation": "To tiere og to enere.",
+        "note": ""
+      },
+      {
+        "translation": "Ordenstallet 21 med siffer og punktum.",
+        "note": "Punktum viser at dette er et ordenstall."
+      },
+      {
+        "translation": "Beløp i norske kroner, skrevet med desimalkomma.",
+        "note": "Skrivemåten gir ingen veiledning i uttale."
+      },
+      {
+        "translation": "21. oktober 2026.",
+        "note": "Dato i ISO-format."
+      }
+    ],
+    "quiz": {
+      "question": "Hvordan skriver du tallet 22 med ord i Skandisk?",
+      "options": [
+        "to tjue",
+        "tjue to",
+        "nio tjue"
+      ],
+      "explanation": "Tiere står alltid før enere: tjue to."
+    }
+  },
+  "study-next": {
+    "title": "Fortsett at läre",
+    "summary": "Hold betydningen, skrivemåten og lyden sammen med posten til hvert ord.",
+    "rules": [
+      "Begynn med de grammatiske småordene. Følg ordlistens foreslåtte rekkefølge eller søk etter ord du vil läre.",
+      "Åpne posten for at lese kildeopplysninger og merknader. En kjent skandinavisk skrivemåte kan ha en bestemt betydning her.",
+      "Hvis betydning, bøyd form eller lyd mangler, la spørsmålet stå åpent i stedet for at gjette.",
+      "Disse leksjonene følger v1.0. Nyere utgaver kan ändre skrivemåter, betydninger og grammatikk."
+    ],
+    "examples": [
+      {
+        "translation": "Knytt skrivemåten til den grammatiske rollen: ni er subjekt i flertall.",
+        "note": "",
+        "displayForm": "ni → subjekt i flertall"
+      },
+      {
+        "translation": "Hold ord, betydning og form sammen.",
+        "note": "Skrivemåten alene viser ikke alle betydninger eller bøyde former.",
+        "displayForm": "[post] + [valgt betydning] + [form fra ordlisten]"
+      }
+    ],
+    "quiz": {
+      "question": "Når grunnformen har lyd, vet du da hvordan de bøyde formene lyder?",
+      "options": [
+        "Ja",
+        "Nej, bøyde former trenger egne uttalebelegg",
+        "Bare når skrivemåten ser lik ut"
+      ],
+      "explanation": "Et lydklipp for grunnformen bekrefter ikke uttalen av bøyde former."
+    }
+  }
+}
