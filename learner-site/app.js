@@ -533,7 +533,11 @@ function sourceFormComparisonMarkup(entry) {
     <dl>${rows.map(({language, form, witness_ids: witnessIds = []}) => {
       const [key, fallback] = labels[language];
       const name = learnerLocale?.message(key) ?? {text: fallback, lang: 'en'};
-      return `<dt lang="${esc(name.lang)}">${esc(name.text)}</dt><dd lang="${language}" data-witness-ids="${esc(witnessIds.join(' '))}">${esc(form)}</dd>`;
+      const stem = form.slice(0, -1);
+      const spelling = form !== entry.form && stem && stem === entry.form.slice(0, -1)
+        ? `${esc(stem)}<mark>${esc(form.at(-1))}</mark>`
+        : esc(form);
+      return `<dt lang="${esc(name.lang)}">${esc(name.text)}</dt><dd lang="${language}" data-witness-ids="${esc(witnessIds.join(' '))}">${spelling}</dd>`;
     }).join('')}</dl>
   </details>`;
 }

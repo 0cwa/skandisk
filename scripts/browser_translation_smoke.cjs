@@ -411,6 +411,7 @@ async function testMainViewport(viewport) {
       await comparison.locator('summary').click();
       assert.deepEqual(await comparison.locator('dd').evaluateAll(forms =>
         forms.map(form => [form.lang, form.textContent])), [['da', 'sove'], ['nb', 'sove'], ['sv', 'sova']]);
+      assert.deepEqual(await comparison.locator('dd mark').allTextContents(), ['a']);
       await page.evaluate(async () => (await window.UscanLocalization.ready()).setLocale('sv'));
       await page.waitForFunction(expected => document.querySelector('.source-form-comparison summary')?.textContent === expected,
         catalog.locales.sv.messages['learner.words.compareSourceForms'].text);
@@ -438,7 +439,7 @@ async function testMainViewport(viewport) {
       await page.waitForFunction(expected => document.querySelector('[data-open-word]')?.textContent.trim() === expected,
         catalog.locales.sv.messages['learner.words.openVerbExample'].text);
       await page.locator('#close-word').click();
-      assert.equal(await page.locator('[data-open-word="usl02_core_sleep"]').evaluate(button => button === document.activeElement), true);
+      await page.waitForFunction(() => document.activeElement?.dataset.openWord === 'usl02_core_sleep');
     });
     await check(viewport.width, 'real_bror_comparison_is_available_in_word_detail', async () => {
       await page.goto(origin + '/index.html?lang=en#words', {waitUntil: 'domcontentloaded'});

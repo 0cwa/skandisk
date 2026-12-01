@@ -131,6 +131,12 @@ main:focus{outline:none}
   font-weight: 400;
 }
 
+.source-form-comparison mark {
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .reference-comparison th {
   background: var(--audio-paper);
   color: var(--audio-ink);

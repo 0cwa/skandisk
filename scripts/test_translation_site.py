@@ -33,6 +33,7 @@ class TranslationSiteTests(unittest.TestCase):
             "candidate_id": "usl02_core_sleep", "form": "sove",
             "evidence_refs": [
                 {"country": "da", "sense_id": "sense-21077374", "native_form": "sove", "relation": "selected"},
+                {"country": "da", "sense_id": "parallel-sense", "native_form": "sove", "relation": "selected"},
                 {"country": "no", "sense_id": "bmdef:55740:2", "native_form": "sove", "relation": "selected"},
                 {"country": "sv", "sense_id": "sova..1", "native_form": "sova", "relation": "unresolved"},
             ],
@@ -44,7 +45,8 @@ class TranslationSiteTests(unittest.TestCase):
                   "source_refs": [{"source_sense_id": "sense-21077374"}]}
         swedish = {**danish, "id": "unselected", "source_language": "sv", "source_text": "sova",
                    "source_refs": [{"source_sense_id": "sova..1"}]}
-        mappings = [danish, danish, swedish]
+        parallel = {**danish, "id": "parallel", "source_refs": [{"source_sense_id": "parallel-sense"}]}
+        mappings = [danish, danish, parallel, swedish]
         for key, value in {
             "candidate_id": "different", "target_text": "sov", "target_slot": "past",
             "source_slot": "past", "source_text": "sov", "source_refs": [{"source_sense_id": "different"}],
@@ -53,7 +55,7 @@ class TranslationSiteTests(unittest.TestCase):
         expected = {"schema": "skandisk_source_form_comparisons_v1", "edition_id": edition_id,
                     "entries": [{"candidate_id": candidate["candidate_id"], "target_form": "sove",
                                  "language": "da", "form": "sove", "slot": "citation",
-                                 "witness_ids": ["valid"]}]}
+                                 "witness_ids": ["parallel", "valid"]}]}
         self.assertEqual(json.loads(source_form_comparisons(curriculum, mappings)), expected)
         self.assertEqual(source_form_comparisons(curriculum, mappings),
                          source_form_comparisons(curriculum, list(reversed(mappings))))
@@ -77,7 +79,7 @@ class TranslationSiteTests(unittest.TestCase):
             self.assertTrue(row["witness_ids"])
             selected_senses = {
                 ref.get("source_sense_id") or ref.get("sense_id") for ref in candidate["evidence_refs"]
-                if ref.get("selected") is True or ref.get("relation") == "selected"
+                if (ref.get("selected") is True or ref.get("relation") == "selected")
                 and ("nb" if ref.get("country") == "no" else ref.get("country")) == row["language"]
             }
             witnesses = [mapping for mapping in mappings if mapping["id"] in row["witness_ids"]]

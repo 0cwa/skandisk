@@ -132,8 +132,8 @@ def source_form_comparisons(curriculum: dict, mappings: list[dict]) -> bytes:
             sense = ref.get("source_sense_id") or ref.get("sense_id")
             if language in {"da", "nb", "sv"} and sense:
                 selected_senses.add((language, sense))
-        for language, sense in sorted(selected_senses):
-            for form in sorted(source_forms.get(language, set())):
+        for language, forms in sorted(source_forms.items()):
+            for form in sorted(forms):
                 witness_ids = sorted({mapping["id"] for mapping in mappings
                                       if mapping.get("kind") == "lexical_candidate"
                                       and mapping.get("candidate_id") == candidate_id
@@ -141,7 +141,8 @@ def source_form_comparisons(curriculum: dict, mappings: list[dict]) -> bytes:
                                       and mapping.get("source_text") == form
                                       and mapping.get("target_text") == target
                                       and mapping.get("source_slot") == mapping.get("target_slot") == "citation"
-                                      and any(ref.get("source_sense_id") == sense for ref in mapping.get("source_refs", []))
+                                      and any((language, ref.get("source_sense_id")) in selected_senses
+                                              for ref in mapping.get("source_refs", []))
                                       and mapping.get("id")})
                 if witness_ids:
                     packet["entries"].append({"candidate_id": candidate_id, "target_form": target, "language": language,
