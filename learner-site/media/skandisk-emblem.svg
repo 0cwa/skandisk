@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Skandisk emblem</title>
+  <defs>
+    <clipPath id="field">
+      <circle cx="32" cy="32" r="30.5"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#field)">
+    <path fill="#ecc268" d="M0 0h64v64H0z"/>
+    <path fill="#a92f36" d="M20 0h9v27.5h35v9H29V64h-9V36.5H0v-9h20z"/>
+  </g>
+  <circle cx="32" cy="32" r="30.5" fill="none" stroke="#193d37" stroke-width="2.5"/>
+  <path fill="#fff8e8" stroke="#193d37" stroke-width="2.4" stroke-linejoin="round"
+        d="M45 16l3-2-2 12h-3c0-5-3-8-8-8-4.5 0-8 2.5-8 6
+           0 3 2.5 5 7.5 7 7 3 10 7 8.5 12-1.5 6-7 10-14 10-5 0-8-1.5-11-3
+           l-3 2 2-13h3c0 6 3 10 9 10 5 0 9-3 9-7 0-3-3-5-8-7
+           -6.5-3-9.5-6.5-8-12 1.5-6 7-9 13-9 4 0 7 1 10 2z"/>
+</svg>

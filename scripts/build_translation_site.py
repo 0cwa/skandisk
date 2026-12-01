@@ -32,10 +32,11 @@ MANIFEST = "site-manifest.json"
 BASE_INDEX = "provenance/base-index.html"
 BASE_MANIFEST = "provenance/base-site-manifest.json"
 ENGLISH_VOCABULARY = "data/english-vocabulary.json"
+SOURCE_FORM_COMPARISONS = "data/source-form-comparisons.json"
 CORE_VOCABULARY = "implementation/learner_core_additions_v11_0_2.json"
 ASSETS = (
     "translation.html", "translation.js", "translation-ui.js", "translation.css",
-    "localization.js", "locales/catalog.json", "data/translation.json",
+    "localization.js", "locales/catalog.json", "data/translation.json", "media/skandisk-emblem.svg",
 )
 NAVIGATION = {
     "#start": "nav.overview", "#learn": "nav.grammar", "#words": "nav.words",
@@ -99,6 +100,40 @@ def english_vocabulary(curriculum: dict, root: Path) -> bytes:
                 key: entry[key] for key in ("candidate_id", "form", "pos", "english_gloss")
             })
     return encoded({"entries": list(entries.values())})
+
+
+def source_form_comparisons(curriculum: dict, mappings: list[dict]) -> bytes:
+    """Project the selected citation forms for the successor's sleep entry."""
+    candidate_id = "usl02_core_sleep"
+    target = "sove"
+    edition_id = curriculum.get("edition_id")
+    packet = {"schema": "skandisk_source_form_comparisons_v1", "edition_id": edition_id, "entries": []}
+    if curriculum.get("edition_binding") != "successor" or not edition_id:
+        return encoded(packet)
+    candidate = next((row for row in curriculum["entries"] if row.get("candidate_id") == candidate_id), None)
+    if candidate is None or candidate.get("form") != target:
+        return encoded(packet)
+
+    approved = {"da": ("sove", "sense-21077374"), "nb": ("sove", "bmdef:55740:2"), "sv": ("sova", "sova..1")}
+    selected_senses = {
+        ("nb" if ref.get("country") == "no" else ref.get("country"), ref.get("sense_id"))
+        for ref in candidate.get("evidence_refs", []) if ref.get("relation") == "selected"
+    }
+    for language, (form, sense) in approved.items():
+        if (language, sense) not in selected_senses:
+            continue
+        witness_ids = sorted({mapping["id"] for mapping in mappings
+                              if mapping.get("kind") == "lexical_candidate"
+                              and mapping.get("candidate_id") == candidate_id
+                              and mapping.get("source_language") == language
+                              and mapping.get("source_text") == form
+                              and mapping.get("target_text") == target
+                              and mapping.get("source_slot") == mapping.get("target_slot") == "citation"
+                              and any(ref.get("source_sense_id") == sense for ref in mapping.get("source_refs", []))})
+        if witness_ids:
+            packet["entries"].append({"candidate_id": candidate_id, "target_form": target, "language": language,
+                                      "form": form, "slot": "citation", "witness_ids": witness_ids})
+    return encoded(packet)
 
 
 class InstallShell(HTMLParser):
@@ -313,7 +348,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
     if (base_site / MANIFEST).is_file():
         if json.loads((base_site / MANIFEST).read_bytes()).get("schema") == SCHEMA:
             raise BuildError("use an unmodified base site, not an already packaged translation site")
-    if any((base_site / path).exists() for path in (BASE_INDEX, BASE_MANIFEST, ENGLISH_VOCABULARY)):
+    if any((base_site / path).exists() for path in (BASE_INDEX, BASE_MANIFEST, ENGLISH_VOCABULARY, SOURCE_FORM_COMPARISONS)):
         raise BuildError("base site conflicts with reserved source-provenance paths")
     checked = source_check(root)
     base_files = files_at(base_site)
@@ -365,6 +400,8 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
         shutil.copyfile(root / "learner-site" / name, destination)
     (output / "index.html").write_bytes(installed)
     (output / ENGLISH_VOCABULARY).write_bytes(english_vocabulary(base_curriculum, root))
+    mappings = json.loads((output / "data/translation.json").read_bytes())["mappings"]
+    (output / SOURCE_FORM_COMPARISONS).write_bytes(source_form_comparisons(curriculum, mappings))
     audio_receipt = None
     if audio_apkg is not None:
         from extract_anki_audio import AudioBuildError, extract_anki_audio
@@ -480,6 +517,9 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
         raise BuildError("base site inventory or audit claims differ")
     if (output / ENGLISH_VOCABULARY).read_bytes() != english_vocabulary(vocabulary_source, root):
         raise BuildError("English vocabulary differs from its frozen source curriculum")
+    mappings = json.loads((root / "learner-site/data/translation.json").read_bytes())["mappings"]
+    if SOURCE_FORM_COMPARISONS not in actual or (output / SOURCE_FORM_COMPARISONS).read_bytes() != source_form_comparisons(curriculum, mappings):
+        raise BuildError("source-form comparison projection differs from its validated inputs")
     audio_receipt = manifest.get("learner_audio")
     if manifest.get("project_pronunciation") != validate_piper_project_samples(root, successor_curriculum, audio_mapping):
         raise BuildError("live project pronunciation assets differ from their 0.4 IPA mapping")

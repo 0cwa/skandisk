@@ -371,6 +371,58 @@ async function testMainViewport(viewport) {
       await noOverflow(page);
       await screenshot(page, 'controlled-translation-' + viewport.width);
     });
+    await check(viewport.width, 'skandisk_study_card_and_translation_destination', async () => {
+      await page.goto(origin + '/translation.html?lang=en', {waitUntil: 'domcontentloaded'});
+      await ready(page);
+      assert.equal(await page.locator('.translation-input-panel .translation-target').textContent(), 'Into: Skandisk');
+      assert.equal(await page.locator('#target-language').textContent(), 'Into: Skandisk');
+      await submit(page, 'sv', 'sova', 'sove', 'draft');
+      assert.equal(await page.locator('#translation-output [lang="x-skandisk"]').textContent(), 'sove');
+
+      if (viewport.width === 375) await page.setViewportSize({...viewport, width: 320});
+      await page.goto(origin + '/index.html?lang=en#start', {waitUntil: 'domcontentloaded'});
+      const studyWord = page.locator('.study-card .word[lang="x-skandisk"]');
+      await studyWord.waitFor({state: 'visible'});
+      const studyLink = page.locator('.study-card a');
+      for (const locale of ['en', 'sv', 'da', 'nb', 'project']) {
+        await page.locator('[data-locale-selector]').selectOption(locale);
+        await page.waitForFunction(expected => document.querySelector('.study-card a span')?.textContent === expected,
+          catalog.locales[locale].messages['learner.home.sampleLesson'].text);
+        assert.equal(await studyWord.textContent(), 'ni');
+        assert.equal(await studyLink.getAttribute('href'), '#learn/first-words');
+        await noOverflow(page);
+      }
+      await studyLink.press('Enter');
+      const example = page.locator('.lesson-main .example-form[lang="x-skandisk"]')
+        .filter({hasText: 'Ni er Anna og Lars.'});
+      await example.waitFor({state: 'visible'});
+      assert.equal(await example.textContent(), 'Ni er Anna og Lars.');
+      await page.setViewportSize(viewport);
+    });
+    await check(viewport.width, 'selected_sove_source_forms', async () => {
+      await page.goto(origin + '/index.html?lang=en#words', {waitUntil: 'domcontentloaded'});
+      const search = page.locator('#word-search');
+      await search.fill('usl02_core_sleep');
+      await page.locator('[data-word="usl02_core_sleep"]').click();
+      const dialog = page.locator('#word-dialog');
+      assert.equal(await dialog.locator('#word-title[lang="x-skandisk"]').textContent(), 'sove');
+      await dialog.locator('.entry-evidence > summary').click();
+      const comparison = dialog.locator('.source-form-comparison');
+      await comparison.locator('summary').click();
+      assert.deepEqual(await comparison.locator('dd').evaluateAll(forms =>
+        forms.map(form => [form.lang, form.textContent])), [['da', 'sove'], ['nb', 'sove'], ['sv', 'sova']]);
+      await page.evaluate(async () => (await window.UscanLocalization.ready()).setLocale('sv'));
+      await page.waitForFunction(expected => document.querySelector('.source-form-comparison summary')?.textContent === expected,
+        catalog.locales.sv.messages['learner.words.compareSourceForms'].text);
+      assert.equal(await comparison.evaluate(details => details.open), true);
+      assert.equal(await dialog.locator('.entry-evidence').evaluate(details => details.open), true);
+      await noOverflow(page);
+      await page.locator('#close-word').click();
+      await search.fill('pronoun.2pl.subject:ni');
+      await page.locator('[data-word="pronoun.2pl.subject:ni"]').click();
+      assert.equal(await dialog.locator('#word-title[lang="x-skandisk"]').textContent(), 'ni');
+      assert.equal(await comparison.count(), 0);
+    });
     await check(viewport.width, 'learner_routes_use_the_selected_language', async () => {
       await page.goto(origin + '/index.html?lang=sv&mode=qa#words', {waitUntil: 'domcontentloaded'});
       await page.locator('#word-search').waitFor({state: 'visible'});
@@ -540,6 +592,8 @@ async function testMainViewport(viewport) {
         await waitForText('main h1', catalog.locales.da.messages['learner.' + key + '.heading'].text);
         if (route === 'pronunciation') {
           const comparisons = page.locator('section[aria-labelledby="native-references"]');
+          assert.equal(await comparisons.locator('h2').textContent(), catalog.locales.da.messages['learner.sounds.native'].text);
+          assert.equal(await comparisons.locator(':scope > p').textContent(), catalog.locales.da.messages['learner.sounds.nativeDetails'].text);
           await comparisons.locator('summary').click();
           const table = comparisons.getByRole('table');
           assert.deepEqual(await table.getByRole('columnheader').allTextContents(), [

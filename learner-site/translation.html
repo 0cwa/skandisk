@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#193d37">
   <meta name="description" content="Try the experimental Skandisk translator for Swedish, Danish, and Norwegian Bokmål short sentences and word-by-word lookup.">
   <title>Translate · Skandisk</title>
+  <link rel="icon" type="image/svg+xml" href="./media/skandisk-emblem.svg">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./translation.css">
   <script src="./localization.js" defer></script>
@@ -15,7 +16,10 @@
 <body class="translation-page">
   <a class="skip-link" href="#translation-main" data-i18n="skip.content">Skip to content</a>
   <header class="site-header translation-header">
-    <a class="translation-brand" href="./index.html" data-locale-href="./index.html">Skandisk</a>
+    <a class="translation-brand" href="./index.html" data-locale-href="./index.html">
+      <img class="brand-emblem" src="./media/skandisk-emblem.svg" width="48" height="48" alt="">
+      <span>Skandisk</span>
+    </a>
     <div class="locale-control">
       <label for="interface-locale" data-i18n="locale.label">Interface language</label>
       <select id="interface-locale" data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"><option value="en">English</option></select>
@@ -66,6 +70,7 @@
           <label for="source-text" class="translation-text-label" data-i18n="source.inputLabel">Source text</label>
           <textarea id="source-text" name="source-text" rows="10" maxlength="20000" lang="sv" autocomplete="off" spellcheck="false" aria-describedby="input-limit input-privacy" data-i18n-placeholder="source.placeholder" placeholder="Enter words or paste text…"></textarea>
           <p id="input-limit" class="translation-help">Up to 20,000 characters. English supports word lookup.</p>
+          <p class="translation-help translation-target" data-i18n="target.label">Into: Skandisk</p>
           <div class="translation-actions">
             <button class="button" id="translate-submit" type="submit" disabled data-i18n="action.translate">Create draft</button>
             <button class="button secondary" id="clear-input" type="button" data-i18n="action.clear">Clear</button>
@@ -73,8 +78,8 @@
           <p id="input-privacy" class="translation-help" data-i18n="source.privacy">Everything runs locally in your browser. Nothing you type is sent to a server or saved.</p>
         </form>
       </section>
-      <section class="panel translation-output-panel" aria-labelledby="target-heading">
-        <div class="translation-panel-heading"><h2 id="target-heading">Sentence draft</h2><span class="translation-target" data-i18n="target.label">Into: Skandisk</span></div>
+      <section class="panel translation-output-panel" aria-labelledby="target-heading target-language">
+        <div class="translation-panel-heading"><h2 id="target-heading">Sentence draft</h2><span class="translation-target" id="target-language" data-i18n="target.label">Into: Skandisk</span></div>
         <p id="translation-status" class="translation-status" role="status" aria-live="polite" data-i18n="status.loading">Loading translation data…</p>
         <p id="translation-summary" class="translation-help" hidden></p>
         <div id="translation-output" class="translation-output" lang="x-skandisk" tabindex="0" aria-labelledby="target-heading" hidden></div>

@@ -14,7 +14,7 @@
 .site-header:has(+.locale-bar) nav{flex-wrap:wrap}
 .translation-header{flex-wrap:wrap}
 .translation-header nav{margin:0;justify-content:space-between;flex-wrap:wrap;gap:4px 18px}
-.translation-brand{font-family:var(--serif);font-size:32px;line-height:1;text-decoration:none;margin-right:15px}
+.translation-brand{display:flex;align-items:center;gap:13px;font-family:var(--serif);font-size:32px;line-height:1;text-decoration:none}
 .translation-page main{max-width:1400px;margin:0 auto}
 .translation-page .page-heading{max-width:850px;margin-bottom:25px}
 .translation-page .page-heading h1{font-size:clamp(32px,4.5vw,52px)}

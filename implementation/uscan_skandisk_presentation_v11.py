@@ -20,6 +20,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 IDENTITY = ROOT / "implementation/project_identity.json"
+EMBLEM = ROOT / "learner-site/media/skandisk-emblem.svg"
 SCHEMA = "skandisk_site_presentation_v1"
 SOURCE_SCHEMAS = {
     "uscan_learner_site_edition_0_2",
@@ -186,7 +187,7 @@ def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, mai
                                 result, flags=re.DOTALL | re.IGNORECASE)
         require(count == 1, "site title seam changed")
         brand = (f'<a class="brand" href="#start" aria-label="{name} home" data-i18n-aria-label="learner.homeLink">'
-                 f'<span class="brand-mark" aria-hidden="true">{name[0]}</span>'
+                 f'<img class="brand-emblem" src="{html.escape(icon_href, quote=True)}" width="48" height="48" alt="">'
                  f'<span><strong>{name}</strong></span></a>')
         result, count = re.subn(r'<a\b[^>]*class=[\"\']brand[\"\'][^>]*>.*?</a>', brand,
                                 result, flags=re.DOTALL | re.IGNORECASE)
@@ -569,10 +570,7 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
         "successor_download_roles": successor_roles,
         "legacy_downloads_preserved": True, "source_manifest_sha256": sha(changed[UPSTREAM_MANIFEST])})
     changed[IMPORT_GUIDE] = _import_guide(identity, receipts)
-    changed["skandisk-icon.svg"] = ("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\">"
-        "<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#193d37\"/>"
-        "<text x=\"32\" y=\"48\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"48\" fill=\"#f5f3ed\">"
-        + html.escape(identity["name"][0]) + "</text></svg>\n").encode("utf-8")
+    changed["skandisk-icon.svg"] = EMBLEM.read_bytes()
     changed["robots.txt"] = ("User-agent: *\nAllow: /\nSitemap: " + url + "sitemap.xml\n").encode("utf-8")
     changed["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'
