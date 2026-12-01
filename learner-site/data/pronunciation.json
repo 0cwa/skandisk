@@ -69,8 +69,8 @@
       "status": "Swedish · synthetic reference"
     },
     {
-      "audio_url": "./media/05-da-8f987f73.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/05-da-8f987f73-piper-v1.wav",
+      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "døgn",
       "ipa": "",
       "language": "da",
@@ -86,8 +86,8 @@
       "status": "Danish · synthetic reference"
     },
     {
-      "audio_url": "./media/06-da-14436515.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/06-da-14436515-piper-v1.wav",
+      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "få",
       "ipa": "",
       "language": "da",
@@ -103,8 +103,8 @@
       "status": "Danish · synthetic reference"
     },
     {
-      "audio_url": "./media/07-da-fbf6aba3.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/07-da-fbf6aba3-piper-v1.wav",
+      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "indgang",
       "ipa": "",
       "language": "da",
@@ -120,8 +120,8 @@
       "status": "Danish · synthetic reference"
     },
     {
-      "audio_url": "./media/08-da-fc06552b.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice da. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/08-da-fc06552b-piper-v1.wav",
+      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "gå",
       "ipa": "",
       "language": "da",

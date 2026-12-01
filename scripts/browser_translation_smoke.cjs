@@ -526,9 +526,11 @@ async function testMainViewport(viewport) {
           const references = comparisons.locator('audio');
           assert.equal(await references.count(), 12);
           const piper = comparisons.locator('audio[src$="-piper-v1.wav"]');
-          assert.equal(await piper.count(), 8);
-          await piper.first().evaluate(async audio => { audio.muted = true; await audio.play(); });
-          await expectPlayback(piper.first());
+          assert.equal(await piper.count(), 12);
+          const danish = comparisons.locator('audio[src*="-da-"][src$="-piper-v1.wav"]');
+          assert.equal(await danish.count(), 4);
+          await danish.first().evaluate(async audio => { audio.muted = true; await audio.play(); });
+          await expectPlayback(danish.first());
         }
         if (route === 'downloads') {
           await waitForText('#skandisk-import-notice span', catalog.locales.da.messages['learner.downloads.update'].text);

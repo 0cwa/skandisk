@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Expand the published Piper lesson batch and refresh the Swedish/Norwegian references."""
+"""Expand the published Piper lesson batch and refresh the source-language references."""
 from __future__ import annotations
 
 import argparse
@@ -24,6 +24,15 @@ VOICES = {
         "path": "no/no_NO/talesyntese/medium",
         "model_sha256": "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f",
         "config_sha256": "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b05865",
+    },
+    "da": {
+        "name": "Danish Talesyntese medium",
+        "revision": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7",
+        "path": "da/da_DK/talesyntese/medium",
+        "model_sha256": "b9271efd25f7b8494bbd28d48dd675c8c119daa284f3ee488008935f515f1241",
+        "config_sha256": "89fe13bd251406cc0088570d103ea7ac35823211d8466faf913268ab8506f41b",
+        "use_scope": "Noncommercial speech-synthesis research comparison",
+        "base_data_terms": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html",
     },
     "sv": {
         "name": "Swedish NST medium",
@@ -129,8 +138,8 @@ def refresh_references(site, voices):
         row["description"] = (f"Piper 1.8.0, {VOICES[lang]['name']}. "
                               "Synthetic source-language comparison; pronunciation is unreviewed.")
         records.append({"language": lang, "text": text, **record})
-    if len(records) != 8:
-        raise ValueError("Expected eight Swedish and Norwegian comparison clips")
+    if len(records) != 12:
+        raise ValueError("Expected twelve source-language comparison clips")
     manifest = {
         "schema": "skandisk_piper_reference_audio_v1", "engine": "Piper 1.8.0",
         "source_manifest_sha256": sha(legacy_path.read_bytes()), "voices": VOICES, "clips": records,
@@ -145,12 +154,17 @@ def main():
     parser.add_argument("--site", type=Path, default=Path("learner-site"))
     parser.add_argument("--norwegian-model", type=Path, required=True)
     parser.add_argument("--swedish-model", type=Path, required=True)
+    parser.add_argument("--danish-model", type=Path, required=True)
     args = parser.parse_args()
     if (version("piper-tts"), version("onnxruntime")) != ("1.8.0", "1.32.0"):
         raise ValueError("Use the pinned Piper pronunciation runtime")
     norwegian = load_voice(args.norwegian_model, "no")
     expand_lessons(args.site, norwegian)
-    refresh_references(args.site, {"no": norwegian, "sv": load_voice(args.swedish_model, "sv")})
+    refresh_references(args.site, {
+        "no": norwegian,
+        "sv": load_voice(args.swedish_model, "sv"),
+        "da": load_voice(args.danish_model, "da"),
+    })
 
 
 if __name__ == "__main__":
