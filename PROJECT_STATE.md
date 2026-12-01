@@ -4,4 +4,4 @@ The learner preview and translation interface are available for local builds. Th
 
 The three aggregate receipts under `artifacts/v11/coverage/frequency_fresh_heldout_receipt_v0_1/` preserve published-format statistics for the evaluation. Item-level evidence and raw source corpora are private. The canonical project's full research pipeline, historical release archives, and complete learner edition have separate publication and replay requirements.
 
-Domain activation and deployment are pending.
+The public learner site is live at [skandisk.org](https://skandisk.org/).
