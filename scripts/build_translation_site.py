@@ -25,6 +25,7 @@ from uscan_translation_bundle_v11 import verify as verify_bundle
 from lesson_pronunciation import INDEX_NAME as LESSON_PRONUNCIATION_INDEX
 from lesson_pronunciation import SOURCE_PATH as LESSON_PRONUNCIATION_SOURCE
 from lesson_pronunciation import validate_site as validate_lesson_pronunciation
+from word_voice_comparison import package_word_voices
 
 SCHEMA = "uscan_translation_site_0_1"
 MANIFEST = "site-manifest.json"
@@ -373,6 +374,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
             raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
         audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
     check_lesson_pronunciation(output, root, successor_curriculum)
+    word_voices = check_word_voices(output, root, successor_curriculum, verify=False)
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -382,6 +384,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
                  "previously_audited_by_this_step": False},
         "installed_assets": source_files, "files": files_at(output),
         "learner_audio": audio_receipt,
+        "word_voice_comparison": word_voices,
         "project_pronunciation": project_pronunciation_receipt,
         "successor_overlay": (None if successor_raw is None else {
             "curriculum_sha256": sha(successor_raw), "lineage_sha256": sha(successor_lineage_raw),
@@ -411,6 +414,17 @@ def check_lesson_pronunciation(output: Path, root: Path,
             raise BuildError("lesson pronunciation index validation failed: " + str(exc)) from exc
 
 
+def check_word_voices(output: Path, root: Path, curriculum: Path | None, *, verify: bool) -> dict | None:
+    if curriculum is None or curriculum.name != Path(LESSON_PRONUNCIATION_SOURCE).name:
+        return None
+    directory = root / "release-data/successor-preview/word-voices"
+    try:
+        references = json.loads((root / "learner-site/downloads/piper-reference-manifest.json").read_bytes())
+        return package_word_voices(directory, curriculum.read_bytes(), references["voices"], output, verify=verify)
+    except (OSError, ValueError, KeyError) as exc:
+        raise BuildError(f"word voice comparison validation failed: {exc}") from exc
+
+
 def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
            audio_mapping: Path | None = None, successor_curriculum: Path | None = None,
            successor_lineage: Path | None = None) -> dict:
@@ -422,6 +436,8 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
     if manifest.get("schema") != SCHEMA:
         raise BuildError("unsupported translation site manifest")
     check_lesson_pronunciation(output, root, successor_curriculum)
+    if manifest.get("word_voice_comparison") != check_word_voices(output, root, successor_curriculum, verify=True):
+        raise BuildError("word voice comparison differs from its release receipt")
     if (manifest.get("producer") != "scripts/build_translation_site.py"
             or manifest.get("capabilities") != CAPABILITIES
             or manifest.get("manifest_closure") != MANIFEST_CLOSURE):

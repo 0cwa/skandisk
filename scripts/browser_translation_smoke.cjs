@@ -65,7 +65,7 @@ async function startServer() {
   const mime = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
     '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
-    '.tsv': 'text/tab-separated-values; charset=utf-8', '.wav': 'audio/wav',
+    '.tsv': 'text/tab-separated-values; charset=utf-8', '.wav': 'audio/wav', '.mp3': 'audio/mpeg',
     '.svg': 'image/svg+xml'};
   server = http.createServer(async (request, response) => {
     if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405); response.end(); return; }
@@ -411,6 +411,24 @@ async function testMainViewport(viewport) {
         await page.waitForFunction(element => element.currentTime > 0 && element.muted, handle, {timeout: 5000});
         await audio.evaluate(element => element.pause());
       };
+      await page.locator('#word-search').fill('og');
+      await page.locator('#word-results [data-word="coordination:og"]').click();
+      const voiceComparison = page.locator('#word-dialog .word-voice-comparison');
+      assert.deepEqual(await voiceComparison.locator('.word-voice-name').allTextContents(),
+        ['swedish', 'danish', 'bokmal'].map(language => catalog.locales.da.messages['source.' + language].text));
+      assert.ok((await page.locator('#word-dialog .ipa').textContent()).includes('/oːg/'));
+      assert.ok(await voiceComparison.evaluate(node => node.scrollWidth <= node.clientWidth));
+      for (const href of ['/media/word-voices/sv-', '/media/word-voices/da-', '/media/uscan-a1ab291893f5425db815.wav']) {
+        const audio = voiceComparison.locator(`audio[src*="${href}"]`);
+        await audio.evaluate(node => { node.muted = true; });
+        await audio.locator('xpath=preceding-sibling::button').press('Enter');
+        await expectPlayback(audio);
+      }
+      await page.locator('#close-word').click();
+      await page.locator('#word-search').fill('vatn');
+      await page.locator('#word-results [data-word="usl02_core_water"]').click();
+      assert.equal(await page.locator('#word-dialog .word-voice-comparison, #word-dialog audio').count(), 0);
+      await page.locator('#close-word').click();
       const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-0.2.json'), 'utf8')).lessons[0];
       const lessonPronunciation = JSON.parse(await fs.readFile(path.join(siteDir, 'lesson-pronunciation-index.json'), 'utf8'));
       const learnerCurriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
