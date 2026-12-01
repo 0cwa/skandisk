@@ -479,8 +479,19 @@ async function testMainViewport(viewport) {
       await page.locator('#close-word').click();
       await page.locator('#word-search').fill('vatn');
       await page.locator('#word-results [data-word="usl02_core_water"]').click();
-      assert.equal(await page.locator('#word-dialog .word-voice-comparison, #word-dialog audio').count(), 0);
+      assert.equal(await page.locator('#word-dialog .word-voice-comparison').count(), 1);
+      assert.equal(await page.locator('#word-dialog .bound-example audio').count(), 3);
       await page.locator('#close-word').click();
+      const phraseIndex = JSON.parse(await fs.readFile(path.join(siteDir, 'data/phrase-voices.json'), 'utf8')).entries;
+      const wordIndex = JSON.parse(await fs.readFile(path.join(siteDir, 'data/word-voices.json'), 'utf8')).entries;
+      const voiceKeys = ['sv', 'da', 'no'];
+      const sourcesFor = async (container) => container.locator('audio').evaluateAll(nodes =>
+        nodes.map(node => '.' + new URL(node.src).pathname));
+      const playVoice = async (audio) => {
+        await audio.evaluate(node => { node.muted = true; });
+        await audio.locator('xpath=preceding-sibling::button').press('Enter');
+        await expectPlayback(audio);
+      };
       const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-0.2.json'), 'utf8')).lessons[0];
       const lessonPronunciation = JSON.parse(await fs.readFile(path.join(siteDir, 'lesson-pronunciation-index.json'), 'utf8'));
       const learnerCurriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
@@ -496,7 +507,7 @@ async function testMainViewport(viewport) {
         assert.deepEqual(await page.locator('.rule-list li').allTextContents(),
           baseLesson.rules.map((rule, index) => copy.rules[index] ?? rule));
         assert.deepEqual(await page.locator('.lesson-main .example-form').allTextContents(), baseLesson.examples.map(example => example.form));
-        assert.deepEqual(await page.locator('.lesson-pronunciation > strong').allTextContents(),
+        assert.deepEqual(await page.locator('.lesson-word-voices > summary').allTextContents(),
           pronunciationRows.map(() => catalog.locales[locale].messages['learner.lesson.wordPronunciation'].text));
         const pronunciationForms = [];
         const pronunciationAudio = [];
@@ -512,11 +523,8 @@ async function testMainViewport(viewport) {
           });
           assert.deepEqual(await lessonExample.locator('.lesson-pronunciation-form').allTextContents(),
             targets.map(entry => entry.form));
-          const buttons = lessonExample.locator('.lesson-pronunciation-play');
-          assert.deepEqual(await buttons.evaluateAll(elements => elements.map(button => button.getAttribute('aria-label'))),
-            targets.map(entry => catalog.locales[locale].messages['learner.words.listenTo'].text.replace('{word}', entry.form)));
-          assert.deepEqual(await buttons.evaluateAll(elements => elements.map(button => button.dataset.lessonAudio)),
-            targets.map(entry => entry.audio_url));
+          assert.deepEqual(await sourcesFor(lessonExample.locator('.lesson-word-voices')),
+            targets.flatMap(entry => [wordIndex[entry.candidate_id].sv, wordIndex[entry.candidate_id].da, entry.audio_url]));
           pronunciationForms.push(...await lessonExample.locator('.lesson-pronunciation-form').allTextContents());
           pronunciationAudio.push(...targets.map(entry => entry.audio_url));
         }
@@ -524,43 +532,14 @@ async function testMainViewport(viewport) {
           'proper names are not linked to unrelated word pronunciation records');
         assert.deepEqual(pronunciationForms, ['hej', 'jeg', 'er', 'du', 'er', 'ni', 'er', 'og']);
         assert.equal(pronunciationAudio.length, 8);
-        const sentenceAudio = page.locator('.lesson-example-audio audio');
-        assert.deepEqual(await sentenceAudio.evaluateAll(elements => elements.map(element => ({
-          label: element.getAttribute('aria-label'),
-          lang: element.lang,
-          source: element.querySelector('source').getAttribute('src'),
-        }))), pronunciationRows.map(row => ({
-          label: catalog.locales[locale].messages['learner.lesson.audioIllustrative'].text + ' (' + row.example_text + ')',
-          lang: locale,
-          source: row.example_audio.audio_url,
-        })));
+        const phrases = page.locator('.lesson-main .lesson-example-audio');
+        assert.deepEqual(await sourcesFor(phrases), baseLesson.examples.filter(example => !example.pattern)
+          .flatMap(example => voiceKeys.map(voice => phraseIndex[example.form][voice])));
         if (viewport.width === 375 && locale === 'sv') {
-          await page.evaluate(() => {
-            const NativeAudio = window.Audio;
-            window.__lessonPronunciationPlayer = null;
-            window.Audio = class extends NativeAudio {
-              constructor(source) {
-                super(source);
-                this.muted = true;
-                window.__lessonPronunciationPlayer = this;
-              }
-            };
-          });
-          await page.locator('.lesson-pronunciation-play').first().press('Enter');
-          await page.waitForFunction(() => window.__lessonPronunciationPlayer?.currentTime > 0, null, {timeout: 5000});
-          const playback = await page.evaluate(() => ({
-            source: window.__lessonPronunciationPlayer.currentSrc,
-            currentTime: window.__lessonPronunciationPlayer.currentTime,
-            muted: window.__lessonPronunciationPlayer.muted,
-          }));
-          assert.ok(playback.source.endsWith('/media/uscan-5dfd9148f17c6f533654.wav'));
-          assert.ok(playback.currentTime > 0);
-          assert.equal(playback.muted, true);
-          await page.evaluate(() => window.__lessonPronunciationPlayer.pause());
-          for (const recording of await sentenceAudio.all()) {
-            await recording.evaluate(async audio => { audio.muted = true; await audio.play(); });
-            await expectPlayback(recording);
-          }
+          const wordReadings = page.locator('.lesson-word-voices').first();
+          await wordReadings.locator('summary').click();
+          for (const recording of (await wordReadings.locator('audio').all()).slice(0, 3)) await playVoice(recording);
+          for (const recording of await phrases.first().locator('audio').all()) await playVoice(recording);
         }
         const answer = page.locator('[data-answer="' + baseLesson.quiz.answer + '"]');
         if (locale === 'sv') await answer.click();
@@ -568,22 +547,13 @@ async function testMainViewport(viewport) {
         const explanation = copy.quiz?.explanation ?? baseLesson.quiz.explanation;
         assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(explanation));
       }
-      const simple = lessonPronunciation.examples.find(row => row.lesson_id === 'simple-clauses' && row.example_text === 'Jeg har en bok.');
-      assert.equal(simple.example_text, 'Jeg har en bok.');
-      await page.evaluate(() => { location.hash = 'learn/simple-clauses'; });
-      const simpleAudio = page.locator('.lesson-example-audio audio').filter({
-        has: page.locator('source[src="' + simple.example_audio.audio_url + '"]'),
-      });
-      await simpleAudio.waitFor({state:'visible'});
-      assert.equal(await simpleAudio.locator('source').getAttribute('src'), simple.example_audio.audio_url);
-      await simpleAudio.evaluate(async audio => { audio.muted = true; await audio.play(); });
-      await expectPlayback(simpleAudio);
       await page.evaluate(() => { location.hash = 'learn/questions-negation'; });
-      const questionAudio = page.getByLabel(/Har du en bok\? — Nej\./);
-      await questionAudio.waitFor({state:'visible'});
-      assert.equal(await page.locator('.lesson-example-audio audio').count(), 7);
-      await questionAudio.evaluate(async audio => { audio.muted = true; await audio.play(); });
-      await expectPlayback(questionAudio);
+      const question = page.locator('.lesson-main .example').filter({
+        has: page.locator('.example-form', {hasText: 'Har du en bok? — Nej.'}),
+      });
+      await question.waitFor({state: 'visible'});
+      assert.deepEqual(await sourcesFor(question), voiceKeys.map(voice => phraseIndex['Har du en bok? — Nej.'][voice]));
+      for (const recording of await question.locator('audio').all()) await playVoice(recording);
 
       await noOverflow(page);
       await page.locator('[data-locale-selector]').selectOption('da');

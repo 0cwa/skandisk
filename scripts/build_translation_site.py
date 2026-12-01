@@ -26,6 +26,8 @@ from lesson_pronunciation import INDEX_NAME as LESSON_PRONUNCIATION_INDEX
 from lesson_pronunciation import SOURCE_PATH as LESSON_PRONUNCIATION_SOURCE
 from lesson_pronunciation import validate_site as validate_lesson_pronunciation
 from word_voice_comparison import package_word_voices
+from phrase_voice_comparison import package_phrase_voices
+from add_anki_voice_comparisons import library, additional_clips
 
 SCHEMA = "uscan_translation_site_0_1"
 MANIFEST = "site-manifest.json"
@@ -402,16 +404,17 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
     (output / ENGLISH_VOCABULARY).write_bytes(english_vocabulary(base_curriculum, root))
     mappings = json.loads((output / "data/translation.json").read_bytes())["mappings"]
     (output / SOURCE_FORM_COMPARISONS).write_bytes(source_form_comparisons(curriculum, mappings))
+    word_voices = check_voice_comparisons(output, root, successor_curriculum, verify=False)
     audio_receipt = None
     if audio_apkg is not None:
         from extract_anki_audio import AudioBuildError, extract_anki_audio
         try:
-            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media", audio_mapping)
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media", audio_mapping,
+                                             additional_media=anki_comparison_media(root, successor_curriculum))
         except (AudioBuildError, OSError) as exc:
             raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
         audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
     check_lesson_pronunciation(output, root, successor_curriculum)
-    word_voices = check_word_voices(output, root, successor_curriculum, verify=False)
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -451,15 +454,28 @@ def check_lesson_pronunciation(output: Path, root: Path,
             raise BuildError("lesson pronunciation index validation failed: " + str(exc)) from exc
 
 
-def check_word_voices(output: Path, root: Path, curriculum: Path | None, *, verify: bool) -> dict | None:
+def check_voice_comparisons(output: Path, root: Path, curriculum: Path | None, *, verify: bool) -> dict | None:
     if curriculum is None or curriculum.name != Path(LESSON_PRONUNCIATION_SOURCE).name:
         return None
-    directory = root / "release-data/successor-preview/word-voices"
+    directory = root / "release-data/successor-preview"
     try:
         references = json.loads((root / "learner-site/downloads/piper-reference-manifest.json").read_bytes())
-        return package_word_voices(directory, curriculum.read_bytes(), references["voices"], output, verify=verify)
+        raw = curriculum.read_bytes()
+        lessons = (root / "learner-site/lessons-0.2.json").read_bytes()
+        return {
+            "words": package_word_voices(directory / "word-voices", raw, references["voices"], output, verify=verify),
+            "phrases": package_phrase_voices(directory / "phrase-voices", lessons, raw, references["voices"], output, verify=verify),
+        }
     except (OSError, ValueError, KeyError) as exc:
-        raise BuildError(f"word voice comparison validation failed: {exc}") from exc
+        raise BuildError(f"voice comparison validation failed: {exc}") from exc
+
+
+def anki_comparison_media(root: Path, curriculum: Path | None) -> dict[str, str]:
+    if curriculum is None or curriculum.name != Path(LESSON_PRONUNCIATION_SOURCE).name:
+        return {}
+    release = root / "release-data/successor-preview"
+    words, _, phrases = library(release, curriculum.read_bytes())
+    return {name: clip[2] for name, clip in additional_clips(words, phrases).items()}
 
 
 def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
@@ -473,7 +489,7 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
     if manifest.get("schema") != SCHEMA:
         raise BuildError("unsupported translation site manifest")
     check_lesson_pronunciation(output, root, successor_curriculum)
-    if manifest.get("word_voice_comparison") != check_word_voices(output, root, successor_curriculum, verify=True):
+    if manifest.get("word_voice_comparison") != check_voice_comparisons(output, root, successor_curriculum, verify=True):
         raise BuildError("word voice comparison differs from its release receipt")
     if (manifest.get("producer") != "scripts/build_translation_site.py"
             or manifest.get("capabilities") != CAPABILITIES
@@ -535,7 +551,8 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
             raise BuildError("APKG audio input hash differs from site manifest")
         from extract_anki_audio import AudioBuildError, extract_anki_audio
         try:
-            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media", audio_mapping)
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media", audio_mapping,
+                                             additional_media=anki_comparison_media(root, successor_curriculum))
         except (AudioBuildError, OSError) as exc:
             raise BuildError("site audio closure differs from its APKG: " + str(exc)) from exc
         for key in ("referenced_wav_files", "audio_bytes", "versioned_media_mapping_sha256"):

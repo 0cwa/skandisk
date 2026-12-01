@@ -29,7 +29,7 @@ SAFE_WAV = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.wav", re.I)
 MAX_MAP_BYTES = 1_000_000
 MAX_WAV_BYTES = 8 * 1024 * 1024
 MAX_TOTAL_WAV_BYTES = 512 * 1024 * 1024
-MAX_MEDIA_FILES = 5_000
+MAX_MEDIA_FILES = 6_000
 WAVE_READ_FRAMES = 16_384
 
 
@@ -229,7 +229,8 @@ def _write_member(archive: ZipFile, info, target: Path) -> None:
 
 
 def extract_anki_audio(apkg_path: Path, curriculum_path: Path, media_directory: Path,
-                       audio_mapping_path: Path | None = None) -> dict:
+                       audio_mapping_path: Path | None = None, *,
+                       additional_media: dict[str, str] | None = None) -> dict:
     """Validate exact APKG/curriculum closure, then add WAV files to the site.
 
     Without a mapping, the APKG names must match the curriculum. With one,
@@ -250,20 +251,30 @@ def extract_anki_audio(apkg_path: Path, curriculum_path: Path, media_directory: 
         with ZipFile(apkg_path) as archive:
             mapping = _read_media_map(archive)
             mapped_names = set(mapping.values())
-            for name in mapped_names:
+            additional_media = additional_media or {}
+            for name in mapped_names - additional_media.keys():
                 _safe_basename(name)
             expected_package_names = {audio_mapping.get(name, {}).get("package_filename", name)
                                       for name in requested}
-            missing = expected_package_names - mapped_names
-            extra = mapped_names - expected_package_names
+            if expected_package_names & additional_media.keys():
+                raise AudioBuildError("comparison media overlaps curriculum WAVs")
+            expected = expected_package_names | additional_media.keys()
+            missing = expected - mapped_names
+            extra = mapped_names - expected
             if missing:
                 raise AudioBuildError("APKG is missing curriculum-referenced audio files")
             if extra:
                 raise AudioBuildError("APKG contains media outside the curriculum audio set")
             package_to_source = {value["package_filename"]: source
                                  for source, value in audio_mapping.items()}
-            members = {package_to_source.get(name, name): _regular_media_member(archive, index)
-                       for index, name in mapping.items()}
+            members = {}
+            for index, name in mapping.items():
+                info = _regular_media_member(archive, index)
+                if name in additional_media:
+                    if _hash_member(archive, info) != additional_media[name]:
+                        raise AudioBuildError("word or phrase comparison digest differs from its manifest")
+                else:
+                    members[package_to_source.get(name, name)] = info
             total_size = sum(info.file_size for info in members.values())
             if total_size > MAX_TOTAL_WAV_BYTES:
                 raise AudioBuildError("APKG WAV set exceeds its total size limit")

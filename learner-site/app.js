@@ -9,6 +9,7 @@ let learnerLocale;
 let learnerReady = false;
 let wordVoiceClips = {};
 let sourceFormComparisons = [];
+let phraseVoiceClips = {};
 const lessonTranslations = new Map();
 
 function interfaceMessage(key, fallback, params = {}) {
@@ -298,10 +299,7 @@ function grammarRoute(id, previousAnswer) {
       tagText(button, lesson.quiz.options[index], lesson.localeCopy.quizOptions[index] ? lesson.localeCopy.htmlLang : 'en'));
   }
   document.querySelector('#lesson-select').addEventListener('change', e => { location.hash = 'learn/' + e.target.value; });
-  document.querySelectorAll('[data-lesson-audio]').forEach(button => button.addEventListener('click', () => {
-    const source = safeAudioUrl(button.dataset.lessonAudio);
-    if (source) new Audio(source).play().catch(() => {});
-  }));
+  bindVoicePlayers(main);
   const filterLessons = () => { const query = norm(state.lessonSearch); document.querySelectorAll('[data-lesson-title]').forEach(a => { a.hidden = !a.dataset.lessonTitle.includes(query); }); const select = document.querySelector('#lesson-select'); [...select.options].forEach(o => { const l = lessons.find(l => l.id === o.value); o.hidden = !norm(l.id + ' ' + l.title + ' ' + l.summary).includes(query); }); };
   document.querySelector('#lesson-search').addEventListener('input', e => { state.lessonSearch = e.target.value; filterLessons(); }); filterLessons();
   const answers = [...document.querySelectorAll('[data-answer]')];
@@ -335,15 +333,21 @@ function grammarRoute(id, previousAnswer) {
 }
 function lessonPronunciationMarkup(lessonId, exampleText) {
   const record = state.lessonPronunciationByExample.get(lessonId + '\u001f' + exampleText);
-  if (!record) return '';
-  const byId = new Map(entries().map(entry => [entry.candidate_id, entry]));
-  const words = record.words.map(reference => byId.get(reference.candidate_id)).filter(Boolean);
-  const exampleAudio = record.example_audio;
-  if (!words.length && !exampleAudio) return '';
-  const wordAudio = words.length ? `<strong>${interfaceCopy('lesson.wordPronunciation', 'Word pronunciation')}</strong><ul>${words.map(word => `<li><span class="lesson-pronunciation-form" lang="x-skandisk">${esc(word.form)}</span> <span class="ipa">/${esc(word.ipa_proposal)}/</span> <span class="lesson-pronunciation-evidence">${interfaceCopy('lesson.unverifiedSynthetic', 'Synthetic approximation · unverified')}</span> <button class="listen-link lesson-pronunciation-play" data-lesson-audio="${esc(word.audio_url)}" aria-label="${interfaceText('words.listenTo', 'Listen to {word}', {word:word.form})}">${interfaceCopy('words.listen', 'Listen ◖))')}</button></li>`).join('')}</ul>` : '';
-  const reading = interfaceMessage('lesson.audioIllustrative', 'Illustrative synthetic reading · Norwegian voice');
-  const sentenceAudio = exampleAudio ? `<section class="lesson-example-audio"><strong>${interfaceCopy('lesson.audioIllustrative', 'Illustrative synthetic reading · Norwegian voice')}</strong><audio controls preload="none" lang="${reading.lang}" aria-label="${esc(reading.text + ' (' + exampleText + ')')}"><source src="${esc(exampleAudio.audio_url)}" type="audio/wav">${interfaceCopy('lesson.audioUnsupported', 'Audio playback is not available in this browser.')}</audio><p>${interfaceCopy('lesson.audioCaveat', 'Draft reading with Norwegian synthetic pronunciation and phrasing.')}</p></section>` : '';
-  return `<div class="lesson-pronunciation">${wordAudio}${sentenceAudio}</div>`;
+  const words = (record?.words || []).map(reference =>
+    entries().find(entry => entry.candidate_id === reference.candidate_id)).filter(Boolean);
+  const wordReadings = words.length ? `<details class="lesson-word-voices">
+    <summary>${interfaceCopy('lesson.wordPronunciation', 'Word pronunciation')}</summary>
+    <ul>${words.map(word => `<li><span class="lesson-pronunciation-form" lang="x-skandisk">${esc(word.form)}</span>
+      <span class="ipa">/${esc(word.ipa_proposal)}/</span>
+      <span class="lesson-pronunciation-evidence">${interfaceCopy('lesson.unverifiedSynthetic', 'Synthetic approximation · unverified')}</span>
+      ${wordVoiceMarkup(word, word.audio_url)}</li>`).join('')}</ul>
+  </details>` : '';
+  const phraseAudio = phraseVoiceMarkup(exampleText);
+  const exampleAudio = record?.example_audio;
+  const sentenceAudio = phraseAudio || (exampleAudio
+    ? `<section class="lesson-example-audio"><strong>${interfaceCopy('lesson.audioIllustrative', 'Illustrative synthetic reading · Norwegian voice')}</strong>
+        ${audioMarkup(exampleAudio.audio_url, exampleText)}<p>${interfaceCopy('lesson.audioCaveat', 'Draft reading with Norwegian synthetic pronunciation and phrasing.')}</p></section>` : '');
+  return wordReadings || sentenceAudio ? `<div class="lesson-pronunciation">${sentenceAudio}${wordReadings}</div>` : '';
 }
 function posLabel(pos) {
   return interfaceMessage('words.pos.' + pos, pos).text;
@@ -461,7 +465,7 @@ function formAliasesMarkup(e) {
 function exampleMarkup(e) {
   if (successorEdition()) {
     if (e.example_evidence_class !== 'model_proposed' || !e.example || !e.example_translation) return '';
-    return `<h3>Example sentence</h3><section class="bound-example"><p>${esc(e.example)}</p><p>${esc(e.example_translation)}</p><p class="example-note">Model-proposed for learning; not taken from native texts.</p></section>`;
+    return `<h3>Example sentence</h3><section class="bound-example"><p>${esc(e.example)}</p><p>${esc(e.example_translation)}</p><p class="example-note">Model-proposed for learning; not taken from native texts.</p>${phraseVoiceMarkup(e.example)}</section>`;
   }
   if (!state.curriculum?.context_preview && !state.curriculum?.recommended_meaning_preview) return '';
   const rows = Array.isArray(e.example_bindings) ? e.example_bindings : [];
@@ -476,12 +480,26 @@ function exampleMarkup(e) {
 }
 function wordVoiceMarkup(entry, norwegianUrl) {
   const alternatives = Object.hasOwn(wordVoiceClips, entry.candidate_id) ? wordVoiceClips[entry.candidate_id] : null;
-  if (!alternatives || !norwegianUrl) return audioMarkup(norwegianUrl, entry.form);
-  const listen = interfaceMessage('words.listenTo', 'Listen to {word}', {word: entry.form});
+  return alternatives && norwegianUrl
+    ? voiceComparisonMarkup(entry.form, {...alternatives, no: norwegianUrl})
+    : audioMarkup(norwegianUrl, entry.form);
+}
+
+function phraseVoiceMarkup(text) {
+  if (!Object.hasOwn(phraseVoiceClips, text)) return '';
+  return `<section class="lesson-example-audio">
+    <strong>${interfaceCopy('lesson.audioComparisons', 'Illustrative synthetic readings')}</strong>
+    ${voiceComparisonMarkup(text, phraseVoiceClips[text])}
+    <p>${interfaceCopy('lesson.audioComparisonsNote', 'Each voice reads the same written Skandisk example. Pronunciation is unverified.')}</p>
+  </section>`;
+}
+
+function voiceComparisonMarkup(text, sources) {
+  const listen = interfaceMessage('words.listenTo', 'Listen to {word}', {word: text});
   const voices = [
-    ['source.swedish', 'Swedish', alternatives.sv],
-    ['source.danish', 'Danish', alternatives.da],
-    ['source.bokmal', 'Norwegian Bokmål', norwegianUrl],
+    ['source.swedish', 'Swedish', sources.sv],
+    ['source.danish', 'Danish', sources.da],
+    ['source.bokmal', 'Norwegian Bokmål', sources.no],
   ];
   return `<div class="word-voice-comparison">${voices.map(([key, fallback, url]) => {
     const name = learnerLocale?.message(key) ?? {text: fallback, lang: 'en'};
@@ -639,7 +657,8 @@ function renderPronunciations() {
   const found = projectProposals().filter(p => (!q || norm([p.form,p.english_gloss,p.ipa_proposal,p.candidate_id].join(' ')).includes(q)) && (!state.pronunciationCategory || (selectedCategory ? containsPhone(p,selectedCategory) : textValue(p.category) === state.pronunciationCategory)));
   const pages = Math.max(1,Math.ceil(found.length/PAGE_SIZE)); state.pronunciationPage = Math.min(state.pronunciationPage,pages);
   const offset = (state.pronunciationPage-1)*PAGE_SIZE;
-  document.querySelector('#pronunciation-results').innerHTML = `<p class="result-summary">${interfaceCopy("sounds.resultCount", "Words: {count}", {count:interfaceNumber(found.length)})}${found.length ? ` · ${interfaceCopy("sounds.resultRange", "Showing {first}–{last}", {first:interfaceNumber(offset+1),last:interfaceNumber(Math.min(offset+PAGE_SIZE,found.length))})}` : ''}</p>${found.length ? `<div class="grid three audio-grid">${found.slice(offset,offset+PAGE_SIZE).map(p => `<article class="panel audio-card"><h3>${esc(p.form)}</h3><p lang="en">${esc(p.english_gloss)}</p>${p.ipa_proposal ? `<p class="ipa">/${esc(p.ipa_proposal)}/</p>` : `<p>${interfaceCopy("sounds.noIpa", "No IPA draft yet.")}</p>`}${audioMarkup(p.audio_url,p.form)}<button class="button small secondary" data-proposal-entry="${esc(p.candidate_id)}">${interfaceCopy("dictionary", "Word details")} →</button></article>`).join('')}</div><div class="pagination"><button id="previous-sounds" class="button small secondary"${state.pronunciationPage===1 ? ' disabled' : ''}>${interfaceCopy("page.previous", "← Previous")}</button><span>${interfaceCopy("page.number", "Page {count} of {total}", {count:interfaceNumber(state.pronunciationPage),total:interfaceNumber(pages)})}</span><button id="next-sounds" class="button small secondary"${state.pronunciationPage===pages ? ' disabled' : ''}>${interfaceCopy("page.next", "Next →")}</button></div>` : `<p class="panel empty">${interfaceCopy("sounds.none", "No matching words. Try another search or clear the sound filter.")}</p>`}`;
+  document.querySelector('#pronunciation-results').innerHTML = `<p class="result-summary">${interfaceCopy("sounds.resultCount", "Words: {count}", {count:interfaceNumber(found.length)})}${found.length ? ` · ${interfaceCopy("sounds.resultRange", "Showing {first}–{last}", {first:interfaceNumber(offset+1),last:interfaceNumber(Math.min(offset+PAGE_SIZE,found.length))})}` : ''}</p>${found.length ? `<div class="grid three audio-grid">${found.slice(offset,offset+PAGE_SIZE).map(p => `<article class="panel audio-card"><h3>${esc(p.form)}</h3><p lang="en">${esc(p.english_gloss)}</p>${p.ipa_proposal ? `<p class="ipa">/${esc(p.ipa_proposal)}/</p>` : `<p>${interfaceCopy("sounds.noIpa", "No IPA draft yet.")}</p>`}${wordVoiceMarkup(p, p.audio_url)}<button class="button small secondary" data-proposal-entry="${esc(p.candidate_id)}">${interfaceCopy("dictionary", "Word details")} →</button></article>`).join('')}</div><div class="pagination"><button id="previous-sounds" class="button small secondary"${state.pronunciationPage===1 ? ' disabled' : ''}>${interfaceCopy("page.previous", "← Previous")}</button><span>${interfaceCopy("page.number", "Page {count} of {total}", {count:interfaceNumber(state.pronunciationPage),total:interfaceNumber(pages)})}</span><button id="next-sounds" class="button small secondary"${state.pronunciationPage===pages ? ' disabled' : ''}>${interfaceCopy("page.next", "Next →")}</button></div>` : `<p class="panel empty">${interfaceCopy("sounds.none", "No matching words. Try another search or clear the sound filter.")}</p>`}`;
+  bindVoicePlayers(document.querySelector('#pronunciation-results'));
   document.querySelectorAll('[data-proposal-entry]').forEach(b => b.addEventListener('click', () => openWord(b.dataset.proposalEntry)));
   document.querySelector('#previous-sounds')?.addEventListener('click', () => {state.pronunciationPage--;renderPronunciations();});
   document.querySelector('#next-sounds')?.addEventListener('click', () => {state.pronunciationPage++;renderPronunciations();});
@@ -721,11 +740,13 @@ async function init() {
   const results = await Promise.allSettled([loadJson('./data/curriculum.json'),loadJson('./data/pronunciation.json')]);
   if (results[0].status === 'fulfilled' && Array.isArray(results[0].value.entries)) {state.curriculum = results[0].value; state.curriculum.entries.sort((a,b) => Number(a.learning_sequence ?? a.sequence ?? Infinity)-Number(b.learning_sequence ?? b.sequence ?? Infinity));} else state.errors.push('curriculum');
   if (successorEdition()) {
-    const [manifest, comparisons] = await Promise.all([
+    const [manifest, phrases, comparisons] = await Promise.all([
       loadJson('./data/word-voices.json').catch(() => null),
+      loadJson('./data/phrase-voices.json').catch(() => null),
       loadJson('./data/source-form-comparisons.json').catch(() => null),
     ]);
     if (manifest?.schema === 'skandisk_word_voice_index_v1' && manifest.entries) wordVoiceClips = manifest.entries;
+    if (phrases?.schema === 'skandisk_phrase_voice_index_v1' && phrases.entries) phraseVoiceClips = phrases.entries;
     if (comparisons?.schema === 'skandisk_source_form_comparisons_v1'
         && comparisons.edition_id === state.curriculum.edition_id && Array.isArray(comparisons.entries)) {
       sourceFormComparisons = comparisons.entries.filter(row => row

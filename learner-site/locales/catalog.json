@@ -1953,6 +1953,18 @@
           "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
           "status": "draft",
           "text": "Kilder og sammenligninger"
+        },
+        "learner.lesson.audioComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "45b5577e6bbc3cb188582716e480c4f7a23128885b3a7d55a2d8931069533eb0",
+          "status": "draft",
+          "text": "Illustrative syntetiske oplæsninger"
+        },
+        "learner.lesson.audioComparisonsNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
+          "status": "draft",
+          "text": "Hver stemme læser det samme skrevne Skandisk-eksempel. Udtalen er ikke verificeret."
         }
       }
     },
@@ -3909,6 +3921,18 @@
           "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
           "status": "source",
           "text": "Sources and comparisons"
+        },
+        "learner.lesson.audioComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "45b5577e6bbc3cb188582716e480c4f7a23128885b3a7d55a2d8931069533eb0",
+          "status": "source",
+          "text": "Illustrative synthetic readings"
+        },
+        "learner.lesson.audioComparisonsNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
+          "status": "source",
+          "text": "Each voice reads the same written Skandisk example. Pronunciation is unverified."
         }
       }
     },
@@ -5865,6 +5889,18 @@
           "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
           "status": "draft",
           "text": "Kilder og sammenligninger"
+        },
+        "learner.lesson.audioComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "45b5577e6bbc3cb188582716e480c4f7a23128885b3a7d55a2d8931069533eb0",
+          "status": "draft",
+          "text": "Illustrerende syntetiske opplesninger"
+        },
+        "learner.lesson.audioComparisonsNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
+          "status": "draft",
+          "text": "Hver stemme leser det samme skrevne Skandisk-eksemplet. Uttalen er ikke verifisert."
         }
       }
     },
@@ -7821,6 +7857,18 @@
           "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
           "status": "draft",
           "text": "Kilder og sammenligninger"
+        },
+        "learner.lesson.audioComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "45b5577e6bbc3cb188582716e480c4f7a23128885b3a7d55a2d8931069533eb0",
+          "status": "draft",
+          "text": "Illustrative syntetiske lesinger"
+        },
+        "learner.lesson.audioComparisonsNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
+          "status": "draft",
+          "text": "Hver stemme leser det samme skrevne Skandisk-eksempel. Uttalen er ikke verifisert."
         }
       }
     },
@@ -9777,6 +9825,18 @@
           "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
           "status": "draft",
           "text": "Källor och jämförelser"
+        },
+        "learner.lesson.audioComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "45b5577e6bbc3cb188582716e480c4f7a23128885b3a7d55a2d8931069533eb0",
+          "status": "draft",
+          "text": "Illustrativa syntetiska uppläsningar"
+        },
+        "learner.lesson.audioComparisonsNote": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
+          "status": "draft",
+          "text": "Varje röst läser samma skrivna Skandisk-exempel. Uttalet är inte verifierat."
         }
       }
     }

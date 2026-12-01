@@ -1,0 +1,1122 @@
+{
+  "schema": "skandisk_phrase_voice_comparison_v1",
+  "lesson_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "curriculum_sha256": "5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7",
+  "voices": {
+    "sv": {
+      "name": "Swedish NST medium",
+      "revision": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7",
+      "path": "sv/sv_SE/nst/medium",
+      "model_sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e",
+      "config_sha256": "d45dd74cbb4eca58694bf04a97e243044092476f28a55ae26424f0653086980a"
+    },
+    "da": {
+      "name": "Danish Talesyntese medium",
+      "revision": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7",
+      "path": "da/da_DK/talesyntese/medium",
+      "model_sha256": "b9271efd25f7b8494bbd28d48dd675c8c119daa284f3ee488008935f515f1241",
+      "config_sha256": "89fe13bd251406cc0088570d103ea7ac35823211d8466faf913268ab8506f41b",
+      "use_scope": "Noncommercial speech-synthesis research comparison",
+      "base_data_terms": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html"
+    },
+    "no": {
+      "name": "Norwegian Talesyntese medium",
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "path": "no/no_NO/talesyntese/medium",
+      "model_sha256": "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f",
+      "config_sha256": "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b05865"
+    }
+  },
+  "engine": "Piper 1.8.0",
+  "entries": {
+    "12 345,67 NOK": {
+      "sv": {
+        "file": "sv-f077bb74b0457c8836e7.mp3",
+        "sha256": "6462a89b76663081bc094e05831316ed066b6e89cb216b4a6c491908247ad241",
+        "bytes": 24163
+      },
+      "da": {
+        "file": "da-f077bb74b0457c8836e7.mp3",
+        "sha256": "3335faaabc651f01f16b5976d08124d2be4f938b94cf0e654fbf1b518c238173",
+        "bytes": 16718
+      },
+      "no": {
+        "file": "no-f077bb74b0457c8836e7.mp3",
+        "sha256": "4ccd6e9b2a17cc1349e18646208d61460699afc7db51c22c75f8f9daab026523",
+        "bytes": 16326
+      }
+    },
+    "2026-10-21": {
+      "sv": {
+        "file": "sv-cb377837061e51a8a2c5.mp3",
+        "sha256": "6cbbd8d412696fde338f8925f7706bd011f1ca5fab8e38fc4a5d68bc7ab442ba",
+        "bytes": 15151
+      },
+      "da": {
+        "file": "da-cb377837061e51a8a2c5.mp3",
+        "sha256": "35d109c128d3f47cd036a9bc9878c884c7fb40851ea6fd6774681dac009c8606",
+        "bytes": 16326
+      },
+      "no": {
+        "file": "no-cb377837061e51a8a2c5.mp3",
+        "sha256": "10ecdcd964d6b51cdf6375fa3ab660534f17f56e94570a203ed70403ea7a5c79",
+        "bytes": 13584
+      }
+    },
+    "21.": {
+      "sv": {
+        "file": "sv-92c62d38adae151110fd.mp3",
+        "sha256": "ea3ae9076d22442a7ec90106f6c5560203c10af982ebacc8e45582847486589d",
+        "bytes": 6008
+      },
+      "da": {
+        "file": "da-92c62d38adae151110fd.mp3",
+        "sha256": "49d0516f6bc5c596466fab5e3328e8dc0170b0598d4268bca07419b4241e7b0b",
+        "bytes": 5486
+      },
+      "no": {
+        "file": "no-92c62d38adae151110fd.mp3",
+        "sha256": "77cce82e21e984febca27480d8a1745d373b5fe7ef8e733ab573a44cff43a5ca",
+        "bytes": 6008
+      }
+    },
+    "Anna gav mig en bok.": {
+      "sv": {
+        "file": "sv-57bc8f3fa5e8a9b26887.mp3",
+        "sha256": "1030902f520a052dfda6391af5140c77de0131a35b70a19209d6304dd6a919f2",
+        "bytes": 9143
+      },
+      "da": {
+        "file": "da-57bc8f3fa5e8a9b26887.mp3",
+        "sha256": "5172080ae3b4c41406bb417796e58dc8f821082e57db19943f50e507b66dfc1e",
+        "bytes": 6661
+      },
+      "no": {
+        "file": "no-57bc8f3fa5e8a9b26887.mp3",
+        "sha256": "eb1f4b5d379256562ac143e11e550d68ca2d33b5e01eb01b8aa580905bb842aa",
+        "bytes": 9143
+      }
+    },
+    "Bor du i et hus? — Ja.": {
+      "sv": {
+        "file": "sv-c7f84d09742cad462531.mp3",
+        "sha256": "9d45d371cc8505fb4479e496b4ae9b578065a56a53ece7e9cf7a6d0552b876a0",
+        "bytes": 14106
+      },
+      "da": {
+        "file": "da-c7f84d09742cad462531.mp3",
+        "sha256": "a2c2445d4fcaf0011d78c7c303a825b1021ba54004fc8feeca4b2b93e97fc8d2",
+        "bytes": 8490
+      },
+      "no": {
+        "file": "no-c7f84d09742cad462531.mp3",
+        "sha256": "0648491267c4e818a7c0bd2b5f6a6f4fd4184df15ac2da81012af876808acada",
+        "bytes": 10579
+      }
+    },
+    "Det er Annas bok.": {
+      "sv": {
+        "file": "sv-d996b1768d76fad5e284.mp3",
+        "sha256": "63e31c71a9d394b97c95c0a17b95b64068d770528b5ec97ff1c64e63dd11513b",
+        "bytes": 8751
+      },
+      "da": {
+        "file": "da-d996b1768d76fad5e284.mp3",
+        "sha256": "d05f99611f981dcc9f99eddbdf593a961b44d6abb4ebd4ec329b6a8901b31d58",
+        "bytes": 6008
+      },
+      "no": {
+        "file": "no-d996b1768d76fad5e284.mp3",
+        "sha256": "44a1714d33b1f7565a08663f11a1503f3602522aa9c3fedf0cfb0ff48c52d873",
+        "bytes": 7706
+      }
+    },
+    "Det er en bok til Lars.": {
+      "sv": {
+        "file": "sv-3793e9ca12e853f78a3e.mp3",
+        "sha256": "657183c8b5c6ba37ca2277a47a25584c9ed8b04d45f43b2dd464f33cf5f47e48",
+        "bytes": 10318
+      },
+      "da": {
+        "file": "da-3793e9ca12e853f78a3e.mp3",
+        "sha256": "19418525b132774452babc61f0661fd6bbc96937117f033b04cf44a351058f48",
+        "bytes": 7314
+      },
+      "no": {
+        "file": "no-3793e9ca12e853f78a3e.mp3",
+        "sha256": "06fec6af3960e6a6be04321a693cb8359d560bf943fbadaad4adc7f3f04adf5e",
+        "bytes": 8098
+      }
+    },
+    "Det er min bok. / Det er mitt hus.": {
+      "sv": {
+        "file": "sv-6526e953b0bdf49a80c4.mp3",
+        "sha256": "87a8c9378265d0662cf2fe4457cc6cca256e9f3f13c25d0f5242b9621bb1dbfe",
+        "bytes": 14106
+      },
+      "da": {
+        "file": "da-6526e953b0bdf49a80c4.mp3",
+        "sha256": "9cd8391cf5368f6758f0f7d87229b3104e846433e280ca46149a16cd8027e17f",
+        "bytes": 10057
+      },
+      "no": {
+        "file": "no-6526e953b0bdf49a80c4.mp3",
+        "sha256": "e2ceac4bb64cea04aeba34b32ee654cfd2a803be05c6bf559cf7dc636b3deef7",
+        "bytes": 13714
+      }
+    },
+    "Det er mine bøker.": {
+      "sv": {
+        "file": "sv-196de1023a36d0caddd8.mp3",
+        "sha256": "9eacd21a2e7f84246da854f63e4ee12c351c163a07822425785577439c72d74e",
+        "bytes": 7575
+      },
+      "da": {
+        "file": "da-196de1023a36d0caddd8.mp3",
+        "sha256": "98979d1900db3a322c0bc977efca44fe79ba9dcb236f73a7daff440560276507",
+        "bytes": 5616
+      },
+      "no": {
+        "file": "no-196de1023a36d0caddd8.mp3",
+        "sha256": "3da65f9fe52c81ee9ded1ad7201587bea98f5509c31aaa3651fd62451645552b",
+        "bytes": 7445
+      }
+    },
+    "Du er Anna.": {
+      "sv": {
+        "file": "sv-bf75796027bebc818a8d.mp3",
+        "sha256": "3f647dda8302f411ca5e259b3ab75f94327db8a3d73ab6ce77d760af9f8895a0",
+        "bytes": 5877
+      },
+      "da": {
+        "file": "da-bf75796027bebc818a8d.mp3",
+        "sha256": "cd320ae3af3820988e5b73a65a5c5cc992870f110732a0032eda551b311dd529",
+        "bytes": 3526
+      },
+      "no": {
+        "file": "no-bf75796027bebc818a8d.mp3",
+        "sha256": "ad645ebbc2df9d3e35de1f228393744cefcd1820f6bcdea999d0aeb228635e00",
+        "bytes": 5747
+      }
+    },
+    "Har du en bok? — Nej.": {
+      "sv": {
+        "file": "sv-6cf0e85851e345db48fa.mp3",
+        "sha256": "d4ab223b9993e23d937c927c5b1dbad9f08ae6b9aa393f7bbb31853d29af9536",
+        "bytes": 10318
+      },
+      "da": {
+        "file": "da-6cf0e85851e345db48fa.mp3",
+        "sha256": "f6fe0128eb10aec4e619db748ea6d032612e0851f1683d0ab84673b20e466234",
+        "bytes": 7184
+      },
+      "no": {
+        "file": "no-6cf0e85851e345db48fa.mp3",
+        "sha256": "ea98e803d2534cf0020096ca3d03a83367f47a730aa7c70174ecc618a76c98a1",
+        "bytes": 10710
+      }
+    },
+    "Hej! Jeg er Anna.": {
+      "sv": {
+        "file": "sv-a6d4aa9b5b9037479158.mp3",
+        "sha256": "48785109a3355eef9b10c18123ec121efd6a1f498d22f4abc521bd8807890672",
+        "bytes": 8751
+      },
+      "da": {
+        "file": "da-a6d4aa9b5b9037479158.mp3",
+        "sha256": "4df50679b9a7ac44f4c45ee052542a74fdee195c7676c8b4a912a21379e5d910",
+        "bytes": 6530
+      },
+      "no": {
+        "file": "no-a6d4aa9b5b9037479158.mp3",
+        "sha256": "003d3a80e0da06194f5a015065c707f2a7f1a9ef528646fe79e6841a11213cc0",
+        "bytes": 9926
+      }
+    },
+    "Hva drikker du? — Jeg drikker melk.": {
+      "sv": {
+        "file": "sv-926dc82e0900e800d93c.mp3",
+        "sha256": "4a8ce3015200ac0ac459a9112d79e5fcfd07f0aa06f793e8ac55674f9d8b5804",
+        "bytes": 14237
+      },
+      "da": {
+        "file": "da-926dc82e0900e800d93c.mp3",
+        "sha256": "f78ac84889b7adc135519a68b13f7cef9fd4e20decf184f788eb7e38f47b2c66",
+        "bytes": 9012
+      },
+      "no": {
+        "file": "no-926dc82e0900e800d93c.mp3",
+        "sha256": "0e496b36c36a718a7cf1050ff427d0487e9eeded8f6b92303bba76a9362c80bc",
+        "bytes": 12539
+      }
+    },
+    "Hva spiser du? — Jeg spiser brød.": {
+      "sv": {
+        "file": "sv-09728d4f5bc49de49349.mp3",
+        "sha256": "69fa2386accb219924a5d76c1199d6ed8fc5e79d83d981aff3b092940b6ebbdf",
+        "bytes": 15020
+      },
+      "da": {
+        "file": "da-09728d4f5bc49de49349.mp3",
+        "sha256": "c2d523a43874d88bef65466f52fc5b4cacf419c36e6e273108c61fbdd673ef02",
+        "bytes": 10188
+      },
+      "no": {
+        "file": "no-09728d4f5bc49de49349.mp3",
+        "sha256": "fd8347b22e111d87a53caf43cf367f6afc4642cf02bf1b649b25b3f5d17bb2d5",
+        "bytes": 13322
+      }
+    },
+    "Hvem har en bok? — Anna har en bok.": {
+      "sv": {
+        "file": "sv-f13bde08849345b1e738.mp3",
+        "sha256": "d30728d336d20f905a282941470606f946fd3bb3fd5e18c06dc60d2734b185a4",
+        "bytes": 13584
+      },
+      "da": {
+        "file": "da-f13bde08849345b1e738.mp3",
+        "sha256": "a5170b21cf6b452d274f91116206f49f873ed44dfa0dc5571ca071a431ec1bd9",
+        "bytes": 10057
+      },
+      "no": {
+        "file": "no-f13bde08849345b1e738.mp3",
+        "sha256": "10eadd1cd564cb6dc61b1040370f4fb130311bf6064941caae5485bf710d4c67",
+        "bytes": 15020
+      }
+    },
+    "Hvor bor du? — Jeg bor i et hus.": {
+      "sv": {
+        "file": "sv-672661de79029d415b25.mp3",
+        "sha256": "42b68befe866fbba8ad7726f383c70c7235519113e46383b8aad7b8e5c5fa445",
+        "bytes": 15282
+      },
+      "da": {
+        "file": "da-672661de79029d415b25.mp3",
+        "sha256": "fe74773a004651dc72a08de26cfb450a8db482e32fd03f7d96cad50b8a39bb79",
+        "bytes": 9273
+      },
+      "no": {
+        "file": "no-672661de79029d415b25.mp3",
+        "sha256": "942d20bd0650ca09105cb9b1bb43fb5a778a105586eaf447f72afa564a1ceaca",
+        "bytes": 12016
+      }
+    },
+    "I dag fikk jeg en bok.": {
+      "sv": {
+        "file": "sv-274fa8a0c13a6db13c68.mp3",
+        "sha256": "72e435ec5d3934956f82175a71603d690e5077c4affe4a93f843ceadd7619efc",
+        "bytes": 10971
+      },
+      "da": {
+        "file": "da-274fa8a0c13a6db13c68.mp3",
+        "sha256": "2807488ab4e65af285c979582865779ecce9dd9961f16a88bc05ff5aafc7c52c",
+        "bytes": 6661
+      },
+      "no": {
+        "file": "no-274fa8a0c13a6db13c68.mp3",
+        "sha256": "d7e5512355fd96e2727d7bf8e520eb294a24bd86b165cdecee16afc0a0f21dd7",
+        "bytes": 8882
+      }
+    },
+    "I et hus bor jeg.": {
+      "sv": {
+        "file": "sv-41a07bb72d6feea871aa.mp3",
+        "sha256": "e037a67366321dfa6626f88785a39d06ac892de3062da7f9e1266ee1bc973b09",
+        "bytes": 9926
+      },
+      "da": {
+        "file": "da-41a07bb72d6feea871aa.mp3",
+        "sha256": "d5b46420f8cfb4fb02613323061414409babdf00cd6fb128c6e5d8848057e317",
+        "bytes": 6139
+      },
+      "no": {
+        "file": "no-41a07bb72d6feea871aa.mp3",
+        "sha256": "35ee00ca529e0ffa62314b09cb98947011bceee0d8340a38f9a80df7fb56f30b",
+        "bytes": 7053
+      }
+    },
+    "Jeg bor i et hus.": {
+      "sv": {
+        "file": "sv-92d00c6828ccec5f0031.mp3",
+        "sha256": "da515052d256e81385d36bdfc4dde956f8cd45c887ec5cccab182727bc4fff9f",
+        "bytes": 10449
+      },
+      "da": {
+        "file": "da-92d00c6828ccec5f0031.mp3",
+        "sha256": "f31c4cf2f3df00dbb16cbb9ae443461ace6479dbd8b2f856cdb050c197b9e96b",
+        "bytes": 6139
+      },
+      "no": {
+        "file": "no-92d00c6828ccec5f0031.mp3",
+        "sha256": "cd71ff469b30c9fe6b706fe9ce0c1ea6425907a87bb986c97dbd6a8654b75633",
+        "bytes": 7314
+      }
+    },
+    "Jeg bor i et lite hus.": {
+      "sv": {
+        "file": "sv-9665a89266709516035a.mp3",
+        "sha256": "607e5a428664b45a2cc4492634733770acc5dca3ecfa064c1457cce69f3cf82e",
+        "bytes": 11363
+      },
+      "da": {
+        "file": "da-9665a89266709516035a.mp3",
+        "sha256": "24cd9e900195267c61436fba6b497d5e16f948091675e145d17d0ec6e9bbd650",
+        "bytes": 8228
+      },
+      "no": {
+        "file": "no-9665a89266709516035a.mp3",
+        "sha256": "1a63474cab99ad631946a6b478af07f9521e38442b2ed28035e9279b27ffd988",
+        "bytes": 8228
+      }
+    },
+    "Jeg bor i et stort hus.": {
+      "sv": {
+        "file": "sv-d7af3fe235da89d717ba.mp3",
+        "sha256": "56cae2dcf30bbe8ce72026253bd09770db76b9fe165eec4cfc037d06e72d3de0",
+        "bytes": 10971
+      },
+      "da": {
+        "file": "da-d7af3fe235da89d717ba.mp3",
+        "sha256": "9bcd7102e8f74c4d5a348c604dfc270c7d2b536c7d8059ad6ca9fda762cb8895",
+        "bytes": 8228
+      },
+      "no": {
+        "file": "no-d7af3fe235da89d717ba.mp3",
+        "sha256": "b58c0a84bfe19800bd40599334c82aa37bffdb5885998f03b5cd0617f586e058",
+        "bytes": 8490
+      }
+    },
+    "Jeg drikker vann. / Jeg spiser frukt.": {
+      "sv": {
+        "file": "sv-00052ad531b4bed43887.mp3",
+        "sha256": "11a6bee4242748f5e983042b1604c985415372ae42d5bc96ed2230667e90f3bf",
+        "bytes": 18677
+      },
+      "da": {
+        "file": "da-00052ad531b4bed43887.mp3",
+        "sha256": "5a4265519159edb09a234831cd99d4ef45a1be84aa6828a6988f9d9fca97fbdd",
+        "bytes": 10841
+      },
+      "no": {
+        "file": "no-00052ad531b4bed43887.mp3",
+        "sha256": "9611c057eb4b707f8c5dd03ab0a3207903a863f82e11798723c36e661b2728a8",
+        "bytes": 14237
+      }
+    },
+    "Jeg fikk en bok fra Anna.": {
+      "sv": {
+        "file": "sv-6f5e0b74c7078c96c6ea.mp3",
+        "sha256": "de1e3cf9e9403c1deb755a3fb222628553fd2279444185e205a8396e4aa8e058",
+        "bytes": 10971
+      },
+      "da": {
+        "file": "da-6f5e0b74c7078c96c6ea.mp3",
+        "sha256": "f74b34e200c50c04b9538c30e62bc336eb69f5c7dadab72ff616eecff258cc56",
+        "bytes": 7445
+      },
+      "no": {
+        "file": "no-6f5e0b74c7078c96c6ea.mp3",
+        "sha256": "b6de4b20309c1bf8d0b87610ac4e8bfb1ade5295d476061077d3303ad27b77c9",
+        "bytes": 8098
+      }
+    },
+    "Jeg fikk en bok i dag.": {
+      "sv": {
+        "file": "sv-80fc022be715cebc9a72.mp3",
+        "sha256": "da34a5bf9167b983972ae832929d08fef9be5cf9ac2828cbfd8fbe99d4a30d14",
+        "bytes": 11494
+      },
+      "da": {
+        "file": "da-80fc022be715cebc9a72.mp3",
+        "sha256": "f38111f4f406fcc638221f673909a173016bb7441f6b15254274e8554df8980c",
+        "bytes": 6792
+      },
+      "no": {
+        "file": "no-80fc022be715cebc9a72.mp3",
+        "sha256": "972e484b606c6c4b1e5081e6451bbdc9b7512506199508628b431616bdec0429",
+        "bytes": 7967
+      }
+    },
+    "Jeg fikk en bok i dag. → I dag fikk jeg en bok.": {
+      "sv": {
+        "file": "sv-55d498d22392577ebb29.mp3",
+        "sha256": "039f96097264d34e8685acc131a627ff7ad107591fa0e1fd3a49d9ff6820a495",
+        "bytes": 25992
+      },
+      "da": {
+        "file": "da-55d498d22392577ebb29.mp3",
+        "sha256": "6a6f68d51665214c0fa8b64081d000ef1114eeca453bea1cbd6152ffbaceddae",
+        "bytes": 13453
+      },
+      "no": {
+        "file": "no-55d498d22392577ebb29.mp3",
+        "sha256": "53659fe5f43efe61dfddf66a7c7a27fcbb24fbd987aa6a86120b5adc7b823c90",
+        "bytes": 16718
+      }
+    },
+    "Jeg har behov for vann.": {
+      "sv": {
+        "file": "sv-54813d9068a52628e4ca.mp3",
+        "sha256": "4a158fca3cd13d199edee19147cde7ae7352e2cc668c0eaf3e5c5cf14eb9f945",
+        "bytes": 10188
+      },
+      "da": {
+        "file": "da-54813d9068a52628e4ca.mp3",
+        "sha256": "c0118b6a046681b2ccba77e28c87cff7febcd0e7475d48b18ab3690724030250",
+        "bytes": 6139
+      },
+      "no": {
+        "file": "no-54813d9068a52628e4ca.mp3",
+        "sha256": "365b2e5bcdd9af8da24ceee893eb3c125317e7ba92cdd64166912898ef0c6603",
+        "bytes": 7314
+      }
+    },
+    "Jeg har en bok.": {
+      "sv": {
+        "file": "sv-7e37b58f25518f3000b0.mp3",
+        "sha256": "2aec438627cc0c4e921950e2f3b533e2c2ef31eff6a71624a81fc9f77fc84be7",
+        "bytes": 5486
+      },
+      "da": {
+        "file": "da-7e37b58f25518f3000b0.mp3",
+        "sha256": "028da45ae3c5716c757f624c69ddb0d047c1c501eb7297b253c9e834acd2badf",
+        "bytes": 4571
+      },
+      "no": {
+        "file": "no-7e37b58f25518f3000b0.mp3",
+        "sha256": "72099c9bf8d44512dc5dfd0e6d71f803732776c9cf724a31665c21e320f0dd87",
+        "bytes": 7314
+      }
+    },
+    "Jeg har en bok. / Jeg bor i et hus.": {
+      "sv": {
+        "file": "sv-7c65786e8877a3ecd219.mp3",
+        "sha256": "c231eaf47e79e34bb5ce6cfc28fa23fcbfcc2f876278d89196bc1711d93ccbab",
+        "bytes": 16196
+      },
+      "da": {
+        "file": "da-7c65786e8877a3ecd219.mp3",
+        "sha256": "416e145263f8400c1650574ebaa061d4aefcd1477264db3f7008d229f1a9fece",
+        "bytes": 10449
+      },
+      "no": {
+        "file": "no-7c65786e8877a3ecd219.mp3",
+        "sha256": "c60e656255df61e8d992a7ff7351fbd5bd10057e98a28a793e24f78508191a47",
+        "bytes": 14367
+      }
+    },
+    "Jeg har en stor bok.": {
+      "sv": {
+        "file": "sv-f76e32b42577ca66c7a2.mp3",
+        "sha256": "3d95b328c3c389a408dc930d538b52b46fe51c7812fc1c7e9fd9646511ba4b5b",
+        "bytes": 8620
+      },
+      "da": {
+        "file": "da-f76e32b42577ca66c7a2.mp3",
+        "sha256": "ff3d1882c2e89033163164228d248a196d67818431b17da3038a04876115a257",
+        "bytes": 6008
+      },
+      "no": {
+        "file": "no-f76e32b42577ca66c7a2.mp3",
+        "sha256": "b423efbc06579a85fec51fb08c0e96efef451c9b306dfa6cdbc0b0f1fd2fe686",
+        "bytes": 8359
+      }
+    },
+    "Jeg har ikke en bok.": {
+      "sv": {
+        "file": "sv-b64a5ed672e9d3c1f6af.mp3",
+        "sha256": "2be15c0599e16978a4d2d600e24e517b223c01ca591767e14adcef4de3aa4842",
+        "bytes": 8751
+      },
+      "da": {
+        "file": "da-b64a5ed672e9d3c1f6af.mp3",
+        "sha256": "f317b927f51b4e63cbd5f3bd02d306217be3f7c56fb1f9069e8fda2f7e4c16c6",
+        "bytes": 5877
+      },
+      "no": {
+        "file": "no-b64a5ed672e9d3c1f6af.mp3",
+        "sha256": "7ecadee5092843db726596c416cd44d006a9ab9ca585f92a026315b00435b140",
+        "bytes": 7837
+      }
+    },
+    "Jeg har penger.": {
+      "sv": {
+        "file": "sv-395874472f1dc6bbb123.mp3",
+        "sha256": "3452c32f2b4f4d9c1d6bdfcb70c4956170d584f143629f246963e47a9421779c",
+        "bytes": 6008
+      },
+      "da": {
+        "file": "da-395874472f1dc6bbb123.mp3",
+        "sha256": "a28c8942264e1da7fcd0b818cc8ec97258efbd002be6db2839cc53557b447857",
+        "bytes": 4571
+      },
+      "no": {
+        "file": "no-395874472f1dc6bbb123.mp3",
+        "sha256": "86674d20825867c7b5b20ea289e1fba04f33d90ffa53609b6354475078388c88",
+        "bytes": 6008
+      }
+    },
+    "Jeg har to bøker.": {
+      "sv": {
+        "file": "sv-4b58340ace0688d6e901.mp3",
+        "sha256": "0a5c99ded40fb37417b2cbc9060d54cafd216556a2b4e04672c14729efd923fd",
+        "bytes": 8882
+      },
+      "da": {
+        "file": "da-4b58340ace0688d6e901.mp3",
+        "sha256": "35b5e3042d5e4a00ca5ba9a05e00ce6a570f91c19a13d0d8baf484e328976c35",
+        "bytes": 6008
+      },
+      "no": {
+        "file": "no-4b58340ace0688d6e901.mp3",
+        "sha256": "bc6aad4c5fc05e981963027a2e04124d3f456d458804d64dd1356b27fc67e15b",
+        "bytes": 7184
+      }
+    },
+    "Jeg har to store bøker.": {
+      "sv": {
+        "file": "sv-956e0e91ee599f66aacd.mp3",
+        "sha256": "d102577c3c02f96536fcdfdcedc64cb09ff6236808745cf18640ff23c9994faf",
+        "bytes": 9796
+      },
+      "da": {
+        "file": "da-956e0e91ee599f66aacd.mp3",
+        "sha256": "9ca5ccb176490d8f341d5446439de142497ba7956b13581f2341c5bb1e9587b5",
+        "bytes": 7314
+      },
+      "no": {
+        "file": "no-956e0e91ee599f66aacd.mp3",
+        "sha256": "566fab8ad044e7ff32f29022c2c2be09bdefc8e503c9ba07ad31bfff5befecc2",
+        "bytes": 9143
+      }
+    },
+    "Jeg kan lese en bok.": {
+      "sv": {
+        "file": "sv-e2848219688afc0fc132.mp3",
+        "sha256": "04a9b837550fc1d4cc4d28f47c967eb16765ced4f62a173a035732050ced3eaa",
+        "bytes": 10188
+      },
+      "da": {
+        "file": "da-e2848219688afc0fc132.mp3",
+        "sha256": "6ae22f036d2e15d87df97544824ba43bd9e1ed7b75446dd67e90d9d429958e3d",
+        "bytes": 6400
+      },
+      "no": {
+        "file": "no-e2848219688afc0fc132.mp3",
+        "sha256": "d829be90c1e77e8bba65bedd9031a5ffe41d7ccef365b70597ec909e7a39473a",
+        "bytes": 8228
+      }
+    },
+    "Jeg kommer fra et hus. / Jeg kommer til et hus med Anna.": {
+      "sv": {
+        "file": "sv-00085b43f4b5d8149b9e.mp3",
+        "sha256": "426969b014683c48bcbe265e256fb15005d0ef106a78452534a96e2d5e64a363",
+        "bytes": 20898
+      },
+      "da": {
+        "file": "da-00085b43f4b5d8149b9e.mp3",
+        "sha256": "82cde1b564d528cce4d3a890ee92c519a2777dc9241c350aaf8a021e6e448d82",
+        "bytes": 14498
+      },
+      "no": {
+        "file": "no-00085b43f4b5d8149b9e.mp3",
+        "sha256": "1ea951da663153e2ec6b91a323e2419c0974406af90e64edf6f7f905e2748710",
+        "bytes": 17110
+      }
+    },
+    "Jeg ser dig ikke.": {
+      "sv": {
+        "file": "sv-1b1fe285253142dd9088.mp3",
+        "sha256": "6cb322947b1f51cb31ea5c4d5a045830994590ea3a3bbd3dd1c1c783262ae88e",
+        "bytes": 7053
+      },
+      "da": {
+        "file": "da-1b1fe285253142dd9088.mp3",
+        "sha256": "08c0373f3687f698aa34563b498a2f506635d6848b21bd5c4a32347d46f45b5c",
+        "bytes": 4702
+      },
+      "no": {
+        "file": "no-1b1fe285253142dd9088.mp3",
+        "sha256": "78d4a102c2c93e61eaeeb069ac9f4113e0c1c3796fd784df76b92884012833e4",
+        "bytes": 6792
+      }
+    },
+    "Jeg ser dig. / Du ser mig.": {
+      "sv": {
+        "file": "sv-3887e21dc250cbeb3ab1.mp3",
+        "sha256": "0fc39a9fd4903af2b2811be1b7536512b42eb220fd4e5dec6cba336bc75ac218",
+        "bytes": 11755
+      },
+      "da": {
+        "file": "da-3887e21dc250cbeb3ab1.mp3",
+        "sha256": "9cc884dd0ed713bb094d6fb580329a03e6586c24d368dd1af4eeafc1a96a9522",
+        "bytes": 9012
+      },
+      "no": {
+        "file": "no-3887e21dc250cbeb3ab1.mp3",
+        "sha256": "6dea4f72ea7b669c61a0e9d5aba58133f013df3637e20134b4557c25227bb9de",
+        "bytes": 10188
+      }
+    },
+    "Jeg ser en bok på et bord.": {
+      "sv": {
+        "file": "sv-f4191ec20136ab2e06cb.mp3",
+        "sha256": "89b4d383cb4ee218179685f2d7fc1e06384d59628e42e55f8a79b019cfc9e481",
+        "bytes": 10449
+      },
+      "da": {
+        "file": "da-f4191ec20136ab2e06cb.mp3",
+        "sha256": "ab91603e55e931878c113c75726aa0d51d242e74e9f6b3024f3dbe266ff6bc9e",
+        "bytes": 7445
+      },
+      "no": {
+        "file": "no-f4191ec20136ab2e06cb.mp3",
+        "sha256": "bb6c1c2cf7b98817df33443d3675c4745a3d79de97e84d3d0e02f50308134db5",
+        "bytes": 8620
+      }
+    },
+    "Jeg spiser brød.": {
+      "sv": {
+        "file": "sv-8a36f2bb8d76bbc77643.mp3",
+        "sha256": "55e108f18cc840b3f8629b6a67fbd9acc6c2ac31fd948d34147ddf27060f352b",
+        "bytes": 9535
+      },
+      "da": {
+        "file": "da-8a36f2bb8d76bbc77643.mp3",
+        "sha256": "2dc6101ac89acd88c3dc60cf5a8ef96ef38e4fc2206b14d196576e11f3a3c47d",
+        "bytes": 5224
+      },
+      "no": {
+        "file": "no-8a36f2bb8d76bbc77643.mp3",
+        "sha256": "41c4918a658d22828d8b1b3db9cf9e65835dcebeff66a9a5f102b225399d25e9",
+        "bytes": 7314
+      }
+    },
+    "Jeg spiser mat. / Jeg drikker vann.": {
+      "sv": {
+        "file": "sv-272a545dc2bb333264c4.mp3",
+        "sha256": "ac0be4700d62735b9e4219c4327c2c1d913dba13809dc03d7fefa91cc409b9cd",
+        "bytes": 18677
+      },
+      "da": {
+        "file": "da-272a545dc2bb333264c4.mp3",
+        "sha256": "5b819b621044f48e4cb35bb293ecf71cd2a31bee0600a27c85080a9731a4b3b0",
+        "bytes": 10449
+      },
+      "no": {
+        "file": "no-272a545dc2bb333264c4.mp3",
+        "sha256": "a88f58da50052135256789cafad6e95cfc37a2b67e9e34283e6231858a31ce8d",
+        "bytes": 13714
+      }
+    },
+    "Jeg trenger vann.": {
+      "sv": {
+        "file": "sv-9872fc329a749ad08398.mp3",
+        "sha256": "d808ba411fe593eeb86416f67af9d2c413269b256d26b7de761bddf5b143c8da",
+        "bytes": 8228
+      },
+      "da": {
+        "file": "da-9872fc329a749ad08398.mp3",
+        "sha256": "30371876afd9a69b3294a219a3355cd2d48909624bf361ccddce6a41c028cf59",
+        "bytes": 5094
+      },
+      "no": {
+        "file": "no-9872fc329a749ad08398.mp3",
+        "sha256": "e2caaab54b5acccabe5a88ae3b30c50a50ce7ec1505a17e6a8d6ab14d1b0d67c",
+        "bytes": 6269
+      }
+    },
+    "Jeg trenger vatn.": {
+      "sv": {
+        "file": "sv-4a11634588857d7e3535.mp3",
+        "sha256": "1a79f53607a6e57ba38bdc822113ec52ff048d2f60efe3bbabd085b575fd13ca",
+        "bytes": 8620
+      },
+      "da": {
+        "file": "da-4a11634588857d7e3535.mp3",
+        "sha256": "02f8e2e21a0821bc4c4da05bf4547779c44a091d7083a6e65b6eaec25d62af92",
+        "bytes": 5747
+      },
+      "no": {
+        "file": "no-4a11634588857d7e3535.mp3",
+        "sha256": "ecd89d6f4e725fd215d0c68bad2cb3e01ad000663e24cea8764aa02e914e50cc",
+        "bytes": 6530
+      }
+    },
+    "Ni er Anna og Lars.": {
+      "sv": {
+        "file": "sv-b85a5d152928f1a6c727.mp3",
+        "sha256": "7ed900f7320963e3d83101c74b7e038c7f7d1473456920e7d54cd83b7bb5e54d",
+        "bytes": 12277
+      },
+      "da": {
+        "file": "da-b85a5d152928f1a6c727.mp3",
+        "sha256": "4faf41f84d5ba0cfe0cd60306b8f359dc6a31990839540ca35827e807057d347",
+        "bytes": 8490
+      },
+      "no": {
+        "file": "no-b85a5d152928f1a6c727.mp3",
+        "sha256": "4de71991a8e60c82c7f093fb102e7e5dda18989edc50af067b735425534c4a77",
+        "bytes": 8490
+      }
+    },
+    "at forholla sig": {
+      "sv": {
+        "file": "sv-a6aa563903e6bfb10d8b.mp3",
+        "sha256": "ad682861a95db6963e55c5909248e82d4f3efeda9f1d8e4228e0357b8c7c91ef",
+        "bytes": 7575
+      },
+      "da": {
+        "file": "da-a6aa563903e6bfb10d8b.mp3",
+        "sha256": "b15920c7eb07413ad8c2854f0553058839235e4aeb485908310fc769b2fe6d86",
+        "bytes": 4963
+      },
+      "no": {
+        "file": "no-a6aa563903e6bfb10d8b.mp3",
+        "sha256": "c64cec5603d5a429157a6abe69cf8615d179085b9727c1d75407b20ba410a482",
+        "bytes": 6661
+      }
+    },
+    "at få / jeg får / jeg fikk en bok.": {
+      "sv": {
+        "file": "sv-b36ff75b47f18b525b35.mp3",
+        "sha256": "8fd501c7365625be5e54189402adac28a348ffa457995093cb721e31fed3b793",
+        "bytes": 9273
+      },
+      "da": {
+        "file": "da-b36ff75b47f18b525b35.mp3",
+        "sha256": "e887346c781682902ccca4ec02a15cb6a5f55ff0050b12e598ceb1b74ba12f82",
+        "bytes": 9796
+      },
+      "no": {
+        "file": "no-b36ff75b47f18b525b35.mp3",
+        "sha256": "2922e3a25806887ff5a341075902b18469d7131989dfa2b078082a0a1f59bfbd",
+        "bytes": 9535
+      }
+    },
+    "at ge / jeg ger / Anna gav mig en bok.": {
+      "sv": {
+        "file": "sv-b194bc9746ee1eeb84f2.mp3",
+        "sha256": "7f20a0409c15ea6c6eb562a3e73efa21bf8658385852f91a72d5e70feb5a63ac",
+        "bytes": 12016
+      },
+      "da": {
+        "file": "da-b194bc9746ee1eeb84f2.mp3",
+        "sha256": "3a8fb305e2a3fdb6ab5fc4e3399c82a118ea159cc93e6088b40ac5b737177437",
+        "bytes": 10188
+      },
+      "no": {
+        "file": "no-b194bc9746ee1eeb84f2.mp3",
+        "sha256": "ce7d0b9f85a23e08a5924cd0172c8b9c870daf8c986d9db8ac577726f0335096",
+        "bytes": 10710
+      }
+    },
+    "at jeg ikke har en bok": {
+      "sv": {
+        "file": "sv-c4384d590520ce69ad49.mp3",
+        "sha256": "659dd59ce8f1d45cc8d880be9c3a257a3568a56558060681295c39c12043fc0b",
+        "bytes": 8882
+      },
+      "da": {
+        "file": "da-c4384d590520ce69ad49.mp3",
+        "sha256": "74c20595646f4f56e162a23b5ab8ce1d6a30192113f46e2c9f77898221296ef1",
+        "bytes": 6269
+      },
+      "no": {
+        "file": "no-c4384d590520ce69ad49.mp3",
+        "sha256": "6bcd6d32be89c1c30d18e118baa3563bd0d1c366af715d1f7241f2ad31b68de5",
+        "bytes": 7837
+      }
+    },
+    "at lese / jeg leser": {
+      "sv": {
+        "file": "sv-2bd6c2e399d4ff2d80db.mp3",
+        "sha256": "7a607f709d2437f3618a0dabc03976a115cbf95231b0a8683ea1b277b8e48f99",
+        "bytes": 9404
+      },
+      "da": {
+        "file": "da-2bd6c2e399d4ff2d80db.mp3",
+        "sha256": "4e809ec6ef0e59b4eeb93c62935e3f54f0f917737aac7b9b6a13c970c3cd6cc0",
+        "bytes": 7706
+      },
+      "no": {
+        "file": "no-2bd6c2e399d4ff2d80db.mp3",
+        "sha256": "417c720eeeff986f5cb0aded07c8452403fa9edc4e115ef25b1b6d97de0ae92e",
+        "bytes": 7706
+      }
+    },
+    "at trenge / jeg trenger vann.": {
+      "sv": {
+        "file": "sv-960facb895b53fa8b611.mp3",
+        "sha256": "103b52fb6e52c7f43f1ec20c60e204b995d9ac59f8229e19af6e3d733006d1aa",
+        "bytes": 11233
+      },
+      "da": {
+        "file": "da-960facb895b53fa8b611.mp3",
+        "sha256": "c1d8e4f3ea98790d7e6708a57c313532bbf67d75faa15e9546531ed073348c47",
+        "bytes": 7053
+      },
+      "no": {
+        "file": "no-960facb895b53fa8b611.mp3",
+        "sha256": "ee31dddf369d4553f23bee481f7af529d16e35633d9aec132e1dc9b902fcc2f8",
+        "bytes": 7837
+      }
+    },
+    "bokhylle": {
+      "sv": {
+        "file": "sv-db357f07c3d133bd9312.mp3",
+        "sha256": "317d00391f98d2a3751b8448244b09b8c8f9a9014c6bed3d34acc45b56198e8d",
+        "bytes": 5616
+      },
+      "da": {
+        "file": "da-db357f07c3d133bd9312.mp3",
+        "sha256": "82109904ef6c45111d89ba2b8ffcdbaf8e161ed2bccc581b6a8f2d36f397faa1",
+        "bytes": 3918
+      },
+      "no": {
+        "file": "no-db357f07c3d133bd9312.mp3",
+        "sha256": "699429c08cf9ad6359386e350fdaf59e4548b2d641f7089b673d687bf760c7bd",
+        "bytes": 6792
+      }
+    },
+    "en bok → boken → to bøker → bøkene": {
+      "sv": {
+        "file": "sv-5939cf22647f613d3624.mp3",
+        "sha256": "23be7192781362c6af3e9b195ed56515e67b56f0a137092ee29ff5ec7122f22f",
+        "bytes": 15804
+      },
+      "da": {
+        "file": "da-5939cf22647f613d3624.mp3",
+        "sha256": "9d42e1f9defc6a34f962e4e143ca565ecc9b4d5de8c1fa658bd4159c61e64d8b",
+        "bytes": 11494
+      },
+      "no": {
+        "file": "no-5939cf22647f613d3624.mp3",
+        "sha256": "5fa6c9063077057e6599e89ab529cca20cdc6fe71096ff895a1e8c87e3704de5",
+        "bytes": 11624
+      }
+    },
+    "en god bok / et godt hus / to gode bøker": {
+      "sv": {
+        "file": "sv-f34d87bb388d53fd5fb2.mp3",
+        "sha256": "b2fea6a56e5b295b883e0d7ae9fd51022eaff930faebdc3bfeae437f1281a389",
+        "bytes": 16326
+      },
+      "da": {
+        "file": "da-f34d87bb388d53fd5fb2.mp3",
+        "sha256": "7cf9550ea7e15e0cabc1bda131a42c1276ff9d654ff591fe0360dae39fb00f23",
+        "bytes": 13584
+      },
+      "no": {
+        "file": "no-f34d87bb388d53fd5fb2.mp3",
+        "sha256": "fadf8b56a596472ff13fa5eac9f517177b159892dddb6824fdca7e2dd03cf4d8",
+        "bytes": 13061
+      }
+    },
+    "en god bok → en bedre bok": {
+      "sv": {
+        "file": "sv-72780e7055eabf991687.mp3",
+        "sha256": "e96ef5ed677bdd6faf54b6dd3392827f3abc5f755ec13193e331dc866f7045bd",
+        "bytes": 12669
+      },
+      "da": {
+        "file": "da-72780e7055eabf991687.mp3",
+        "sha256": "0757a71272b13a7f7f757c2b3eb553fe188016a6f2cd5d059d6f3c2dbb4164f7",
+        "bytes": 9796
+      },
+      "no": {
+        "file": "no-72780e7055eabf991687.mp3",
+        "sha256": "7feb8d000d071e0741b7fdc5fd2ac2a54d3f67a770291ea6d146a965207199b1",
+        "bytes": 10057
+      }
+    },
+    "en liten bok / et lite hus / to små bøker": {
+      "sv": {
+        "file": "sv-ab2a4ead3dd37c977899.mp3",
+        "sha256": "2c0cb65a43d91736f466c578dd919143fe9571e96f67712c4783c40e0757b372",
+        "bytes": 15151
+      },
+      "da": {
+        "file": "da-ab2a4ead3dd37c977899.mp3",
+        "sha256": "42f95760e11b187d3a29affadcf0dce0bc1e300ef71e4b46c66e1c26872ce0a8",
+        "bytes": 16065
+      },
+      "no": {
+        "file": "no-ab2a4ead3dd37c977899.mp3",
+        "sha256": "ed32d49fa858fe04a07ea673903468b749ff80319b952cf24b36c700db0c6920",
+        "bytes": 14237
+      }
+    },
+    "et hus → huset → to hus": {
+      "sv": {
+        "file": "sv-8104232ca6d54aa37760.mp3",
+        "sha256": "a6a6a776a5063324d48ac5fbaf5c7da11b088efc10c2f5e59106ca6893204de2",
+        "bytes": 12930
+      },
+      "da": {
+        "file": "da-8104232ca6d54aa37760.mp3",
+        "sha256": "68fdd3410f77821550ba580c5098b8c06f2e15b799ca6d2dc692b81403e072ae",
+        "bytes": 8359
+      },
+      "no": {
+        "file": "no-8104232ca6d54aa37760.mp3",
+        "sha256": "1185036273a94a282c27397e37644f9528e63d792d9815685d88e648cb3a46c7",
+        "bytes": 9143
+      }
+    },
+    "et lite hus → et mindre hus": {
+      "sv": {
+        "file": "sv-94745f7ea6c8f59244de.mp3",
+        "sha256": "95f92ce1b2d8cb223552fd53c7f234168a7a297f8b24ff9e81089ac98faedff8",
+        "bytes": 11755
+      },
+      "da": {
+        "file": "da-94745f7ea6c8f59244de.mp3",
+        "sha256": "325240a71f6073560577913494082f9e8608af489016e4a824a694c344ec50fb",
+        "bytes": 10057
+      },
+      "no": {
+        "file": "no-94745f7ea6c8f59244de.mp3",
+        "sha256": "473c268eb570b96b4274cbd26e4578e175b564106e2c841cda06eec17cd3c273",
+        "bytes": 10841
+      }
+    },
+    "et stort hus → et større hus": {
+      "sv": {
+        "file": "sv-105064c3d189c6cd2d85.mp3",
+        "sha256": "115654c62d6c876b5f8dddd7366cc1c1da2f202ccde60118c401b3f057d28cf8",
+        "bytes": 11886
+      },
+      "da": {
+        "file": "da-105064c3d189c6cd2d85.mp3",
+        "sha256": "58b3c99ac4ef4bde4282896f35981888a669c9c05db8ed2c9a9702a64e13b9da",
+        "bytes": 9012
+      },
+      "no": {
+        "file": "no-105064c3d189c6cd2d85.mp3",
+        "sha256": "0106fbef8359c550b82c8b354af27a614e1ae1246dbe9453a0d99d5fb53ade4a",
+        "bytes": 10971
+      }
+    },
+    "forholla sig": {
+      "sv": {
+        "file": "sv-345f11b74d29d8fe6a8a.mp3",
+        "sha256": "85b1440edd6796137d0d241436cc372846ecd8a3399e6ba2e214050183a96fb8",
+        "bytes": 6792
+      },
+      "da": {
+        "file": "da-345f11b74d29d8fe6a8a.mp3",
+        "sha256": "0b769e38a4a97630e1f4e114d318d258498920a12cafa84d215218be849b8157",
+        "bytes": 4441
+      },
+      "no": {
+        "file": "no-345f11b74d29d8fe6a8a.mp3",
+        "sha256": "584019b50a43c001b14afabae31d4d507eeb23b061d2d40b5b1a4c66c2a8978c",
+        "bytes": 6139
+      }
+    },
+    "god / bedre / best": {
+      "sv": {
+        "file": "sv-75a86eb7953ec340cd90.mp3",
+        "sha256": "adebb2e8e8ce6ded864b4772b5ca0772b08a3c56e98bac42ee25f80e6c0776fb",
+        "bytes": 7445
+      },
+      "da": {
+        "file": "da-75a86eb7953ec340cd90.mp3",
+        "sha256": "318e4d2fb75c244f6d853e64cbdf2b1f72d31589450240a0adadda77a92237be",
+        "bytes": 5747
+      },
+      "no": {
+        "file": "no-75a86eb7953ec340cd90.mp3",
+        "sha256": "cb382c3ecea990505bc6ccf594cd6c317bb17c926ba12a4247484f492cdd851d",
+        "bytes": 7706
+      }
+    },
+    "mer attraktiv / mest attraktiv": {
+      "sv": {
+        "file": "sv-00e10fbde7958eebf4d0.mp3",
+        "sha256": "2d98b252889eaf7496ffecd3f3ad06053970a079cf67ff23a9535edd3c114705",
+        "bytes": 12669
+      },
+      "da": {
+        "file": "da-00e10fbde7958eebf4d0.mp3",
+        "sha256": "d95b674d490355c46c05d0a071419454b01a1d6daec1ac42fb8f7796b7ad2359",
+        "bytes": 10710
+      },
+      "no": {
+        "file": "no-00e10fbde7958eebf4d0.mp3",
+        "sha256": "324ad8db695e5ad38bcfd16c59f829c000562c74eed7b17091c6977ac56d295c",
+        "bytes": 10710
+      }
+    },
+    "ni / jer": {
+      "sv": {
+        "file": "sv-88952a17c9f43fe15fe1.mp3",
+        "sha256": "e5d74dcbbac847f93ea6f2c4ebfa15cdf4ef05f65ff47e7422c5f5523e5d7ced",
+        "bytes": 4963
+      },
+      "da": {
+        "file": "da-88952a17c9f43fe15fe1.mp3",
+        "sha256": "2bb5189db8d29c3ae0ed8d66017df222a75fd190375b9a4f7fa6e20235991e80",
+        "bytes": 3657
+      },
+      "no": {
+        "file": "no-88952a17c9f43fe15fe1.mp3",
+        "sha256": "da61d7017a8d110c73f5069594298a5d457e04afcb3d5d44c52738b889a2ce65",
+        "bytes": 7053
+      }
+    },
+    "ni / nio": {
+      "sv": {
+        "file": "sv-dc4246fa46fede61b55c.mp3",
+        "sha256": "92870f890d7cd704d705282f55c1f1bdf79e2b282f1bcd4c63b475cbfcc2c1ba",
+        "bytes": 4702
+      },
+      "da": {
+        "file": "da-dc4246fa46fede61b55c.mp3",
+        "sha256": "0a143673548f99eb6089ba3b73f39994466e628ccb0f8b04bb4f700d54783fbd",
+        "bytes": 4310
+      },
+      "no": {
+        "file": "no-dc4246fa46fede61b55c.mp3",
+        "sha256": "24294dcb0f78a918e3c9a4c0a0e21497ac27179208855c9fbb95a2b8a2411071",
+        "bytes": 6530
+      }
+    },
+    "tjue to": {
+      "sv": {
+        "file": "sv-d60766a50bdc631e6c4e.mp3",
+        "sha256": "8bdabdc91d22e92599388dcc11d89e99d6ee88051c7176c3b2eb7779d1c11aa2",
+        "bytes": 6139
+      },
+      "da": {
+        "file": "da-d60766a50bdc631e6c4e.mp3",
+        "sha256": "266ad34a8964e619a99edd31b8d7224387e99c131ae0662fba6b2799df30364f",
+        "bytes": 3526
+      },
+      "no": {
+        "file": "no-d60766a50bdc631e6c4e.mp3",
+        "sha256": "baac1f52bbfbb8e9af826783a9a6e0d74dea944ebe99b372de757331b583d997",
+        "bytes": 6400
+      }
+    },
+    "å · ä · ø": {
+      "sv": {
+        "file": "sv-6c5e3f72774ba6c17eb2.mp3",
+        "sha256": "d2410dc78f35108e2630afaf0cfaaa88ffdde748f561e6926fb57f3202fd3dc3",
+        "bytes": 9404
+      },
+      "da": {
+        "file": "da-6c5e3f72774ba6c17eb2.mp3",
+        "sha256": "4b36c80790caaeab5b6416992d9c4b100b1a1d0222d6b864580c8660f503c09f",
+        "bytes": 4441
+      },
+      "no": {
+        "file": "no-6c5e3f72774ba6c17eb2.mp3",
+        "sha256": "30bf1a0ff8c09740143b68f9a9f20295e993d87f02a378262ea6d382fce6d363",
+        "bytes": 12539
+      }
+    }
+  },
+  "encoder": "ffmpeg version 8.1.3 Copyright (c) 2000-2026 the FFmpeg developers"
+}
