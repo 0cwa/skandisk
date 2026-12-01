@@ -16,7 +16,7 @@ EXAMPLE_AUDIO_MANIFEST = "lesson-audio-manifest.json"
 SCHEMA = "skandisk_lesson_pronunciation_index_v1"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_WAV = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.wav\Z", re.I)
-ILLUSTRATIVE_EXAMPLES = {
+ORIGINAL_READINGS = {
     ("first-words", "Hej! Jeg er Anna."): "lesson-L17-piper-v1.wav",
     ("first-words", "Du er Anna."): "lesson-L24-piper-v1.wav",
     ("first-words", "Ni er Anna og Lars."): "lesson-L31-piper-v1.wav",
@@ -24,6 +24,26 @@ ILLUSTRATIVE_EXAMPLES = {
 }
 PIPER_MODEL_SHA256 = "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f"
 PIPER_CONFIG_SHA256 = "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b05865"
+
+
+EXAMPLE_SEPARATOR = re.compile(r" (?:/|—|→) ")
+
+
+def illustrative_examples(lessons: dict) -> dict[tuple[str, str], str]:
+    """Select authored complete sentences and dialogues, excluding forms and templates."""
+    examples = {}
+    for lesson in lessons["lessons"]:
+        for example in lesson["examples"]:
+            text = example["form"]
+            parts = EXAMPLE_SEPARATOR.split(text)
+            if example.get("pattern") or not all(
+                part[:1].isupper() and part.endswith((".", "!", "?")) for part in parts
+            ):
+                continue
+            key = (lesson["id"], text)
+            digest = hashlib.sha256(text.encode()).hexdigest()[:16]
+            examples[key] = ORIGINAL_READINGS.get(key, f"lesson-piper-v2-{digest}.wav")
+    return examples
 
 
 class LessonPronunciationError(ValueError):
@@ -83,6 +103,7 @@ def validate_site(site: Path) -> dict:
     words = {entry.get("candidate_id"): entry for entry in curriculum.get("entries", [])
              if isinstance(entry, dict) and isinstance(entry.get("candidate_id"), str)}
     clip_records = {}
+    illustrative = illustrative_examples(lessons)
     if example_manifest is not None:
         _require(set(example_manifest) == {"schema", "scope", "lesson_source_sha256", "engine", "engine_version",
                                            "voice", "model_revision", "model_sha256", "config_sha256", "model_card",
@@ -102,8 +123,8 @@ def validate_site(site: Path) -> dict:
                      and set(clip) == {"lesson_id", "example_text", "file", "audio_url", "sha256", "bytes"},
                      "illustrative lesson audio clip has invalid fields")
             key = (clip["lesson_id"], clip["example_text"])
-            _require(key in ILLUSTRATIVE_EXAMPLES and key not in clip_records
-                     and clip["file"] == ILLUSTRATIVE_EXAMPLES[key]
+            _require(key in illustrative and key not in clip_records
+                     and clip["file"] == illustrative[key]
                      and clip["audio_url"] == "./media/" + clip["file"]
                      and isinstance(clip["sha256"], str) and SHA256.fullmatch(clip["sha256"])
                      and isinstance(clip["bytes"], int) and clip["bytes"] > 0,
@@ -120,6 +141,7 @@ def validate_site(site: Path) -> dict:
             except wave.Error as exc:
                 raise LessonPronunciationError("illustrative lesson audio is not a WAV") from exc
             clip_records[key] = clip
+        _require(clip_records.keys() == illustrative.keys(), "illustrative lesson audio coverage is incomplete")
     seen_examples: set[tuple[str, str]] = set()
     for row in rows:
         _require(isinstance(row, dict)

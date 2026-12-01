@@ -13,7 +13,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_translation_site import BuildError, check_lesson_pronunciation
-from lesson_pronunciation import INDEX_NAME, SOURCE_PATH, LessonPronunciationError, validate_site
+from lesson_pronunciation import INDEX_NAME, SOURCE_PATH, LessonPronunciationError, illustrative_examples, validate_site
 
 
 class LessonPronunciationTests(unittest.TestCase):
@@ -65,22 +65,38 @@ class LessonPronunciationTests(unittest.TestCase):
         (self.site / "lesson-pronunciation-index.json").write_text(json.dumps(self.index), encoding="utf-8")
 
     def test_current_word_references_and_empty_optional_index_are_valid(self):
-        self.assertEqual(validate_site(self.site), {"examples": 4, "word_references": 8,
-                                                     "illustrative_sentence_audio": 4})
+        self.assertEqual(validate_site(self.site), {"examples": 42, "word_references": 8,
+                                                     "illustrative_sentence_audio": 42})
         self.assertEqual({
             row["example_text"]: [ref["candidate_id"] for ref in row["words"]]
-            for row in self.index["examples"]
+            for row in self.index["examples"] if row["words"]
         }, {
             "Hej! Jeg er Anna.": ["usl02_core_hello", "pronoun.1sg.subject:jeg", "copula.present:er"],
             "Du er Anna.": ["pronoun.2sg.subject:du", "copula.present:er"],
             "Ni er Anna og Lars.": ["pronoun.2pl.subject:ni", "copula.present:er", "coordination:og"],
-            "Jeg har en bok.": [],
         })
         self.index["examples"] = []
         (self.site / "lesson-audio-manifest.json").unlink(missing_ok=True)
         self.write()
         self.assertEqual(validate_site(self.site), {"examples": 0, "word_references": 0,
                                                      "illustrative_sentence_audio": 0})
+
+    def test_complete_sentences_exclude_vocabulary_and_templates(self):
+        examples = illustrative_examples(self.lessons)
+        self.assertIn(("questions-negation", "Har du en bok? — Nej."), examples)
+        self.assertNotIn(("first-words", "ni / nio"), examples)
+        self.assertNotIn(("numbers", "21."), examples)
+        self.assertNotIn(("verbs-time", "har + [supported perfect participle]"), examples)
+        self.assertEqual(examples["simple-clauses", "Jeg bor i et hus."],
+                         examples["verb-second", "Jeg bor i et hus."])
+
+    def test_missing_manifest_clip_is_rejected(self):
+        path = self.site / "lesson-audio-manifest.json"
+        manifest = json.loads(path.read_bytes())
+        manifest["clips"].pop()
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(LessonPronunciationError, "coverage is incomplete"):
+            validate_site(self.site)
 
     def test_published_successor_requires_the_exact_source_index(self):
         (self.site / INDEX_NAME).unlink()

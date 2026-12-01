@@ -1,8 +1,8 @@
 {
   "examples": [
     {
-      "audio_url": "./media/01-sv-dd704b1e.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/01-sv-dd704b1e-piper-v1.wav",
+      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "dygn",
       "ipa": "",
       "language": "sv",
@@ -18,8 +18,8 @@
       "status": "Swedish · synthetic reference"
     },
     {
-      "audio_url": "./media/02-sv-5e988b47.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/02-sv-5e988b47-piper-v1.wav",
+      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "rak",
       "ipa": "",
       "language": "sv",
@@ -35,8 +35,8 @@
       "status": "Swedish · synthetic reference"
     },
     {
-      "audio_url": "./media/03-sv-14436515.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/03-sv-14436515-piper-v1.wav",
+      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "få",
       "ipa": "",
       "language": "sv",
@@ -52,8 +52,8 @@
       "status": "Swedish · synthetic reference"
     },
     {
-      "audio_url": "./media/04-sv-59cf1dbc.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice sv. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/04-sv-59cf1dbc-piper-v1.wav",
+      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "gångbana",
       "ipa": "",
       "language": "sv",
@@ -137,8 +137,8 @@
       "status": "Danish · synthetic reference"
     },
     {
-      "audio_url": "./media/09-no-8f987f73.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/09-no-8f987f73-piper-v1.wav",
+      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "døgn",
       "ipa": "",
       "language": "no",
@@ -154,8 +154,8 @@
       "status": "Norwegian · synthetic reference"
     },
     {
-      "audio_url": "./media/10-no-14436515.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/10-no-14436515-piper-v1.wav",
+      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "få",
       "ipa": "",
       "language": "no",
@@ -171,8 +171,8 @@
       "status": "Norwegian · synthetic reference"
     },
     {
-      "audio_url": "./media/11-no-80c3f12d.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/11-no-80c3f12d-piper-v1.wav",
+      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "inngang",
       "ipa": "",
       "language": "no",
@@ -188,8 +188,8 @@
       "status": "Norwegian · synthetic reference"
     },
     {
-      "audio_url": "./media/12-no-24af9551.wav",
-      "description": "Speech generated with eSpeak NG 1.52.0, voice no. Native source-word reference; unreviewed and not a project-language pronunciation.",
+      "audio_url": "./media/12-no-24af9551-piper-v1.wav",
+      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
       "form": "rett",
       "ipa": "",
       "language": "no",

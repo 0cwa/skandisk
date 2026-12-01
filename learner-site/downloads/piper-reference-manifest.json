@@ -1,0 +1,87 @@
+{
+  "schema": "skandisk_piper_reference_audio_v1",
+  "engine": "Piper 1.8.0",
+  "source_manifest_sha256": "d4f8b190a4474345dced3bb59117750a410cb7b4eb56e23860f21c6bd87cc43a",
+  "voices": {
+    "no": {
+      "name": "Norwegian Talesyntese medium",
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "path": "no/no_NO/talesyntese/medium",
+      "model_sha256": "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f",
+      "config_sha256": "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b05865"
+    },
+    "sv": {
+      "name": "Swedish NST medium",
+      "revision": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7",
+      "path": "sv/sv_SE/nst/medium",
+      "model_sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e",
+      "config_sha256": "d45dd74cbb4eca58694bf04a97e243044092476f28a55ae26424f0653086980a"
+    }
+  },
+  "clips": [
+    {
+      "language": "sv",
+      "text": "dygn",
+      "file": "01-sv-dd704b1e-piper-v1.wav",
+      "audio_url": "./media/01-sv-dd704b1e-piper-v1.wav",
+      "sha256": "f585089e958d53b61c726a3614310c992aad2cfe49dfe7461ce4f40c9447e40e",
+      "bytes": 37420
+    },
+    {
+      "language": "sv",
+      "text": "rak",
+      "file": "02-sv-5e988b47-piper-v1.wav",
+      "audio_url": "./media/02-sv-5e988b47-piper-v1.wav",
+      "sha256": "687ad335b54fd49b48b5281bd8a8858d3c134f9824678b61c4a53c60d2236d65",
+      "bytes": 42028
+    },
+    {
+      "language": "sv",
+      "text": "få",
+      "file": "03-sv-14436515-piper-v1.wav",
+      "audio_url": "./media/03-sv-14436515-piper-v1.wav",
+      "sha256": "c03bc5d3c53171240a634dc7471d5721aac5fdbe264e3846ff2d5dffc948f725",
+      "bytes": 23596
+    },
+    {
+      "language": "sv",
+      "text": "gångbana",
+      "file": "04-sv-59cf1dbc-piper-v1.wav",
+      "audio_url": "./media/04-sv-59cf1dbc-piper-v1.wav",
+      "sha256": "71aa47f29f8fc4786b059acc60136a5b18955fdd30bd04400eaf7f479991aac4",
+      "bytes": 44076
+    },
+    {
+      "language": "no",
+      "text": "døgn",
+      "file": "09-no-8f987f73-piper-v1.wav",
+      "audio_url": "./media/09-no-8f987f73-piper-v1.wav",
+      "sha256": "3f325e82c480627ec9d8a2788e347725cb6f16dd34967dbe5376372b2fee70b8",
+      "bytes": 39468
+    },
+    {
+      "language": "no",
+      "text": "få",
+      "file": "10-no-14436515-piper-v1.wav",
+      "audio_url": "./media/10-no-14436515-piper-v1.wav",
+      "sha256": "e41dac351f953c54f736a709e7d8660621e28e1aa0f6e467abe0dd8b4a67e71c",
+      "bytes": 36396
+    },
+    {
+      "language": "no",
+      "text": "inngang",
+      "file": "11-no-80c3f12d-piper-v1.wav",
+      "audio_url": "./media/11-no-80c3f12d-piper-v1.wav",
+      "sha256": "8efc514b2cd0bf236ac66ee31586a3c46bd28870d8497a892e5f7320e0afe6b6",
+      "bytes": 43564
+    },
+    {
+      "language": "no",
+      "text": "rett",
+      "file": "12-no-24af9551-piper-v1.wav",
+      "audio_url": "./media/12-no-24af9551-piper-v1.wav",
+      "sha256": "d594665e936b0b7587f6404590b35b807668f336601255a98bba51765fb5dfe8",
+      "bytes": 43052
+    }
+  ]
+}

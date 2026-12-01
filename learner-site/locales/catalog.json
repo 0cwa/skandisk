@@ -1914,9 +1914,9 @@
         },
         "learner.lesson.audioCaveat": {
           "evidence_class": "model_proposed",
-          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "source_sha256": "a1baaf926188a97110e33109baaf64c0f5e1954a8745affae42c4c04eec6b5e6",
           "status": "draft",
-          "text": "Navnene og prosodien følger den syntetiske norske stemme; possessivt har er foreløbigt."
+          "text": "Foreløbig oplæsning med syntetisk norsk udtale og frasering."
         },
         "learner.lesson.audioUnsupported": {
           "evidence_class": "model_proposed",
@@ -3840,9 +3840,9 @@
         },
         "learner.lesson.audioCaveat": {
           "evidence_class": "model_proposed",
-          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "source_sha256": "a1baaf926188a97110e33109baaf64c0f5e1954a8745affae42c4c04eec6b5e6",
           "status": "source",
-          "text": "Names and prosody follow the synthetic Norwegian voice; possessive har is provisional."
+          "text": "Draft reading with Norwegian synthetic pronunciation and phrasing."
         },
         "learner.lesson.audioUnsupported": {
           "evidence_class": "model_proposed",
@@ -5766,9 +5766,9 @@
         },
         "learner.lesson.audioCaveat": {
           "evidence_class": "model_proposed",
-          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "source_sha256": "a1baaf926188a97110e33109baaf64c0f5e1954a8745affae42c4c04eec6b5e6",
           "status": "draft",
-          "text": "Navn og prosodi følger den syntetiske norske stemmen; possessivt har er foreløpig."
+          "text": "Foreløpig opplesning med syntetisk norsk uttale og frasering."
         },
         "learner.lesson.audioUnsupported": {
           "evidence_class": "model_proposed",
@@ -7692,9 +7692,9 @@
         },
         "learner.lesson.audioCaveat": {
           "evidence_class": "model_proposed",
-          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "source_sha256": "a1baaf926188a97110e33109baaf64c0f5e1954a8745affae42c4c04eec6b5e6",
           "status": "draft",
-          "text": "Names and prosody follow the synthetic Norwegian voice; possessive har is provisional."
+          "text": "Draft reading with Norwegian synthetic pronunciation and phrasing."
         },
         "learner.lesson.audioUnsupported": {
           "evidence_class": "model_proposed",
@@ -9618,9 +9618,9 @@
         },
         "learner.lesson.audioCaveat": {
           "evidence_class": "model_proposed",
-          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "source_sha256": "a1baaf926188a97110e33109baaf64c0f5e1954a8745affae42c4c04eec6b5e6",
           "status": "draft",
-          "text": "Namnen och prosodin följer den syntetiska norska rösten; possessivt har är preliminärt."
+          "text": "Preliminär uppläsning med syntetiskt norskt uttal och frasering."
         },
         "learner.lesson.audioUnsupported": {
           "evidence_class": "model_proposed",
