@@ -27,12 +27,12 @@ jobs:
       - name: Build and verify the learner site
         run: |
           sha256sum --check <<'EOF'
-          a06a0da5eaff703439fb25fd5a87569b9a8d45dacc5f88c56cfb95518d105990  learner-site/downloads/successor/README.txt
-          80125d6e5d729bda70cb5584d980ba44a040d28ac7b054f38d1a5633d9437bbc  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
-          341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-fresh.apkg
-          341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-upgrade.apkg
-          9ff5b9125aa381cdb60a962ab40acba18d4b733e0a283b8e38c6eb4b5f003b0c  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
-          afc6961ee51b5b6bc2e5050398940b4bd7292bb5f007fb6a07d3a8719b42925d  learner-site/downloads/successor/successor.tsv
+          91126da79b961667b2a79bd2eff53f11233b26a46eddb6c258beaac4b1422863  learner-site/downloads/successor/README.txt
+          37892e62bdb5dbf37f9fcee469eb869b64f734f2d86ce363f5f84d723137ca29  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
+          4cc54d829aded35c8ce01cd361a17a1b147ba24a255dd11e6092361f9e0d4f68  learner-site/downloads/successor/successor-fresh.apkg
+          4cc54d829aded35c8ce01cd361a17a1b147ba24a255dd11e6092361f9e0d4f68  learner-site/downloads/successor/successor-upgrade.apkg
+          97090d987383f9ca94dd08a1eaab25662331179213d00cdc3c9109fd22c2764d  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
+          6ca59c710463afe647c190941e250711e7447c2378843922c90451339c57e559  learner-site/downloads/successor/successor.tsv
           293e381d99e34830d5450118fa1514610db20db1b72ac3fd8a6a65d8236b8ee3  release-data/successor-preview/piper-audio-overlay-v1.json
           44bc69a6aa96867f2213f07d5ba600dc8b292b2131349dea638f9c109f9f1aaf  learner-site/lesson-audio-manifest.json
           57b8b179d97b4310e397df494b81abc126adacf703440b6c3ecbcac24c29555f  learner-site/downloads/piper-reference-manifest.json

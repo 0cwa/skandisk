@@ -16,6 +16,18 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def encode_mp3(wav):
+    audio = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "wav", "-i", "pipe:0",
+         "-c:a", "libmp3lame", "-b:a", "40k", "-write_xing", "0", "-id3v2_version", "0",
+         "-f", "mp3", "pipe:1"],
+        input=wav, stdout=subprocess.PIPE, check=True,
+    ).stdout
+    if not audio:
+        raise ValueError("Empty MP3 encoding")
+    return audio
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--curriculum", type=Path, required=True)
@@ -49,14 +61,7 @@ def main():
                     if "".join(sum(voice.phonemize(prompt), [])) != ipa:
                         raise ValueError(f"Phone sequence changed for {row['candidate_id']}")
                     wav = render(voice, prompt)
-                    audio = subprocess.run(
-                        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "wav", "-i", "pipe:0",
-                         "-c:a", "libmp3lame", "-b:a", "40k", "-write_xing", "0", "-id3v2_version", "0",
-                         "-f", "mp3", "pipe:1"],
-                        input=wav, stdout=subprocess.PIPE, check=True,
-                    ).stdout
-                    if not audio:
-                        raise ValueError(f"Empty encoding for {row['candidate_id']}")
+                    audio = encode_mp3(wav)
                     filename = clip_filename(language, ipa)
                     archive.writestr(ZipInfo(filename), audio)
                     cache[ipa] = {"file": filename, "sha256": digest(audio), "bytes": len(audio)}
