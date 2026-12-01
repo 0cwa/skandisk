@@ -399,6 +399,30 @@ async function testMainViewport(viewport) {
       assert.equal(await example.textContent(), 'Ni er Anna og Lars.');
       await page.setViewportSize(viewport);
     });
+    await check(viewport.width, 'selected_sove_source_forms', async () => {
+      await page.goto(origin + '/index.html?lang=en#words', {waitUntil: 'domcontentloaded'});
+      const search = page.locator('#word-search');
+      await search.fill('usl02_core_sleep');
+      await page.locator('[data-word="usl02_core_sleep"]').click();
+      const dialog = page.locator('#word-dialog');
+      assert.equal(await dialog.locator('#word-title[lang="x-skandisk"]').textContent(), 'sove');
+      await dialog.locator('.entry-evidence > summary').click();
+      const comparison = dialog.locator('.source-form-comparison');
+      await comparison.locator('summary').click();
+      assert.deepEqual(await comparison.locator('dd').evaluateAll(forms =>
+        forms.map(form => [form.lang, form.textContent])), [['da', 'sove'], ['nb', 'sove'], ['sv', 'sova']]);
+      await page.evaluate(async () => (await window.UscanLocalization.ready()).setLocale('sv'));
+      await page.waitForFunction(expected => document.querySelector('.source-form-comparison summary')?.textContent === expected,
+        catalog.locales.sv.messages['learner.words.compareSourceForms'].text);
+      assert.equal(await comparison.evaluate(details => details.open), true);
+      assert.equal(await dialog.locator('.entry-evidence').evaluate(details => details.open), true);
+      await noOverflow(page);
+      await page.locator('#close-word').click();
+      await search.fill('pronoun.2pl.subject:ni');
+      await page.locator('[data-word="pronoun.2pl.subject:ni"]').click();
+      assert.equal(await dialog.locator('#word-title[lang="x-skandisk"]').textContent(), 'ni');
+      assert.equal(await comparison.count(), 0);
+    });
     await check(viewport.width, 'learner_routes_use_the_selected_language', async () => {
       await page.goto(origin + '/index.html?lang=sv&mode=qa#words', {waitUntil: 'domcontentloaded'});
       await page.locator('#word-search').waitFor({state: 'visible'});

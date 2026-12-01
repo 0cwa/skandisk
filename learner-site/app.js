@@ -8,6 +8,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 let learnerLocale;
 let learnerReady = false;
 let wordVoiceClips = {};
+let sourceFormComparisons = [];
 const lessonTranslations = new Map();
 
 function interfaceMessage(key, fallback, params = {}) {
@@ -493,22 +494,44 @@ function wordVoiceMarkup(entry, norwegianUrl) {
   }).join('')}</div>`;
 }
 
+function sourceFormComparisonMarkup(entry) {
+  const rows = sourceFormComparisons.filter(row => row.candidate_id === entry.candidate_id && row.target_form === entry.form);
+  if (!rows.length) return '';
+  const labels = {
+    da: ['source.danish', 'Danish'],
+    nb: ['source.bokmal', 'Norwegian Bokmål'],
+    sv: ['source.swedish', 'Swedish'],
+  };
+  return `<details class="source-form-comparison">
+    <summary>${interfaceCopy('words.compareSourceForms', 'Compare source forms')}</summary>
+    <dl>${rows.map(({language, form}) => {
+      const [key, fallback] = labels[language];
+      const name = learnerLocale?.message(key) ?? {text: fallback, lang: 'en'};
+      return `<dt lang="${esc(name.lang)}">${esc(name.text)}</dt><dd lang="${language}">${esc(form)}</dd>`;
+    }).join('')}</dl>
+  </details>`;
+}
+
 function openWord(id) {
   const e = entries().find(e => e.candidate_id === id); if (!e) return;
   const wasOpen = dialog.open;
   const evidenceWasOpen = wasOpen && dialog.querySelector('.entry-evidence')?.open;
+  const comparisonWasOpen = wasOpen && dialog.dataset.entryId === id && dialog.querySelector('.source-form-comparison')?.open;
   const scrollTop = dialog.scrollTop;
   dialog.dataset.entryId = id;
   const cautions = Array.isArray(e.cautions) ? e.cautions : textValue(e.cautions).split(/\s*;\s*/).filter(Boolean);
   const audio = wordAudio(e), ipa = wordIpa(e);
   const support = e.country_support || e.selected_source_basis?.country_support;
-  document.querySelector('#word-content').innerHTML = `<h2 id="word-title" lang="x-skandisk">${esc(e.form)}</h2><span class="tag">${esc(e.pos ? posLabel(e.pos) : 'Type unlisted')}</span> <span class="tag${translated(e) ? '' : ' pending'}">${esc(detailStatusLabel(e))}</span><h3>${unresolved(e) ? interfaceCopy("words.provisionalMeaning", "Provisional meaning (under review)") : interfaceCopy("words.meaningHeading", "Meaning")}</h3><p class="definition" lang="en">${e.english_gloss ? esc(e.english_gloss) : interfaceCopy("words.noEnglish", "No English yet")}</p>${e.english_definition && e.english_definition !== e.english_gloss ? `<p>${esc(e.english_definition)}</p>` : ''}${formAliasesMarkup(e)}${/\bsig$/.test(e.form) ? '<p><span class="tag">Fixed reflexive phrase</span> <strong>sig</strong> belongs to this specific expression; do not add it freely to other verbs.</p>' : ''}<h3>${interfaceCopy("heading.sounds", "Pronunciation")}</h3>${ipa ? `<p class="ipa">${interfaceCopy("sounds.provisionalIpa", "Provisional IPA")} /${esc(ipa)}/</p>` : e.project_ipa ? `<p class="ipa">${interfaceCopy("sounds.projectIpa", "Project IPA")} /${esc(e.project_ipa)}/</p>` : `<p>${interfaceCopy("sounds.noIpa", "No IPA draft yet.")}</p>`}${audio ? `${wordVoiceMarkup(e, audio)}<p class="example-note">${interfaceCopy("sounds.synthNote", "Synthetic audio approximates the proposed IPA. Rhythm and intonation come from the speech engine.")}</p>` : `<p>${interfaceCopy("sounds.noAudio", "No audio sample for this word yet.")}</p>`}${inflectionMarkup(e)}${exampleMarkup(e)}<h3>${interfaceCopy("words.prerequisites", "Related lessons")}</h3>${Array.isArray(e.prerequisite_lessons) && e.prerequisite_lessons.length ? `<p>${e.prerequisite_lessons.map(validLessonId).filter(id => state.lessons.some(l => l.id === id)).map(id => `<a href="#learn/${esc(id)}">${esc(localizedLesson(state.lessons.find(l => l.id === id)).title)}</a>`).join(' · ') || interfaceCopy("words.noneListed", "None listed.")}</p>` : `<p>${interfaceCopy("words.noneListed", "None listed.")}</p>`}<details class="entry-evidence"><summary>${interfaceCopy("words.meaningNotes", "Sources & word details")}</summary>${e.uncertainty_note ? `<p>${esc(e.uncertainty_note)}</p>` : '<p>This meaning is an automated teaching draft. Native-speaker agreement and learner comprehension have not been tested.</p>'}${support ? `<dl>${Object.entries(support).map(([country,value]) => `<dt>${esc(({sv:'Swedish',da:'Danish',no:'Bokmål',nb:'Bokmål'})[country] || country)}</dt><dd>${esc(textValue(value))}</dd>`).join('')}</dl>` : ''}${meaningEvidenceMarkup(e)}${cautions.length ? `<ul class="caution-list">${cautions.map(c => `<li>${esc(textValue(c))}</li>`).join('')}</ul>` : ''}${isCurrent() ? `<p>${state.curriculum.downloads?.meaning_review ? `<a href="${esc(state.curriculum.downloads.meaning_review)}">Meaning review</a> · ` : ''}<a href="${esc(state.curriculum.downloads?.meaning_overlay || './data/curriculum.json')}">Versioned meaning choices</a></p>` : unresolved(e) ? '<p><a href="./downloads/native-meaning-review.json">Native meaning review</a> · <a href="./downloads/english-semantic-challenge.json">English meaning notes</a></p>' : ''}<dl><dt>${interfaceCopy("words.gender", "Gender")}</dt><dd>${esc(e.grammatical_number === 'plural' ? 'Plural only' : e.gender || 'Not listed')}</dd><dt>${interfaceCopy("words.inflectionClass", "Inflection class")}</dt><dd>${esc(textValue(e.inflection_class).replace(/_/g, ' ') || 'Not listed')}</dd><dt>${interfaceCopy("words.entryId", "Entry ID")}</dt><dd>${esc(e.candidate_id)}</dd>${e.selected_source_basis?.stable_shared_intent_id ? `<dt>Shared meaning ID</dt><dd>${esc(e.selected_source_basis.stable_shared_intent_id)}</dd>` : ''}<dt>${interfaceCopy("words.order", "Order")}</dt><dd>${esc(e.learning_sequence ?? e.sequence ?? 'Not listed')}</dd><dt>${interfaceCopy("words.stream", "Section")}</dt><dd>${esc(textValue(e.stream) || 'Not listed')}</dd></dl></details>${translated(e) ? `<label class="check-label"><input id="learned-check" type="checkbox"${state.learned.includes(id)?' checked':''}> ${interfaceCopy("words.learnAction", "Mark as learned")}</label>` : '<p class="notice">This word is excluded from the Anki deck while its meaning is under review.</p>'}<p class="storage-note">${storageNote()}</p>`;
+  const sourceComparison = sourceFormComparisonMarkup(e);
+  document.querySelector('#word-content').innerHTML = `<h2 id="word-title" lang="x-skandisk">${esc(e.form)}</h2><span class="tag">${esc(e.pos ? posLabel(e.pos) : 'Type unlisted')}</span> <span class="tag${translated(e) ? '' : ' pending'}">${esc(detailStatusLabel(e))}</span><h3>${unresolved(e) ? interfaceCopy("words.provisionalMeaning", "Provisional meaning (under review)") : interfaceCopy("words.meaningHeading", "Meaning")}</h3><p class="definition" lang="en">${e.english_gloss ? esc(e.english_gloss) : interfaceCopy("words.noEnglish", "No English yet")}</p>${e.english_definition && e.english_definition !== e.english_gloss ? `<p>${esc(e.english_definition)}</p>` : ''}${formAliasesMarkup(e)}${/\bsig$/.test(e.form) ? '<p><span class="tag">Fixed reflexive phrase</span> <strong>sig</strong> belongs to this specific expression; do not add it freely to other verbs.</p>' : ''}<h3>${interfaceCopy("heading.sounds", "Pronunciation")}</h3>${ipa ? `<p class="ipa">${interfaceCopy("sounds.provisionalIpa", "Provisional IPA")} /${esc(ipa)}/</p>` : e.project_ipa ? `<p class="ipa">${interfaceCopy("sounds.projectIpa", "Project IPA")} /${esc(e.project_ipa)}/</p>` : `<p>${interfaceCopy("sounds.noIpa", "No IPA draft yet.")}</p>`}${audio ? `${wordVoiceMarkup(e, audio)}<p class="example-note">${interfaceCopy("sounds.synthNote", "Synthetic audio approximates the proposed IPA. Rhythm and intonation come from the speech engine.")}</p>` : `<p>${interfaceCopy("sounds.noAudio", "No audio sample for this word yet.")}</p>`}${inflectionMarkup(e)}${exampleMarkup(e)}<h3>${interfaceCopy("words.prerequisites", "Related lessons")}</h3>${Array.isArray(e.prerequisite_lessons) && e.prerequisite_lessons.length ? `<p>${e.prerequisite_lessons.map(validLessonId).filter(id => state.lessons.some(l => l.id === id)).map(id => `<a href="#learn/${esc(id)}">${esc(localizedLesson(state.lessons.find(l => l.id === id)).title)}</a>`).join(' · ') || interfaceCopy("words.noneListed", "None listed.")}</p>` : `<p>${interfaceCopy("words.noneListed", "None listed.")}</p>`}<details class="entry-evidence"><summary>${sourceComparison ? interfaceCopy("words.sourcesAndComparisons", "Sources and comparisons") : interfaceCopy("words.meaningNotes", "Sources & word details")}</summary>${sourceComparison}${e.uncertainty_note ? `<p>${esc(e.uncertainty_note)}</p>` : '<p>This meaning is an automated teaching draft. Native-speaker agreement and learner comprehension have not been tested.</p>'}${support ? `<dl>${Object.entries(support).map(([country,value]) => `<dt>${esc(({sv:'Swedish',da:'Danish',no:'Bokmål',nb:'Bokmål'})[country] || country)}</dt><dd>${esc(textValue(value))}</dd>`).join('')}</dl>` : ''}${meaningEvidenceMarkup(e)}${cautions.length ? `<ul class="caution-list">${cautions.map(c => `<li>${esc(textValue(c))}</li>`).join('')}</ul>` : ''}${isCurrent() ? `<p>${state.curriculum.downloads?.meaning_review ? `<a href="${esc(state.curriculum.downloads.meaning_review)}">Meaning review</a> · ` : ''}<a href="${esc(state.curriculum.downloads?.meaning_overlay || './data/curriculum.json')}">Versioned meaning choices</a></p>` : unresolved(e) ? '<p><a href="./downloads/native-meaning-review.json">Native meaning review</a> · <a href="./downloads/english-semantic-challenge.json">English meaning notes</a></p>' : ''}<dl><dt>${interfaceCopy("words.gender", "Gender")}</dt><dd>${esc(e.grammatical_number === 'plural' ? 'Plural only' : e.gender || 'Not listed')}</dd><dt>${interfaceCopy("words.inflectionClass", "Inflection class")}</dt><dd>${esc(textValue(e.inflection_class).replace(/_/g, ' ') || 'Not listed')}</dd><dt>${interfaceCopy("words.entryId", "Entry ID")}</dt><dd>${esc(e.candidate_id)}</dd>${e.selected_source_basis?.stable_shared_intent_id ? `<dt>Shared meaning ID</dt><dd>${esc(e.selected_source_basis.stable_shared_intent_id)}</dd>` : ''}<dt>${interfaceCopy("words.order", "Order")}</dt><dd>${esc(e.learning_sequence ?? e.sequence ?? 'Not listed')}</dd><dt>${interfaceCopy("words.stream", "Section")}</dt><dd>${esc(textValue(e.stream) || 'Not listed')}</dd></dl></details>${translated(e) ? `<label class="check-label"><input id="learned-check" type="checkbox"${state.learned.includes(id)?' checked':''}> ${interfaceCopy("words.learnAction", "Mark as learned")}</label>` : '<p class="notice">This word is excluded from the Anki deck while its meaning is under review.</p>'}<p class="storage-note">${storageNote()}</p>`;
   document.querySelector('#word-content').insertAdjacentHTML('beforeend', successorReadinessMarkup(e));
   bindVoicePlayers(dialog);
   document.querySelector('#learned-check')?.addEventListener('change', ev => {state.learned = ev.target.checked ? [...new Set([...state.learned,id])] : state.learned.filter(x => x!==id); saveProgress(); if (location.hash.startsWith('#words')) renderWords();});
   if (wasOpen) {
     const evidence = dialog.querySelector('.entry-evidence');
     if (evidence) evidence.open = Boolean(evidenceWasOpen);
+    const comparison = dialog.querySelector('.source-form-comparison');
+    if (comparison) comparison.open = Boolean(comparisonWasOpen);
     dialog.scrollTop = scrollTop;
   } else {
     dialog.showModal();
@@ -698,8 +721,16 @@ async function init() {
   const results = await Promise.allSettled([loadJson('./data/curriculum.json'),loadJson('./data/pronunciation.json')]);
   if (results[0].status === 'fulfilled' && Array.isArray(results[0].value.entries)) {state.curriculum = results[0].value; state.curriculum.entries.sort((a,b) => Number(a.learning_sequence ?? a.sequence ?? Infinity)-Number(b.learning_sequence ?? b.sequence ?? Infinity));} else state.errors.push('curriculum');
   if (successorEdition()) {
-    const manifest = await loadJson('./data/word-voices.json').catch(() => null);
+    const [manifest, comparisons] = await Promise.all([
+      loadJson('./data/word-voices.json').catch(() => null),
+      loadJson('./data/source-form-comparisons.json').catch(() => null),
+    ]);
     if (manifest?.schema === 'skandisk_word_voice_index_v1' && manifest.entries) wordVoiceClips = manifest.entries;
+    if (comparisons?.schema === 'skandisk_source_form_comparisons_v1'
+        && comparisons.edition_id === state.curriculum.edition_id && Array.isArray(comparisons.entries)) {
+      sourceFormComparisons = comparisons.entries.filter(row => row
+        && ['da', 'nb', 'sv'].includes(row.language) && row.slot === 'citation' && typeof row.form === 'string');
+    }
   }
   const lessonData = await loadJson(state.curriculum?.lessons_path || (isCurrent() ? './lessons-0.2.json' : './lessons.json')).catch(() => null);
   if (lessonData) {state.lessonMeta = Array.isArray(lessonData) ? {} : lessonData; state.lessons = Array.isArray(lessonData) ? lessonData : lessonData.lessons || [];}

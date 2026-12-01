@@ -13,8 +13,8 @@ import wave
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from build_translation_site import (
-    ASSETS, BASE_INDEX, BASE_MANIFEST, BuildError, ENGLISH_VOCABULARY, MANIFEST, ROOT,
-    build, encoded, english_vocabulary, install_shell, sha, verify,
+    ASSETS, BASE_INDEX, BASE_MANIFEST, BuildError, ENGLISH_VOCABULARY, MANIFEST, ROOT, SOURCE_FORM_COMPARISONS,
+    build, encoded, english_vocabulary, install_shell, sha, source_form_comparisons, verify,
 )
 
 BASE_HTML = '''<!doctype html>
@@ -27,6 +27,39 @@ BASE_HTML = '''<!doctype html>
 
 
 class TranslationSiteTests(unittest.TestCase):
+    def test_source_form_comparison_binds_successor_candidate_and_selected_citation_sense(self):
+        edition_id = "fixture-successor"
+        candidate = {
+            "candidate_id": "usl02_core_sleep", "form": "sove",
+            "evidence_refs": [
+                {"country": "da", "sense_id": "sense-21077374", "relation": "selected"},
+                {"country": "no", "sense_id": "bmdef:55740:2", "relation": "selected"},
+                {"country": "sv", "sense_id": "sova..1", "relation": "unresolved"},
+            ],
+        }
+        curriculum = {"edition_id": edition_id, "edition_binding": "successor", "entries": [candidate]}
+        danish = {"id": "valid", "kind": "lexical_candidate", "candidate_id": candidate["candidate_id"],
+                  "source_language": "da", "source_text": "sove", "target_text": "sove",
+                  "source_slot": "citation", "target_slot": "citation",
+                  "source_refs": [{"source_sense_id": "sense-21077374"}]}
+        swedish = {**danish, "id": "unselected", "source_language": "sv", "source_text": "sova",
+                   "source_refs": [{"source_sense_id": "sova..1"}]}
+        mappings = [danish, danish, swedish]
+        for key, value in {
+            "candidate_id": "different", "target_text": "sov", "target_slot": "past",
+            "source_slot": "past", "source_text": "sov", "source_refs": [{"source_sense_id": "different"}],
+        }.items():
+            mappings.append({**danish, "id": key, key: value})
+        expected = {"schema": "skandisk_source_form_comparisons_v1", "edition_id": edition_id,
+                    "entries": [{"candidate_id": candidate["candidate_id"], "target_form": "sove",
+                                 "language": "da", "form": "sove", "slot": "citation",
+                                 "witness_ids": ["valid"]}]}
+        self.assertEqual(json.loads(source_form_comparisons(curriculum, mappings)), expected)
+        self.assertEqual(source_form_comparisons(curriculum, mappings),
+                         source_form_comparisons(curriculum, list(reversed(mappings))))
+        for overrides in ({"edition_binding": "historical"}, {"entries": []}):
+            self.assertEqual(json.loads(source_form_comparisons({**curriculum, **overrides}, mappings))["entries"], [])
+
     @staticmethod
     def wav(payload=b"fixture"):
         output = BytesIO()
@@ -212,6 +245,17 @@ assert.throws(() => translator.translate({sourceLanguage:'en', text:'I sleep.', 
             base = self.fixture(temp)
             output = Path(temp) / "output"
             build(base, output)
+            comparisons = output / SOURCE_FORM_COMPARISONS
+            manifest_path = output / MANIFEST
+            projection, site_manifest = comparisons.read_bytes(), manifest_path.read_bytes()
+            comparisons.write_bytes(encoded({"entries": ["unexpected"]}))
+            manifest = json.loads(site_manifest)
+            manifest["files"][SOURCE_FORM_COMPARISONS] = sha(comparisons.read_bytes())
+            manifest_path.write_bytes(encoded(manifest))
+            with self.assertRaisesRegex(BuildError, "source-form comparison projection differs"):
+                verify(output)
+            comparisons.write_bytes(projection)
+            manifest_path.write_bytes(site_manifest)
             wordlist = output / "downloads/wordlist.tsv"
             original = wordlist.read_bytes()
             wordlist.write_bytes(b"tampered")

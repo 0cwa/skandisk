@@ -1941,6 +1941,18 @@
           "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
           "status": "draft",
           "text": "Lektionerne lærer dig de former, som er valgt til denne udgave af skandisk. Kildenoterne beskriver belægget for de enkelte ord og mønstre."
+        },
+        "learner.words.compareSourceForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1ae4d05c1499ddf6adf7ba7124b50d6f31129ba9d70fe46b5d2bca52711e706c",
+          "status": "draft",
+          "text": "Sammenlign kildeformer"
+        },
+        "learner.words.sourcesAndComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
+          "status": "draft",
+          "text": "Kilder og sammenligninger"
         }
       }
     },
@@ -3885,6 +3897,18 @@
           "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
           "status": "source",
           "text": "The lessons teach the forms chosen for this edition of Skandisk. Source notes describe the evidence behind individual words and patterns."
+        },
+        "learner.words.compareSourceForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1ae4d05c1499ddf6adf7ba7124b50d6f31129ba9d70fe46b5d2bca52711e706c",
+          "status": "source",
+          "text": "Compare source forms"
+        },
+        "learner.words.sourcesAndComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
+          "status": "source",
+          "text": "Sources and comparisons"
         }
       }
     },
@@ -5829,6 +5853,18 @@
           "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
           "status": "draft",
           "text": "Leksjonene lærer deg formene som er valgt for denne utgaven av skandisk. Kildenotatene beskriver grunnlaget for de enkelte ordene og mønstrene."
+        },
+        "learner.words.compareSourceForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1ae4d05c1499ddf6adf7ba7124b50d6f31129ba9d70fe46b5d2bca52711e706c",
+          "status": "draft",
+          "text": "Sammenlign kildeformer"
+        },
+        "learner.words.sourcesAndComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
+          "status": "draft",
+          "text": "Kilder og sammenligninger"
         }
       }
     },
@@ -7773,6 +7809,18 @@
           "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
           "status": "draft",
           "text": "Leksjonene lærer deg formene som er valgt for denne utgaven av Skandisk. Kildenotene beskriver grunnlaget for enkelte ord og mønstre."
+        },
+        "learner.words.compareSourceForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1ae4d05c1499ddf6adf7ba7124b50d6f31129ba9d70fe46b5d2bca52711e706c",
+          "status": "draft",
+          "text": "Sammenlign former på kildespråkene"
+        },
+        "learner.words.sourcesAndComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
+          "status": "draft",
+          "text": "Kilder og sammenligninger"
         }
       }
     },
@@ -9717,6 +9765,18 @@
           "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
           "status": "draft",
           "text": "Lektionerna lär ut de former som valts för den här utgåvan av skandiska. Källnoterna beskriver beläggen för enskilda ord och mönster."
+        },
+        "learner.words.compareSourceForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1ae4d05c1499ddf6adf7ba7124b50d6f31129ba9d70fe46b5d2bca52711e706c",
+          "status": "draft",
+          "text": "Jämför källformer"
+        },
+        "learner.words.sourcesAndComparisons": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1807a1b3a9046c272d1dab1454dae96ea4a46de2e4edf3edb3eb15d164e94422",
+          "status": "draft",
+          "text": "Källor och jämförelser"
         }
       }
     }
