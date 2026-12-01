@@ -406,6 +406,11 @@ async function testMainViewport(viewport) {
       await noOverflow(page);
       await screenshot(page, 'localized-words-' + viewport.width);
 
+      const expectPlayback = async audio => {
+        const handle = await audio.elementHandle();
+        await page.waitForFunction(element => element.currentTime > 0 && element.muted, handle, {timeout: 5000});
+        await audio.evaluate(element => element.pause());
+      };
       const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-0.2.json'), 'utf8')).lessons[0];
       const lessonPronunciation = JSON.parse(await fs.readFile(path.join(siteDir, 'lesson-pronunciation-index.json'), 'utf8'));
       const learnerCurriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
@@ -421,7 +426,7 @@ async function testMainViewport(viewport) {
         assert.deepEqual(await page.locator('.rule-list li').allTextContents(),
           baseLesson.rules.map((rule, index) => copy.rules[index] ?? rule));
         assert.deepEqual(await page.locator('.lesson-main .example-form').allTextContents(), baseLesson.examples.map(example => example.form));
-        assert.deepEqual(await page.locator('.lesson-pronunciation strong').allTextContents(),
+        assert.deepEqual(await page.locator('.lesson-pronunciation > strong').allTextContents(),
           pronunciationRows.map(() => catalog.locales[locale].messages['learner.lesson.wordPronunciation'].text));
         const pronunciationForms = [];
         const pronunciationAudio = [];
@@ -449,6 +454,14 @@ async function testMainViewport(viewport) {
           'proper names are not linked to unrelated word pronunciation records');
         assert.deepEqual(pronunciationForms, ['hej', 'jeg', 'er', 'du', 'er', 'ni', 'er', 'og']);
         assert.equal(pronunciationAudio.length, 8);
+        const sentenceAudio = page.locator('.lesson-example-audio audio');
+        assert.deepEqual(await sentenceAudio.evaluateAll(elements => elements.map(element => ({
+          label: element.getAttribute('aria-label'),
+          source: element.querySelector('source').getAttribute('src'),
+        }))), pronunciationRows.map(row => ({
+          label: catalog.locales[locale].messages['learner.lesson.audioIllustrative'].text,
+          source: row.example_audio.audio_url,
+        })));
         if (viewport.width === 375 && locale === 'sv') {
           await page.evaluate(() => {
             const NativeAudio = window.Audio;
@@ -472,6 +485,10 @@ async function testMainViewport(viewport) {
           assert.ok(playback.currentTime > 0);
           assert.equal(playback.muted, true);
           await page.evaluate(() => window.__lessonPronunciationPlayer.pause());
+          for (const recording of await sentenceAudio.all()) {
+            await recording.evaluate(async audio => { audio.muted = true; await audio.play(); });
+            await expectPlayback(recording);
+          }
         }
         const answer = page.locator('[data-answer="' + baseLesson.quiz.answer + '"]');
         if (locale === 'sv') await answer.click();
@@ -479,6 +496,14 @@ async function testMainViewport(viewport) {
         const explanation = copy.quiz?.explanation ?? baseLesson.quiz.explanation;
         assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(explanation));
       }
+      const simple = lessonPronunciation.examples.find(row => row.lesson_id === 'simple-clauses');
+      assert.equal(simple.example_text, 'Jeg har en bok.');
+      await page.evaluate(() => { location.hash = 'learn/simple-clauses'; });
+      const simpleAudio = page.locator('.lesson-example-audio audio');
+      await simpleAudio.waitFor({state:'visible'});
+      assert.equal(await simpleAudio.locator('source').getAttribute('src'), simple.example_audio.audio_url);
+      await simpleAudio.evaluate(async audio => { audio.muted = true; await audio.play(); });
+      await expectPlayback(simpleAudio);
       await noOverflow(page);
       await page.locator('[data-locale-selector]').selectOption('da');
       for (const [route, key] of [['pronunciation', 'sounds'], ['downloads', 'downloads'], ['about', 'about']]) {
