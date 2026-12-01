@@ -21,6 +21,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 IDENTITY = ROOT / "implementation/project_identity.json"
 EMBLEM = ROOT / "learner-site/media/skandisk-emblem.svg"
+SHARE_IMAGE = ROOT / ".github/images/skandisk-share.png"
 SCHEMA = "skandisk_site_presentation_v1"
 SOURCE_SCHEMAS = {
     "uscan_learner_site_edition_0_2",
@@ -35,6 +36,21 @@ IDENTITY_INPUT = "provenance/project-identity.json"
 DOWNLOAD_MANIFEST = "downloads/skandisk-package-manifest.json"
 IMPORT_GUIDE = "downloads/skandisk-import-guide.txt"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+SHARE_LOCALES = {
+    "en": ("en", "en_US", "The Skandisk emblem and wordmark"),
+    "sv": ("sv", "sv_SE", "Skandisks emblem och ordmärke"),
+    "da": ("da", "da_DK", "Skandisks emblem og ordmærke"),
+    "nb": ("nb", "nb_NO", "Skandisks emblem og ordmerke"),
+    "project": ("x-skandisk", None, "Skandisk sitt emblem og ordmerke"),
+}
+LEARNER_SHARE_COPY = {
+    "": ("learner.home.heading", "learner.home.intro"),
+    "learn": ("learner.lesson.course", "learner.home.grammarIntro"),
+    "words": ("learner.words.heading", "learner.words.intro"),
+    "pronunciation": ("learner.sounds.heading", "learner.sounds.intro"),
+    "downloads": ("learner.downloads.heading", "learner.downloads.intro"),
+    "about": ("learner.about.heading", "learner.about.skandiskForms"),
+}
 
 
 def require(condition, message):
@@ -177,21 +193,83 @@ def _rewrite_links(text: str, mapping: dict[str, str]) -> str:
     return expression.sub(lambda match: mapping[match.group()], text)
 
 
+def _share_path(page: str, locale: str, route: str = "") -> str:
+    if page == "index" and not route and locale == "en":
+        return ""
+    suffix = "" if locale == "en" else "." + locale
+    return (route.replace("/", "-") or page) + suffix + ".html"
+
+
+def _share_variants(originals: dict[str, Path], curriculum: dict):
+    catalog = originals.get("locales/catalog.json")
+    if catalog is None:
+        return
+    locales = read_json(catalog.read_bytes()).get("locales", {})
+    if not all(locale in locales for locale in SHARE_LOCALES):
+        return
+    lesson_path = curriculum.get("lessons_path", "./lessons-0.2.json").removeprefix("./")
+    lesson_file = originals.get(lesson_path) or originals.get("lessons.json")
+    lesson_data = read_json(lesson_file.read_bytes()) if lesson_file else {}
+    lessons = lesson_data if isinstance(lesson_data, list) else lesson_data.get("lessons", [])
+    edition = lesson_data.get("edition") if isinstance(lesson_data, dict) else None
+    lessons_by_route = {
+        "learn/" + item["id"]: item for item in lessons
+        if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["id"])
+    }
+    learner_routes = {**LEARNER_SHARE_COPY, **dict.fromkeys(lessons_by_route)}
+    for locale in SHARE_LOCALES:
+        messages = locales[locale]["messages"]
+        prefix = "machine-recommended-0.2/" if edition == "machine-recommended-0.2" else ""
+        lesson_locale_path = originals.get(f"locales/lessons/{prefix}{locale}.json")
+        localized_lessons = read_json(lesson_locale_path.read_bytes()).get("lessons", {}) if lesson_locale_path else {}
+        for route, keys in learner_routes.items():
+            if keys is None:
+                lesson = lessons_by_route[route]
+                localized = localized_lessons.get(lesson["id"], {})
+                title = localized.get("title") or lesson["title"]
+                description = localized.get("summary") or (
+                    lesson["summary"] if locale == "en" else messages["learner.home.grammarIntro"]["text"]
+                )
+            else:
+                title, description = (messages[key]["text"] for key in keys)
+            yield "index", locale, route, title, description, learner_routes
+        if "translation.html" in originals:
+            yield "translation", locale, "", messages["page.heading"]["text"], messages["page.intro"]["text"], {}
+
+
 def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, main: bool,
-          icon_href: str = "./skandisk-icon.svg") -> str:
+          icon_href: str = "./skandisk-icon.svg", share: dict | None = None) -> str:
     result = _rewrite_links(_display(source, identity), mapping)
     name = html.escape(identity["name"], quote=True)
-    description = html.escape(identity["description"], quote=True)
+    title_match = re.search(r"<title>(.*?)</title>", result, re.DOTALL | re.IGNORECASE)
+    title = html.unescape(title_match[1].strip()) if title_match else identity["name"]
     if main:
-        result, count = re.subn(r"<title>.*?</title>", f"<title>{name} · Learning guide</title>",
-                                result, flags=re.DOTALL | re.IGNORECASE)
-        require(count == 1, "site title seam changed")
         brand = (f'<a class="brand" href="#start" aria-label="{name} home" data-i18n-aria-label="learner.homeLink">'
                  f'<img class="brand-emblem" src="{html.escape(icon_href, quote=True)}" width="48" height="48" alt="">'
                  f'<span><strong>{name}</strong></span></a>')
         result, count = re.subn(r'<a\b[^>]*class=[\"\']brand[\"\'][^>]*>.*?</a>', brand,
                                 result, flags=re.DOTALL | re.IGNORECASE)
         require(count == 1, "site brand seam changed")
+    description = identity["description"]
+    locale = "en"
+    if share:
+        title, description, locale = (share[key] for key in ("title", "description", "locale"))
+        language = SHARE_LOCALES[locale][0]
+        attributes = f' lang="{language}" data-share-page="{share["page"]}"'
+        if share["routes"]:
+            attributes += ' data-share-routes="' + " ".join(filter(None, share["routes"])) + '"'
+        result = re.sub(r"<html\b([^>]*)>", lambda m: "<html" + re.sub(
+            r'\s+lang=["\'][^"\']*["\']', "", m[1], flags=re.IGNORECASE) + attributes + ">",
+            result, count=1, flags=re.IGNORECASE)
+    elif main:
+        title = f'{identity["name"]} · Learning guide'
+    if identity["name"].casefold() not in title.casefold():
+        title += " · " + identity["name"]
+    title = html.escape(_display(title, identity), quote=True)
+    description = html.escape(_display(description, identity), quote=True)
+    if title_match:
+        result = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>",
+                        result, count=1, flags=re.DOTALL | re.IGNORECASE)
     # Metadata is emitted once, including when a future upstream supplies it.
     def strip_meta(match):
         tag = match.group()
@@ -202,16 +280,39 @@ def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, mai
     result = re.sub(r'<link\b[^>]*rel=[\"\'](?:canonical|icon)[\"\'][^>]*>', "", result,
                     flags=re.IGNORECASE)
     escaped_url = html.escape(url, quote=True)
+    image = html.escape(identity["canonical_url"] + SHARE_IMAGE.name, quote=True)
+    _, og_locale, alt = SHARE_LOCALES[locale]
+    alt = html.escape(alt.replace("Skandisk", identity["name"]), quote=True)
     metadata = (f'  <meta name="description" content="{description}">\n'
                 f'  <meta name="application-name" content="{name}">\n'
                 f'  <link rel="canonical" href="{escaped_url}">\n'
                 f'  <link rel="icon" type="image/svg+xml" href="{html.escape(icon_href, quote=True)}">\n'
                 f'  <meta property="og:site_name" content="{name}">\n'
-                f'  <meta property="og:title" content="{name}">\n'
+                f'  <meta property="og:title" content="{title}">\n'
                 f'  <meta property="og:description" content="{description}">\n'
                 f'  <meta property="og:type" content="website">\n'
                 f'  <meta property="og:url" content="{escaped_url}">\n'
-                f'  <meta name="twitter:card" content="summary">\n')
+                f'  <meta property="og:image" content="{image}">\n'
+                f'  <meta property="og:image:type" content="image/png">\n'
+                f'  <meta property="og:image:width" content="1200">\n'
+                f'  <meta property="og:image:height" content="630">\n'
+                f'  <meta property="og:image:alt" content="{alt}">\n'
+                f'  <meta name="twitter:card" content="summary_large_image">\n'
+                f'  <meta name="twitter:title" content="{title}">\n'
+                f'  <meta name="twitter:description" content="{description}">\n'
+                f'  <meta name="twitter:image" content="{image}">\n'
+                f'  <meta name="twitter:image:alt" content="{alt}">\n')
+    if og_locale:
+        metadata += f'  <meta property="og:locale" content="{og_locale}">\n'
+    if share:
+        for alternate, (language, alternate_og, _) in SHARE_LOCALES.items():
+            alternate_path = _share_path(share["page"], alternate, share["route"])
+            alternate_url = html.escape(identity["canonical_url"] + alternate_path, quote=True)
+            metadata += f'  <link rel="alternate" hreflang="{language}" href="{alternate_url}">\n'
+            if alternate == "en":
+                metadata += f'  <link rel="alternate" hreflang="x-default" href="{alternate_url}">\n'
+            if alternate != locale and alternate_og:
+                metadata += f'  <meta property="og:locale:alternate" content="{alternate_og}">\n'
     if "</head>" not in result.lower():
         # The existing development page uses HTML's implicit-head syntax.
         # Make that head explicit without changing any example/body content.
@@ -436,7 +537,7 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
     if canonical_url is not None:
         identity["canonical_url"] = globals()["canonical_url"](canonical_url)
     required_new = {UPSTREAM_MANIFEST, IDENTITY_INPUT, DOWNLOAD_MANIFEST, IMPORT_GUIDE,
-                    "skandisk-icon.svg", "robots.txt", "sitemap.xml"}
+                    "skandisk-icon.svg", SHARE_IMAGE.name, "robots.txt", "sitemap.xml"}
     require(not required_new & set(originals), "input conflicts with presentation outputs")
     curriculum = read_json(originals["data/curriculum.json"].read_bytes())
     require(isinstance(curriculum, dict) and isinstance(curriculum.get("entries"), list),
@@ -527,6 +628,7 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
     require(curriculum["entries"] == before["entries"], "branding changed learner records")
     changed["data/curriculum.json"] = json_bytes(curriculum)
     url = identity["canonical_url"]
+    public_urls = set()
     for name, path in originals.items():
         # Prior packaging stages retain original HTML as source evidence.
         # Only public pages receive the current presentation identity.
@@ -536,6 +638,7 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
             icon_href = ("../" * depth if depth else "./") + "skandisk-icon.svg"
             changed[name] = _html(path.read_text("utf-8"), identity, page_url, mapping,
                                   main=name == "index.html", icon_href=icon_href).encode("utf-8")
+            public_urls.add(page_url)
     app = _app(originals["app.js"].read_text("utf-8"), identity, mapping)
     # Keep navigable paths relative: canonical metadata must not redirect a
     # working Pages/local build to a domain that is not yet serving the site.
@@ -557,12 +660,31 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
     changed["app.js"] = app.encode("utf-8")
     # The upstream full-edition template has a historical preview noscript URL.
     # Bind this fallback to the actual selected curriculum download instead.
-    if isinstance(downloads, dict) and isinstance(downloads.get("tsv"), str):
-        index = changed["index.html"].decode("utf-8")
-        index = re.sub(r'(<noscript>.*?<a\b[^>]*href=)[\"\'][^\"\']+\.tsv[\"\']',
-                       lambda m: m.group(1) + '"' + html.escape(downloads["tsv"], quote=True) + '"',
-                       index, flags=re.DOTALL)
-        changed["index.html"] = index.encode("utf-8")
+    def learner_fallback(source: str) -> str:
+        if isinstance(downloads, dict) and isinstance(downloads.get("tsv"), str):
+            return re.sub(r'(<noscript>.*?<a\b[^>]*href=)[\"\'][^\"\']+\.tsv[\"\']',
+                          lambda m: m.group(1) + '"' + html.escape(downloads["tsv"], quote=True) + '"',
+                          source, flags=re.DOTALL)
+        return source
+
+    changed["index.html"] = learner_fallback(changed["index.html"].decode("utf-8")).encode("utf-8")
+    page_sources = {
+        page: originals[page + ".html"].read_text("utf-8")
+        for page in ("index", "translation") if page + ".html" in originals
+    }
+    for page, locale, route, title, description, routes in _share_variants(originals, curriculum):
+        relative = _share_path(page, locale, route)
+        name = relative or "index.html"
+        require(name == page + ".html" or name not in originals and name not in changed,
+                "localized page path collision: " + name)
+        source = page_sources[page]
+        share = {"page": page, "locale": locale, "route": route, "routes": routes,
+                 "title": title.rstrip("."), "description": description}
+        rendered = _html(source, identity, url + relative, mapping, main=page == "index", share=share)
+        if page == "index":
+            rendered = learner_fallback(rendered)
+        changed[name] = rendered.encode("utf-8")
+        public_urls.add(url + relative)
     changed[UPSTREAM_MANIFEST] = originals[MANIFEST].read_bytes()
     changed[IDENTITY_INPUT] = identity_raw
     changed[DOWNLOAD_MANIFEST] = json_bytes({"schema": "skandisk_downloads_v1", "name": identity["name"],
@@ -571,10 +693,12 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
         "legacy_downloads_preserved": True, "source_manifest_sha256": sha(changed[UPSTREAM_MANIFEST])})
     changed[IMPORT_GUIDE] = _import_guide(identity, receipts)
     changed["skandisk-icon.svg"] = EMBLEM.read_bytes()
+    changed[SHARE_IMAGE.name] = SHARE_IMAGE.read_bytes()
     changed["robots.txt"] = ("User-agent: *\nAllow: /\nSitemap: " + url + "sitemap.xml\n").encode("utf-8")
     changed["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'
-        + html.escape(url) + '</loc></url></urlset>\n').encode("utf-8")
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f'  <url><loc>{html.escape(page_url)}</loc></url>\n' for page_url in sorted(public_urls))
+        + '</urlset>\n').encode("utf-8")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".skandisk-build-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
