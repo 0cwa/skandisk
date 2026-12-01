@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -42,6 +43,16 @@ class LessonPronunciationTests(unittest.TestCase):
             for ref in row["words"]:
                 filename = next(e["audio_filename"] for e in entries if e["candidate_id"] == ref["candidate_id"])
                 ref["audio_sha256"] = hashlib.sha256(self.audio[filename]).hexdigest()
+        public_manifest = ROOT / "learner-site/lesson-audio-manifest.json"
+        if public_manifest.is_file():
+            example_manifest = json.loads(public_manifest.read_bytes())
+            example_manifest["lesson_source_sha256"] = hashlib.sha256(
+                (self.site / "lessons-0.2.json").read_bytes()).hexdigest()
+            (self.site / "lesson-audio-manifest.json").write_text(
+                json.dumps(example_manifest), encoding="utf-8")
+            for clip in example_manifest["clips"]:
+                shutil.copyfile(ROOT / "learner-site/media" / clip["file"],
+                                self.site / "media" / clip["file"])
         self.write()
 
     def tearDown(self):
@@ -54,7 +65,8 @@ class LessonPronunciationTests(unittest.TestCase):
         (self.site / "lesson-pronunciation-index.json").write_text(json.dumps(self.index), encoding="utf-8")
 
     def test_current_word_references_and_empty_optional_index_are_valid(self):
-        self.assertEqual(validate_site(self.site), {"examples": 3, "word_references": 8})
+        self.assertEqual(validate_site(self.site), {"examples": 4, "word_references": 8,
+                                                     "illustrative_sentence_audio": 4})
         self.assertEqual({
             row["example_text"]: [ref["candidate_id"] for ref in row["words"]]
             for row in self.index["examples"]
@@ -62,10 +74,13 @@ class LessonPronunciationTests(unittest.TestCase):
             "Hej! Jeg er Anna.": ["usl02_core_hello", "pronoun.1sg.subject:jeg", "copula.present:er"],
             "Du er Anna.": ["pronoun.2sg.subject:du", "copula.present:er"],
             "Ni er Anna og Lars.": ["pronoun.2pl.subject:ni", "copula.present:er", "coordination:og"],
+            "Jeg har en bok.": [],
         })
         self.index["examples"] = []
+        (self.site / "lesson-audio-manifest.json").unlink(missing_ok=True)
         self.write()
-        self.assertEqual(validate_site(self.site), {"examples": 0, "word_references": 0})
+        self.assertEqual(validate_site(self.site), {"examples": 0, "word_references": 0,
+                                                     "illustrative_sentence_audio": 0})
 
     def test_published_successor_requires_the_exact_source_index(self):
         (self.site / INDEX_NAME).unlink()
@@ -127,7 +142,7 @@ class LessonPronunciationTests(unittest.TestCase):
             "provenance": {"recording_type": "human", "source": "fixture evidence", "evidence_label": "Human recording · reviewed"},
         }
         self.write()
-        with self.assertRaisesRegex(LessonPronunciationError, "whole-example audio requires a reviewed release"):
+        with self.assertRaisesRegex(LessonPronunciationError, "sentence audio must use the explicit illustrative evidence label"):
             validate_site(self.site)
 
 

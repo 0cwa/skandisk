@@ -1,0 +1,47 @@
+{
+  "schema": "skandisk_illustrative_lesson_audio_v1",
+  "scope": "illustrative synthetic lesson readings only",
+  "lesson_source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "engine": "Piper",
+  "engine_version": "1.8.0",
+  "voice": "Norwegian Talesyntese medium (no_NO-talesyntese-medium)",
+  "model_revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+  "model_sha256": "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f",
+  "config_sha256": "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b05865",
+  "model_card": "https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/no/no_NO/talesyntese/medium/MODEL_CARD",
+  "evidence": "Illustrative synthetic readings. Names and prosody follow the Norwegian voice; possessive har is provisional. These clips are not verified sentence pronunciations.",
+  "clips": [
+    {
+      "lesson_id": "first-words",
+      "example_text": "Hej! Jeg er Anna.",
+      "file": "lesson-L17-piper-v1.wav",
+      "audio_url": "./media/lesson-L17-piper-v1.wav",
+      "sha256": "3917eaea8a21f86f7e1bd82a5aa037759789c93802db760cb996e56143b787b5",
+      "bytes": 55340
+    },
+    {
+      "lesson_id": "first-words",
+      "example_text": "Du er Anna.",
+      "file": "lesson-L24-piper-v1.wav",
+      "audio_url": "./media/lesson-L24-piper-v1.wav",
+      "sha256": "ff93191c1253d9c07367c6bea85b4328a3166f14e7c5b4d79a0e6f270a8a44e9",
+      "bytes": 46124
+    },
+    {
+      "lesson_id": "first-words",
+      "example_text": "Ni er Anna og Lars.",
+      "file": "lesson-L31-piper-v1.wav",
+      "audio_url": "./media/lesson-L31-piper-v1.wav",
+      "sha256": "5b3bdc278f13adf742ed21a7aaebd0289603e4224437850d44de783852c1efe9",
+      "bytes": 66604
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg har en bok.",
+      "file": "lesson-L122-piper-v1.wav",
+      "audio_url": "./media/lesson-L122-piper-v1.wav",
+      "sha256": "6b4c149cdb8a20672bbe7aa70e5c49d58e8f0be79092b68043ebd82a31bda7a8",
+      "bytes": 59948
+    }
+  ]
+}

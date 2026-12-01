@@ -850,8 +850,18 @@
           "status": "draft",
           "text": "Se mønstret"
         },
-        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Syntetisk lyd · uprøvet"},
-        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Ordudtale"},
+        "learner.lesson.unverifiedSynthetic": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3",
+          "status": "draft",
+          "text": "Syntetisk lyd · uprøvet"
+        },
+        "learner.lesson.wordPronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61",
+          "status": "draft",
+          "text": "Ordudtale"
+        },
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -1895,6 +1905,24 @@
           "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
           "status": "draft",
           "text": "Baseret på Learner Edition 0.2"
+        },
+        "learner.lesson.audioIllustrative": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9501d8621c6f19b189020f43e5e67c9ec0a689c7dff4fffc454140b5ebd67180",
+          "status": "draft",
+          "text": "Illustrativ syntetisk oplæsning · norsk stemme"
+        },
+        "learner.lesson.audioCaveat": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "status": "draft",
+          "text": "Navnene og prosodien følger den syntetiske norske stemme; possessivt har er foreløbigt."
+        },
+        "learner.lesson.audioUnsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
+          "status": "draft",
+          "text": "Lydafspilning er ikke tilgængelig i denne browser."
         }
       }
     },
@@ -2748,8 +2776,18 @@
           "status": "source",
           "text": "Examples"
         },
-        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "source", "text": "Synthetic approximation · unverified"},
-        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "source", "text": "Word pronunciation"},
+        "learner.lesson.unverifiedSynthetic": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3",
+          "status": "source",
+          "text": "Synthetic approximation · unverified"
+        },
+        "learner.lesson.wordPronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61",
+          "status": "source",
+          "text": "Word pronunciation"
+        },
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -3793,6 +3831,24 @@
           "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
           "status": "source",
           "text": "Based on Learner Edition 0.2"
+        },
+        "learner.lesson.audioIllustrative": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9501d8621c6f19b189020f43e5e67c9ec0a689c7dff4fffc454140b5ebd67180",
+          "status": "source",
+          "text": "Illustrative synthetic reading · Norwegian voice"
+        },
+        "learner.lesson.audioCaveat": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "status": "source",
+          "text": "Names and prosody follow the synthetic Norwegian voice; possessive har is provisional."
+        },
+        "learner.lesson.audioUnsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
+          "status": "source",
+          "text": "Audio playback is not available in this browser."
         }
       }
     },
@@ -4646,8 +4702,18 @@
           "status": "draft",
           "text": "Se mønsteret"
         },
-        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Syntetisk lyd · uprøvd"},
-        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Orduttale"},
+        "learner.lesson.unverifiedSynthetic": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3",
+          "status": "draft",
+          "text": "Syntetisk lyd · uprøvd"
+        },
+        "learner.lesson.wordPronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61",
+          "status": "draft",
+          "text": "Orduttale"
+        },
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -5691,6 +5757,24 @@
           "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
           "status": "draft",
           "text": "Basert på Learner Edition 0.2"
+        },
+        "learner.lesson.audioIllustrative": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9501d8621c6f19b189020f43e5e67c9ec0a689c7dff4fffc454140b5ebd67180",
+          "status": "draft",
+          "text": "Illustrerende syntetisk opplesning · norsk stemme"
+        },
+        "learner.lesson.audioCaveat": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "status": "draft",
+          "text": "Navn og prosodi følger den syntetiske norske stemmen; possessivt har er foreløpig."
+        },
+        "learner.lesson.audioUnsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
+          "status": "draft",
+          "text": "Lydavspilling er ikke tilgjengelig i denne nettleseren."
         }
       }
     },
@@ -6544,8 +6628,18 @@
           "status": "draft",
           "text": "Eksempler"
         },
-        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Synthetic approximation · unverified"},
-        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Word pronunciation"},
+        "learner.lesson.unverifiedSynthetic": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3",
+          "status": "draft",
+          "text": "Synthetic approximation · unverified"
+        },
+        "learner.lesson.wordPronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61",
+          "status": "draft",
+          "text": "Word pronunciation"
+        },
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -7589,6 +7683,24 @@
           "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
           "status": "draft",
           "text": "Basert på Learner Edition 0.2"
+        },
+        "learner.lesson.audioIllustrative": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9501d8621c6f19b189020f43e5e67c9ec0a689c7dff4fffc454140b5ebd67180",
+          "status": "draft",
+          "text": "Illustrative synthetic reading · Norwegian voice"
+        },
+        "learner.lesson.audioCaveat": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "status": "draft",
+          "text": "Names and prosody follow the synthetic Norwegian voice; possessive har is provisional."
+        },
+        "learner.lesson.audioUnsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
+          "status": "draft",
+          "text": "Audio playback is not available in this browser."
         }
       }
     },
@@ -8442,8 +8554,18 @@
           "status": "draft",
           "text": "Se mönstret"
         },
-        "learner.lesson.unverifiedSynthetic": {"evidence_class": "model_proposed", "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3", "status": "draft", "text": "Syntetiskt ljud · overifierat"},
-        "learner.lesson.wordPronunciation": {"evidence_class": "model_proposed", "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61", "status": "draft", "text": "Orduttal"},
+        "learner.lesson.unverifiedSynthetic": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "06e20dca0e9c172d923db4f7cd78daebfe9c8c7bfbbcddfcb21b4aab87323de3",
+          "status": "draft",
+          "text": "Syntetiskt ljud · overifierat"
+        },
+        "learner.lesson.wordPronunciation": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6e207de4d6c4ee7d404118ff788daaf851a9de8e01a0ef6aed30f079d6fbcd61",
+          "status": "draft",
+          "text": "Orduttal"
+        },
         "learner.lesson.find": {
           "evidence_class": "model_proposed",
           "source_sha256": "ec47206f0cb7a9db810223a12f48c37e2de2b021324d8029016fda2855451a4d",
@@ -9487,6 +9609,24 @@
           "source_sha256": "d5dcb352c1e71eab0276e521cc1297334b15c443bbccf7f9605f049efc8deb67",
           "status": "draft",
           "text": "Bygger på Learner Edition 0.2"
+        },
+        "learner.lesson.audioIllustrative": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "9501d8621c6f19b189020f43e5e67c9ec0a689c7dff4fffc454140b5ebd67180",
+          "status": "draft",
+          "text": "Illustrativ syntetisk uppläsning · norsk röst"
+        },
+        "learner.lesson.audioCaveat": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a2542e3ee28490f9d81b6ab0a3687bcb0e0667702cbe57a844e2fe694c5ec220",
+          "status": "draft",
+          "text": "Namnen och prosodin följer den syntetiska norska rösten; possessivt har är preliminärt."
+        },
+        "learner.lesson.audioUnsupported": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
+          "status": "draft",
+          "text": "Ljuduppspelning är inte tillgänglig i den här webbläsaren."
         }
       }
     }

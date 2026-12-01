@@ -336,8 +336,12 @@ function lessonPronunciationMarkup(lessonId, exampleText) {
   if (!record) return '';
   const byId = new Map(entries().map(entry => [entry.candidate_id, entry]));
   const words = record.words.map(reference => byId.get(reference.candidate_id)).filter(Boolean);
-  if (!words.length) return '';
-  return `<div class="lesson-pronunciation"><strong>${interfaceCopy('lesson.wordPronunciation', 'Word pronunciation')}</strong><ul>${words.map(word => `<li><span class="lesson-pronunciation-form" lang="x-skandisk">${esc(word.form)}</span> <span class="ipa">/${esc(word.ipa_proposal)}/</span> <span class="lesson-pronunciation-evidence">${interfaceCopy('lesson.unverifiedSynthetic', 'Synthetic approximation · unverified')}</span> <button class="listen-link lesson-pronunciation-play" data-lesson-audio="${esc(word.audio_url)}" aria-label="${interfaceText('words.listenTo', 'Listen to {word}', {word:word.form})}">${interfaceCopy('words.listen', 'Listen ◖))')}</button></li>`).join('')}</ul></div>`;
+  const exampleAudio = record.example_audio;
+  if (!words.length && !exampleAudio) return '';
+  const wordAudio = words.length ? `<strong>${interfaceCopy('lesson.wordPronunciation', 'Word pronunciation')}</strong><ul>${words.map(word => `<li><span class="lesson-pronunciation-form" lang="x-skandisk">${esc(word.form)}</span> <span class="ipa">/${esc(word.ipa_proposal)}/</span> <span class="lesson-pronunciation-evidence">${interfaceCopy('lesson.unverifiedSynthetic', 'Synthetic approximation · unverified')}</span> <button class="listen-link lesson-pronunciation-play" data-lesson-audio="${esc(word.audio_url)}" aria-label="${interfaceText('words.listenTo', 'Listen to {word}', {word:word.form})}">${interfaceCopy('words.listen', 'Listen ◖))')}</button></li>`).join('')}</ul>` : '';
+  const reading = interfaceMessage('lesson.audioIllustrative', 'Illustrative synthetic reading · Norwegian voice');
+  const sentenceAudio = exampleAudio ? `<section class="lesson-example-audio"><strong>${interfaceCopy('lesson.audioIllustrative', 'Illustrative synthetic reading · Norwegian voice')}</strong><audio controls preload="none" lang="${reading.lang}" aria-label="${esc(reading.text + ' (' + exampleText + ')')}"><source src="${esc(exampleAudio.audio_url)}" type="audio/wav">${interfaceCopy('lesson.audioUnsupported', 'Audio playback is not available in this browser.')}</audio><p>${interfaceCopy('lesson.audioCaveat', 'Names and prosody follow the synthetic Norwegian voice; possessive har is provisional.')}</p></section>` : '';
+  return `<div class="lesson-pronunciation">${wordAudio}${sentenceAudio}</div>`;
 }
 function posLabel(pos) {
   return interfaceMessage('words.pos.' + pos, pos).text;

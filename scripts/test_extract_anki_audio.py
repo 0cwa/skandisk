@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Synthetic APKG fixtures for exact learner-audio extraction."""
+import hashlib
 import json
 from io import BytesIO
 from pathlib import Path
@@ -54,12 +55,52 @@ class ExtractAnkiAudioTests(unittest.TestCase):
             result = extract_anki_audio(apkg, curriculum, media)
 
             self.assertEqual(result, {"referenced_wav_files": 2, "written_wav_files": 2,
-                                      "preserved_identical_files": 0, "audio_bytes": 96})
+                                      "preserved_identical_files": 0, "audio_bytes": 96,
+                                      "versioned_media_mapping_sha256": None})
             self.assertEqual((media / "one.wav").read_bytes(), wav(b"one"))
             self.assertEqual((media / "two.wav").read_bytes(), wav(b"two"))
             self.assertEqual(baseline.read_bytes(), wav(b"baseline"))
             self.assertEqual({path.name for path in media.iterdir()}, {"baseline.wav", "one.wav", "two.wav"})
             self.assertEqual(extract_anki_audio(apkg, curriculum, media)["written_wav_files"], 0)
+
+    def test_versioned_media_mapping_restores_stable_site_names_and_binds_hashes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            entries = [
+                {"candidate_id": "fixture-one", "audio_filename": "one.wav", "audio_url": "./media/one.wav"},
+                {"candidate_id": "fixture-two", "audio_filename": "two.wav", "audio_url": "./media/two.wav"},
+            ]
+            apkg = root / "versioned.apkg"
+            payloads = {"0": wav(b"one"), "1": wav(b"two")}
+            with ZipFile(apkg, "w", ZIP_DEFLATED) as archive:
+                archive.writestr("media", json.dumps({"0": "one-piper-v1.wav", "1": "two-piper-v1.wav"}))
+                for index, data in payloads.items():
+                    archive.writestr(index, data)
+            curriculum = root / "curriculum.json"
+            curriculum.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+            media_mapping = {
+                "schema": "skandisk_piper_media_mapping_v1",
+                "curriculum_sha256": hashlib.sha256(curriculum.read_bytes()).hexdigest(),
+                "entries": [
+                    {"candidate_id": "fixture-one", "source_filename": "one.wav",
+                     "package_filename": "one-piper-v1.wav", "sha256": hashlib.sha256(payloads["0"]).hexdigest()},
+                    {"candidate_id": "fixture-two", "source_filename": "two.wav",
+                     "package_filename": "two-piper-v1.wav", "sha256": hashlib.sha256(payloads["1"]).hexdigest()},
+                ],
+            }
+            mapping_path = root / "media-mapping.json"
+            mapping_path.write_text(json.dumps(media_mapping), encoding="utf-8")
+            output = root / "site/media"
+            result = extract_anki_audio(apkg, curriculum, output, mapping_path)
+            self.assertEqual(result["referenced_wav_files"], 2)
+            self.assertEqual(result["written_wav_files"], 2)
+            self.assertEqual(result["versioned_media_mapping_sha256"], hashlib.sha256(mapping_path.read_bytes()).hexdigest())
+            self.assertEqual((output / "one.wav").read_bytes(), payloads["0"])
+            self.assertEqual((output / "two.wav").read_bytes(), payloads["1"])
+            media_mapping["entries"][0]["sha256"] = "0" * 64
+            mapping_path.write_text(json.dumps(media_mapping), encoding="utf-8")
+            with self.assertRaisesRegex(AudioBuildError, "digest differs"):
+                extract_anki_audio(apkg, curriculum, root / "other/media", mapping_path)
 
     def test_extracts_full_synthetic_1900_file_map(self):
         with tempfile.TemporaryDirectory() as temp:

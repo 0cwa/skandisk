@@ -33,18 +33,20 @@ jobs:
       - name: Verify source data and build the additive development site
         run: |
           sha256sum --check <<'EOF'
-          8efd4407d98e77f3b9f77fdbbc3652cab696f93177bdfdb83d55aeb0e71dd479  learner-site/downloads/successor/README.txt
-          c91b52ea5ac4142a38e2be4e458a5b90cf1259dcafa22665e6bbe81b4b9c18a3  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
-          ca242269d7c6227280fa6d8e7beaf03337d758b865ecbd0bd1187cfac2527cdb  learner-site/downloads/successor/successor-fresh.apkg
-          ca242269d7c6227280fa6d8e7beaf03337d758b865ecbd0bd1187cfac2527cdb  learner-site/downloads/successor/successor-upgrade.apkg
-          b8982294667277ef42c24871d5913359dc21faf219b90878022f9633d4db0b91  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
-          49eb4eeb33aeeb06bc3134635cf52d818d5efa4b7831dd2341e04d43c463f15d  learner-site/downloads/successor/successor.tsv
+          a06a0da5eaff703439fb25fd5a87569b9a8d45dacc5f88c56cfb95518d105990  learner-site/downloads/successor/README.txt
+          a7e4fa3765258e3b674965903abce0553d3e3babc979240d7acc2fe9937d2558  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
+          341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-fresh.apkg
+          341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-upgrade.apkg
+          9ff5b9125aa381cdb60a962ab40acba18d4b733e0a283b8e38c6eb4b5f003b0c  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
+          afc6961ee51b5b6bc2e5050398940b4bd7292bb5f007fb6a07d3a8719b42925d  learner-site/downloads/successor/successor.tsv
+          293e381d99e34830d5450118fa1514610db20db1b72ac3fd8a6a65d8236b8ee3  release-data/successor-preview/piper-audio-overlay-v1.json
+          ff26985d2d2c58b099e06114e2bf6425ca1b48d102d4bf9471ae355924d564a5  learner-site/lesson-audio-manifest.json
           5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7  release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json
           181aacbc19d900a309be84309428e91c220687d1ce432b3a0dfc18ce80911663  release-data/successor-preview/lineage.json
           EOF
           python implementation/uscan_translation_bundle_v11.py --verify
-          python scripts/build_translation_site.py --base-site learner-site --output work/translation-browser-site --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json
-          python scripts/build_translation_site.py --verify work/translation-browser-site --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json
+          python scripts/build_translation_site.py --base-site learner-site --output work/translation-browser-site --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --audio-mapping release-data/successor-preview/piper-audio-overlay-v1.json --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json
+          python scripts/build_translation_site.py --verify work/translation-browser-site --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --audio-mapping release-data/successor-preview/piper-audio-overlay-v1.json --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json
           python implementation/uscan_skandisk_presentation_v11.py --source-site work/translation-browser-site --output work/translation-browser-skandisk
           python implementation/uscan_skandisk_presentation_v11.py --source-site work/translation-browser-site --verify work/translation-browser-skandisk
 

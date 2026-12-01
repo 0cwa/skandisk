@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from collections import Counter
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -233,11 +234,51 @@ def sha_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validate_piper_project_samples(root: Path, successor_curriculum: Path | None,
+                                  audio_mapping: Path | None) -> dict | None:
+    """Bind active project samples to their exact 0.4 proposals and WAV hashes."""
+    if audio_mapping is None:
+        return None
+    if successor_curriculum is None:
+        raise BuildError("versioned pronunciation audio requires the exact successor curriculum")
+    mapping = json.loads(audio_mapping.read_bytes())
+    curriculum = json.loads(successor_curriculum.read_bytes())
+    samples = json.loads((root / "learner-site/data/pronunciation.json").read_bytes()).get("examples", [])
+    candidates = {row.get("candidate_id"): row for row in curriculum.get("entries", [])}
+    by_source = {row.get("source_filename"): row for row in mapping.get("entries", [])}
+    project = [row for row in samples if row.get("scope") == "project_candidate"]
+    references = [row for row in samples if row.get("scope") == "native_reference_control"]
+    if len(project) != 10 or len(references) != 12:
+        raise BuildError("the live pronunciation page must retain ten project samples and twelve source-language controls")
+    if Counter(row.get("language") for row in references) != Counter({"sv": 4, "da": 4, "no": 4}):
+        raise BuildError("native reference controls must remain four each for Swedish, Danish, and Norwegian")
+    for sample in project:
+        candidate = candidates.get(sample.get("candidate_id"))
+        if (candidate is None or candidate.get("form") != sample.get("form")
+                or candidate.get("ipa_proposal") != sample.get("ipa_proposal")
+                or candidate.get("pronunciation_status") != "synthetic_approximation_unverified"):
+            raise BuildError("a live project pronunciation sample differs from its exact 0.4 IPA proposal")
+        mapped = by_source.get(candidate.get("audio_filename"))
+        audio_url = sample.get("audio_url")
+        if mapped is None or not isinstance(audio_url, str) or not audio_url.startswith("./media/"):
+            raise BuildError("a live project pronunciation sample has no versioned audio mapping")
+        alias = audio_url.removeprefix("./media/")
+        target = root / "learner-site/media" / alias
+        if (Path(alias).name != alias or target.is_symlink() or not target.is_file()
+                or sha_file(target) != mapped.get("sha256")
+                or mapped.get("candidate_id") != sample.get("candidate_id")):
+            raise BuildError("a live project pronunciation sample asset differs from its versioned IPA rendering")
+    return {"verified_project_samples": len(project), "preserved_native_controls": len(references),
+            "media_mapping_sha256": sha_file(audio_mapping)}
+
+
 def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
-          successor_curriculum: Path | None = None, successor_lineage: Path | None = None) -> dict:
+          audio_mapping: Path | None = None, successor_curriculum: Path | None = None,
+          successor_lineage: Path | None = None) -> dict:
     base_site, output, root = base_site.resolve(), output.resolve(), root.resolve()
     if not base_site.is_dir():
         raise BuildError("base site is unavailable")
+    project_pronunciation_receipt = validate_piper_project_samples(root, successor_curriculum, audio_mapping)
     if output.exists() or output == base_site or base_site in output.parents:
         raise BuildError("output must be a fresh directory outside the base site")
     for name in ("index.html", "app.js", "styles.css", "data/curriculum.json"):
@@ -302,7 +343,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
     if audio_apkg is not None:
         from extract_anki_audio import AudioBuildError, extract_anki_audio
         try:
-            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media")
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media", audio_mapping)
         except (AudioBuildError, OSError) as exc:
             raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
         audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
@@ -316,6 +357,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
                  "previously_audited_by_this_step": False},
         "installed_assets": source_files, "files": files_at(output),
         "learner_audio": audio_receipt,
+        "project_pronunciation": project_pronunciation_receipt,
         "successor_overlay": (None if successor_raw is None else {
             "curriculum_sha256": sha(successor_raw), "lineage_sha256": sha(successor_lineage_raw),
             "base_curriculum_path": "provenance/base-curriculum.json"}),
@@ -324,7 +366,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
         **checked,
     }
     (output / MANIFEST).write_bytes(encoded(manifest))
-    return verify(output, root, audio_apkg=audio_apkg,
+    return verify(output, root, audio_apkg=audio_apkg, audio_mapping=audio_mapping,
                   successor_curriculum=successor_curriculum, successor_lineage=successor_lineage)
 
 
@@ -345,7 +387,8 @@ def check_lesson_pronunciation(output: Path, root: Path,
 
 
 def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
-           successor_curriculum: Path | None = None, successor_lineage: Path | None = None) -> dict:
+           audio_mapping: Path | None = None, successor_curriculum: Path | None = None,
+           successor_lineage: Path | None = None) -> dict:
     output = output.resolve()
     try:
         manifest = json.loads((output / MANIFEST).read_bytes())
@@ -397,6 +440,8 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
     if (output / ENGLISH_VOCABULARY).read_bytes() != english_vocabulary(vocabulary_source, root):
         raise BuildError("English vocabulary differs from its frozen source curriculum")
     audio_receipt = manifest.get("learner_audio")
+    if manifest.get("project_pronunciation") != validate_piper_project_samples(root, successor_curriculum, audio_mapping):
+        raise BuildError("live project pronunciation assets differ from their 0.4 IPA mapping")
     if audio_receipt is None:
         if audio_apkg is not None:
             raise BuildError("site manifest does not bind an APKG audio input")
@@ -409,10 +454,10 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
             raise BuildError("APKG audio input hash differs from site manifest")
         from extract_anki_audio import AudioBuildError, extract_anki_audio
         try:
-            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media")
+            audio_result = extract_anki_audio(audio_apkg, output / "data/curriculum.json", output / "media", audio_mapping)
         except (AudioBuildError, OSError) as exc:
             raise BuildError("site audio closure differs from its APKG: " + str(exc)) from exc
-        for key in ("referenced_wav_files", "audio_bytes"):
+        for key in ("referenced_wav_files", "audio_bytes", "versioned_media_mapping_sha256"):
             if audio_receipt.get(key) != audio_result.get(key):
                 raise BuildError("APKG audio file closure differs from site manifest")
         closed_after_audio = files_at(output)
@@ -442,6 +487,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-site", type=Path, help="existing generated learner site")
     parser.add_argument("--audio-apkg", type=Path, help="fresh APKG whose exact curriculum WAVs are added before manifest creation")
+    parser.add_argument("--audio-mapping", type=Path, help="pinned curriculum-to-versioned-media map for an audio refresh")
     parser.add_argument("--successor-curriculum", type=Path, help="reviewed public curriculum installed as the learner-facing data")
     parser.add_argument("--successor-lineage", type=Path, help="matching bounded public lineage projection")
     action = parser.add_mutually_exclusive_group(required=True)
@@ -451,10 +497,10 @@ def main(argv=None) -> int:
     try:
         if args.output and not args.base_site:
             parser.error("--base-site is required with --output")
-        manifest = verify(args.verify, audio_apkg=args.audio_apkg,
+        manifest = verify(args.verify, audio_apkg=args.audio_apkg, audio_mapping=args.audio_mapping,
                           successor_curriculum=args.successor_curriculum,
                           successor_lineage=args.successor_lineage) if args.verify else build(
-            args.base_site, args.output, audio_apkg=args.audio_apkg,
+            args.base_site, args.output, audio_apkg=args.audio_apkg, audio_mapping=args.audio_mapping,
             successor_curriculum=args.successor_curriculum,
             successor_lineage=args.successor_lineage)
     except (BuildError, OSError, ValueError) as exc:

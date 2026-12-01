@@ -24,6 +24,10 @@ main:focus{outline:none}
 .lesson-pronunciation .ipa{font-size:14px}
 .lesson-pronunciation-evidence{font-size:10px;color:var(--muted)}
 .lesson-pronunciation-play{padding:2px 4px}
+.lesson-example-audio{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.lesson-example-audio strong{display:block;margin-bottom:6px}
+.lesson-example-audio audio{display:block;width:min(100%,420px);max-width:100%}
+.lesson-example-audio p{color:var(--muted);font-size:11px;margin:6px 0 0}
 #word-dialog .source-basis{min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){#word-dialog dl{grid-template-columns:minmax(0,100px) minmax(0,1fr)}}
 
