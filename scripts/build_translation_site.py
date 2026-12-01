@@ -264,14 +264,14 @@ def validate_piper_project_samples(root: Path, successor_curriculum: Path | None
     original = {(clip["language"], clip["text"]): clip for clip in legacy["records"]}
     expected = {(sample["language"], sample["form"]) for sample in references}
     if (expected != original.keys() or len(expected) != 12
-            or piper_clips.keys() != {key for key in expected if key[0] in {"no", "sv"}}
-            or len(reference_manifest["clips"]) != 8):
+            or piper_clips.keys() != expected
+            or len(reference_manifest["clips"]) != 12):
         raise BuildError("Source-language comparison audio coverage differs")
     for sample in references:
         key = (sample["language"], sample["form"])
-        clip = piper_clips.get(key)
-        filename = clip["file"] if clip else original[key]["filename"]
-        digest = clip["sha256"] if clip else original[key]["audio_sha256"]
+        clip = piper_clips[key]
+        filename = clip["file"]
+        digest = clip["sha256"]
         target = site / "media" / filename
         if (Path(filename).name != filename or sample["audio_url"] != "./media/" + filename
                 or target.is_symlink() or not target.is_file() or sha_file(target) != digest):
