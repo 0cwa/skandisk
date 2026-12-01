@@ -6,7 +6,7 @@
     "source": "release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json",
     "source_sha256": "5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7",
     "scope": "word-level and illustrative example synthetic audio",
-    "note": "Word IPA and audio are unverified drafts. Four exact lesson examples have illustrative synthetic Norwegian-voice readings; their names and prosody follow the voice and the possessive pronunciation of har is provisional. No sentence IPA or verified sentence pronunciation is supplied."
+    "note": "Unverified draft word IPA and illustrative synthetic Norwegian-voice sentence readings."
   },
   "examples": [
     {
@@ -81,6 +81,386 @@
       "example_audio": {
         "audio_url": "./media/lesson-L122-piper-v1.wav",
         "sha256": "6b4c149cdb8a20672bbe7aa70e5c49d58e8f0be79092b68043ebd82a31bda7a8",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg bor i et hus.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-92d00c6828ccec5f.wav",
+        "sha256": "204e4c8ea0a5be088a084709946286990c808f35380cbf91884f59b4c0335c8a",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg spiser mat. / Jeg drikker vann.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-272a545dc2bb3332.wav",
+        "sha256": "6aee50a1b5bd08180642eca29c4defa12a56f3774de992a3c2b4e4f68134bcdc",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg fikk en bok fra Anna.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-6f5e0b74c7078c96.wav",
+        "sha256": "4776941eaac71a540983e790f5f9b062a2b7dab957c94f337531484fa959fb01",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Anna gav mig en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-57bc8f3fa5e8a9b2.wav",
+        "sha256": "a13ae409b4cf13f7d5446282ee93280353866208b020e379b876b5686422e6a4",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg trenger vann.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-9872fc329a749ad0.wav",
+        "sha256": "b8e4eabbc569ae5753fa4bf8723c06f9832e436b23356de52aa45e659c93c724",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg har behov for vann.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-54813d9068a52628.wav",
+        "sha256": "df75fef002944232981c77ead227ee34475afaf7713821213b85e9e01ec16c63",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg ser en bok på et bord.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-f4191ec20136ab2e.wav",
+        "sha256": "7d3d5ddf82010795ec34d48077d9354c46eab8bc18cce5511ac80bc79db33cdc",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg kommer fra et hus. / Jeg kommer til et hus med Anna.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-00085b43f4b5d814.wav",
+        "sha256": "51cf84cc218fa7b77f86e8421f1a091da4888b22d5a91fe48ce962732318e2bf",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "verb-second",
+      "example_text": "Jeg bor i et hus.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-92d00c6828ccec5f.wav",
+        "sha256": "204e4c8ea0a5be088a084709946286990c808f35380cbf91884f59b4c0335c8a",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "verb-second",
+      "example_text": "I et hus bor jeg.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-41a07bb72d6feea8.wav",
+        "sha256": "6060771d3ba8c8623d6e09f845c460f73974f3c6ca5e09db23818d7de382e272",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "verb-second",
+      "example_text": "Jeg fikk en bok i dag.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-80fc022be715cebc.wav",
+        "sha256": "fb47a158e23dbed2bf526df5453e86d174826bd71095ef9dc81ef187a1475641",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "verb-second",
+      "example_text": "I dag fikk jeg en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-274fa8a0c13a6db1.wav",
+        "sha256": "e838c214c08c7616d2573203e780392f8a771dbb12120681e60294b33e55a342",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "questions-negation",
+      "example_text": "Bor du i et hus? — Ja.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-c7f84d09742cad46.wav",
+        "sha256": "eeb15cd67e6e72d8447ca504d85a0904057ceadddb4b772ac9c8858c4c2338be",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "questions-negation",
+      "example_text": "Har du en bok? — Nej.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-6cf0e85851e345db.wav",
+        "sha256": "e11bcdf6a56fd06ce177f8a2ddb4465b784227d72188cbe72bd93a483acccabf",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "questions-negation",
+      "example_text": "Hvor bor du? — Jeg bor i et hus.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-672661de79029d41.wav",
+        "sha256": "f53a655be41e604f94ee1c87c1d21ee0d08e63b11756facd996cd220e484cce2",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "questions-negation",
+      "example_text": "Hva spiser du? — Jeg spiser brød.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-09728d4f5bc49de4.wav",
+        "sha256": "1d7ca1b0914dbbaa1215746a257fec8663818d22da977590e5ca83187b640f2e",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "questions-negation",
+      "example_text": "Hvem har en bok? — Anna har en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-f13bde08849345b1.wav",
+        "sha256": "78c5cc4bf7f6a5e97302b59de26f5f10ac520627708ecbc6b67a1ab85730b031",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "questions-negation",
+      "example_text": "Jeg har ikke en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-b64a5ed672e9d3c1.wav",
+        "sha256": "e62321ddbc56c2bfa6e5a935c1009fbb8b2216847c02228e0087c50f0754973e",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "questions-negation",
+      "example_text": "Jeg ser dig ikke.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-1b1fe285253142dd.wav",
+        "sha256": "17b07b26c583afadc5887a22a5d0ca08a58e44b7c1d165e5ef3b8d8f49a44eeb",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "object-pronouns",
+      "example_text": "Anna gav mig en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-57bc8f3fa5e8a9b2.wav",
+        "sha256": "a13ae409b4cf13f7d5446282ee93280353866208b020e379b876b5686422e6a4",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "object-pronouns",
+      "example_text": "Jeg ser dig. / Du ser mig.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-3887e21dc250cbeb.wav",
+        "sha256": "0d58446932736b317b52217abad5b6cc63f56d1cf351856ac28e4a35f44e45ca",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "nouns",
+      "example_text": "Jeg har en bok. / Jeg bor i et hus.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-7c65786e8877a3ec.wav",
+        "sha256": "baeb4b8b079d36a83c1db18c645f71c658247e23b057ded3111f3b908c4f0af2",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "nouns",
+      "example_text": "Jeg drikker vann. / Jeg spiser frukt.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-00052ad531b4bed4.wav",
+        "sha256": "a0a0bd05666ce69aa32f69cccfbeecfd3689aa8104f44c8391edd4f512197965",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "nouns",
+      "example_text": "Jeg har penger.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-395874472f1dc6bb.wav",
+        "sha256": "5d001a781935442294c8eee06c7ebce89c811fd8401d92c49dcc032db7b7b81b",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "adjectives",
+      "example_text": "Jeg har en stor bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-f76e32b42577ca66.wav",
+        "sha256": "01c79d0dd811d590ccb32122a940f30d65ee554f8ab503ffb71f846d540b661e",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "adjectives",
+      "example_text": "Jeg bor i et stort hus.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-d7af3fe235da89d7.wav",
+        "sha256": "38830c12aa755425854089cad6ca5040972ce5c1c44c78f0dbc8b7bfe278c568",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "adjectives",
+      "example_text": "Jeg har to store bøker.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-956e0e91ee599f66.wav",
+        "sha256": "4b150eadfab9df29e3cbae85a7aae73713817d2ac18537f5119150f8efcd5f9f",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "possession",
+      "example_text": "Det er min bok. / Det er mitt hus.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-6526e953b0bdf49a.wav",
+        "sha256": "4bca3fb69055a457e6a154d1104e504b3b52b57877a41d862c84e625e1b96918",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "possession",
+      "example_text": "Det er mine bøker.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-196de1023a36d0ca.wav",
+        "sha256": "9ea3de41219a49a8659dafbc7d8723b4ea3f9e83c560be95f6ee6278afcfc859",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "possession",
+      "example_text": "Det er Annas bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-d996b1768d76fad5.wav",
+        "sha256": "50bdbfcd81bc057d8a8eae2f1a0673471b2749c436b7e367f159e063c49d0a0c",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "possession",
+      "example_text": "Det er en bok til Lars.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-3793e9ca12e853f7.wav",
+        "sha256": "b783306364c0e826a38f43cca91b07a023c5a3e3b7ca55c8dbf33e366d53fd0b",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "verbs-time",
+      "example_text": "Jeg kan lese en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-e2848219688afc0f.wav",
+        "sha256": "8fc15260ba854cba1e0688280604b475ce88ce1d358818d72f8eb6da22fee56b",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "passive-wordbuilding",
+      "example_text": "Anna gav mig en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-57bc8f3fa5e8a9b2.wav",
+        "sha256": "a13ae409b4cf13f7d5446282ee93280353866208b020e379b876b5686422e6a4",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "numbers",
+      "example_text": "Jeg har to bøker.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-4b58340ace0688d6.wav",
+        "sha256": "334bc8abe7d28496b1b94be8e879baeaecc126bd652640b2f42c859819934c8b",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "study-next",
+      "example_text": "Jeg bor i et lite hus.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-9665a89266709516.wav",
+        "sha256": "0135b057801bb463821cb6659fb3a6460d0b892381e265f278e5a0a1d9727a89",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "study-next",
+      "example_text": "Hva drikker du? — Jeg drikker melk.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-926dc82e0900e800.wav",
+        "sha256": "d98c4ee8b555d326e4528fc79c04ec106a37d73522b3939d1be3845c79505549",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "study-next",
+      "example_text": "Jeg trenger vann.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-9872fc329a749ad0.wav",
+        "sha256": "b8e4eabbc569ae5753fa4bf8723c06f9832e436b23356de52aa45e659c93c724",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "study-next",
+      "example_text": "Jeg fikk en bok i dag. → I dag fikk jeg en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-piper-v2-55d498d22392577e.wav",
+        "sha256": "383656ed90bac7b77da37916e3bdfa635fc49bf5660122b3e367d69f83c405b3",
         "status": "illustrative_synthetic_reading"
       }
     }

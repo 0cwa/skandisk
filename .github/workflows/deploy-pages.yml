@@ -28,13 +28,14 @@ jobs:
         run: |
           sha256sum --check <<'EOF'
           a06a0da5eaff703439fb25fd5a87569b9a8d45dacc5f88c56cfb95518d105990  learner-site/downloads/successor/README.txt
-          a7e4fa3765258e3b674965903abce0553d3e3babc979240d7acc2fe9937d2558  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
+          25f6af16f51e277a6c3b8681c171ac0b270bbb0d2412db9ba9e3ecbab7c69f6f  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
           341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-fresh.apkg
           341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-upgrade.apkg
           9ff5b9125aa381cdb60a962ab40acba18d4b733e0a283b8e38c6eb4b5f003b0c  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
           afc6961ee51b5b6bc2e5050398940b4bd7292bb5f007fb6a07d3a8719b42925d  learner-site/downloads/successor/successor.tsv
           293e381d99e34830d5450118fa1514610db20db1b72ac3fd8a6a65d8236b8ee3  release-data/successor-preview/piper-audio-overlay-v1.json
-          ff26985d2d2c58b099e06114e2bf6425ca1b48d102d4bf9471ae355924d564a5  learner-site/lesson-audio-manifest.json
+          44bc69a6aa96867f2213f07d5ba600dc8b292b2131349dea638f9c109f9f1aaf  learner-site/lesson-audio-manifest.json
+          01ef0dd7e07f1576e1be9ed09f849f6b54a0c6cb3ae354153ab9c7f6ee67c323  learner-site/downloads/piper-reference-manifest.json
           5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7  release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json
           181aacbc19d900a309be84309428e91c220687d1ce432b3a0dfc18ce80911663  release-data/successor-preview/lineage.json
           EOF

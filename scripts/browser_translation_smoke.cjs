@@ -498,19 +498,38 @@ async function testMainViewport(viewport) {
         const explanation = copy.quiz?.explanation ?? baseLesson.quiz.explanation;
         assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(explanation));
       }
-      const simple = lessonPronunciation.examples.find(row => row.lesson_id === 'simple-clauses');
+      const simple = lessonPronunciation.examples.find(row => row.lesson_id === 'simple-clauses' && row.example_text === 'Jeg har en bok.');
       assert.equal(simple.example_text, 'Jeg har en bok.');
       await page.evaluate(() => { location.hash = 'learn/simple-clauses'; });
-      const simpleAudio = page.locator('.lesson-example-audio audio');
+      const simpleAudio = page.locator('.lesson-example-audio audio').filter({
+        has: page.locator('source[src="' + simple.example_audio.audio_url + '"]'),
+      });
       await simpleAudio.waitFor({state:'visible'});
       assert.equal(await simpleAudio.locator('source').getAttribute('src'), simple.example_audio.audio_url);
       await simpleAudio.evaluate(async audio => { audio.muted = true; await audio.play(); });
       await expectPlayback(simpleAudio);
+      await page.evaluate(() => { location.hash = 'learn/questions-negation'; });
+      const questionAudio = page.getByLabel(/Har du en bok\? — Nej\./);
+      await questionAudio.waitFor({state:'visible'});
+      assert.equal(await page.locator('.lesson-example-audio audio').count(), 7);
+      await questionAudio.evaluate(async audio => { audio.muted = true; await audio.play(); });
+      await expectPlayback(questionAudio);
+
       await noOverflow(page);
       await page.locator('[data-locale-selector]').selectOption('da');
       for (const [route, key] of [['pronunciation', 'sounds'], ['downloads', 'downloads'], ['about', 'about']]) {
         await page.evaluate(route => { location.hash = route; }, route);
         await waitForText('main h1', catalog.locales.da.messages['learner.' + key + '.heading'].text);
+        if (route === 'pronunciation') {
+          const comparisons = page.locator('section[aria-labelledby="native-references"]');
+          await comparisons.locator('summary').click();
+          const references = comparisons.locator('audio');
+          assert.equal(await references.count(), 12);
+          const piper = comparisons.locator('audio[src$="-piper-v1.wav"]');
+          assert.equal(await piper.count(), 8);
+          await piper.first().evaluate(async audio => { audio.muted = true; await audio.play(); });
+          await expectPlayback(piper.first());
+        }
         if (route === 'downloads') {
           await waitForText('#skandisk-import-notice span', catalog.locales.da.messages['learner.downloads.update'].text);
           await waitForText('#skandisk-import-notice a', catalog.locales.da.messages['learner.downloads.importGuide'].text);

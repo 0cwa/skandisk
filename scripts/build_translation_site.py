@@ -252,6 +252,30 @@ def validate_piper_project_samples(root: Path, successor_curriculum: Path | None
         raise BuildError("the live pronunciation page must retain ten project samples and twelve source-language controls")
     if Counter(row.get("language") for row in references) != Counter({"sv": 4, "da": 4, "no": 4}):
         raise BuildError("native reference controls must remain four each for Swedish, Danish, and Norwegian")
+    site = root / "learner-site"
+    legacy_path = site / "downloads/native-reference-manifest.json"
+    legacy = json.loads(legacy_path.read_bytes())
+    reference_manifest = json.loads((site / "downloads/piper-reference-manifest.json").read_bytes())
+    if (reference_manifest.get("schema") != "skandisk_piper_reference_audio_v1"
+            or reference_manifest.get("source_manifest_sha256") != sha_file(legacy_path)
+            or reference_manifest.get("engine") != "Piper 1.8.0"):
+        raise BuildError("Piper reference audio does not bind the original comparison list")
+    piper_clips = {(clip["language"], clip["text"]): clip for clip in reference_manifest["clips"]}
+    original = {(clip["language"], clip["text"]): clip for clip in legacy["records"]}
+    expected = {(sample["language"], sample["form"]) for sample in references}
+    if (expected != original.keys() or len(expected) != 12
+            or piper_clips.keys() != {key for key in expected if key[0] in {"no", "sv"}}
+            or len(reference_manifest["clips"]) != 8):
+        raise BuildError("Source-language comparison audio coverage differs")
+    for sample in references:
+        key = (sample["language"], sample["form"])
+        clip = piper_clips.get(key)
+        filename = clip["file"] if clip else original[key]["filename"]
+        digest = clip["sha256"] if clip else original[key]["audio_sha256"]
+        target = site / "media" / filename
+        if (Path(filename).name != filename or sample["audio_url"] != "./media/" + filename
+                or target.is_symlink() or not target.is_file() or sha_file(target) != digest):
+            raise BuildError("Source-language audio differs from its pronunciation manifest")
     for sample in project:
         candidate = candidates.get(sample.get("candidate_id"))
         if (candidate is None or candidate.get("form") != sample.get("form")
@@ -268,7 +292,8 @@ def validate_piper_project_samples(root: Path, successor_curriculum: Path | None
                 or sha_file(target) != mapped.get("sha256")
                 or mapped.get("candidate_id") != sample.get("candidate_id")):
             raise BuildError("a live project pronunciation sample asset differs from its versioned IPA rendering")
-    return {"verified_project_samples": len(project), "preserved_native_controls": len(references),
+    return {"verified_project_samples": len(project), "source_language_controls": len(references),
+            "piper_source_language_controls": len(piper_clips),
             "media_mapping_sha256": sha_file(audio_mapping)}
 
 
