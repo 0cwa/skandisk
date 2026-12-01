@@ -37,3 +37,6 @@ main:focus{outline:none}
 .contribute-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;color:var(--green);background:var(--card);font-size:12px;font-weight:600;text-decoration:none}
 .contribute-link:hover{background:var(--soft);border-color:currentColor}
 .contribute-link img{flex:none}
+.site-header nav{align-items:center}
+.site-header nav .contribute-link{padding:4px 9px;white-space:nowrap}
+@media(max-width:760px){.site-header nav{column-gap:16px}}
