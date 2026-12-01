@@ -32,9 +32,9 @@ class TranslationSiteTests(unittest.TestCase):
         candidate = {
             "candidate_id": "usl02_core_sleep", "form": "sove",
             "evidence_refs": [
-                {"country": "da", "sense_id": "sense-21077374", "relation": "selected"},
-                {"country": "no", "sense_id": "bmdef:55740:2", "relation": "selected"},
-                {"country": "sv", "sense_id": "sova..1", "relation": "unresolved"},
+                {"country": "da", "sense_id": "sense-21077374", "native_form": "sove", "relation": "selected"},
+                {"country": "no", "sense_id": "bmdef:55740:2", "native_form": "sove", "relation": "selected"},
+                {"country": "sv", "sense_id": "sova..1", "native_form": "sova", "relation": "unresolved"},
             ],
         }
         curriculum = {"edition_id": edition_id, "edition_binding": "successor", "entries": [candidate]}
@@ -59,6 +59,34 @@ class TranslationSiteTests(unittest.TestCase):
                          source_form_comparisons(curriculum, list(reversed(mappings))))
         for overrides in ({"edition_binding": "historical"}, {"entries": []}):
             self.assertEqual(json.loads(source_form_comparisons({**curriculum, **overrides}, mappings))["entries"], [])
+
+    def test_real_bror_comparison_uses_each_selected_public_sense_and_citation_witness(self):
+        source = ROOT / "release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json"
+        public_entries = json.loads(source.read_bytes())["entries"]
+        candidate_id = "usc11_589733b980b64cdb87725ad9"
+        candidate = next(row for row in public_entries if row["candidate_id"] == candidate_id)
+        mappings = json.loads((ROOT / "learner-site/data/translation.json").read_bytes())["mappings"]
+        curriculum = {"edition_id": "public-preview-fixture", "edition_binding": "successor",
+                      "entries": [candidate]}
+
+        rows = json.loads(source_form_comparisons(curriculum, mappings))["entries"]
+
+        self.assertEqual([(row["language"], row["form"]) for row in rows],
+                         [("da", "bror"), ("nb", "bror"), ("sv", "bror")])
+        for row in rows:
+            self.assertTrue(row["witness_ids"])
+            selected_senses = {
+                ref.get("source_sense_id") or ref.get("sense_id") for ref in candidate["evidence_refs"]
+                if ref.get("selected") is True or ref.get("relation") == "selected"
+                and ("nb" if ref.get("country") == "no" else ref.get("country")) == row["language"]
+            }
+            witnesses = [mapping for mapping in mappings if mapping["id"] in row["witness_ids"]]
+            self.assertTrue(witnesses)
+            self.assertTrue(all(mapping["source_slot"] == mapping["target_slot"] == "citation"
+                                and mapping["source_text"] == row["form"]
+                                and any(ref.get("source_sense_id") in selected_senses
+                                        for ref in mapping["source_refs"])
+                                for mapping in witnesses))
 
     @staticmethod
     def wav(payload=b"fixture"):

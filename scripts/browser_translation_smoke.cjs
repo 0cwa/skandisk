@@ -423,6 +423,37 @@ async function testMainViewport(viewport) {
       assert.equal(await dialog.locator('#word-title[lang="x-skandisk"]').textContent(), 'ni');
       assert.equal(await comparison.count(), 0);
     });
+    await check(viewport.width, 'verbs_lesson_opens_sove_details_and_restores_focus_after_locale_change', async () => {
+      await page.goto(origin + '/index.html?lang=en#learn/verbs-time', {waitUntil: 'domcontentloaded'});
+      const action = page.locator('[data-open-word="usl02_core_sleep"]');
+      await action.waitFor({state: 'visible'});
+      assert.equal(await action.textContent(), catalog.locales.en.messages['learner.words.openVerbExample'].text);
+      await action.press('Enter');
+      const dialog = page.locator('#word-dialog');
+      await dialog.waitFor({state: 'visible'});
+      assert.equal(await dialog.locator('#word-title[lang="x-skandisk"]').textContent(), 'sove');
+      const detail = await dialog.locator('#word-content').textContent();
+      for (const form of ['sove', 'sover', 'sov']) assert.ok(detail.includes(form), `missing source or Skandisk form ${form}`);
+      await page.evaluate(async () => (await window.UscanLocalization.ready()).setLocale('sv'));
+      await page.waitForFunction(expected => document.querySelector('[data-open-word]')?.textContent.trim() === expected,
+        catalog.locales.sv.messages['learner.words.openVerbExample'].text);
+      await page.locator('#close-word').click();
+      assert.equal(await page.locator('[data-open-word="usl02_core_sleep"]').evaluate(button => button === document.activeElement), true);
+    });
+    await check(viewport.width, 'real_bror_comparison_is_available_in_word_detail', async () => {
+      await page.goto(origin + '/index.html?lang=en#words', {waitUntil: 'domcontentloaded'});
+      await page.locator('#word-search').fill('usc11_589733b980b64cdb87725ad9');
+      await page.locator('[data-word="usc11_589733b980b64cdb87725ad9"]').click();
+      const dialog = page.locator('#word-dialog');
+      assert.equal(await dialog.locator('#word-title[lang="x-skandisk"]').textContent(), 'bror');
+      await dialog.locator('.entry-evidence > summary').click();
+      const comparison = dialog.locator('.source-form-comparison');
+      assert.equal(await comparison.count(), 1);
+      await comparison.locator('summary').click();
+      assert.deepEqual(await comparison.locator('dd').evaluateAll(forms =>
+        forms.map(form => [form.lang, form.textContent])), [['da', 'bror'], ['nb', 'bror'], ['sv', 'bror']]);
+      assert.ok(await comparison.locator('dd').evaluateAll(forms => forms.every(form => form.dataset.witnessIds?.startsWith('translation_'))));
+    });
     await check(viewport.width, 'learner_routes_use_the_selected_language', async () => {
       await page.goto(origin + '/index.html?lang=sv&mode=qa#words', {waitUntil: 'domcontentloaded'});
       await page.locator('#word-search').waitFor({state: 'visible'});

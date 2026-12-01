@@ -1965,6 +1965,12 @@
           "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
           "status": "draft",
           "text": "Hver stemme læser det samme skrevne Skandisk-eksempel. Udtalen er ikke verificeret."
+        },
+        "learner.words.openVerbExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5cc9b0d04f0349c91bda3ea251dffb2b12b368d591431ea65dd74906a0fbc09e",
+          "status": "draft",
+          "text": "Åbn ordoplysningerne for sove"
         }
       }
     },
@@ -3933,6 +3939,12 @@
           "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
           "status": "source",
           "text": "Each voice reads the same written Skandisk example. Pronunciation is unverified."
+        },
+        "learner.words.openVerbExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5cc9b0d04f0349c91bda3ea251dffb2b12b368d591431ea65dd74906a0fbc09e",
+          "status": "source",
+          "text": "Open the sove word details"
         }
       }
     },
@@ -5901,6 +5913,12 @@
           "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
           "status": "draft",
           "text": "Hver stemme leser det samme skrevne Skandisk-eksemplet. Uttalen er ikke verifisert."
+        },
+        "learner.words.openVerbExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5cc9b0d04f0349c91bda3ea251dffb2b12b368d591431ea65dd74906a0fbc09e",
+          "status": "draft",
+          "text": "Åpne ordoppføringen for sove"
         }
       }
     },
@@ -7869,6 +7887,12 @@
           "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
           "status": "draft",
           "text": "Hver stemme leser det samme skrevne Skandisk-eksempel. Uttalen er ikke verifisert."
+        },
+        "learner.words.openVerbExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5cc9b0d04f0349c91bda3ea251dffb2b12b368d591431ea65dd74906a0fbc09e",
+          "status": "draft",
+          "text": "Opna ordposten for sove"
         }
       }
     },
@@ -9837,6 +9861,12 @@
           "source_sha256": "919008b79e128fecd84c68ef0387a1ac6e9d13c77a1b785ae4ddba322ff2da6c",
           "status": "draft",
           "text": "Varje röst läser samma skrivna Skandisk-exempel. Uttalet är inte verifierat."
+        },
+        "learner.words.openVerbExample": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "5cc9b0d04f0349c91bda3ea251dffb2b12b368d591431ea65dd74906a0fbc09e",
+          "status": "draft",
+          "text": "Öppna ordinformationen för sove"
         }
       }
     }
