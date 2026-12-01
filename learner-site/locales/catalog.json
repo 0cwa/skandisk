@@ -274,7 +274,7 @@
           "status": "draft",
           "text": "Målform"
         },
-        "footer.contribute": {
+        "site.contribute": {
           "evidence_class": "model_proposed",
           "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
           "status": "draft",
@@ -2170,7 +2170,7 @@
           "status": "source",
           "text": "Target form"
         },
-        "footer.contribute": {
+        "site.contribute": {
           "evidence_class": "model_proposed",
           "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
           "status": "source",
@@ -4066,7 +4066,7 @@
           "status": "draft",
           "text": "Målform"
         },
-        "footer.contribute": {
+        "site.contribute": {
           "evidence_class": "model_proposed",
           "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
           "status": "draft",
@@ -5962,7 +5962,7 @@
           "status": "draft",
           "text": "Målform"
         },
-        "footer.contribute": {
+        "site.contribute": {
           "evidence_class": "model_proposed",
           "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
           "status": "draft",
@@ -7858,7 +7858,7 @@
           "status": "draft",
           "text": "Målform"
         },
-        "footer.contribute": {
+        "site.contribute": {
           "evidence_class": "model_proposed",
           "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
           "status": "draft",
