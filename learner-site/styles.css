@@ -61,3 +61,10 @@ main:focus{outline:none}
 .reference-play[aria-pressed=true]{background:var(--green);color:var(--card)}
 .reference-missing{color:var(--muted)}
 .reference-notes{margin:12px 0 0;padding-inline-start:20px;color:var(--muted);font-size:13px}
+
+.word-voice-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.word-voice-comparison > div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:5px}
+.word-voice-name{display:block;font-size:clamp(11px,2.5vw,14px);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.word-voice-comparison .reference-play.button.small{width:100%;min-height:44px;margin-top:auto;padding-inline:3px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:400px){.word-voice-comparison > div{padding:6px}}
+@media(max-width:340px){.word-voice-comparison{gap:4px}.word-voice-comparison > div{padding:4px}.word-voice-name{font-size:10px}}
