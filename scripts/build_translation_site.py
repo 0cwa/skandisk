@@ -105,36 +105,48 @@ def english_vocabulary(curriculum: dict, root: Path) -> bytes:
 
 
 def source_form_comparisons(curriculum: dict, mappings: list[dict]) -> bytes:
-    """Project the selected citation forms for the successor's sleep entry."""
-    candidate_id = "usl02_core_sleep"
-    target = "sove"
+    """Project curated citation forms only when their selected senses match."""
+    approved = {
+        "usl02_core_sleep": ("sove", {"da": {"sove"}, "nb": {"sove"}, "sv": {"sova"}}),
+        "usc4_c777781d9464af5ab883": ("bil", {"da": {"bil"}, "nb": {"bil"}, "sv": {"bil"}}),
+        "usc11_589733b980b64cdb87725ad9": ("bror", {"da": {"bror"}, "nb": {"bror"}, "sv": {"bror"}}),
+        "usc11_e2964aa6cf8cb17eca19e7a3": ("krig", {"da": {"krig"}, "nb": {"krig"}, "sv": {"krig"}}),
+        "usc12_812fa40a6ac3aca4abb535af": ("fan", {"da": {"fan"}, "nb": {"fan"}, "sv": {"fan"}}),
+        "usc12_5d312c95a578fbd6a2fc185e": ("dansk", {"da": {"dansk"}, "nb": {"dansk"}, "sv": {"dansk"}}),
+        "usc12_90daad487ebe2cda6ad4c220": ("norsk", {"da": {"norsk"}, "nb": {"norsk"}, "sv": {"norsk"}}),
+    }
     edition_id = curriculum.get("edition_id")
     packet = {"schema": "skandisk_source_form_comparisons_v1", "edition_id": edition_id, "entries": []}
     if curriculum.get("edition_binding") != "successor" or not edition_id:
         return encoded(packet)
-    candidate = next((row for row in curriculum["entries"] if row.get("candidate_id") == candidate_id), None)
-    if candidate is None or candidate.get("form") != target:
-        return encoded(packet)
-
-    approved = {"da": ("sove", "sense-21077374"), "nb": ("sove", "bmdef:55740:2"), "sv": ("sova", "sova..1")}
-    selected_senses = {
-        ("nb" if ref.get("country") == "no" else ref.get("country"), ref.get("sense_id"))
-        for ref in candidate.get("evidence_refs", []) if ref.get("relation") == "selected"
-    }
-    for language, (form, sense) in approved.items():
-        if (language, sense) not in selected_senses:
+    candidates = {row.get("candidate_id"): row for row in curriculum.get("entries", [])}
+    for candidate_id, (target, source_forms) in approved.items():
+        candidate = candidates.get(candidate_id)
+        if not candidate or candidate.get("form") != target:
             continue
-        witness_ids = sorted({mapping["id"] for mapping in mappings
-                              if mapping.get("kind") == "lexical_candidate"
-                              and mapping.get("candidate_id") == candidate_id
-                              and mapping.get("source_language") == language
-                              and mapping.get("source_text") == form
-                              and mapping.get("target_text") == target
-                              and mapping.get("source_slot") == mapping.get("target_slot") == "citation"
-                              and any(ref.get("source_sense_id") == sense for ref in mapping.get("source_refs", []))})
-        if witness_ids:
-            packet["entries"].append({"candidate_id": candidate_id, "target_form": target, "language": language,
-                                      "form": form, "slot": "citation", "witness_ids": witness_ids})
+        selected_senses = set()
+        for ref in candidate.get("evidence_refs", []):
+            if ref.get("relation") != "selected" and ref.get("selected") is not True:
+                continue
+            language = "nb" if ref.get("country") in {"no", "nb"} else ref.get("country")
+            sense = ref.get("source_sense_id") or ref.get("sense_id")
+            if language in {"da", "nb", "sv"} and sense:
+                selected_senses.add((language, sense))
+        for language, forms in sorted(source_forms.items()):
+            for form in sorted(forms):
+                witness_ids = sorted({mapping["id"] for mapping in mappings
+                                      if mapping.get("kind") == "lexical_candidate"
+                                      and mapping.get("candidate_id") == candidate_id
+                                      and mapping.get("source_language") == language
+                                      and mapping.get("source_text") == form
+                                      and mapping.get("target_text") == target
+                                      and mapping.get("source_slot") == mapping.get("target_slot") == "citation"
+                                      and any((language, ref.get("source_sense_id")) in selected_senses
+                                              for ref in mapping.get("source_refs", []))
+                                      and mapping.get("id")})
+                if witness_ids:
+                    packet["entries"].append({"candidate_id": candidate_id, "target_form": target, "language": language,
+                                              "form": form, "slot": "citation", "witness_ids": witness_ids})
     return encoded(packet)
 
 
