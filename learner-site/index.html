@@ -15,19 +15,25 @@
 </head>
 <body>
   <a class="skip-link" data-i18n="learner.skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header learning-header">
     <a class="brand" href="#start" aria-label="Skandisk home">
       <img class="brand-emblem" src="./media/skandisk-emblem.svg" width="48" height="48" alt="">
       <span><strong>Skandisk</strong></span>
     </a>
     <nav data-i18n-aria-label="learner.navigation" aria-label="Main navigation">
-      <a href="#start">Overview</a><a href="#learn">Grammar</a><a href="#words">Wordlist</a><a href="#pronunciation">Pronunciation</a><a href="#downloads">Downloads</a>
+      <a href="#start">Overview</a>
+      <a href="#learn">Grammar</a>
+      <a href="#words">Wordlist</a>
+      <a href="#pronunciation">Pronunciation</a>
+      <a href="#downloads">Downloads</a>
+    </nav>
+    <div class="header-actions">
       <a class="contribute-link" href="https://github.com/0cwa/skandisk" data-i18n-aria-label="site.contribute" aria-label="Contribute on GitHub">
         <img src="./media/github.svg" width="17" height="17" alt="">
         <span>GitHub</span>
       </a>
-    </nav>
-    <span class="edition-label" data-i18n="learner.edition">Learning guide</span>
+      <a class="matrix-link" href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org" data-i18n-aria-label="site.matrix" aria-label="Join Skandisk on Matrix">Matrix</a>
+    </div>
   </header>
   <main id="main" tabindex="-1"><div class="loading" data-i18n="learner.loading">Loading lessons and wordlist…</div></main>
   <footer class="site-footer">
@@ -37,6 +43,7 @@
       <img src="./media/github.svg" width="17" height="17" alt="">
       <span data-i18n="site.contribute">Contribute on GitHub</span>
     </a>
+    <a class="matrix-link" href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org" data-i18n="site.matrix">Join Skandisk on Matrix</a>
   </footer>
   <noscript><p class="notice">JavaScript is required to browse the lessons and searchable wordlist. You can still open the <a href="./downloads/universal-skandinavian-preview.tsv">wordlist file (.tsv)</a> directly.</p></noscript>
   <dialog id="word-dialog" aria-labelledby="word-title"><div class="dialog-top"><span class="eyebrow" data-i18n="learner.dictionary">Word details</span><button id="close-word" data-i18n-aria-label="learner.closeDictionary" class="icon-button" aria-label="Close word details">✕</button></div><div id="word-content"></div></dialog>

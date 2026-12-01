@@ -678,10 +678,38 @@ async function testMainViewport(viewport) {
       await page.locator('nav [data-locale-href="./translation.html"][href*="lang=da"]').waitFor();
       await nav.click();
       await ready(page);
-      assert.equal(new URL(page.url()).pathname, '/translation.html');
+      assert.equal(new URL(page.url()).pathname, '/translation.da.html');
       assert.equal(new URL(page.url()).searchParams.get('lang'), 'da');
       const back = page.locator('a[data-locale-href="./index.html"]').first();
       assert.equal(new URL(await back.getAttribute('href')).searchParams.get('lang'), 'da');
+    });
+    await check(viewport.width, 'share_urls_restore_locale_and_route_with_visible_community_links', async () => {
+      const matrix = 'https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org';
+      for (const [locale, language] of [['en', 'en'], ['sv', 'sv'], ['da', 'da'], ['nb', 'nb'], ['project', 'x-skandisk']]) {
+        const suffix = locale === 'en' ? '' : '.' + locale;
+        await page.goto(origin + '/learn-first-words' + suffix + '.html');
+        await page.locator('.lesson-main h1').waitFor();
+        assert.equal(await page.locator('html').getAttribute('lang'), language);
+        assert.equal(new URL(page.url()).hash, '#learn/first-words');
+        for (const kind of ['learner', 'translator']) {
+          const invite = page.locator('.site-header .matrix-link');
+          await invite.waitFor();
+          assert.equal(await invite.getAttribute('href'), matrix);
+          assert.equal(await invite.getAttribute('aria-label'), catalog.locales[locale].messages['site.matrix'].text);
+          await invite.focus();
+          assert.equal(await invite.evaluate(element => element === document.activeElement), true);
+          for (const box of await page.locator('.site-header nav a, .site-header .header-actions a')
+            .evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()))) {
+            assert.ok(box.left >= 0 && box.right <= viewport.width && box.height >= 44);
+          }
+          await noOverflow(page);
+          if (kind === 'learner') {
+            await page.locator('nav [data-locale-href="./translation.html"]').click();
+            await ready(page);
+            assert.equal(new URL(page.url()).pathname, '/translation' + suffix + '.html');
+          }
+        }
+      }
     });
     await check(viewport.width, 'skandisk_reading_covers_public_routes_and_lessons', async () => {
       await page.goto(origin + '/index.html?lang=x-skandisk#start', {waitUntil: 'domcontentloaded'});

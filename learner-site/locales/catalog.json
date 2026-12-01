@@ -280,6 +280,12 @@
           "status": "draft",
           "text": "Bidrag på GitHub"
         },
+        "site.matrix": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a584d6193ce18da7923a7a099bebab58fea51066361f4989894d89f070278ba7",
+          "status": "draft",
+          "text": "Deltag i Skandisk på Matrix"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
@@ -2253,6 +2259,12 @@
           "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
           "status": "source",
           "text": "Contribute on GitHub"
+        },
+        "site.matrix": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a584d6193ce18da7923a7a099bebab58fea51066361f4989894d89f070278ba7",
+          "status": "source",
+          "text": "Join Skandisk on Matrix"
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
@@ -4228,6 +4240,12 @@
           "status": "draft",
           "text": "Bidra på GitHub"
         },
+        "site.matrix": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a584d6193ce18da7923a7a099bebab58fea51066361f4989894d89f070278ba7",
+          "status": "draft",
+          "text": "Bli med i Skandisk på Matrix"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
@@ -6202,6 +6220,12 @@
           "status": "draft",
           "text": "Bidra på GitHub"
         },
+        "site.matrix": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a584d6193ce18da7923a7a099bebab58fea51066361f4989894d89f070278ba7",
+          "status": "draft",
+          "text": "Bli med i Skandisk på Matrix"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
@@ -8175,6 +8199,12 @@
           "source_sha256": "73c910aa328725a73ded69e84ee8a4571898dc7cd9fcef6f90c45d5ff7144a14",
           "status": "draft",
           "text": "Bidra på GitHub"
+        },
+        "site.matrix": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a584d6193ce18da7923a7a099bebab58fea51066361f4989894d89f070278ba7",
+          "status": "draft",
+          "text": "Gå med i Skandisk på Matrix"
         },
         "footer.scope": {
           "evidence_class": "model_proposed",

@@ -155,6 +155,41 @@ const packageUrl = './downloads/universal-skandinavian-learner.apkg';
         parsed.feed((output / "extra/reference.html").read_text())
         self.assertEqual([x["href"] for x in parsed.links if x.get("rel") == "icon"], ["../skandisk-icon.svg"])
 
+    def test_share_previews_distinguish_pages_and_locales(self):
+        source = presentation.ROOT / "learner-site"
+        for name in ("locales/catalog.json", "lessons-0.2.json",
+                     "locales/lessons/machine-recommended-0.2/sv.json", "translation.html"):
+            self.fixtures[name] = (source / name).read_bytes()
+            presentation._write(self.source, name, self.fixtures[name])
+        self.write_manifest()
+        output, manifest = self.build(canonical_url="https://example.github.io/skandisk")
+        base = "https://example.github.io/skandisk/"
+        cases = {
+            "index.sv.html": ("Lär dig Skandisk, ett ord i taget", "sv_SE"),
+            "translation.da.html": ("Prøv oversætteren til skandisk", "da_DK"),
+            "words.nb.html": ("Ordliste · Skandisk", "nb_NO"),
+            "learn-first-words.sv.html": ("Börja med personer · Skandisk", "sv_SE"),
+        }
+        for path, (title, locale) in cases.items():
+            with self.subTest(path=path):
+                parser = Links()
+                parser.feed((output / path).read_text("utf-8"))
+                properties = {row["property"]: row["content"] for row in parser.meta if "property" in row}
+                names = {row["name"]: row["content"] for row in parser.meta if "name" in row}
+                self.assertEqual(properties["og:title"], title)
+                self.assertEqual(properties["og:locale"], locale)
+                self.assertEqual(properties["og:url"], base + path)
+                self.assertEqual(properties["og:image"], base + presentation.SHARE_IMAGE.name)
+                self.assertEqual(names["twitter:card"], "summary_large_image")
+                self.assertEqual(names["twitter:description"], properties["og:description"])
+                self.assertEqual(names["description"], properties["og:description"])
+                self.assertIn({"rel": "canonical", "href": base + path}, parser.links)
+                self.assertEqual({row["hreflang"] for row in parser.links if row.get("rel") == "alternate"},
+                                 {"en", "sv", "da", "nb", "x-skandisk", "x-default"})
+                self.assertIn(path, manifest["files"])
+        self.assertEqual((output / presentation.SHARE_IMAGE.name).read_bytes(), presentation.SHARE_IMAGE.read_bytes())
+        self.assertIn(base + "learn-first-words.sv.html", (output / "sitemap.xml").read_text())
+
     def test_historical_preview_download_fallback_is_explicit_and_branded(self):
         del self.curriculum["downloads"]
         for extension in ("apkg", "tsv"):

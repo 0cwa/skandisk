@@ -45,6 +45,20 @@ main:focus{outline:none}
 .site-header nav .contribute-link{padding:4px 9px;white-space:nowrap}
 @media(max-width:760px){.site-header nav{column-gap:16px}}
 
+/* Keep the community actions together as the translated navigation wraps. */
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.header-actions a,.site-header nav a{min-height:44px}
+.site-header nav a{display:inline-flex;align-items:center}
+.matrix-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 13px;border:1px solid var(--green);border-radius:5px;background:var(--green);color:var(--card);font-size:12px;font-weight:700;text-decoration:none}
+.matrix-link:hover{background:#28554c}
+.learning-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px}
+.learning-header nav{justify-self:end;flex-wrap:wrap;gap:0 clamp(12px,1.3vw,20px);margin:0;overflow:visible}
+@media(max-width:760px){
+  .learning-header{grid-template-columns:1fr;gap:8px}
+  .learning-header nav{border-block:1px solid var(--line);white-space:normal}
+  .site-header nav a{padding:7px 2px}
+}
+
 .reference-comparison{max-width:780px;margin-top:12px}
 .reference-comparison table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:start}
 .reference-comparison th,

@@ -116,6 +116,19 @@
     return url.href;
   }
 
+  function readShareRoute(value, routes = '') {
+    const [page] = new URL(value).pathname.split('/').pop().split('.');
+    return routes.split(' ').find(route => route.replace('/', '-') === page) || '';
+  }
+
+  function shareAddress(url, page, locale, route = '') {
+    const directory = url.pathname.slice(0, url.pathname.lastIndexOf('/') + 1);
+    const suffix = locale === 'en' ? '' : '.' + locale;
+    const filename = page === 'index' && !route && !suffix ? '' : (route.replace('/', '-') || page) + suffix + '.html';
+    url.pathname = directory + filename;
+    return url.href;
+  }
+
   function setText(element, translation) {
     if (!element) return;
     if (element.textContent !== translation.text) element.textContent = translation.text;
@@ -127,9 +140,17 @@
   function createController(catalog, environment) {
     validateCatalog(catalog);
     const {document, location, history, navigator} = environment;
+    const {sharePage, shareRoutes} = document.documentElement.dataset;
+    const explicitLocale = () => {
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) return url.searchParams.get('lang');
+      if (!sharePage) return null;
+      const match = url.pathname.match(/\.([a-z]+)\.html$/);
+      return match ? normalizeLocale(match[1]) : readShareRoute(url.href, shareRoutes) ? 'en' : null;
+    };
     let stored = null;
     try { stored = environment.localStorage?.getItem(STORAGE_KEY); } catch { /* optional */ }
-    let selection = resolveLocale({urlLocale: new URL(location.href).searchParams.get('lang'),
+    let selection = resolveLocale({urlLocale: explicitLocale(),
       storedLocale: stored, browserLanguages: navigator?.languages || []});
     let locale = selection.locale;
     const translate = (key, params) => message(catalog, locale, key, params);
@@ -146,7 +167,9 @@
       const titleKey = document.documentElement.dataset.i18nTitle;
       if (titleKey) document.title = translate(titleKey).text;
       scope.querySelectorAll('[data-locale-href]').forEach(link => {
-        link.href = withLocale(link.dataset.localeHref, locale, document.baseURI);
+        const href = withLocale(link.dataset.localeHref, locale, document.baseURI);
+        const page = link.dataset.localeHref === './translation.html' ? 'translation' : 'index';
+        link.href = sharePage ? shareAddress(new URL(href), page, locale) : href;
       });
       scope.querySelectorAll('[data-legacy-fallback]').forEach(element => setText(element, translate('locale.legacyFallback')));
       scope.querySelectorAll('[data-locale-warning]').forEach(element => {
@@ -154,6 +177,17 @@
         if (selection.invalidUrl) setText(element, translate('locale.invalid'));
       });
       scope.querySelectorAll('[data-locale-selector]').forEach(select => { select.value = locale; });
+    }
+
+    function syncShareRoute(route = '') {
+      if (!sharePage || selection.invalidUrl) return;
+      const url = new URL(location.href);
+      const supportedRoute = (shareRoutes || '').split(' ').includes(route) ? route : '';
+      if (supportedRoute && !url.hash) url.hash = supportedRoute;
+      const address = shareAddress(url, sharePage, locale, supportedRoute);
+      if (address !== location.href) {
+        try { history.replaceState(history.state, '', address); } catch { /* optional in file previews */ }
+      }
     }
 
     function setLocale(value, {persist = true, updateUrl = true} = {}) {
@@ -165,6 +199,7 @@
       }
       if (updateUrl) {
         try { history.replaceState(history.state, '', withLocale(location.href, locale)); } catch { /* file/preview URL may not support history */ }
+        syncShareRoute(sharePage === 'index' ? readShareRoute(location.href, shareRoutes) : '');
       }
       apply();
       document.dispatchEvent(new environment.CustomEvent('uscan:localechange', {detail: {locale}}));
@@ -184,11 +219,13 @@
       select.addEventListener('change', () => setLocale(select.value));
     });
     environment.addEventListener?.('popstate', () => {
-      setLocale(new URL(location.href).searchParams.get('lang') || 'en', {persist: false, updateUrl: false});
+      const explicit = explicitLocale();
+      if (explicit !== locale) setLocale(explicit ?? 'en', {persist: false, updateUrl: false});
     });
     controller = Object.freeze({catalog, get locale() { return locale; }, message: translate,
-      setLocale, apply, coverage: () => coverage(catalog, locale), setText});
+      setLocale, apply, syncShareRoute, coverage: () => coverage(catalog, locale), setText});
     apply();
+    if (sharePage === 'translation') syncShareRoute();
     document.querySelectorAll('[data-localization-status]').forEach(element => { element.hidden = true; });
     return controller;
   }
@@ -205,7 +242,7 @@
   }
 
   const api = Object.freeze({SCHEMA, STORAGE_KEY, definitions: DEFINITIONS, locales: LOCALES,
-    normalizeLocale, resolveLocale, placeholders, validateCatalog, coverage, message, withLocale,
+    normalizeLocale, resolveLocale, placeholders, validateCatalog, coverage, message, withLocale, readShareRoute,
     setText, createController, init, ready: init});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {

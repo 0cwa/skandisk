@@ -721,7 +721,10 @@ function about() {
 }
 function route({focus = true} = {}) {
   main.querySelectorAll('audio').forEach(a => a.pause());
-  const [view,id] = location.hash.slice(1).split('/');
+  const hash = location.hash.slice(1);
+  const pathRoute = window.UscanLocalization?.readShareRoute(location.href, document.documentElement.dataset.shareRoutes);
+  const [view,id] = (hash && hash !== 'main' ? hash : pathRoute || '').split('/');
+  learnerLocale?.syncShareRoute([view, id].filter(Boolean).join('/'));
   const previousAnswer = !focus ? main.querySelector('[data-answer].correct, [data-answer].incorrect')?.dataset.answer : undefined;
   if (focus && dialog.open) dialog.close();
   document.querySelectorAll('.site-header nav a').forEach(a => { const active = a.hash === '#' + (view || 'start'); if (active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -793,7 +796,6 @@ async function init() {
     return lesson && Number.isInteger(answer) && answer >= 0 && answer < lesson.quiz.options.length;
   }));
   state.learned = state.learned.filter(id => entries().some(e => e.candidate_id === id));
-  document.querySelector('meta[name="description"]').content = 'Learn Skandisk with short grammar lessons, a searchable wordlist, pronunciation drafts, and Anki decks. ' + editionLabel();
   learnerReady = true;
   await refreshLearnerLocale({focus: true});
 }
