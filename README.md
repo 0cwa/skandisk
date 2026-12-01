@@ -8,6 +8,10 @@
   <strong><a href="https://skandisk.org/">Explore Skandisk at skandisk.org →</a></strong>
 </p>
 
+<p align="center">
+  <strong><a href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org">Join the Skandisk conversation on Matrix →</a></strong>
+</p>
+
 An experimental, machine-derived shared Scandinavian language for first-exposure reading and listening by Swedish, Danish and Norwegian speakers. Its forms and meanings are chosen from native lexical and pronunciation sources. No comprehension measurements or optimality claims are made.
 
 [![Skandisk learning guide with its atlas-inspired design and a vocabulary card for ni, the plural you](.github/images/skandisk-learning-guide.webp)](https://skandisk.org/)
