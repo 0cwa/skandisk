@@ -593,9 +593,20 @@ async function testMainViewport(viewport) {
           const danish = comparisons.locator('audio[src*="-da-"][src$="-piper-v1.wav"]');
           assert.equal(await danish.count(), 4);
           const listen = table.getByRole('button', {name: 'Lyt til døgn · Dansk', exact: true});
-          await danish.first().evaluate(audio => { audio.muted = true; });
+          if (viewport.width === 375) await page.setViewportSize({...viewport, width: 320});
+          await danish.first().evaluate(audio => { audio.muted = true; audio.playbackRate = 0.25; });
           await listen.press('Enter');
-          await expectPlayback(danish.first());
+          const playing = table.getByRole('button', {name: 'Lyt til døgn · Dansk', exact: true, pressed: true});
+          await playing.waitFor();
+          assert.equal(await playing.evaluate(button => getComputedStyle(button, '::before').borderInlineStartWidth), '2px');
+          await page.keyboard.press('Tab');
+          const nextButton = table.locator('tbody tr').first().getByRole('button').nth(2);
+          assert.ok(await nextButton.evaluate(button => button === document.activeElement
+            && getComputedStyle(button).outlineStyle !== 'none'));
+          await page.waitForFunction(audio => audio.ended, await danish.first().elementHandle(), {timeout: 5000});
+          await table.getByRole('button', {name: 'Lyt til døgn · Dansk', exact: true, pressed: false}).waitFor();
+          await noOverflow(page);
+          await page.setViewportSize(viewport);
         }
         if (route === 'downloads') {
           await waitForText('#skandisk-import-notice span', catalog.locales.da.messages['learner.downloads.update'].text);
