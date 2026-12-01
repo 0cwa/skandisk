@@ -6,14 +6,24 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import wave
 
 INDEX_NAME = "lesson-pronunciation-index.json"
 LESSONS_NAME = "lessons-0.2.json"
 CURRICULUM_NAME = "data/curriculum.json"
 SOURCE_PATH = "release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json"
+EXAMPLE_AUDIO_MANIFEST = "lesson-audio-manifest.json"
 SCHEMA = "skandisk_lesson_pronunciation_index_v1"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_WAV = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.wav\Z", re.I)
+ILLUSTRATIVE_EXAMPLES = {
+    ("first-words", "Hej! Jeg er Anna."): "lesson-L17-piper-v1.wav",
+    ("first-words", "Du er Anna."): "lesson-L24-piper-v1.wav",
+    ("first-words", "Ni er Anna og Lars."): "lesson-L31-piper-v1.wav",
+    ("simple-clauses", "Jeg har en bok."): "lesson-L122-piper-v1.wav",
+}
+PIPER_MODEL_SHA256 = "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f"
+PIPER_CONFIG_SHA256 = "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b05865"
 
 
 class LessonPronunciationError(ValueError):
@@ -52,6 +62,8 @@ def validate_site(site: Path) -> dict:
     lessons = _json(site / LESSONS_NAME)
     curriculum = _json(site / CURRICULUM_NAME)
     index = _json(site / INDEX_NAME)
+    manifest_path = site / EXAMPLE_AUDIO_MANIFEST
+    example_manifest = _json(manifest_path) if manifest_path.is_file() else None
     _require(lessons.get("edition") == "machine-recommended-0.2",
              "lesson pronunciation index requires Edition 0.2 lessons")
     _require(index.get("schema") == SCHEMA and index.get("version") == 1,
@@ -62,7 +74,7 @@ def validate_site(site: Path) -> dict:
     _require(isinstance(provenance, dict)
              and provenance.get("source") == SOURCE_PATH
              and provenance.get("source_sha256") == hashlib.sha256((site / CURRICULUM_NAME).read_bytes()).hexdigest()
-             and provenance.get("scope") == "word-level synthetic audio only",
+             and provenance.get("scope") == "word-level and illustrative example synthetic audio",
              "lesson pronunciation index provenance is missing, stale, or out of scope")
     rows = index.get("examples")
     _require(isinstance(rows, list), "lesson pronunciation index examples must be a list")
@@ -70,6 +82,44 @@ def validate_site(site: Path) -> dict:
                      if isinstance(lesson, dict)}
     words = {entry.get("candidate_id"): entry for entry in curriculum.get("entries", [])
              if isinstance(entry, dict) and isinstance(entry.get("candidate_id"), str)}
+    clip_records = {}
+    if example_manifest is not None:
+        _require(set(example_manifest) == {"schema", "scope", "lesson_source_sha256", "engine", "engine_version",
+                                           "voice", "model_revision", "model_sha256", "config_sha256", "model_card",
+                                           "evidence", "clips"},
+                 "illustrative lesson audio manifest has invalid fields")
+        _require(example_manifest.get("schema") == "skandisk_illustrative_lesson_audio_v1"
+                 and example_manifest.get("scope") == "illustrative synthetic lesson readings only"
+                 and example_manifest.get("lesson_source_sha256") == hashlib.sha256((site / LESSONS_NAME).read_bytes()).hexdigest()
+                 and example_manifest.get("engine") == "Piper"
+                 and example_manifest.get("engine_version") == "1.8.0"
+                 and example_manifest.get("model_sha256") == PIPER_MODEL_SHA256
+                 and example_manifest.get("config_sha256") == PIPER_CONFIG_SHA256,
+                 "illustrative lesson audio provenance is stale or unsupported")
+        _require(isinstance(example_manifest.get("clips"), list), "illustrative lesson audio clips are missing")
+        for clip in example_manifest["clips"]:
+            _require(isinstance(clip, dict)
+                     and set(clip) == {"lesson_id", "example_text", "file", "audio_url", "sha256", "bytes"},
+                     "illustrative lesson audio clip has invalid fields")
+            key = (clip["lesson_id"], clip["example_text"])
+            _require(key in ILLUSTRATIVE_EXAMPLES and key not in clip_records
+                     and clip["file"] == ILLUSTRATIVE_EXAMPLES[key]
+                     and clip["audio_url"] == "./media/" + clip["file"]
+                     and isinstance(clip["sha256"], str) and SHA256.fullmatch(clip["sha256"])
+                     and isinstance(clip["bytes"], int) and clip["bytes"] > 0,
+                     "illustrative lesson audio clip does not match the approved scope")
+            audio_path = _asset(site, "media/" + clip["file"])
+            _require(audio_path.stat().st_size == clip["bytes"]
+                     and hashlib.sha256(audio_path.read_bytes()).hexdigest() == clip["sha256"],
+                     "illustrative lesson audio digest mismatch")
+            try:
+                with wave.open(str(audio_path), "rb") as audio:
+                    _require(audio.getframerate() == 22050 and audio.getnchannels() == 1
+                             and audio.getsampwidth() == 2 and audio.getnframes() > 0,
+                             "illustrative lesson audio has an unsupported WAV format")
+            except wave.Error as exc:
+                raise LessonPronunciationError("illustrative lesson audio is not a WAV") from exc
+            clip_records[key] = clip
     seen_examples: set[tuple[str, str]] = set()
     for row in rows:
         _require(isinstance(row, dict)
@@ -88,7 +138,9 @@ def validate_site(site: Path) -> dict:
         _require(source_example is not None and not source_example.get("pattern"),
                  "lesson pronunciation index has stale example text")
         refs = row["words"]
-        _require(isinstance(refs, list) and refs, "lesson pronunciation example needs word references")
+        _require(isinstance(refs, list), "lesson pronunciation example word references are invalid")
+        example_audio = row["example_audio"]
+        _require(not (not refs and example_audio is None), "lesson pronunciation example needs a word or sentence audio reference")
         seen_ids: set[str] = set()
         for ref in refs:
             _require(isinstance(ref, dict) and set(ref) == {"candidate_id", "audio_sha256"},
@@ -116,5 +168,18 @@ def validate_site(site: Path) -> dict:
             audio_path = _asset(site, "media/" + filename)
             actual_digest = hashlib.sha256(audio_path.read_bytes()).hexdigest()
             _require(actual_digest == digest, "lesson pronunciation audio asset digest mismatch")
-        _require(row["example_audio"] is None, "whole-example audio requires a reviewed release")
-    return {"examples": len(rows), "word_references": sum(len(row["words"]) for row in rows)}
+        if example_audio is not None:
+            _require(isinstance(example_audio, dict)
+                     and set(example_audio) == {"audio_url", "sha256", "status"}
+                     and example_audio.get("status") == "illustrative_synthetic_reading",
+                     "sentence audio must use the explicit illustrative evidence label")
+            clip = clip_records.get(key)
+            _require(clip is not None and example_audio == {
+                "audio_url": clip["audio_url"], "sha256": clip["sha256"],
+                "status": "illustrative_synthetic_reading"},
+                "sentence audio does not match the approved illustrative clip")
+    indexed_clips = {(row["lesson_id"], row["example_text"])
+                     for row in rows if row["example_audio"] is not None}
+    _require(indexed_clips == set(clip_records), "illustrative lesson audio manifest and index differ")
+    return {"examples": len(rows), "word_references": sum(len(row["words"]) for row in rows),
+            "illustrative_sentence_audio": len(indexed_clips)}

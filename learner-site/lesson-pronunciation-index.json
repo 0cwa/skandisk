@@ -5,38 +5,84 @@
   "provenance": {
     "source": "release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json",
     "source_sha256": "5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7",
-    "scope": "word-level synthetic audio only",
-    "note": "Existing edition word IPA and audio are linked by stable candidate IDs. IPA proposals and synthetic approximations are unverified. No example sentence audio is supplied."
+    "scope": "word-level and illustrative example synthetic audio",
+    "note": "Word IPA and audio are unverified drafts. Four exact lesson examples have illustrative synthetic Norwegian-voice readings; their names and prosody follow the voice and the possessive pronunciation of har is provisional. No sentence IPA or verified sentence pronunciation is supplied."
   },
   "examples": [
     {
       "lesson_id": "first-words",
       "example_text": "Hej! Jeg er Anna.",
       "words": [
-        {"candidate_id": "usl02_core_hello", "audio_sha256": "83dad696416a6af3036a24c8a59319ca5fec9f2354a3aa8047c9a1b690c53086"},
-        {"candidate_id": "pronoun.1sg.subject:jeg", "audio_sha256": "1b867b134f411fd936218ec6b1d7de9c6f78c7a953e1eed59786b50ca066a95a"},
-        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"}
+        {
+          "candidate_id": "usl02_core_hello",
+          "audio_sha256": "062ba97aaaf0fd575f89b902425d6a4c54646d41b657f30e9e4dc6f7364db48a"
+        },
+        {
+          "candidate_id": "pronoun.1sg.subject:jeg",
+          "audio_sha256": "441dbf5b81cdec998e94484ae7139c56fb060c0776851f54d05d61aea6ff67d2"
+        },
+        {
+          "candidate_id": "copula.present:er",
+          "audio_sha256": "ea6017697d59a7817d5e1972c2cfeecd384f2a5f4fd2909e09bf82eb2c445d3c"
+        }
       ],
-      "example_audio": null
+      "example_audio": {
+        "audio_url": "./media/lesson-L17-piper-v1.wav",
+        "sha256": "3917eaea8a21f86f7e1bd82a5aa037759789c93802db760cb996e56143b787b5",
+        "status": "illustrative_synthetic_reading"
+      }
     },
     {
       "lesson_id": "first-words",
       "example_text": "Du er Anna.",
       "words": [
-        {"candidate_id": "pronoun.2sg.subject:du", "audio_sha256": "7bbf624fd7328e603eb326e36f851ecd7d372ef880074082574d63851d067e02"},
-        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"}
+        {
+          "candidate_id": "pronoun.2sg.subject:du",
+          "audio_sha256": "23181ac790e64c0673650ef37431a0791d5da8fb5d3e0b59b9309c896a2e051f"
+        },
+        {
+          "candidate_id": "copula.present:er",
+          "audio_sha256": "ea6017697d59a7817d5e1972c2cfeecd384f2a5f4fd2909e09bf82eb2c445d3c"
+        }
       ],
-      "example_audio": null
+      "example_audio": {
+        "audio_url": "./media/lesson-L24-piper-v1.wav",
+        "sha256": "ff93191c1253d9c07367c6bea85b4328a3166f14e7c5b4d79a0e6f270a8a44e9",
+        "status": "illustrative_synthetic_reading"
+      }
     },
     {
       "lesson_id": "first-words",
       "example_text": "Ni er Anna og Lars.",
       "words": [
-        {"candidate_id": "pronoun.2pl.subject:ni", "audio_sha256": "325c91e6e8bae897d84d1f61169f286cc10e8996119db1ec59216662714fdf62"},
-        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"},
-        {"candidate_id": "coordination:og", "audio_sha256": "d126b72cbf3508ff90e4af3afd1cdfbb259abd34663a457525ea81032936aeba"}
+        {
+          "candidate_id": "pronoun.2pl.subject:ni",
+          "audio_sha256": "adaaf68867664bec54d50eb51298f40b276f8b1e84c81bd84cf5ee5534da64bb"
+        },
+        {
+          "candidate_id": "copula.present:er",
+          "audio_sha256": "ea6017697d59a7817d5e1972c2cfeecd384f2a5f4fd2909e09bf82eb2c445d3c"
+        },
+        {
+          "candidate_id": "coordination:og",
+          "audio_sha256": "115ab205171342356194b7f75c2d816cc5ff182cca2bbc58f5f2fc6e1ade2efe"
+        }
       ],
-      "example_audio": null
+      "example_audio": {
+        "audio_url": "./media/lesson-L31-piper-v1.wav",
+        "sha256": "5b3bdc278f13adf742ed21a7aaebd0289603e4224437850d44de783852c1efe9",
+        "status": "illustrative_synthetic_reading"
+      }
+    },
+    {
+      "lesson_id": "simple-clauses",
+      "example_text": "Jeg har en bok.",
+      "words": [],
+      "example_audio": {
+        "audio_url": "./media/lesson-L122-piper-v1.wav",
+        "sha256": "6b4c149cdb8a20672bbe7aa70e5c49d58e8f0be79092b68043ebd82a31bda7a8",
+        "status": "illustrative_synthetic_reading"
+      }
     }
   ]
 }

@@ -3,11 +3,14 @@
 
 Call this before writing the site manifest. Validation completes before any
 media file is written, and existing media files are never removed or replaced.
+An explicit versioned-media mapping may connect the current APKG filenames to
+the stable site filenames while binding every WAV digest to its candidate ID.
 """
 from __future__ import annotations
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -78,6 +81,42 @@ def referenced_audio_names(curriculum: dict) -> set[str]:
     return names
 
 
+def _read_audio_mapping(path: Path | None, curriculum: dict, requested: set[str],
+                        curriculum_sha256: str) -> dict[str, dict[str, str]]:
+    if path is None:
+        return {}
+    try:
+        document = json.loads(path.read_bytes())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AudioBuildError("audio mapping is missing or invalid") from exc
+    if not isinstance(document, dict) or document.get("schema") != "skandisk_piper_media_mapping_v1":
+        raise AudioBuildError("unsupported audio mapping schema")
+    if document.get("curriculum_sha256") != curriculum_sha256:
+        raise AudioBuildError("audio mapping is bound to a different curriculum")
+    entries = curriculum.get("entries", [])
+    candidate_by_source = {row.get("audio_filename"): row.get("candidate_id")
+                           for row in entries if isinstance(row, dict) and row.get("audio_filename")}
+    rows = document.get("entries")
+    if not isinstance(rows, list):
+        raise AudioBuildError("audio mapping entries are missing")
+    result, destinations = {}, set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"candidate_id", "source_filename", "package_filename", "sha256"}:
+            raise AudioBuildError("audio mapping row has invalid fields")
+        source, package, digest = row["source_filename"], row["package_filename"], row["sha256"]
+        source, package = _safe_basename(source), _safe_basename(package)
+        if (source in result or package in destinations or candidate_by_source.get(source) != row["candidate_id"]
+                or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            raise AudioBuildError("audio mapping has duplicate or invalid identities")
+        if package != source[:-4] + "-piper-v1.wav":
+            raise AudioBuildError("audio mapping does not use the expected versioned filename")
+        result[source] = {"package_filename": package, "sha256": digest}
+        destinations.add(package)
+    if set(result) != requested:
+        raise AudioBuildError("audio mapping does not cover the exact curriculum audio set")
+    return result
+
+
 def _read_media_map(archive: ZipFile) -> dict[str, str]:
     try:
         info = archive.getinfo("media")
@@ -133,6 +172,14 @@ def _regular_media_member(archive: ZipFile, index: str):
     return info
 
 
+def _hash_member(archive: ZipFile, info) -> str:
+    digest = hashlib.sha256()
+    with archive.open(info) as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def _validate_wav(archive: ZipFile, info) -> None:
     try:
         with archive.open(info) as source, wave.open(source, "rb") as sample:
@@ -181,38 +228,50 @@ def _write_member(archive: ZipFile, info, target: Path) -> None:
             destination.write(block)
 
 
-def extract_anki_audio(apkg_path: Path, curriculum_path: Path, media_directory: Path) -> dict:
+def extract_anki_audio(apkg_path: Path, curriculum_path: Path, media_directory: Path,
+                       audio_mapping_path: Path | None = None) -> dict:
     """Validate exact APKG/curriculum closure, then add WAV files to the site.
 
-    The APKG must contain exactly the WAV names referenced by the curriculum.
-    Existing site media is preserved; an existing same-name file must be
-    byte-identical. Callers should generate the site manifest only after this
-    function returns successfully.
+    Without a mapping, the APKG names must match the curriculum. With one,
+    versioned APKG names map to the stable curriculum names and each input hash
+    is checked. Existing site media is preserved; an existing same-name file
+    must be byte-identical. Callers should write the site manifest only after
+    this function returns successfully.
     """
     try:
-        curriculum = json.loads(curriculum_path.read_bytes())
+        curriculum_raw = curriculum_path.read_bytes()
+        curriculum = json.loads(curriculum_raw)
     except (OSError, json.JSONDecodeError) as exc:
         raise AudioBuildError("curriculum file is missing or invalid") from exc
     requested = referenced_audio_names(curriculum)
+    audio_mapping = _read_audio_mapping(audio_mapping_path, curriculum, requested,
+                                        hashlib.sha256(curriculum_raw).hexdigest())
     try:
         with ZipFile(apkg_path) as archive:
             mapping = _read_media_map(archive)
             mapped_names = set(mapping.values())
             for name in mapped_names:
                 _safe_basename(name)
-            missing = requested - mapped_names
-            extra = mapped_names - requested
+            expected_package_names = {audio_mapping.get(name, {}).get("package_filename", name)
+                                      for name in requested}
+            missing = expected_package_names - mapped_names
+            extra = mapped_names - expected_package_names
             if missing:
                 raise AudioBuildError("APKG is missing curriculum-referenced audio files")
             if extra:
                 raise AudioBuildError("APKG contains media outside the curriculum audio set")
-            members = {name: _regular_media_member(archive, index)
+            package_to_source = {value["package_filename"]: source
+                                 for source, value in audio_mapping.items()}
+            members = {package_to_source.get(name, name): _regular_media_member(archive, index)
                        for index, name in mapping.items()}
             total_size = sum(info.file_size for info in members.values())
             if total_size > MAX_TOTAL_WAV_BYTES:
                 raise AudioBuildError("APKG WAV set exceeds its total size limit")
-            for info in members.values():
+            for name, info in members.items():
                 _validate_wav(archive, info)
+                expected_digest = audio_mapping.get(name, {}).get("sha256")
+                if expected_digest and _hash_member(archive, info) != expected_digest:
+                    raise AudioBuildError("versioned APKG audio digest differs from its mapping")
             if media_directory.exists() and not media_directory.is_dir():
                 raise AudioBuildError("media destination must be a directory")
             for name, info in members.items():
@@ -232,7 +291,9 @@ def extract_anki_audio(apkg_path: Path, curriculum_path: Path, media_directory: 
         raise AudioBuildError("APKG is not a valid ZIP archive") from exc
     return {"referenced_wav_files": len(requested), "written_wav_files": written,
             "preserved_identical_files": len(members) - written,
-            "audio_bytes": sum(info.file_size for info in members.values())}
+            "audio_bytes": sum(info.file_size for info in members.values()),
+            "versioned_media_mapping_sha256": (hashlib.sha256(audio_mapping_path.read_bytes()).hexdigest()
+                                                if audio_mapping_path else None)}
 
 
 def main(argv=None) -> int:
@@ -240,9 +301,10 @@ def main(argv=None) -> int:
     parser.add_argument("--apkg", type=Path, required=True)
     parser.add_argument("--curriculum", type=Path, required=True)
     parser.add_argument("--media-directory", type=Path, required=True)
+    parser.add_argument("--audio-mapping", type=Path)
     args = parser.parse_args(argv)
     try:
-        result = extract_anki_audio(args.apkg, args.curriculum, args.media_directory)
+        result = extract_anki_audio(args.apkg, args.curriculum, args.media_directory, args.audio_mapping)
     except (AudioBuildError, OSError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 2
