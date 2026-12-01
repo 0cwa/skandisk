@@ -492,9 +492,9 @@
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "903787fd410b989e5bbceeebfc784b7bfe0e60c8106bd1ddc7f407ff1998fab3",
+          "source_sha256": "325dd31385b71ea9fcc5f3c1408f2911c066b0e2609dbce984bb2a3924d75731",
           "status": "draft",
-          "text": "Øv dig i Anki, eller brug ordlisten i dine egne studieværktøjer."
+          "text": "Vælg et skandisk kortsæt til din Anki-samling, eller hent den tabulatorseparerede skandiske ordliste."
         },
         "learner.downloads.meaningNote": {
           "evidence_class": "model_proposed",
@@ -1044,21 +1044,21 @@
         },
         "learner.sounds.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "10d26320fbf9ec83d717b77a0e182274e69e54d1288fe3f7a375bdad93ea3ce6",
+          "source_sha256": "99f7dfa9a382cb77a8560cae013375bdca766fba61885c0abb4222b9af65dd1a",
           "status": "draft",
-          "text": "Slå en foreslået udtale op, og lyt til de syntetiske lydeksempler."
+          "text": "Lyt til foreslåede lyde i skandisk, læs den foreløbige IPA, og sammenlign udvalgte former fra kildesprogene."
         },
         "learner.sounds.native": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bae76ad02142fc99533dfd07249415bd1ee1f08d9ad47fca2fe977f536d03c15",
+          "source_sha256": "66af61681230c09ca1987ebfedfaaba7795114648d4d186b3bf3017f7af1c70b",
           "status": "draft",
-          "text": "Referencestemmer på nabosprogene"
+          "text": "Sammenlign lyd på kildesprogene"
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "3d296539b0e615ed3bc3c5efe25bbbb7daa78da77a7d6ea521522d02f793b995",
+          "source_sha256": "4983ae8f98b0e5399747b00a87e9871d0e909add208d16170aeff7d72d1e0305",
           "status": "draft",
-          "text": "Syntetiske standardstemmer for svensk, dansk og norsk viser kildeordene og forskelle mellem stemmerne. Referencestemmerne er adskilt fra Skandisks lydeksempler."
+          "text": "Klippene bruger syntetiske stemmer, der læser svensk, dansk og norsk bokmål. Udtalen er endnu ikke gennemgået."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -1074,9 +1074,9 @@
         },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
+          "source_sha256": "792a52bc1161dbfa676d4fc7804eb78e09578f18078b7b9991c8d1763e1467f8",
           "status": "draft",
-          "text": "Ingen referencestemmer er med."
+          "text": "Der er ingen lydklip på kildesprogene."
         },
         "learner.sounds.none": {
           "evidence_class": "model_proposed",
@@ -1086,9 +1086,9 @@
         },
         "learner.sounds.openNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "175929f82f63a4dfecab87670ef2b975bd85cb13bd1e1a91e69cb2d68eec8f70",
+          "source_sha256": "5e3a86650557d6310efcdb562b5547ec675ea161d1ff92dfcb26d99a528dfef3",
           "status": "draft",
-          "text": "Se referencestemmerne"
+          "text": "Vis lydklip til sammenligning"
         },
         "learner.sounds.project": {
           "evidence_class": "model_proposed",
@@ -1278,9 +1278,9 @@
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "704a22371ac6d55134892a6eb6dac9eaee013a3c987a0f7a71a5a7603767fd4d",
+          "source_sha256": "06a61a4aa40ffd0beba3e1538490e815498889c9e5ba67f86479241219276aa8",
           "status": "draft",
-          "text": "Søg efter et ord via stavemåde eller engelsk betydning. Åbn opslaget for at se udtale og kilder."
+          "text": "Se skandiske ord i studierækkefølge, eller søg på ord eller engelsk betydning. Åbn et opslag for at se ordformer, udtale og kilder."
         },
         "learner.words.items": {
           "evidence_class": "model_proposed",
@@ -1923,6 +1923,24 @@
           "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
           "status": "draft",
           "text": "Lydafspilning er ikke tilgængelig i denne browser."
+        },
+        "learner.home.sampleLesson": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e918d36602dd466a382b2f3da4401fa647c9f0adad0430a48fbe23f453e3d05",
+          "status": "draft",
+          "text": "Første ord"
+        },
+        "learner.lesson.skandiskExamples": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "869c9523fb24c369e9fa9ab992b662ba2be808c9013f181e3bcea4ede54da123",
+          "status": "draft",
+          "text": "Eksempler på skandisk"
+        },
+        "learner.about.skandiskForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
+          "status": "draft",
+          "text": "Lektionerne lærer dig de former, som er valgt til denne udgave af skandisk. Kildenoterne beskriver belægget for de enkelte ord og mønstre."
         }
       }
     },
@@ -2418,9 +2436,9 @@
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "903787fd410b989e5bbceeebfc784b7bfe0e60c8106bd1ddc7f407ff1998fab3",
+          "source_sha256": "325dd31385b71ea9fcc5f3c1408f2911c066b0e2609dbce984bb2a3924d75731",
           "status": "source",
-          "text": "Import the Skandisk flashcards into Anki, or download the tab-separated wordlist for your own tools."
+          "text": "Choose a Skandisk deck for your Anki collection or download the tab-separated Skandisk wordlist."
         },
         "learner.downloads.meaningNote": {
           "evidence_class": "model_proposed",
@@ -2970,21 +2988,21 @@
         },
         "learner.sounds.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "10d26320fbf9ec83d717b77a0e182274e69e54d1288fe3f7a375bdad93ea3ce6",
+          "source_sha256": "99f7dfa9a382cb77a8560cae013375bdca766fba61885c0abb4222b9af65dd1a",
           "status": "source",
-          "text": "Hear synthetic pronunciation drafts, inspect provisional IPA, and compare them with Swedish, Danish, and Norwegian reference voices."
+          "text": "Listen to proposed Skandisk sounds, read the provisional IPA, and compare selected source-language forms."
         },
         "learner.sounds.native": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bae76ad02142fc99533dfd07249415bd1ee1f08d9ad47fca2fe977f536d03c15",
+          "source_sha256": "66af61681230c09ca1987ebfedfaaba7795114648d4d186b3bf3017f7af1c70b",
           "status": "source",
-          "text": "Native voice references"
+          "text": "Source-language audio comparisons"
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "3d296539b0e615ed3bc3c5efe25bbbb7daa78da77a7d6ea521522d02f793b995",
+          "source_sha256": "4983ae8f98b0e5399747b00a87e9871d0e909add208d16170aeff7d72d1e0305",
           "status": "source",
-          "text": "Standard Swedish, Danish, and Norwegian synthetic voices are included below for comparison. These illustrate native source words, not proposed Skandisk pronunciations."
+          "text": "These clips use synthetic voices reading Swedish, Danish, and Norwegian Bokmål. Their pronunciation has yet to be reviewed."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -3000,9 +3018,9 @@
         },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
+          "source_sha256": "792a52bc1161dbfa676d4fc7804eb78e09578f18078b7b9991c8d1763e1467f8",
           "status": "source",
-          "text": "No native voice references included."
+          "text": "No source-language audio clips available."
         },
         "learner.sounds.none": {
           "evidence_class": "model_proposed",
@@ -3012,9 +3030,9 @@
         },
         "learner.sounds.openNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "175929f82f63a4dfecab87670ef2b975bd85cb13bd1e1a91e69cb2d68eec8f70",
+          "source_sha256": "5e3a86650557d6310efcdb562b5547ec675ea161d1ff92dfcb26d99a528dfef3",
           "status": "source",
-          "text": "Show native voice clips"
+          "text": "Show comparison clips"
         },
         "learner.sounds.project": {
           "evidence_class": "model_proposed",
@@ -3204,9 +3222,9 @@
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "704a22371ac6d55134892a6eb6dac9eaee013a3c987a0f7a71a5a7603767fd4d",
+          "source_sha256": "06a61a4aa40ffd0beba3e1538490e815498889c9e5ba67f86479241219276aa8",
           "status": "source",
-          "text": "Study in suggested order, starting with core function words, or search for any word or English meaning. Click a word to inspect its forms, sound, and source notes."
+          "text": "Browse Skandisk words in study order or search by word or English meaning. Open an entry for its forms, pronunciation, and sources."
         },
         "learner.words.items": {
           "evidence_class": "model_proposed",
@@ -3849,6 +3867,24 @@
           "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
           "status": "source",
           "text": "Audio playback is not available in this browser."
+        },
+        "learner.home.sampleLesson": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e918d36602dd466a382b2f3da4401fa647c9f0adad0430a48fbe23f453e3d05",
+          "status": "source",
+          "text": "First Words"
+        },
+        "learner.lesson.skandiskExamples": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "869c9523fb24c369e9fa9ab992b662ba2be808c9013f181e3bcea4ede54da123",
+          "status": "source",
+          "text": "Skandisk examples"
+        },
+        "learner.about.skandiskForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
+          "status": "source",
+          "text": "The lessons teach the forms chosen for this edition of Skandisk. Source notes describe the evidence behind individual words and patterns."
         }
       }
     },
@@ -4344,9 +4380,9 @@
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "903787fd410b989e5bbceeebfc784b7bfe0e60c8106bd1ddc7f407ff1998fab3",
+          "source_sha256": "325dd31385b71ea9fcc5f3c1408f2911c066b0e2609dbce984bb2a3924d75731",
           "status": "draft",
-          "text": "Øv i Anki eller bruk ordlisten i dine egne studieverktøy."
+          "text": "Velg en skandisk kortstokk til Anki-samlingen din, eller last ned den tabulatordelte skandiske ordlisten."
         },
         "learner.downloads.meaningNote": {
           "evidence_class": "model_proposed",
@@ -4896,21 +4932,21 @@
         },
         "learner.sounds.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "10d26320fbf9ec83d717b77a0e182274e69e54d1288fe3f7a375bdad93ea3ce6",
+          "source_sha256": "99f7dfa9a382cb77a8560cae013375bdca766fba61885c0abb4222b9af65dd1a",
           "status": "draft",
-          "text": "Slå opp et foreslått uttale og lytt til de syntetiske lydeksemplene."
+          "text": "Lytt til foreslåtte lyder i skandisk, les den foreløpige IPA-en og sammenlign utvalgte former fra kildespråkene."
         },
         "learner.sounds.native": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bae76ad02142fc99533dfd07249415bd1ee1f08d9ad47fca2fe977f536d03c15",
+          "source_sha256": "66af61681230c09ca1987ebfedfaaba7795114648d4d186b3bf3017f7af1c70b",
           "status": "draft",
-          "text": "Referansestemmer på nabospråkene"
+          "text": "Sammenlign lyd på kildespråkene"
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "3d296539b0e615ed3bc3c5efe25bbbb7daa78da77a7d6ea521522d02f793b995",
+          "source_sha256": "4983ae8f98b0e5399747b00a87e9871d0e909add208d16170aeff7d72d1e0305",
           "status": "draft",
-          "text": "Syntetiske standardstemmer for svensk, dansk og norsk viser kildeordene og forskjeller mellom stemmene. Referansestemmene er atskilt fra lydeksemplene i Skandisk."
+          "text": "Klippene bruker syntetiske stemmer som leser svensk, dansk og norsk bokmål. Uttalen er ennå ikke gjennomgått."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -4926,9 +4962,9 @@
         },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
+          "source_sha256": "792a52bc1161dbfa676d4fc7804eb78e09578f18078b7b9991c8d1763e1467f8",
           "status": "draft",
-          "text": "Ingen referansestemmer følger med."
+          "text": "Ingen lydklipp på kildespråkene er tilgjengelige."
         },
         "learner.sounds.none": {
           "evidence_class": "model_proposed",
@@ -4938,9 +4974,9 @@
         },
         "learner.sounds.openNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "175929f82f63a4dfecab87670ef2b975bd85cb13bd1e1a91e69cb2d68eec8f70",
+          "source_sha256": "5e3a86650557d6310efcdb562b5547ec675ea161d1ff92dfcb26d99a528dfef3",
           "status": "draft",
-          "text": "Vis referansestemmene"
+          "text": "Vis lydklipp til sammenligning"
         },
         "learner.sounds.project": {
           "evidence_class": "model_proposed",
@@ -5130,9 +5166,9 @@
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "704a22371ac6d55134892a6eb6dac9eaee013a3c987a0f7a71a5a7603767fd4d",
+          "source_sha256": "06a61a4aa40ffd0beba3e1538490e815498889c9e5ba67f86479241219276aa8",
           "status": "draft",
-          "text": "Søk etter et ord med stavemåte eller engelsk betydning. Åpne oppslaget for uttale og kilder."
+          "text": "Bla gjennom skandiske ord i studierekkefølge, eller søk på ord eller engelsk betydning. Åpne en oppføring for å se ordformer, uttale og kilder."
         },
         "learner.words.items": {
           "evidence_class": "model_proposed",
@@ -5775,6 +5811,24 @@
           "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
           "status": "draft",
           "text": "Lydavspilling er ikke tilgjengelig i denne nettleseren."
+        },
+        "learner.home.sampleLesson": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e918d36602dd466a382b2f3da4401fa647c9f0adad0430a48fbe23f453e3d05",
+          "status": "draft",
+          "text": "Første ord"
+        },
+        "learner.lesson.skandiskExamples": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "869c9523fb24c369e9fa9ab992b662ba2be808c9013f181e3bcea4ede54da123",
+          "status": "draft",
+          "text": "Eksempler på skandisk"
+        },
+        "learner.about.skandiskForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
+          "status": "draft",
+          "text": "Leksjonene lærer deg formene som er valgt for denne utgaven av skandisk. Kildenotatene beskriver grunnlaget for de enkelte ordene og mønstrene."
         }
       }
     },
@@ -6270,9 +6324,9 @@
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "903787fd410b989e5bbceeebfc784b7bfe0e60c8106bd1ddc7f407ff1998fab3",
+          "source_sha256": "325dd31385b71ea9fcc5f3c1408f2911c066b0e2609dbce984bb2a3924d75731",
           "status": "draft",
-          "text": "Importer kortene i Anki eller last ned ordlisten til dine egne verktøy."
+          "text": "Velg et Skandisk kortsett til Anki-samlingen eller last ned den tabulatordelte ordlisten i Skandisk."
         },
         "learner.downloads.meaningNote": {
           "evidence_class": "model_proposed",
@@ -6822,21 +6876,21 @@
         },
         "learner.sounds.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "10d26320fbf9ec83d717b77a0e182274e69e54d1288fe3f7a375bdad93ea3ce6",
+          "source_sha256": "99f7dfa9a382cb77a8560cae013375bdca766fba61885c0abb4222b9af65dd1a",
           "status": "draft",
-          "text": "Lytt til syntetiske lydprøver, se foreslått IPA og sammenlign med svenske, danske og norske stemmer."
+          "text": "Lytt til foreslåtte lyder i Skandisk, les foreløpig IPA og sammenlign utvalgte former fra kildespråkene."
         },
         "learner.sounds.native": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bae76ad02142fc99533dfd07249415bd1ee1f08d9ad47fca2fe977f536d03c15",
+          "source_sha256": "66af61681230c09ca1987ebfedfaaba7795114648d4d186b3bf3017f7af1c70b",
           "status": "draft",
-          "text": "Stemmer på kildespråkene"
+          "text": "Sammenlign lyd på kildespråkene"
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "3d296539b0e615ed3bc3c5efe25bbbb7daa78da77a7d6ea521522d02f793b995",
+          "source_sha256": "4983ae8f98b0e5399747b00a87e9871d0e909add208d16170aeff7d72d1e0305",
           "status": "draft",
-          "text": "Her kan du sammenligne syntetiske stemmer på svensk, dansk og norsk. De leser ordene på kildespråkene."
+          "text": "Klippene bruker syntetiske stemmer som leser svensk, dansk og norsk bokmål. Uttalen er ennå ikke gjennomgått."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -6852,9 +6906,9 @@
         },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
+          "source_sha256": "792a52bc1161dbfa676d4fc7804eb78e09578f18078b7b9991c8d1763e1467f8",
           "status": "draft",
-          "text": "Ingen kildestemmer er med."
+          "text": "Ingen lydklipp på kildespråkene er tilgjengelige."
         },
         "learner.sounds.none": {
           "evidence_class": "model_proposed",
@@ -6864,9 +6918,9 @@
         },
         "learner.sounds.openNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "175929f82f63a4dfecab87670ef2b975bd85cb13bd1e1a91e69cb2d68eec8f70",
+          "source_sha256": "5e3a86650557d6310efcdb562b5547ec675ea161d1ff92dfcb26d99a528dfef3",
           "status": "draft",
-          "text": "Vis lydklipp på kildespråkene"
+          "text": "Vis lydklipp til sammenligning"
         },
         "learner.sounds.project": {
           "evidence_class": "model_proposed",
@@ -7056,9 +7110,9 @@
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "704a22371ac6d55134892a6eb6dac9eaee013a3c987a0f7a71a5a7603767fd4d",
+          "source_sha256": "06a61a4aa40ffd0beba3e1538490e815498889c9e5ba67f86479241219276aa8",
           "status": "draft",
-          "text": "Begynn med småordene og følg rekkefølgen, eller søk etter et ord eller en engelsk betydning. Åpne et ord for at se former, uttale og kilder."
+          "text": "Se ord på Skandisk i studierekkefølge eller søk etter ord eller engelsk betydning. Åpne et oppslag for å se ordformer, uttale og kilder."
         },
         "learner.words.items": {
           "evidence_class": "model_proposed",
@@ -7701,6 +7755,24 @@
           "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
           "status": "draft",
           "text": "Audio playback is not available in this browser."
+        },
+        "learner.home.sampleLesson": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e918d36602dd466a382b2f3da4401fa647c9f0adad0430a48fbe23f453e3d05",
+          "status": "draft",
+          "text": "Første ord"
+        },
+        "learner.lesson.skandiskExamples": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "869c9523fb24c369e9fa9ab992b662ba2be808c9013f181e3bcea4ede54da123",
+          "status": "draft",
+          "text": "Eksempel på Skandisk"
+        },
+        "learner.about.skandiskForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
+          "status": "draft",
+          "text": "Leksjonene lærer deg formene som er valgt for denne utgaven av Skandisk. Kildenotene beskriver grunnlaget for enkelte ord og mønstre."
         }
       }
     },
@@ -8196,9 +8268,9 @@
         },
         "learner.downloads.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "903787fd410b989e5bbceeebfc784b7bfe0e60c8106bd1ddc7f407ff1998fab3",
+          "source_sha256": "325dd31385b71ea9fcc5f3c1408f2911c066b0e2609dbce984bb2a3924d75731",
           "status": "draft",
-          "text": "Öva i Anki eller använd ordlistan i dina egna studieverktyg."
+          "text": "Välj en skandisk kortlek till din Anki-samling eller ladda ner den tabbseparerade skandiska ordlistan."
         },
         "learner.downloads.meaningNote": {
           "evidence_class": "model_proposed",
@@ -8748,21 +8820,21 @@
         },
         "learner.sounds.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "10d26320fbf9ec83d717b77a0e182274e69e54d1288fe3f7a375bdad93ea3ce6",
+          "source_sha256": "99f7dfa9a382cb77a8560cae013375bdca766fba61885c0abb4222b9af65dd1a",
           "status": "draft",
-          "text": "Slå upp ett föreslaget uttal och lyssna på de syntetiska ljudprov som finns."
+          "text": "Lyssna på föreslagna ljud i skandiska, läs den preliminära IPA:n och jämför utvalda former från källspråken."
         },
         "learner.sounds.native": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bae76ad02142fc99533dfd07249415bd1ee1f08d9ad47fca2fe977f536d03c15",
+          "source_sha256": "66af61681230c09ca1987ebfedfaaba7795114648d4d186b3bf3017f7af1c70b",
           "status": "draft",
-          "text": "Referensröster på grannspråken"
+          "text": "Jämför ljud på källspråken"
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "3d296539b0e615ed3bc3c5efe25bbbb7daa78da77a7d6ea521522d02f793b995",
+          "source_sha256": "4983ae8f98b0e5399747b00a87e9871d0e909add208d16170aeff7d72d1e0305",
           "status": "draft",
-          "text": "Syntetiska standardröster för svenska, danska och norska visar källorden och skillnader mellan rösterna. Referensrösterna är åtskilda från Skandisks ljudprov."
+          "text": "Klippen använder syntetiska röster som läser svenska, danska och norskt bokmål. Uttalet har ännu inte granskats."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -8778,9 +8850,9 @@
         },
         "learner.sounds.noNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "77f7c3c96ffe768271ee09697086d82fbc44ffa4ddf99ed3928dfa8d338475f2",
+          "source_sha256": "792a52bc1161dbfa676d4fc7804eb78e09578f18078b7b9991c8d1763e1467f8",
           "status": "draft",
-          "text": "Inga referensröster ingår."
+          "text": "Det finns inga ljudklipp på källspråken."
         },
         "learner.sounds.none": {
           "evidence_class": "model_proposed",
@@ -8790,9 +8862,9 @@
         },
         "learner.sounds.openNative": {
           "evidence_class": "model_proposed",
-          "source_sha256": "175929f82f63a4dfecab87670ef2b975bd85cb13bd1e1a91e69cb2d68eec8f70",
+          "source_sha256": "5e3a86650557d6310efcdb562b5547ec675ea161d1ff92dfcb26d99a528dfef3",
           "status": "draft",
-          "text": "Visa referensrösterna"
+          "text": "Visa ljudklipp för jämförelse"
         },
         "learner.sounds.project": {
           "evidence_class": "model_proposed",
@@ -8982,9 +9054,9 @@
         },
         "learner.words.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "704a22371ac6d55134892a6eb6dac9eaee013a3c987a0f7a71a5a7603767fd4d",
+          "source_sha256": "06a61a4aa40ffd0beba3e1538490e815498889c9e5ba67f86479241219276aa8",
           "status": "draft",
-          "text": "Sök efter ett ord med stavning eller engelsk betydelse. Öppna uppslaget för uttal och källor."
+          "text": "Bläddra bland skandiska ord i studieordning eller sök på ord eller engelsk betydelse. Öppna en ordpost för ordformer, uttal och källor."
         },
         "learner.words.items": {
           "evidence_class": "model_proposed",
@@ -9627,6 +9699,24 @@
           "source_sha256": "97f0c6c95d221397505e4e5c159ec7faaa1338c186abe0617a1a1ca7e3a9aa0e",
           "status": "draft",
           "text": "Ljuduppspelning är inte tillgänglig i den här webbläsaren."
+        },
+        "learner.home.sampleLesson": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "1e918d36602dd466a382b2f3da4401fa647c9f0adad0430a48fbe23f453e3d05",
+          "status": "draft",
+          "text": "Första orden"
+        },
+        "learner.lesson.skandiskExamples": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "869c9523fb24c369e9fa9ab992b662ba2be808c9013f181e3bcea4ede54da123",
+          "status": "draft",
+          "text": "Exempel på skandiska"
+        },
+        "learner.about.skandiskForms": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "39d80fa4fd11c9d1113e10bc331f16a5e03da4e205b0feb677553fd2406893ec",
+          "status": "draft",
+          "text": "Lektionerna lär ut de former som valts för den här utgåvan av skandiska. Källnoterna beskriver beläggen för enskilda ord och mönster."
         }
       }
     }
