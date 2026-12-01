@@ -512,12 +512,72 @@ function articulationMarkup(categories,proposals) {
     return `<details class="phone-category"><summary><strong>/${esc(c.ipa)}/</strong><span>${esc(item?.plain_name || c.type)}</span></summary>${item?.how_to_make ? `<p>${esc(item.how_to_make)}</p>` : ''}${item?.common_confusion ? `<p class="example-note">Compare: ${esc(item.common_confusion)}</p>` : ''}${example ? `<p class="phone-example">Try <button class="listen-link" data-guide-entry="${esc(example.candidate_id)}">${esc(example.form)}</button> /${esc(example.ipa_proposal)}/</p>` : ''}<button class="button small secondary" data-phone-category="${esc(c.category_id)}">Words with /${esc(c.ipa)}/ →</button></details>`;
   }).join('')}</div><p class="example-note">These plain-language tips paraphrase general IPA categories from the <a href="https://www.internationalphoneticassociation.org/content/ipa-chart" target="_blank" rel="noopener noreferrer">2015 International Phonetic Association chart</a> (<a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_E/IPA_Kiel.pdf" target="_blank" rel="noopener noreferrer">PDF</a>). They explain how to practice each proposed sound, not verified native speech or exact synthesizer output. Example words are checked against each entry’s IPA. <a href="${esc(state.curriculum?.pronunciation_guide_path || './pronunciation-guide.json')}">Guide metadata &amp; sources</a>.</p></details>`;
 }
+function nativeComparisonMarkup(references) {
+  if (!references.length) {
+    return `<p>${interfaceCopy("sounds.noNative", "No native voice references included.")}</p>`;
+  }
+
+  const columns = [
+    {language: 'sv', lang: 'sv', key: 'source.swedish', label: 'Swedish'},
+    {language: 'da', lang: 'da', key: 'source.danish', label: 'Danish'},
+    {language: 'no', lang: 'nb', key: 'source.bokmal', label: 'Norwegian Bokmål'},
+  ].map(column => ({
+    ...column,
+    heading: learnerLocale?.message(column.key) ?? {text: column.label, lang: 'en'},
+  }));
+  const groups = new Map();
+  for (const clip of references) {
+    const families = new Set(clip.source_witnesses?.map(witness => witness.intent_family).filter(Boolean));
+    // Only a shared, unambiguous source family establishes a comparison row.
+    const key = families.size === 1 ? [...families][0] : clip;
+    if (!groups.has(key)) groups.set(key, new Map());
+    const row = groups.get(key);
+    if (!row.has(clip.language)) row.set(clip.language, []);
+    row.get(clip.language).push(clip);
+  }
+
+  const missing = interfaceCopy("sounds.noAudio", "No audio sample for this word yet.");
+  const headers = columns.map(({heading}) => `<th scope="col" lang="${esc(heading.lang)}">${esc(heading.text)}</th>`).join('');
+  const rows = [...groups.values()].sort((a, b) => b.size - a.size).map(row => `<tr>${columns.map(column => {
+    const clips = row.get(column.language);
+    if (!clips) return `<td class="reference-missing"><span aria-hidden="true">—</span><span class="sr-only">${missing}</span></td>`;
+    return `<td>${clips.map(clip => {
+      const source = safeAudioUrl(clip.audio_url);
+      const label = interfaceText('words.listenTo', 'Listen to {word}', {word: clip.form});
+      return `<div class="reference-clip">
+        <strong lang="${column.lang}">${esc(clip.form)}</strong>
+        ${clip.ipa ? `<p>${interfaceCopy('sounds.sourceNotation', 'Source transcription')} /${esc(clip.ipa)}/</p>` : ''}
+        ${source ? `<button type="button" class="button small secondary reference-play" aria-pressed="false" aria-label="${label} · ${esc(column.heading.text)}">${interfaceCopy('words.listen', 'Listen ◖))')}</button>
+          <audio hidden preload="none" src="${esc(source)}"></audio>` : missing}
+      </div>`;
+    }).join('')}</td>`;
+  }).join('')}</tr>`).join('');
+  const notes = [...new Set(references.map(clip => clip.description).filter(Boolean))];
+  return `<div class="table-wrap reference-comparison"><table aria-labelledby="native-references"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>${notes.length ? `<ul class="reference-notes" lang="en">${notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul>` : ''}`;
+}
+
 function pronunciation() {
   const proposals = projectProposals();
   const references = state.pronunciation.filter(p => p.scope === 'native_reference_control');
   const phoneCategories = usedPhoneCategories(proposals);
   const categories = phoneCategories.length ? phoneCategories.map(c => ({id:c.category_id,label:`/${c.ipa}/ · ${c.type}`,ipa:c.ipa})) : [...new Set(proposals.map(p => textValue(p.category)).filter(Boolean))].sort().map(c => ({id:c,label:c.replace(/_/g,' ')}));
-  main.innerHTML = `${heading('Pronunciation', 'Sound guide & audio', 'Hear synthetic pronunciation drafts, inspect provisional IPA, and compare them with Swedish, Danish, and Norwegian reference voices.', "sounds")}<section class="panel prose sound-guide"><h2>${interfaceCopy("sounds.guide", "How to read the sounds")}</h2><p>${interfaceCopy("sounds.guideIntro", "IPA symbols between slashes show the proposed sounds for a word. Listen, compare the spelling with the IPA, and start with short words first.")}</p><dl><dt>${interfaceCopy("sounds.vowels", "Vowels")}</dt><dd>${interfaceCopy("sounds.vowelDetails", "Pay attention to tongue position (front vs. back) and lip rounding. Letters like å, ä, and ø are spelling cues — always check the word’s IPA.")}</dd><dt>${interfaceCopy("sounds.stress", "Length & stress")}</dt><dd>${interfaceCopy("sounds.stressDetails", "A colon (ː) marks a long sound; ˈ marks primary stress where shown. Unmarked stress or length has not been finalized.")}</dd><dt>${interfaceCopy("sounds.consonants", "Consonants")}</dt><dd>${interfaceCopy("sounds.consonantDetails", "Read consonant clusters sound by sound. The SJ (/ʃ/) and TJ/KJ (/ç/) sounds belong to specific words — do not apply them to every sk or k.")}</dd><dt>${interfaceCopy("sounds.whole", "Base words only")}</dt><dd>${interfaceCopy("sounds.wordDetails", "Each pronunciation draft applies to its exact dictionary entry. Base-word audio does not cover inflected forms.")}</dd></dl>${phoneCategories.length ? articulationMarkup(phoneCategories,proposals) : ''}</section><section aria-labelledby="project-proposals"><div class="section-heading"><h2 id="project-proposals">${interfaceCopy("sounds.project", "Proposed Skandisk sounds")}</h2><span class="text-link">${interfaceCopy("sounds.audioCount", "With audio: {count}", {count:interfaceNumber(proposals.filter(p => safeAudioUrl(p.audio_url)).length)})}</span></div><p class="notice">${interfaceCopy("sounds.draftNote", "These IPA entries and synthetic audio clips are automated drafts. Source transcriptions, proposed IPA, and synthetic voice output are distinct — none are verified native pronunciations.")}</p><div class="toolbar"><label class="field search-field">${interfaceCopy("sounds.find", "Search sounds")}<input id="pronunciation-search" type="search" placeholder="${interfaceText("sounds.searchPlaceholder", "Word, English meaning, IPA, or entry ID…")}" value="${esc(state.pronunciationSearch)}"></label>${categories.length ? `<label class="field">${interfaceCopy("sounds.category", "Sound")}<select id="pronunciation-category"><option value="">${interfaceText("sounds.all", "All sounds")}</option>${categories.map(c => `<option value="${esc(c.id)}"${c.id === state.pronunciationCategory ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select></label>` : ''}</div><div id="pronunciation-results" aria-live="polite"></div></section><section aria-labelledby="native-references"><div class="section-heading"><h2 id="native-references">${interfaceCopy("sounds.native", "Native voice references")}</h2><span class="text-link">${interfaceCopy("sounds.clipCount", "Clips: {count}", {count:interfaceNumber(references.length)})}</span></div><p>${interfaceCopy("sounds.nativeDetails", "Standard Swedish, Danish, and Norwegian synthetic voices are included below for comparison. These illustrate native source words, not proposed Skandisk pronunciations.")}</p><details><summary>${interfaceCopy("sounds.openNative", "Show native voice clips")}</summary><div class="grid three audio-grid">${references.map(p => `<article class="panel audio-card"><span class="tag">${esc(p.status || p.language || 'Native voice reference')}</span><h3>${esc(p.form)}</h3>${p.ipa ? `<p class="ipa">${interfaceCopy("sounds.sourceNotation", "Source transcription")} /${esc(p.ipa)}/</p>` : ''}<p>${esc(p.description || '')}</p>${audioMarkup(p.audio_url,p.form,'Native voice reference')}</article>`).join('') || `<p>${interfaceCopy("sounds.noNative", "No native voice references included.")}</p>`}</div></details></section>`;
+  main.innerHTML = `${heading('Pronunciation', 'Sound guide & audio', 'Hear synthetic pronunciation drafts, inspect provisional IPA, and compare them with Swedish, Danish, and Norwegian reference voices.', "sounds")}<section class="panel prose sound-guide"><h2>${interfaceCopy("sounds.guide", "How to read the sounds")}</h2><p>${interfaceCopy("sounds.guideIntro", "IPA symbols between slashes show the proposed sounds for a word. Listen, compare the spelling with the IPA, and start with short words first.")}</p><dl><dt>${interfaceCopy("sounds.vowels", "Vowels")}</dt><dd>${interfaceCopy("sounds.vowelDetails", "Pay attention to tongue position (front vs. back) and lip rounding. Letters like å, ä, and ø are spelling cues — always check the word’s IPA.")}</dd><dt>${interfaceCopy("sounds.stress", "Length & stress")}</dt><dd>${interfaceCopy("sounds.stressDetails", "A colon (ː) marks a long sound; ˈ marks primary stress where shown. Unmarked stress or length has not been finalized.")}</dd><dt>${interfaceCopy("sounds.consonants", "Consonants")}</dt><dd>${interfaceCopy("sounds.consonantDetails", "Read consonant clusters sound by sound. The SJ (/ʃ/) and TJ/KJ (/ç/) sounds belong to specific words — do not apply them to every sk or k.")}</dd><dt>${interfaceCopy("sounds.whole", "Base words only")}</dt><dd>${interfaceCopy("sounds.wordDetails", "Each pronunciation draft applies to its exact dictionary entry. Base-word audio does not cover inflected forms.")}</dd></dl>${phoneCategories.length ? articulationMarkup(phoneCategories,proposals) : ''}</section><section aria-labelledby="project-proposals"><div class="section-heading"><h2 id="project-proposals">${interfaceCopy("sounds.project", "Proposed Skandisk sounds")}</h2><span class="text-link">${interfaceCopy("sounds.audioCount", "With audio: {count}", {count:interfaceNumber(proposals.filter(p => safeAudioUrl(p.audio_url)).length)})}</span></div><p class="notice">${interfaceCopy("sounds.draftNote", "These IPA entries and synthetic audio clips are automated drafts. Source transcriptions, proposed IPA, and synthetic voice output are distinct — none are verified native pronunciations.")}</p><div class="toolbar"><label class="field search-field">${interfaceCopy("sounds.find", "Search sounds")}<input id="pronunciation-search" type="search" placeholder="${interfaceText("sounds.searchPlaceholder", "Word, English meaning, IPA, or entry ID…")}" value="${esc(state.pronunciationSearch)}"></label>${categories.length ? `<label class="field">${interfaceCopy("sounds.category", "Sound")}<select id="pronunciation-category"><option value="">${interfaceText("sounds.all", "All sounds")}</option>${categories.map(c => `<option value="${esc(c.id)}"${c.id === state.pronunciationCategory ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select></label>` : ''}</div><div id="pronunciation-results" aria-live="polite"></div></section><section aria-labelledby="native-references"><div class="section-heading"><h2 id="native-references">${interfaceCopy("sounds.native", "Native voice references")}</h2><span class="text-link">${interfaceCopy("sounds.clipCount", "Clips: {count}", {count:interfaceNumber(references.length)})}</span></div><p>${interfaceCopy("sounds.nativeDetails", "Standard Swedish, Danish, and Norwegian synthetic voices are included below for comparison. These illustrate native source words, not proposed Skandisk pronunciations.")}</p><details><summary>${interfaceCopy("sounds.openNative", "Show native voice clips")}</summary>${nativeComparisonMarkup(references)}</details></section>`;
+  const referencePlayers = document.querySelectorAll('.reference-play + audio');
+  for (const audio of referencePlayers) {
+    const button = audio.previousElementSibling;
+    const updatePlayback = () => button.setAttribute('aria-pressed', String(!audio.paused && !audio.ended));
+    audio.addEventListener('play', updatePlayback);
+    audio.addEventListener('pause', updatePlayback);
+    audio.addEventListener('ended', updatePlayback);
+    button.addEventListener('click', () => {
+      if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+      for (const other of referencePlayers) if (other !== audio) other.pause();
+      audio.play().catch(updatePlayback);
+    });
+  }
   document.querySelector('#pronunciation-search').addEventListener('input', e => {state.pronunciationSearch=e.target.value; state.pronunciationPage=1; renderPronunciations();});
   document.querySelector('#pronunciation-category')?.addEventListener('change', e => {state.pronunciationCategory=e.target.value; state.pronunciationPage=1; renderPronunciations();});
   document.querySelectorAll('[data-guide-entry]').forEach(b => b.addEventListener('click', () => openWord(b.dataset.guideEntry)));
