@@ -1,0 +1,42 @@
+{
+  "schema": "skandisk_lesson_pronunciation_index_v1",
+  "version": 1,
+  "edition": "machine-recommended-0.2",
+  "provenance": {
+    "source": "release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json",
+    "source_sha256": "5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7",
+    "scope": "word-level synthetic audio only",
+    "note": "Existing edition word IPA and audio are linked by stable candidate IDs. IPA proposals and synthetic approximations are unverified. No example sentence audio is supplied."
+  },
+  "examples": [
+    {
+      "lesson_id": "first-words",
+      "example_text": "Hej! Jeg er Anna.",
+      "words": [
+        {"candidate_id": "usl02_core_hello", "audio_sha256": "83dad696416a6af3036a24c8a59319ca5fec9f2354a3aa8047c9a1b690c53086"},
+        {"candidate_id": "pronoun.1sg.subject:jeg", "audio_sha256": "1b867b134f411fd936218ec6b1d7de9c6f78c7a953e1eed59786b50ca066a95a"},
+        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"}
+      ],
+      "example_audio": null
+    },
+    {
+      "lesson_id": "first-words",
+      "example_text": "Du er Anna.",
+      "words": [
+        {"candidate_id": "pronoun.2sg.subject:du", "audio_sha256": "7bbf624fd7328e603eb326e36f851ecd7d372ef880074082574d63851d067e02"},
+        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"}
+      ],
+      "example_audio": null
+    },
+    {
+      "lesson_id": "first-words",
+      "example_text": "Ni er Anna og Lars.",
+      "words": [
+        {"candidate_id": "pronoun.2pl.subject:ni", "audio_sha256": "325c91e6e8bae897d84d1f61169f286cc10e8996119db1ec59216662714fdf62"},
+        {"candidate_id": "copula.present:er", "audio_sha256": "b8112581559f55dbe176ab37258d87d185fe614aed6953d54549f41029e75e7d"},
+        {"candidate_id": "coordination:og", "audio_sha256": "d126b72cbf3508ff90e4af3afd1cdfbb259abd34663a457525ea81032936aeba"}
+      ],
+      "example_audio": null
+    }
+  ]
+}

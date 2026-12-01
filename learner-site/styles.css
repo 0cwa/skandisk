@@ -16,6 +16,14 @@ main:focus{outline:none}
 /* Keep long native source values inside the learner meaning dialog. */
 #word-dialog dl{grid-template-columns:minmax(0,120px) minmax(0,1fr);min-width:0;max-width:100%}
 #word-dialog dt,#word-dialog dd{min-width:0;overflow-wrap:anywhere}
+.lesson-pronunciation{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:12px}
+.lesson-pronunciation>strong{font-size:11px;font-weight:600}
+.lesson-pronunciation ul{list-style:none;padding:0;margin:4px 0 0}
+.lesson-pronunciation li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0}
+.lesson-pronunciation-form{font-family:var(--serif);font-size:17px}
+.lesson-pronunciation .ipa{font-size:14px}
+.lesson-pronunciation-evidence{font-size:10px;color:var(--muted)}
+.lesson-pronunciation-play{padding:2px 4px}
 #word-dialog .source-basis{min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){#word-dialog dl{grid-template-columns:minmax(0,100px) minmax(0,1fr)}}
 

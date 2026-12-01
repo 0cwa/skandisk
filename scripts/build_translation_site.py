@@ -21,6 +21,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "implementation"))
 from uscan_translation_bundle_v11 import verify as verify_bundle
+from lesson_pronunciation import INDEX_NAME as LESSON_PRONUNCIATION_INDEX
+from lesson_pronunciation import SOURCE_PATH as LESSON_PRONUNCIATION_SOURCE
+from lesson_pronunciation import validate_site as validate_lesson_pronunciation
 
 SCHEMA = "uscan_translation_site_0_1"
 MANIFEST = "site-manifest.json"
@@ -303,6 +306,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
         except (AudioBuildError, OSError) as exc:
             raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
         audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
+    check_lesson_pronunciation(output, root, successor_curriculum)
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
         "producer_sha256": sha((root / "scripts/build_translation_site.py").read_bytes()),
@@ -324,6 +328,22 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
                   successor_curriculum=successor_curriculum, successor_lineage=successor_lineage)
 
 
+def check_lesson_pronunciation(output: Path, root: Path,
+                               successor_curriculum: Path | None) -> None:
+    index = output / LESSON_PRONUNCIATION_INDEX
+    published_curriculum = (successor_curriculum is not None
+                            and successor_curriculum.name == Path(LESSON_PRONUNCIATION_SOURCE).name)
+    if published_curriculum:
+        source = root / "learner-site" / LESSON_PRONUNCIATION_INDEX
+        if not index.is_file() or not source.is_file() or index.read_bytes() != source.read_bytes():
+            raise BuildError("packaged lesson pronunciation index differs from release source")
+    if index.is_file():
+        try:
+            validate_lesson_pronunciation(output)
+        except ValueError as exc:
+            raise BuildError("lesson pronunciation index validation failed: " + str(exc)) from exc
+
+
 def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
            successor_curriculum: Path | None = None, successor_lineage: Path | None = None) -> dict:
     output = output.resolve()
@@ -333,6 +353,7 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
         raise BuildError("translation site manifest is missing or invalid") from exc
     if manifest.get("schema") != SCHEMA:
         raise BuildError("unsupported translation site manifest")
+    check_lesson_pronunciation(output, root, successor_curriculum)
     if (manifest.get("producer") != "scripts/build_translation_site.py"
             or manifest.get("capabilities") != CAPABILITIES
             or manifest.get("manifest_closure") != MANIFEST_CLOSURE):

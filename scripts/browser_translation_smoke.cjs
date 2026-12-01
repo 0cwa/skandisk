@@ -407,6 +407,11 @@ async function testMainViewport(viewport) {
       await screenshot(page, 'localized-words-' + viewport.width);
 
       const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-0.2.json'), 'utf8')).lessons[0];
+      const lessonPronunciation = JSON.parse(await fs.readFile(path.join(siteDir, 'lesson-pronunciation-index.json'), 'utf8'));
+      const learnerCurriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
+      const pronunciationRows = lessonPronunciation.examples.filter(row => row.lesson_id === baseLesson.id);
+      assert.deepEqual(pronunciationRows.map(row => row.example_text),
+        baseLesson.examples.map(example => example.form).filter(form => pronunciationRows.some(row => row.example_text === form)));
       await page.evaluate(id => { location.hash = 'learn/' + id; }, baseLesson.id);
       for (const locale of ['sv', 'da', 'nb']) {
         await page.locator('[data-locale-selector]').selectOption(locale);
@@ -416,6 +421,58 @@ async function testMainViewport(viewport) {
         assert.deepEqual(await page.locator('.rule-list li').allTextContents(),
           baseLesson.rules.map((rule, index) => copy.rules[index] ?? rule));
         assert.deepEqual(await page.locator('.lesson-main .example-form').allTextContents(), baseLesson.examples.map(example => example.form));
+        assert.deepEqual(await page.locator('.lesson-pronunciation strong').allTextContents(),
+          pronunciationRows.map(() => catalog.locales[locale].messages['learner.lesson.wordPronunciation'].text));
+        const pronunciationForms = [];
+        const pronunciationAudio = [];
+        for (const row of pronunciationRows) {
+          const lessonExample = page.locator('.lesson-main .example').filter({
+            has: page.locator('.example-form', {hasText: row.example_text}),
+          });
+          const targets = row.words.map(reference => {
+            const entry = learnerCurriculum.entries.find(candidate => candidate.candidate_id === reference.candidate_id);
+            assert.ok(entry, 'pronunciation index candidate exists in release curriculum');
+            assert.equal(entry.pronunciation_status, 'synthetic_approximation_unverified');
+            return entry;
+          });
+          assert.deepEqual(await lessonExample.locator('.lesson-pronunciation-form').allTextContents(),
+            targets.map(entry => entry.form));
+          const buttons = lessonExample.locator('.lesson-pronunciation-play');
+          assert.deepEqual(await buttons.evaluateAll(elements => elements.map(button => button.getAttribute('aria-label'))),
+            targets.map(entry => catalog.locales[locale].messages['learner.words.listenTo'].text.replace('{word}', entry.form)));
+          assert.deepEqual(await buttons.evaluateAll(elements => elements.map(button => button.dataset.lessonAudio)),
+            targets.map(entry => entry.audio_url));
+          pronunciationForms.push(...await lessonExample.locator('.lesson-pronunciation-form').allTextContents());
+          pronunciationAudio.push(...targets.map(entry => entry.audio_url));
+        }
+        assert.equal(pronunciationForms.some(form => ['Anna', 'Lars'].includes(form)), false,
+          'proper names are not linked to unrelated word pronunciation records');
+        assert.deepEqual(pronunciationForms, ['hej', 'jeg', 'er', 'du', 'er', 'ni', 'er', 'og']);
+        assert.equal(pronunciationAudio.length, 8);
+        if (viewport.width === 375 && locale === 'sv') {
+          await page.evaluate(() => {
+            const NativeAudio = window.Audio;
+            window.__lessonPronunciationPlayer = null;
+            window.Audio = class extends NativeAudio {
+              constructor(source) {
+                super(source);
+                this.muted = true;
+                window.__lessonPronunciationPlayer = this;
+              }
+            };
+          });
+          await page.locator('.lesson-pronunciation-play').first().press('Enter');
+          await page.waitForFunction(() => window.__lessonPronunciationPlayer?.currentTime > 0, null, {timeout: 5000});
+          const playback = await page.evaluate(() => ({
+            source: window.__lessonPronunciationPlayer.currentSrc,
+            currentTime: window.__lessonPronunciationPlayer.currentTime,
+            muted: window.__lessonPronunciationPlayer.muted,
+          }));
+          assert.ok(playback.source.endsWith('/media/uscan-5dfd9148f17c6f533654.wav'));
+          assert.ok(playback.currentTime > 0);
+          assert.equal(playback.muted, true);
+          await page.evaluate(() => window.__lessonPronunciationPlayer.pause());
+        }
         const answer = page.locator('[data-answer="' + baseLesson.quiz.answer + '"]');
         if (locale === 'sv') await answer.click();
         assert.equal(await answer.evaluate(button => button.classList.contains('correct')), true);

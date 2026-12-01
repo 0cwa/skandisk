@@ -2,7 +2,7 @@
 
 const main = document.querySelector('main');
 const dialog = document.querySelector('#word-dialog');
-const state = { curriculum: null, lessons: [], pronunciation: [], errors: [], page: 1, search: '', pos: '', status: '', stream: '', completed: [], learned: [], quizAnswers: {}, lessonSearch: '', pronunciationSearch: '', pronunciationCategory: '', pronunciationPage: 1, pronunciationMeta: {}, lessonMeta: {}, pronunciationById: new Map(), articulationGuide: null };
+const state = { curriculum: null, lessons: [], pronunciation: [], lessonPronunciationByExample: new Map(), errors: [], page: 1, search: '', pos: '', status: '', stream: '', completed: [], learned: [], quizAnswers: {}, lessonSearch: '', pronunciationSearch: '', pronunciationCategory: '', pronunciationPage: 1, pronunciationMeta: {}, lessonMeta: {}, pronunciationById: new Map(), articulationGuide: null };
 const PAGE_SIZE = 35;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let learnerLocale;
@@ -269,6 +269,10 @@ function grammarRoute(id, previousAnswer) {
   const done = state.completed.includes(lesson.id);
   const options = lessons.map((l,i) => `<option lang="${l.lang}" value="${esc(l.id)}"${l.id === lesson.id ? ' selected' : ''}>${i+1}. ${esc(l.title)}${state.completed.includes(l.id) ? ' ✓' : ''}</option>`).join('');
   main.innerHTML = `<div class="learning-layout"><aside class="lesson-sidebar"><h2>${interfaceCopy("lesson.course", "Grammar course")}</h2><label class="sr-only" for="lesson-search">${interfaceCopy("lesson.find", "Filter lessons")}</label><input id="lesson-search" type="search" placeholder="${interfaceText("lesson.search", "Filter lessons…")}" value="${esc(state.lessonSearch)}" style="width:100%;margin-bottom:12px"><nav class="lesson-nav" aria-label="${interfaceText("lesson.course", "Grammar course")}">${lessons.map((l,i) => `<a href="#learn/${esc(l.id)}" data-lesson-title="${esc(norm(l.id + ' ' + l.title + ' ' + l.summary))}"${l.id === lesson.id ? ' aria-current="page"' : ''}><span class="lesson-num">${state.completed.includes(l.id) ? '✓' : String(i+1).padStart(2,'0')}</span><span lang="${l.lang}">${esc(l.title)}</span></a>`).join('')}</nav><label class="sr-only" for="lesson-select">${interfaceCopy("lesson.choose", "Choose a lesson")}</label><select id="lesson-select" class="mobile-lesson-select">${options}</select><div class="lesson-progress"><span>${interfaceCopy("lesson.progress", "Completed: {count} of {total}", {count:interfaceNumber(state.completed.length),total:interfaceNumber(state.lessons.length)})}</span><progress max="${state.lessons.length}" value="${state.completed.length}" aria-label="${interfaceText("lesson.progressLabel", "Course completion")}"></progress><span>${storageNote()}</span></div></aside><article class="lesson-main" lang="${lesson.lang}"><span class="eyebrow">${interfaceCopy("lesson.number", "Lesson {count} of {total}", {count:interfaceNumber(idx+1),total:interfaceNumber(state.lessons.length)})} · ${esc(lesson.duration || '5 min')}</span><h1>${esc(lesson.title)}</h1><p class="lead">${esc(lesson.summary)}</p>${learnerLocale && learnerLocale.locale !== "en" && lesson.lang === "en" ? `<p class="translation-help">${interfaceCopy("lesson.english", "This lesson is shown in English.")}</p>` : ""}<section class="panel"><h2>${interfaceCopy("lesson.rule", "Key rules")}</h2><ul class="rule-list">${lesson.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section><section class="panel"><h2>${interfaceCopy("lesson.example", "Examples")}</h2>${lesson.examples.map(e => `<div class="example">${e.pattern ? `<span class="pattern-tag">${interfaceCopy("lesson.pattern", "Template · brackets mark slots")}</span>` : e.evidence_label ? `<span class="pattern-tag">${esc(e.evidence_label)}</span>` : ''}<p class="example-form" lang="x-skandisk">${esc(e.displayForm ?? e.form)}</p><p class="example-translation">${esc(e.translation)}</p>${e.note ? `<p class="example-note">${esc(e.note)}</p>` : ''}</div>`).join('')}</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">${interfaceCopy("lesson.quiz", "Quick check")}</h2><p style="font-size:14px">${esc(lesson.quiz.question)}</p><div class="quiz-options">${lesson.quiz.options.map((o,i) => `<button data-answer="${i}">${esc(o)}</button>`).join('')}</div><p class="quiz-feedback" role="status" aria-live="polite"></p></section><p class="lesson-source">${interfaceCopy(isCurrent() ? "lesson.successorSource" : "lesson.historicalSource", isCurrent() ? "Based on Learner Edition 0.2" : "Based on historical v1.0 rules")}: <span class="lesson-source-names" lang="en">${esc(lesson.source.join(', '))}</span>. ${interfaceCopy("lesson.sourceNote", "Explanations and full example sentences were written for teaching; source notes cover the underlying forms and rules.")}</p><div class="lesson-actions"><button class="button secondary" id="complete-lesson">${done ? interfaceCopy("lesson.undo", "✓ Completed · undo") : interfaceCopy("lesson.complete", "Mark complete")}</button>${idx < state.lessons.length-1 ? `<a class="button" href="#learn/${esc(state.lessons[idx+1].id)}">${interfaceCopy("lesson.next", "Next lesson →")}</a>` : `<a class="button" href="#words">${interfaceCopy("home.words", "Browse wordlist")} →</a>`}</div></article></div>`;
+  document.querySelectorAll('.lesson-main .example').forEach((element, index) => {
+    const markup = lessonPronunciationMarkup(lesson.id, lesson.examples[index].form);
+    if (markup) element.insertAdjacentHTML('beforeend', markup);
+  });
   if (lesson.localeCopy) {
     const tagText = (element, text, lang) => {
       element.replaceChildren(Object.assign(document.createElement('span'), {lang, textContent: text}));
@@ -292,6 +296,10 @@ function grammarRoute(id, previousAnswer) {
       tagText(button, lesson.quiz.options[index], lesson.localeCopy.quizOptions[index] ? lesson.localeCopy.htmlLang : 'en'));
   }
   document.querySelector('#lesson-select').addEventListener('change', e => { location.hash = 'learn/' + e.target.value; });
+  document.querySelectorAll('[data-lesson-audio]').forEach(button => button.addEventListener('click', () => {
+    const source = safeAudioUrl(button.dataset.lessonAudio);
+    if (source) new Audio(source).play().catch(() => {});
+  }));
   const filterLessons = () => { const query = norm(state.lessonSearch); document.querySelectorAll('[data-lesson-title]').forEach(a => { a.hidden = !a.dataset.lessonTitle.includes(query); }); const select = document.querySelector('#lesson-select'); [...select.options].forEach(o => { const l = lessons.find(l => l.id === o.value); o.hidden = !norm(l.id + ' ' + l.title + ' ' + l.summary).includes(query); }); };
   document.querySelector('#lesson-search').addEventListener('input', e => { state.lessonSearch = e.target.value; filterLessons(); }); filterLessons();
   const answers = [...document.querySelectorAll('[data-answer]')];
@@ -322,6 +330,14 @@ function grammarRoute(id, previousAnswer) {
     || answers.find(button => button.dataset.answer === previousAnswer);
   if (selected) showAnswer(selected, {save: false});
   document.querySelector('#complete-lesson').addEventListener('click', () => { state.completed = state.completed.includes(lesson.id) ? state.completed.filter(id => id !== lesson.id) : [...state.completed, lesson.id]; saveProgress(); grammarRoute(lesson.id); });
+}
+function lessonPronunciationMarkup(lessonId, exampleText) {
+  const record = state.lessonPronunciationByExample.get(lessonId + '\u001f' + exampleText);
+  if (!record) return '';
+  const byId = new Map(entries().map(entry => [entry.candidate_id, entry]));
+  const words = record.words.map(reference => byId.get(reference.candidate_id)).filter(Boolean);
+  if (!words.length) return '';
+  return `<div class="lesson-pronunciation"><strong>${interfaceCopy('lesson.wordPronunciation', 'Word pronunciation')}</strong><ul>${words.map(word => `<li><span class="lesson-pronunciation-form" lang="x-skandisk">${esc(word.form)}</span> <span class="ipa">/${esc(word.ipa_proposal)}/</span> <span class="lesson-pronunciation-evidence">${interfaceCopy('lesson.unverifiedSynthetic', 'Synthetic approximation · unverified')}</span> <button class="listen-link lesson-pronunciation-play" data-lesson-audio="${esc(word.audio_url)}" aria-label="${interfaceText('words.listenTo', 'Listen to {word}', {word:word.form})}">${interfaceCopy('words.listen', 'Listen ◖))')}</button></li>`).join('')}</ul></div>`;
 }
 function posLabel(pos) {
   return interfaceMessage('words.pos.' + pos, pos).text;
@@ -594,6 +610,13 @@ async function init() {
   const lessonData = await loadJson(state.curriculum?.lessons_path || (isCurrent() ? './lessons-0.2.json' : './lessons.json')).catch(() => null);
   if (lessonData) {state.lessonMeta = Array.isArray(lessonData) ? {} : lessonData; state.lessons = Array.isArray(lessonData) ? lessonData : lessonData.lessons || [];}
   if (results[1].status === 'fulfilled') {const data = results[1].value; state.pronunciationMeta = Array.isArray(data) ? {} : data; state.pronunciation = Array.isArray(data) ? data : data.examples || data.entries || [];}
+  const lessonPronunciation = await loadJson('./lesson-pronunciation-index.json').catch(() => null);
+  if (lessonPronunciation?.schema === 'skandisk_lesson_pronunciation_index_v1'
+      && lessonPronunciation.edition === state.lessonMeta.edition
+      && Array.isArray(lessonPronunciation.examples)) {
+    state.lessonPronunciationByExample = new Map(lessonPronunciation.examples.map(row =>
+      [row.lesson_id + '\u001f' + row.example_text, row]));
+  }
   state.pronunciationById = new Map(state.pronunciation.filter(p => p.scope === 'project_candidate').map(p => [p.candidate_id,p]));
   if (isCurrent() && state.curriculum?.pronunciation_guide_path) {
     state.articulationGuide = await loadJson(state.curriculum.pronunciation_guide_path).catch(() => null);
