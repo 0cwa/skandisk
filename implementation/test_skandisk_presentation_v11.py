@@ -15,11 +15,14 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.images = []
         self.meta = []
 
     def handle_starttag(self, tag, attrs):
         if tag in {"link", "a"}:
             self.links.append(dict(attrs))
+        if tag == "img":
+            self.images.append(dict(attrs))
         if tag == "meta":
             self.meta.append(dict(attrs))
 
@@ -126,6 +129,10 @@ const packageUrl = './downloads/universal-skandinavian-learner.apkg';
         self.assertEqual([x["content"] for x in parsed.meta if x.get("property") == "og:url"],
                          ["https://example.github.io/skandisk/"])
         self.assertEqual([x["href"] for x in parsed.links if x.get("class") == "brand"], ["#start"])
+        self.assertEqual([x["href"] for x in parsed.links if x.get("rel") == "icon"], ["./skandisk-icon.svg"])
+        self.assertEqual([(x["src"], x["alt"]) for x in parsed.images if x.get("class") == "brand-emblem"],
+                         [("./skandisk-icon.svg", "")])
+        self.assertEqual((output / "skandisk-icon.svg").read_bytes(), presentation.EMBLEM.read_bytes())
         self.assertIn({"href": "./downloads/skandisk-learner.tsv"}, parsed.links)
         self.assertEqual(manifest["identity"]["canonical_url"], "https://example.github.io/skandisk/")
         self.assertIn("https://example.github.io/skandisk/sitemap.xml", (output / "robots.txt").read_text())
