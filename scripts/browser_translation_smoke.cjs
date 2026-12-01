@@ -457,9 +457,11 @@ async function testMainViewport(viewport) {
         const sentenceAudio = page.locator('.lesson-example-audio audio');
         assert.deepEqual(await sentenceAudio.evaluateAll(elements => elements.map(element => ({
           label: element.getAttribute('aria-label'),
+          lang: element.lang,
           source: element.querySelector('source').getAttribute('src'),
         }))), pronunciationRows.map(row => ({
-          label: catalog.locales[locale].messages['learner.lesson.audioIllustrative'].text,
+          label: catalog.locales[locale].messages['learner.lesson.audioIllustrative'].text + ' (' + row.example_text + ')',
+          lang: locale,
           source: row.example_audio.audio_url,
         })));
         if (viewport.width === 375 && locale === 'sv') {

@@ -34,7 +34,7 @@ jobs:
         run: |
           sha256sum --check <<'EOF'
           a06a0da5eaff703439fb25fd5a87569b9a8d45dacc5f88c56cfb95518d105990  learner-site/downloads/successor/README.txt
-          457ddd3235c9bf89e697826de1c0744e97654a2975c9d1a68b4497caa9194e3c  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
+          a7e4fa3765258e3b674965903abce0553d3e3babc979240d7acc2fe9937d2558  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
           341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-fresh.apkg
           341af74898729422dd7c24f00a7a2eea24d4d76c450800964124d9fb6adef061  learner-site/downloads/successor/successor-upgrade.apkg
           9ff5b9125aa381cdb60a962ab40acba18d4b733e0a283b8e38c6eb4b5f003b0c  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
