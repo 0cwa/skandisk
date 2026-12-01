@@ -44,3 +44,20 @@ main:focus{outline:none}
 .site-header nav{align-items:center}
 .site-header nav .contribute-link{padding:4px 9px;white-space:nowrap}
 @media(max-width:760px){.site-header nav{column-gap:16px}}
+
+.reference-comparison{max-width:780px;margin-top:12px}
+.reference-comparison table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:start}
+.reference-comparison th,
+.reference-comparison td{padding:12px clamp(7px,2vw,20px);overflow-wrap:anywhere}
+.reference-comparison th{background:var(--soft);color:var(--ink);font-size:clamp(12px,2.2vw,15px);font-weight:700;line-height:1.25;text-align:start}
+.reference-comparison td{vertical-align:top;border-bottom:1px solid var(--line)}
+.reference-comparison tbody tr:last-child td{border-bottom:0}
+.reference-clip{max-width:240px}
+.reference-clip + .reference-clip{margin-top:12px}
+.reference-clip strong{display:block;font-family:var(--serif);font-size:clamp(18px,3vw,27px);font-weight:400;line-height:1.2}
+.reference-clip p{margin:4px 0 0;font-size:13px}
+.reference-play{min-height:44px;margin-top:5px}
+.reference-play.button.small{padding-inline:6px;font-size:12px;white-space:nowrap}
+.reference-play[aria-pressed=true]{background:var(--green);color:var(--card)}
+.reference-missing{color:var(--muted)}
+.reference-notes{margin:12px 0 0;padding-inline-start:20px;color:var(--muted);font-size:13px}

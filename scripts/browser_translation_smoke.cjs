@@ -523,13 +523,36 @@ async function testMainViewport(viewport) {
         if (route === 'pronunciation') {
           const comparisons = page.locator('section[aria-labelledby="native-references"]');
           await comparisons.locator('summary').click();
+          const table = comparisons.getByRole('table');
+          assert.deepEqual(await table.getByRole('columnheader').allTextContents(), [
+            catalog.locales.da.messages['source.swedish'].text,
+            catalog.locales.da.messages['source.danish'].text,
+            catalog.locales.da.messages['source.bokmal'].text,
+          ]);
+          const rows = await table.locator('tbody tr').evaluateAll(rows => rows.map(row =>
+            [...row.cells].map(cell => cell.querySelector('strong')?.textContent ?? null)));
+          assert.deepEqual(rows, [
+            ['dygn', 'døgn', 'døgn'],
+            ['få', 'få', 'få'],
+            ['rak', null, 'rett'],
+            [null, 'indgang', 'inngang'],
+            ['gångbana', null, null],
+            [null, 'gå', null],
+          ]);
+          assert.ok(await table.evaluate(node => node.scrollWidth <= node.parentElement.clientWidth));
+          const widths = await table.getByRole('columnheader').evaluateAll(cells =>
+            cells.map(cell => cell.getBoundingClientRect().width));
+          assert.ok(Math.max(...widths) - Math.min(...widths) <= 1);
+          await noOverflow(page);
           const references = comparisons.locator('audio');
           assert.equal(await references.count(), 12);
           const piper = comparisons.locator('audio[src$="-piper-v1.wav"]');
           assert.equal(await piper.count(), 12);
           const danish = comparisons.locator('audio[src*="-da-"][src$="-piper-v1.wav"]');
           assert.equal(await danish.count(), 4);
-          await danish.first().evaluate(async audio => { audio.muted = true; await audio.play(); });
+          const listen = table.getByRole('button', {name: 'Lyt til døgn · Dansk', exact: true});
+          await danish.first().evaluate(audio => { audio.muted = true; });
+          await listen.press('Enter');
           await expectPlayback(danish.first());
         }
         if (route === 'downloads') {
