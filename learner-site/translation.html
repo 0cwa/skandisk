@@ -12,6 +12,7 @@
   <script src="./localization.js" defer></script>
   <script src="./translation.js" defer></script>
   <script src="./translation-ui.js" defer></script>
+  <script type="module" src="./translation-beta.js"></script>
 </head>
 <body class="translation-page">
   <a class="skip-link" href="#translation-main" data-i18n="skip.content">Skip to content</a>
@@ -48,7 +49,6 @@
     </header>
     <p id="translation-warning" class="notice translation-limit">Short-sentence mode only rewrites a small set of exact patterns — everything else stays untouched. Matches are experimental drafts, not full translations.</p>
     <div class="translation-scope-note">
-      <p class="translation-help" lang="en"><a href="./translation-beta.html">Browser model beta</a> · requires a local model pack</p>
       <p class="translation-help" data-i18n="controlled.scope">Short-sentence mode currently covers only a small set of exact patterns. For individual verbs and words outside those patterns, switch to “Words and phrases”.</p>
       <p class="translation-example" hidden><span id="translation-example"></span> <button id="use-example" type="button" class="button small secondary" data-i18n="controlled.useExample">Try this example</button></p>
     </div>
@@ -92,6 +92,26 @@
         <p id="copy-status" class="translation-help" role="status" aria-live="polite"></p>
       </section>
     </div>
+    <section class="panel translation-evidence" aria-labelledby="beta-title" lang="en">
+      <h2 id="beta-title">Browser model (beta)</h2>
+      <p class="translation-help">Select a Skandisk model pack to draft from the same text and source language above. The files and text stay in this tab.</p>
+      <p><label for="model-files">Model pack files</label></p>
+      <input id="model-files" type="file" multiple aria-describedby="model-help">
+      <p class="translation-help" id="model-help">Select the model, shortlist, and vocabulary together. The beta accepts one line of up to 400 characters in Swedish, Danish, or Norwegian Bokmål.</p>
+      <p><label><input id="beta-inspect" type="checkbox"> Show an unverified model candidate separately</label></p>
+      <button id="beta-run" class="button secondary" type="submit" form="translation-form" disabled>Create rules and model drafts</button>
+      <p id="beta-status" class="translation-help" role="status"></p>
+      <div id="beta-result" hidden>
+        <h3>Beta result</h3>
+        <div id="beta-output" class="translation-output"></div>
+      </div>
+      <div id="beta-candidate" hidden>
+        <h3>Unverified model candidate</h3>
+        <p class="translation-help">The model can omit or invent details. Compare this with the original.</p>
+        <div id="beta-candidate-text" class="translation-output" lang="x-skandisk"></div>
+      </div>
+      <p class="translation-help"><a href="./bergamot/SOURCE.txt">Browser engine source and license</a></p>
+    </section>
     <section id="word-matches" class="panel translation-evidence" aria-labelledby="word-matches-heading" hidden>
       <h2 id="word-matches-heading" data-i18n="matches.heading">Word matches</h2>
       <div class="table-wrap">

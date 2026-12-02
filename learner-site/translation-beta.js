@@ -1,36 +1,41 @@
-const assets = [
-  ['model.intgemm.alphas.bin', 197093, 'ea5f5b814baba7739b028c5c769847f0a0da08fac54dcca9219690d9fa7e650c'],
-  ['lex.s2t.bin', 2360, '749ef310e9ef3c47d97173712a77a0b50afc4eebfc6f9b29fac6648a16d31f56'],
-  ['vocab.spm', 240226, '504429a09873527768ab6bee92305a5029321eb11034fb6ce0a3e76a59d82757'],
-];
 const route = {from: 'nordic', to: 'skandisk'};
 const badPack = 'Select all three files from the supported Skandisk beta pack.';
-const form = document.querySelector('#beta-form');
+const form = document.querySelector('#translation-form');
 const files = document.querySelector('#model-files');
-const language = document.querySelector('#beta-language');
-const source = document.querySelector('#beta-source');
 const inspect = document.querySelector('#beta-inspect');
-const button = form.querySelector('button');
+const button = document.querySelector('#beta-run');
 const status = document.querySelector('#beta-status');
 const result = document.querySelector('#beta-result');
 const output = document.querySelector('#beta-output');
 const candidate = document.querySelector('#beta-candidate');
 const candidateText = document.querySelector('#beta-candidate-text');
 let session;
-let translator;
 let revision = 0;
+const languages = new Set(['sv', 'da', 'nb']);
 
 async function readPack(selection) {
-  if (selection.length !== assets.length) throw new Error(badPack);
-  return Promise.all(assets.map(async ([name, length, expected]) => {
+  const response = await fetch(new URL('./data/translation-beta-model.json', import.meta.url), {cache: 'no-cache'});
+  if (!response.ok) throw new Error('The model pack specification could not load.');
+  const manifest = await response.json();
+  if (manifest.schema !== 1 || typeof manifest.version !== 'string' || !manifest.version) {
+    throw new Error('Unsupported model pack specification.');
+  }
+  const specs = ['model', 'shortlist', 'vocab'].map(role => manifest.files?.[role]);
+  if (specs.some(file => !file || typeof file.name !== 'string' || !file.name ||
+      !Number.isSafeInteger(file.bytes) || file.bytes < 1 || !/^[0-9a-f]{64}$/.test(file.sha256)) ||
+      new Set(specs.map(file => file.name)).size !== specs.length) {
+    throw new Error('Invalid model pack specification.');
+  }
+  const bytes = await Promise.all(specs.map(async ({name, bytes: length, sha256}) => {
     const file = selection.find(item => item.name === name);
     if (file?.size !== length) throw new Error(badPack);
-    const bytes = await file.arrayBuffer();
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    const data = await file.arrayBuffer();
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
     const hash = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
-    if (hash !== expected) throw new Error(badPack);
-    return bytes;
+    if (hash !== sha256) throw new Error(badPack);
+    return data;
   }));
+  return {...await startSession(bytes), version: manifest.version};
 }
 
 async function startSession([model, shortlist, vocab]) {
@@ -79,14 +84,6 @@ async function startSession([model, shortlist, vocab]) {
   }
 }
 
-async function rules() {
-  if (translator) return translator;
-  const response = await fetch(new URL('./data/translation.json', import.meta.url));
-  if (!response.ok) throw new Error('The sentence rules could not load.');
-  translator = window.UscanTranslation.createTranslator(await response.json());
-  return translator;
-}
-
 function show(text, locale, message) {
   output.textContent = text;
   output.lang = locale;
@@ -94,56 +91,66 @@ function show(text, locale, message) {
   status.textContent = message;
 }
 
-form.addEventListener('input', () => {
+function resetResult() {
   revision++;
   result.hidden = true;
   candidate.hidden = true;
   status.textContent = '';
-});
-files.addEventListener('change', () => {
-  session?.close();
+}
+
+function closeSession() {
+  session?.then(loaded => loaded.close(), () => {});
   session = undefined;
+}
+
+form.addEventListener('uscan:translationreset', resetResult);
+inspect.addEventListener('change', resetResult);
+files.addEventListener('change', () => {
+  resetResult();
+  closeSession();
+  button.disabled = files.files.length !== 3;
+  if (!button.disabled) status.textContent = 'Model files selected. Create a draft to check and load them.';
 });
 
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (button.disabled) return;
-  const text = source.value;
-  const from = language.value;
-  const showCandidate = inspect.checked;
-  const current = revision;
-  if (!text.trim() || /[\r\n]/u.test(text) || text.length > 400) {
-    status.textContent = 'Enter one sentence on a single line, up to 400 characters.';
+form.addEventListener('uscan:translation', async ({detail: {request, controlled}}) => {
+  resetResult();
+  if (!files.files.length) return;
+  const {text, sourceLanguage: from} = request;
+  if (!text.trim()) return;
+  if (!languages.has(from)) {
+    status.textContent = 'The beta supports Swedish, Danish, and Norwegian Bokmål.';
     return;
   }
-  button.disabled = true;
-  result.hidden = true;
-  candidate.hidden = true;
-  status.textContent = 'Checking this sentence…';
+  if (/[\r\n]/u.test(text) || text.length > 400) {
+    status.textContent = 'The beta accepts one line of up to 400 characters.';
+    return;
+  }
+  if (files.files.length !== 3) {
+    status.textContent = badPack;
+    return;
+  }
+  const current = revision;
+  const showCandidate = inspect.checked;
+  let loading;
   try {
-    const controlled = (await rules()).translate({text, sourceLanguage: from, mode: 'controlled'});
-    if (current !== revision) return;
-    const supported = controlled.status === 'draft' && controlled.counts.draftSentences === 1;
+    const ruleResult = controlled();
+    const supported = ruleResult.status === 'draft' && ruleResult.counts.draftSentences === 1;
     if (!supported && !showCandidate) {
       show(text, from, 'This sentence is outside the beta’s verified scope. Original kept.');
       return;
     }
-    if (!session) {
-      const loaded = await startSession(await readPack(Array.from(files.files)));
-      if (current !== revision) {
-        loaded.close();
-        return;
-      }
-      session = loaded;
-    }
-    const [prediction] = await session.call('translate', {
+    status.textContent = 'Running on this device…';
+    loading = session ??= readPack(Array.from(files.files));
+    const loaded = await loading;
+    if (current !== revision) return;
+    const [prediction] = await loaded.call('translate', {
       models: [route],
-      texts: [{text: '[' + from + '] ' + text.trim(), html: false, qualityScores: false}],
+      texts: [{text: '[' + from + '] ' + text, html: false, qualityScores: false}],
     });
     if (current !== revision) return;
     const draft = prediction?.target?.text;
-    if (supported && draft === controlled.text) {
-      show(draft, 'x-skandisk', 'The model and sentence rules agree. Review this draft before using it.');
+    if (supported && draft === ruleResult.text) {
+      show(draft, 'x-skandisk', 'Model ' + loaded.version + ' and the sentence rules agree. Review this draft before using it.');
     } else {
       show(text, from, supported ? 'The model and sentence rules differ. Original kept.' :
         'This sentence is outside the beta’s verified scope. Original kept.');
@@ -153,12 +160,9 @@ form.addEventListener('submit', async event => {
       }
     }
   } catch (error) {
-    session?.close();
-    session = undefined;
+    if (loading && session === loading) closeSession();
     if (current === revision) {
       show(text, from, error.message === badPack ? badPack : 'The beta could not finish. Original kept.');
     }
-  } finally {
-    button.disabled = false;
   }
 });

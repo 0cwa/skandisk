@@ -22,3 +22,17 @@ the verb and object independently.
 The public calendar packet retains compact locators and hashes for restricted
 witnesses; raw source text is not included. Bundle verification checks the
 restricted form hashes against the selected forms.
+
+## Browser model beta
+
+The beta uses the translator's source text and language when a draft is
+submitted. Selecting a local model pack enables the beta for that tab. A draft
+appears as the beta result only when the model and sentence rules agree. The
+separate candidate display is opt-in.
+
+To update the compatible Bergamot model pack, edit
+[the model manifest](data/translation-beta-model.json). Set its version and the
+exact file name, byte length, and SHA-256 for each of the model, shortlist, and
+vocabulary files. The browser verifies the selected files against that manifest
+before loading them. The updated pack must use the same source-language tags
+and Bergamot format. The site build includes the manifest and the browser engine.
