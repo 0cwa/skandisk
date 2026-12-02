@@ -1,0 +1,13 @@
+Bergamot Translator browser runtime
+
+These three unmodified worker files come from @mkljczk/bergamot-translator 0.4.16.
+The package declares the Mozilla Public License 2.0. See LICENSE.txt.
+
+Corresponding source, including the build recipe and dependency references
+https://codeberg.org/mkljczk/bergamot-translator/src/commit/be5fc207aa56a894ea258a6adc54464f737a7558
+
+Original package
+https://registry.npmjs.org/@mkljczk/bergamot-translator/-/bergamot-translator-0.4.16.tgz
+
+Package SHA-512 (npm integrity)
+sha512-yjDqFyoqpTmHMUWyIQUtFBv3Brmku7XU1HUrJHmuvKOoty4+WgUuAcXCvGIklU1dyrPG3R9C2CQoN3+AE95KqQ==
