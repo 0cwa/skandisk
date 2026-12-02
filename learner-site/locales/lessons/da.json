@@ -29,7 +29,7 @@
   },
   "spelling": {
     "title": "Læs alfabetet",
-    "summary": "Skandisk bruger et kompakt og ensartet alfabet. Behold ordbogsstavninger og egennavne, som de skrives.",
+    "summary": "Skandisk bruger a–z plus å, ä og ø. Egennavne beholder deres oprindelige stavemåde.",
     "rules": [
       "Alfabetet er a–z plus tre ekstra bogstaver: å, ä og ø.",
       "Norsk/dansk æ svarer til ä, og svensk ö svarer til ø i skandiske grammatikformer. Behold egennavne og citerede ord fra kildesprogene i deres oprindelige stavning.",
@@ -396,7 +396,7 @@
       },
       {
         "translation": "12.345,67 norske kroner",
-        "note": "Dansk gengivelse af det skrevne beløb, ikke en vejledning i talt udtale."
+        "note": "Skriftformat."
       },
       {
         "translation": "21. oktober 2026",
@@ -415,7 +415,7 @@
   },
   "study-next": {
     "title": "Sådan lærer du videre",
-    "summary": "Opbyg en fast vane: hold hvert ords betydning, stavning og lyd knyttet til dets ordbogsopslag.",
+    "summary": "Tips til at øve ordforråd sammen med grammatiklektionerne.",
     "rules": [
       "Begynd med de centrale grammatikord, og følg derefter den foreslåede rækkefølge i ordlisten, eller søg efter ord, du vil lære.",
       "Åbn detaljerne for hvert ord for at tjekke kildenoter og forbehold — en velkendt skandinavisk stavemåde kan bære en bestemt valgt betydning.",

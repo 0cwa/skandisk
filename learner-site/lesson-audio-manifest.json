@@ -1,7 +1,7 @@
 {
   "schema": "skandisk_illustrative_lesson_audio_v1",
   "scope": "illustrative synthetic lesson readings only",
-  "lesson_source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "lesson_source_sha256": "9df9acc5c26e7368f5db6d95dd84a49db4cab184dd49a06cc5c6cdd0794f85cb",
   "engine": "Piper",
   "engine_version": "1.8.0",
   "voice": "Norwegian Talesyntese medium (no_NO-talesyntese-medium)",

@@ -1,6 +1,6 @@
 {
   "edition": "machine-recommended-0.2",
-  "description": "Fourteen plain-English grammar lessons for Learner Edition 0.2. Full example sentences were written for teaching; labels note what each example illustrates.",
+  "description": "Fourteen grammar lessons for Skandisk.",
   "lessons": [
     {
       "id": "first-words",
@@ -18,21 +18,21 @@
           "translation": "Hello! I am Anna.",
           "note": "Hej says hello; jeg is the subject; er (“am/are/is”) links the subject to a name.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Du er Anna.",
           "translation": "You are Anna.",
           "note": "Du addresses one person. The verb er stays the same for every subject.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Ni er Anna og Lars.",
           "translation": "You are Anna and Lars.",
           "note": "Ni addresses more than one person; er does not change in the plural.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "ni / nio",
@@ -61,7 +61,7 @@
     {
       "id": "spelling",
       "title": "Read the alphabet",
-      "summary": "Skandisk uses a compact, consistent alphabet. Keep dictionary spellings and proper names as written.",
+      "summary": "Skandisk uses a–z plus å, ä, and ø. Proper names keep their original spelling.",
       "duration": "4–6 min",
       "rules": [
         "The alphabet is a–z plus three extra letters: å, ä, and ø.",
@@ -81,7 +81,7 @@
           "translation": "behave, conduct oneself",
           "note": "Learn the whole dictionary entry including sig. Native Swedish, Danish, and Norwegian forms stay visible in the word details.",
           "pattern": false,
-          "evidence_label": "Edition 0.2 phrase"
+          "evidence_label": "Phrase"
         }
       ],
       "quiz": {
@@ -108,7 +108,7 @@
         "Start with subject–verb–object (or another phrase the verb requires). The finite verb carries tense or mood.",
         "For a completed past handover, this edition uses fikk (received) and gav (gave). They show who received or gave something without implying they still have it.",
         "Learn what follows each verb: trenger takes the needed thing directly, while har behov for uses the preposition for.",
-        "The example sentences below were written for teaching using Edition 0.2 words and frames — source dictionaries back those pieces, not every whole sentence."
+        "The examples below combine the core words and verb patterns from this edition."
       ],
       "examples": [
         {
@@ -116,63 +116,63 @@
           "translation": "I live in a house.",
           "note": "Jeg = subject; bor = present of bo; i et hus = place phrase. Hus is neuter (et).",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg har en bok.",
           "translation": "I have a book.",
           "note": "Har is the present tense of ha. Bok is common gender (en).",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg spiser mat. / Jeg drikker vann.",
           "translation": "I eat food. / I drink water.",
           "note": "Spiser and drikker are present tense. Mat and vann are mass nouns here, so no en/et article is used.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg fikk en bok fra Anna.",
           "translation": "I received a book from Anna.",
           "note": "A completed handover: jeg = recipient, en bok = item, fra Anna = giver.",
           "pattern": false,
-          "evidence_label": "Source-backed past form · teaching example"
+          "evidence_label": "Past tense"
         },
         {
           "form": "Anna gav mig en bok.",
           "translation": "Anna gave me a book.",
           "note": "The same handover from the giver’s side: Anna = giver, mig = recipient, en bok = item.",
           "pattern": false,
-          "evidence_label": "Edition 0.2 gav + mig · teaching example"
+          "evidence_label": "Past tense"
         },
         {
           "form": "Jeg trenger vann.",
           "translation": "I need water.",
           "note": "Trenger takes a noun directly (backed by Norwegian usage).",
           "pattern": false,
-          "evidence_label": "Norwegian frame · teaching example"
+          "evidence_label": "Verb pattern"
         },
         {
           "form": "Jeg har behov for vann.",
           "translation": "I have a need for water.",
           "note": "Keep for after behov — har + behov + for + noun is the full pattern.",
           "pattern": false,
-          "evidence_label": "Norwegian/Danish frame · teaching example"
+          "evidence_label": "Verb pattern"
         },
         {
           "form": "Jeg ser en bok på et bord.",
           "translation": "I see a book on a table.",
           "note": "På means “on.” Bord is neuter, so it takes et.",
           "pattern": false,
-          "evidence_label": "Spatial prepositions · teaching example"
+          "evidence_label": "Prepositions"
         },
         {
           "form": "Jeg kommer fra et hus. / Jeg kommer til et hus med Anna.",
           "translation": "I come from a house. / I come to a house with Anna.",
           "note": "Fra = from, til = to, med = with.",
           "pattern": false,
-          "evidence_label": "Spatial prepositions · teaching example"
+          "evidence_label": "Prepositions"
         }
       ],
       "quiz": {
@@ -209,28 +209,28 @@
           "translation": "I live in a house.",
           "note": "Subject jeg is first; verb bor is second.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "I et hus bor jeg.",
           "translation": "In a house I live.",
           "note": "I et hus counts as one opening phrase, so bor comes right after it and before jeg. This highlights where the speaker lives.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg fikk en bok i dag.",
           "translation": "I received a book today.",
           "note": "Standard order with the subject first.",
           "pattern": false,
-          "evidence_label": "Teaching example"
+          "evidence_label": "Example"
         },
         {
           "form": "I dag fikk jeg en bok.",
           "translation": "Today I received a book.",
           "note": "I dag is one fronted time phrase, so fikk stays second and comes before jeg.",
           "pattern": false,
-          "evidence_label": "Teaching example"
+          "evidence_label": "Example"
         }
       ],
       "quiz": {
@@ -265,56 +265,56 @@
           "translation": "Do you live in a house? — Yes.",
           "note": "Verb bor comes before du. Ja answers “yes.”",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Har du en bok? — Nej.",
           "translation": "Do you have a book? — No.",
           "note": "Use nej to answer “no,” and ikke to negate a sentence.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Hvor bor du? — Jeg bor i et hus.",
           "translation": "Where do you live? — I live in a house.",
           "note": "Hvor asks about place; bor comes before du.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Hva spiser du? — Jeg spiser brød.",
           "translation": "What do you eat? — I eat bread.",
           "note": "Hva asks about a thing. Brød is used as a mass noun here.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Hvem har en bok? — Anna har en bok.",
           "translation": "Who has a book? — Anna has a book.",
           "note": "Hvem is the subject, so it stands directly before har.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg har ikke en bok.",
           "translation": "I do not have a book.",
           "note": "In a main sentence, ikke follows har.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg ser dig ikke.",
           "translation": "I do not see you.",
           "note": "The short object pronoun dig goes before ikke. Ser is the present tense of se.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "at jeg ikke har en bok",
           "translation": "that I do not have a book",
           "note": "Inside a subordinate clause, ikke comes before har.",
           "pattern": false,
-          "evidence_label": "Subordinate-clause pattern"
+          "evidence_label": "Subordinate clause"
         }
       ],
       "quiz": {
@@ -351,14 +351,14 @@
           "translation": "Anna gave me a book.",
           "note": "Anna is the subject; mig is the recipient object.",
           "pattern": false,
-          "evidence_label": "Teaching example"
+          "evidence_label": "Example"
         },
         {
           "form": "Jeg ser dig. / Du ser mig.",
           "translation": "I see you. / You see me.",
           "note": "Pronouns switch between subject and object forms; ser stays the same.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "ni / jer",
@@ -372,7 +372,7 @@
           "translation": "to behave; to conduct oneself",
           "note": "Fixed reflexive expression: learn the whole phrase together.",
           "pattern": false,
-          "evidence_label": "Edition 0.2 reflexive phrase"
+          "evidence_label": "Reflexive phrase"
         }
       ],
       "quiz": {
@@ -412,12 +412,12 @@
           "translation": "I have a book. / I live in a house.",
           "note": "Bok is common gender (en); hus is neuter (et).",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "en bok → boken → to bøker → bøkene",
           "translation": "a book → the book → two books → the books",
-          "note": "Follows one recorded Bokmål pattern chosen for this edition (not claiming all three languages share it).",
+          "note": "Follows the Bokmål irregular plural pattern.",
           "pattern": false,
           "evidence_label": "Noun forms"
         },
@@ -426,21 +426,21 @@
           "translation": "I drink water. / I eat fruit.",
           "note": "Mass nouns take no indefinite article here.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg har penger.",
           "translation": "I have money.",
           "note": "Penger is plural-only — never write en penger.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "et hus → huset → to hus",
           "translation": "a house → the house → two houses",
           "note": "Regular neuter noun: -et in definite singular, no ending in indefinite plural.",
           "pattern": false,
-          "evidence_label": "Neuter noun pattern"
+          "evidence_label": "Neuter noun"
         }
       ],
       "quiz": {
@@ -478,21 +478,21 @@
           "translation": "I have a big book.",
           "note": "Common singular bok takes stor.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg bor i et stort hus.",
           "translation": "I live in a big house.",
           "note": "Neuter singular hus takes stort.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Jeg har to store bøker.",
           "translation": "I have two big books.",
           "note": "Plural bøker takes store.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "en god bok / et godt hus / to gode bøker",
@@ -506,7 +506,7 @@
           "translation": "a small book / a small house / two small books",
           "note": "Liten → lite → små is irregular; use these listed forms instead of adding -t or -e.",
           "pattern": false,
-          "evidence_label": "Irregular adjective forms"
+          "evidence_label": "Irregular forms"
         }
       ],
       "quiz": {
@@ -544,28 +544,28 @@
           "translation": "That is my book. / That is my house.",
           "note": "Use min with common bok and mitt with neuter hus.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Det er mine bøker.",
           "translation": "Those are my books.",
           "note": "Mine is plural, matching bøker.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "Det er Annas bok.",
           "translation": "That is Anna’s book.",
           "note": "Regular possessive -s attached to the name Anna.",
           "pattern": false,
-          "evidence_label": "Possessive -s · teaching example"
+          "evidence_label": "Possessive -s"
         },
         {
           "form": "Det er en bok til Lars.",
           "translation": "That is a book belonging to Lars.",
           "note": "Because Lars ends in s, use til + Lars instead of adding another -s.",
           "pattern": false,
-          "evidence_label": "Possessive fallback · teaching example"
+          "evidence_label": "Possessive with til"
         }
       ],
       "quiz": {
@@ -603,7 +603,7 @@
           "translation": "I can read a book.",
           "note": "Kan + bare infinitive lese — no at between them.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "at lese / jeg leser",
@@ -617,28 +617,28 @@
           "translation": "to give / I give / Anna gave me a book.",
           "note": "Ge / ger / gav is this edition’s chosen set of forms for “give.”",
           "pattern": false,
-          "evidence_label": "Edition 0.2 verb forms · teaching example"
+          "evidence_label": "Verb forms"
         },
         {
           "form": "at få / jeg får / jeg fikk en bok.",
           "translation": "to receive / I receive / I received a book.",
           "note": "Få / får / fikk is the chosen set of forms for “receive.”",
           "pattern": false,
-          "evidence_label": "Source-backed verb forms"
+          "evidence_label": "Verb forms"
         },
         {
           "form": "at trenge / jeg trenger vann.",
           "translation": "to need / I need water.",
           "note": "Trenge / trenger takes the needed thing directly.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "har + [supported perfect participle]",
           "translation": "have / has + [past participle]",
           "note": "Only use this pattern when the verb has a listed perfect participle.",
           "pattern": true,
-          "evidence_label": "Perfect-tense pattern"
+          "evidence_label": "Perfect tense"
         }
       ],
       "quiz": {
@@ -676,35 +676,35 @@
           "translation": "a good book → a better book",
           "note": "Bedre is the listed comparative of god — never write godere.",
           "pattern": false,
-          "evidence_label": "Listed comparative"
+          "evidence_label": "Comparative"
         },
         {
           "form": "et stort hus → et større hus",
           "translation": "a big house → a bigger house",
           "note": "Større is the listed comparative of stor.",
           "pattern": false,
-          "evidence_label": "Listed comparative"
+          "evidence_label": "Comparative"
         },
         {
           "form": "et lite hus → et mindre hus",
           "translation": "a small house → a smaller house",
           "note": "Mindre is the listed comparative of liten (neuter lite).",
           "pattern": false,
-          "evidence_label": "Listed comparative"
+          "evidence_label": "Comparative"
         },
         {
           "form": "god / bedre / best",
           "translation": "good / better / best",
           "note": "All three degree forms are listed for god.",
           "pattern": false,
-          "evidence_label": "Comparison forms"
+          "evidence_label": "Comparison"
         },
         {
           "form": "mer attraktiv / mest attraktiv",
           "translation": "more attractive / most attractive",
           "note": "For gradable adjectives without listed -ere/-est forms, use mer and mest.",
           "pattern": false,
-          "evidence_label": "Analytic comparison"
+          "evidence_label": "With mer / mest"
         }
       ],
       "quiz": {
@@ -740,7 +740,7 @@
           "translation": "Anna gave me a book.",
           "note": "When no passive is listed, use a clear active sentence.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "bli + [supported participle]",
@@ -754,7 +754,7 @@
           "translation": "bookshelf",
           "note": "Listed as its own dictionary entry — don’t assume any two nouns can be freely glued together.",
           "pattern": false,
-          "evidence_label": "Whole-word entry"
+          "evidence_label": "Compound word"
         }
       ],
       "quiz": {
@@ -791,7 +791,7 @@
           "translation": "I have two books.",
           "note": "To (two) followed by the plural bøker.",
           "pattern": false,
-          "evidence_label": "Example using core words"
+          "evidence_label": "Core words"
         },
         {
           "form": "tjue to",
@@ -802,7 +802,7 @@
         {
           "form": "21.",
           "translation": "21st",
-          "note": "Written ordinal format.",
+          "note": "Written format.",
           "pattern": false
         },
         {
@@ -836,13 +836,13 @@
     {
       "id": "study-next",
       "title": "How to keep learning",
-      "summary": "Build a steady habit: keep each word’s meaning, spelling, and sound linked to its dictionary entry.",
+      "summary": "Tips for practicing vocabulary alongside the grammar lessons.",
       "duration": "4–6 min",
       "rules": [
-        "Practice a small batch of words right after reading its grammar lesson. The wordlist order is a helpful starting point, not an empirically tested sequence.",
-        "Open each word to check its meaning, listen to its synthetic sound draft, and mark it learned once you can recall it.",
-        "Stick to the forms shown in this edition — base-word audio doesn’t cover inflections, and a familiar spelling doesn’t guarantee the same meaning in every Scandinavian language.",
-        "Source notes and disagreements stay visible in each word’s details and download notes; testing with native speakers is a future step."
+        "Practice a handful of words from the wordlist after each grammar lesson.",
+        "Open a word to check its meaning and listen to the audio, then mark it learned once you remember it.",
+        "Check the details even when a word looks familiar — shared spellings don't always carry the exact same meaning across Swedish, Danish, and Norwegian, and audio only covers the base form.",
+        "Open any word's details to see its dictionary sources and where the three languages disagree."
       ],
       "examples": [
         {
@@ -850,28 +850,28 @@
           "translation": "I live in a small house.",
           "note": "Combines bo → bor, neuter hus, and irregular neuter adjective lite.",
           "pattern": false,
-          "evidence_label": "Practice · combining forms"
+          "evidence_label": "Practice"
         },
         {
           "form": "Hva drikker du? — Jeg drikker melk.",
           "translation": "What do you drink? — I drink milk.",
           "note": "Question and answer using a present-tense verb and a mass noun.",
           "pattern": false,
-          "evidence_label": "Practice · question & answer"
+          "evidence_label": "Practice"
         },
         {
           "form": "Jeg trenger vann.",
           "translation": "I need water.",
           "note": "Combines the meaning of trenge with its direct object frame.",
           "pattern": false,
-          "evidence_label": "Practice · meaning & frame"
+          "evidence_label": "Practice"
         },
         {
           "form": "Jeg fikk en bok i dag. → I dag fikk jeg en bok.",
           "translation": "I received a book today. → Today I received a book.",
           "note": "Notice how fikk stays in second place when i dag moves to the front.",
           "pattern": false,
-          "evidence_label": "Practice · word order"
+          "evidence_label": "Practice"
         }
       ],
       "quiz": {

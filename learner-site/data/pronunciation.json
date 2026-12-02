@@ -2,7 +2,7 @@
   "examples": [
     {
       "audio_url": "./media/01-sv-dd704b1e-piper-v1.wav",
-      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Swedish (NST medium)",
       "form": "dygn",
       "ipa": "",
       "language": "sv",
@@ -19,7 +19,7 @@
     },
     {
       "audio_url": "./media/02-sv-5e988b47-piper-v1.wav",
-      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Swedish (NST medium)",
       "form": "rak",
       "ipa": "",
       "language": "sv",
@@ -36,7 +36,7 @@
     },
     {
       "audio_url": "./media/03-sv-14436515-piper-v1.wav",
-      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Swedish (NST medium)",
       "form": "få",
       "ipa": "",
       "language": "sv",
@@ -53,7 +53,7 @@
     },
     {
       "audio_url": "./media/04-sv-59cf1dbc-piper-v1.wav",
-      "description": "Piper 1.8.0, Swedish NST medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Swedish (NST medium)",
       "form": "gångbana",
       "ipa": "",
       "language": "sv",
@@ -70,7 +70,7 @@
     },
     {
       "audio_url": "./media/05-da-8f987f73-piper-v1.wav",
-      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Danish (Talesyntese medium)",
       "form": "døgn",
       "ipa": "",
       "language": "da",
@@ -87,7 +87,7 @@
     },
     {
       "audio_url": "./media/06-da-14436515-piper-v1.wav",
-      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Danish (Talesyntese medium)",
       "form": "få",
       "ipa": "",
       "language": "da",
@@ -104,7 +104,7 @@
     },
     {
       "audio_url": "./media/07-da-fbf6aba3-piper-v1.wav",
-      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Danish (Talesyntese medium)",
       "form": "indgang",
       "ipa": "",
       "language": "da",
@@ -121,7 +121,7 @@
     },
     {
       "audio_url": "./media/08-da-fc06552b-piper-v1.wav",
-      "description": "Piper 1.8.0, Danish Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Danish (Talesyntese medium)",
       "form": "gå",
       "ipa": "",
       "language": "da",
@@ -138,7 +138,7 @@
     },
     {
       "audio_url": "./media/09-no-8f987f73-piper-v1.wav",
-      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Norwegian (Talesyntese medium)",
       "form": "døgn",
       "ipa": "",
       "language": "no",
@@ -155,7 +155,7 @@
     },
     {
       "audio_url": "./media/10-no-14436515-piper-v1.wav",
-      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Norwegian (Talesyntese medium)",
       "form": "få",
       "ipa": "",
       "language": "no",
@@ -172,7 +172,7 @@
     },
     {
       "audio_url": "./media/11-no-80c3f12d-piper-v1.wav",
-      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Norwegian (Talesyntese medium)",
       "form": "inngang",
       "ipa": "",
       "language": "no",
@@ -189,7 +189,7 @@
     },
     {
       "audio_url": "./media/12-no-24af9551-piper-v1.wav",
-      "description": "Piper 1.8.0, Norwegian Talesyntese medium. Synthetic source-language comparison; pronunciation is unreviewed.",
+      "description": "Piper 1.8.0 TTS — Norwegian (Talesyntese medium)",
       "form": "rett",
       "ipa": "",
       "language": "no",

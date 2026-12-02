@@ -1,6 +1,6 @@
 {
   "edition": "machine-recommended-0.2",
-  "source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "source_sha256": "9df9acc5c26e7368f5db6d95dd84a49db4cab184dd49a06cc5c6cdd0794f85cb",
   "lessons": {
     "first-words": {
       "title": "Start med personer",
@@ -40,7 +40,7 @@
     },
     "spelling": {
       "title": "Les alfabetet",
-      "summary": "Skandisk bruker et kompakt og enhetlig alfabet. Behold ordboksstavemåter og egennavn slik de skrives.",
+      "summary": "Skandisk bruker a–z pluss å, ä og ø. Egennavn beholder sin opprinnelige stavemåte.",
       "rules": [
         "Alfabetet er a–z pluss tre ekstra bokstaver: å, ä og ø.",
         "Norsk/dansk æ tilsvarer ä, og svensk ö tilsvarer ø i skandiske grammatikkformer. Behold egennavn og siterte ord fra kildespråkene i sin opprinnelige stavemåte.",
@@ -74,7 +74,7 @@
         "Start med subjekt–verb–objekt (eller et annet ledd som verbet krever). Det finitte verbet uttrykker tid eller modus.",
         "For en avsluttet overlevering i fortid bruker denne utgaven fikk (mottok) og gav (ga). De viser hvem som mottok eller ga noe, uten å antyde at personen fortsatt har det.",
         "Lær hva som følger etter hvert verb: trenger tar den tingen man trenger direkte, mens har behov for bruker preposisjonen for.",
-        "Eksempelsetningene nedenfor er skrevet for undervisning med ord og mønstre fra utgave 0.2 – kildeordbøkene støtter disse delene, ikke nødvendigvis hver hele setning."
+        "Eksemplene under kombinerer kjerneordene og verbmønstrene fra denne utgaven."
       ],
       "examples": [
         {
@@ -269,7 +269,7 @@
         },
         {
           "translation": "en bok → boken → to bøker → bøkene",
-          "note": "Følger ett registrert bokmålsmønster valgt for denne utgaven (uten å hevde at alle tre språkene deler det)."
+          "note": "Følger det uregelrette flertallsmønsteret i bokmål."
         },
         {
           "translation": "Jeg drikker vann. / Jeg spiser frukt.",
@@ -514,7 +514,7 @@
         },
         {
           "translation": "21. (tjueførste)",
-          "note": "Skriftlig ordenstallsformat."
+          "note": "Skriftformat."
         },
         {
           "translation": "12 345,67 norske kroner",
@@ -537,12 +537,12 @@
     },
     "study-next": {
       "title": "Slik fortsetter du å lære",
-      "summary": "Bygg en jevn vane: hold hvert ords betydning, stavemåte og lyd knyttet til ordboksoppføringen.",
+      "summary": "Tips for å øve ordforråd sammen med grammatikkleksjonene.",
       "rules": [
-        "Øv på en liten gruppe ord rett etter at du har lest den tilhørende grammatikkleksjonen. Rekkefølgen i ordlista er et nyttig utgangspunkt, ikke en empirisk testet rekkefølge.",
-        "Åpne hvert ord for å sjekke betydningen, lytte til det syntetiske lydutkastet og merke ordet som lært når du kan hente det fram fra minnet.",
-        "Hold deg til formene som vises i denne utgaven – lyd for grunnformen dekker ikke bøyninger, og en kjent stavemåte garanterer ikke samme betydning på alle skandinaviske språk.",
-        "Kildenotater og uenigheter vises fortsatt i detaljene for hvert ord og i nedlastingsnotatene; testing med morsmålsbrukere kommer senere."
+        "Øv på en håndfull ord fra ordlisten etter hver grammatikkleksjon.",
+        "Åpne et ord for å sjekke betydningen og høre lyden, og merk det som lært når du husker det.",
+        "Sjekk detaljene selv når et ord ser kjent ut — felles stavemåte betyr ikke alltid akkurat det samme på svensk, dansk og norsk, og lyden gjelder bare grunnformen.",
+        "Åpne detaljene til et ord for å se ordbokskildene og hvor de tre språkene er uenige."
       ],
       "examples": [
         {

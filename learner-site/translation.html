@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#193d37">
-  <meta name="description" content="Try the experimental Skandisk translator for Swedish, Danish, and Norwegian Bokmål short sentences and word-by-word lookup.">
+  <meta name="description" content="Look up Skandisk words and phrases from English, Swedish, Danish, or Norwegian Bokmål, or test a few simple sentence patterns.">
   <title>Translate · Skandisk</title>
   <link rel="icon" type="image/svg+xml" href="./media/skandisk-emblem.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -38,17 +38,17 @@
   <div class="localization-notes">
     <p data-localization-status role="status">Loading interface translations…</p>
     <p data-locale-warning class="notice" hidden></p>
-    <details><summary data-i18n="locale.draftNotice">Interface translations are drafts.</summary><p data-legacy-fallback lang="en">Dictionary glosses and source records are in English.</p></details>
+    <details><summary data-i18n="locale.draftNotice">Interface translations are still rough.</summary><p data-legacy-fallback lang="en">Definitions and source notes are in English.</p></details>
   </div>
   <main id="translation-main" tabindex="-1">
     <header class="page-heading">
-      <span class="eyebrow" data-i18n="page.kicker">Experimental translator</span>
-      <h1 data-i18n="page.heading">Try the Skandisk translator.</h1>
-      <p class="lead" data-i18n="page.intro">Look up words and phrases from English, Swedish, Danish, or Norwegian Bokmål. You can also try sentence drafts for a few Scandinavian patterns.</p>
+      <span class="eyebrow" data-i18n="page.kicker">Translator</span>
+      <h1 data-i18n="page.heading">Translate to Skandisk</h1>
+      <p class="lead" data-i18n="page.intro">Look up words and phrases from English, Swedish, Danish, or Norwegian Bokmål, or try a few simple sentence patterns.</p>
     </header>
-    <p id="translation-warning" class="notice translation-limit">Short-sentence mode only rewrites a small set of exact patterns — everything else stays untouched. Matches are experimental drafts, not full translations.</p>
+    <p id="translation-warning" class="notice translation-limit">Only handles a handful of simple sentence patterns so far. Anything else stays as typed.</p>
     <div class="translation-scope-note">
-      <p class="translation-help" data-i18n="controlled.scope">Short-sentence mode currently covers only a small set of exact patterns. For individual verbs and words outside those patterns, switch to “Words and phrases”.</p>
+      <p class="translation-help" data-i18n="controlled.scope">For single words or anything outside those patterns, switch to “Words and phrases”.</p>
       <p class="translation-example" hidden><span id="translation-example"></span> <button id="use-example" type="button" class="button small secondary" data-i18n="controlled.useExample">Try this example</button></p>
     </div>
     <div class="translation-grid">
@@ -75,18 +75,18 @@
           <p id="input-limit" class="translation-help">Up to 20,000 characters. English supports word lookup.</p>
           <p class="translation-help translation-target" data-i18n="target.label">Into: Skandisk</p>
           <div class="translation-actions">
-            <button class="button" id="translate-submit" type="submit" disabled data-i18n="action.translate">Create draft</button>
+            <button class="button" id="translate-submit" type="submit" disabled data-i18n="action.translate">Translate</button>
             <button class="button secondary" id="clear-input" type="button" data-i18n="action.clear">Clear</button>
           </div>
-          <p id="input-privacy" class="translation-help" data-i18n="source.privacy">Everything runs locally in your browser. Nothing you type is sent to a server or saved.</p>
+          <p id="input-privacy" class="translation-help" data-i18n="source.privacy">Runs locally in your browser. Nothing you type is sent anywhere or saved.</p>
         </form>
       </section>
       <section class="panel translation-output-panel" aria-labelledby="target-heading target-language">
-        <div class="translation-panel-heading"><h2 id="target-heading">Sentence draft</h2><span class="translation-target" id="target-language" data-i18n="target.label">Into: Skandisk</span></div>
+        <div class="translation-panel-heading"><h2 id="target-heading">Sentence result</h2><span class="translation-target" id="target-language" data-i18n="target.label">Into: Skandisk</span></div>
         <p id="translation-status" class="translation-status" role="status" aria-live="polite" data-i18n="status.loading">Loading translation data…</p>
         <p id="translation-summary" class="translation-help" hidden></p>
         <div id="translation-output" class="translation-output" lang="x-skandisk" tabindex="0" aria-labelledby="target-heading" hidden></div>
-        <p id="translation-legend" class="translation-help" hidden>Highlighted sentences were left unchanged. Open the breakdown below to see why a sentence matched or was skipped.</p>
+        <p id="translation-legend" class="translation-help" hidden>Highlighted sentences were skipped. See the breakdown below for why.</p>
         <button id="copy-output" type="button" class="button secondary" disabled data-i18n="action.copy">Copy result</button>
         <p id="copy-status" class="translation-help" role="status" aria-live="polite"></p>
       </section>
@@ -107,20 +107,20 @@
     </section>
     <section id="translation-evidence" class="panel translation-evidence" aria-labelledby="evidence-heading" hidden>
       <h2 id="evidence-heading" data-i18n="evidence.heading">Word breakdown &amp; sources</h2>
-      <p id="evidence-description" class="translation-help">Each breakdown shows which grammar roles and word forms matched a supported pattern. Underlying dictionary matches and other possible readings are listed below.</p>
+      <p id="evidence-description" class="translation-help">Shows how each part of the sentence matched, plus other dictionary matches.</p>
       <ol id="evidence-list"></ol>
       <p id="evidence-count" class="translation-help"></p>
       <button id="more-evidence" type="button" class="button secondary" data-i18n="evidence.more" hidden>Show more</button>
       <details id="lexical-suggestions" class="lexical-suggestions" hidden>
         <summary data-i18n="evidence.lexicalSuggestions">Word-by-word hints</summary>
-        <p class="translation-help" data-i18n="evidence.lexicalNote">These word-by-word hints do not replace the unchanged sentences above. Switch to “Words and phrases” to inspect each word’s options.</p>
+        <p class="translation-help" data-i18n="evidence.lexicalNote">Word-by-word guesses for the skipped sentences above. Switch to “Words and phrases” to see all options.</p>
         <div id="lexical-suggestions-output" class="translation-output"></div>
       </details>
     </section>
     <noscript><p class="notice">JavaScript is required to run the translator. You can still browse the <a href="./index.html">learning guide</a> and download the wordlists.</p></noscript>
   </main>
   <footer class="site-footer translation-footer">
-    <div><strong>Skandisk</strong><p data-i18n="footer.scope">Experimental Skandisk translator.</p></div>
+    <div><strong>Skandisk</strong><p data-i18n="footer.scope">Skandisk translator.</p></div>
     <a class="contribute-link" href="https://github.com/0cwa/skandisk">
       <img src="./media/github.svg" width="17" height="17" alt="">
       <span data-i18n="site.contribute">Contribute on GitHub</span>

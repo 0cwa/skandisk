@@ -60,7 +60,7 @@ CONTROLS = """
     <select data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"></select>
   </label>
   <p data-localization-status role="status"></p>
-  <p data-legacy-fallback lang="en">Dictionary glosses and source records are in English.</p>
+  <p data-legacy-fallback lang="en">Definitions and source notes are in English.</p>
   <p data-locale-warning role="status" hidden></p>
 </section>
 """
