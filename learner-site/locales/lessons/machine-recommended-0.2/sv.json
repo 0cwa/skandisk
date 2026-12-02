@@ -1,6 +1,6 @@
 {
   "edition": "machine-recommended-0.2",
-  "source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "source_sha256": "9df9acc5c26e7368f5db6d95dd84a49db4cab184dd49a06cc5c6cdd0794f85cb",
   "lessons": {
     "first-words": {
       "title": "Börja med personer",
@@ -40,7 +40,7 @@
     },
     "spelling": {
       "title": "Läs alfabetet",
-      "summary": "Skandisk använder ett kompakt, enhetligt alfabet. Behåll ordboksstavningar och egennamn som de skrivs.",
+      "summary": "Skandisk använder a–z plus å, ä och ø. Egennamn behåller sin ursprungliga stavning.",
       "rules": [
         "Alfabetet består av a–z plus tre extra bokstäver: å, ä och ø.",
         "Norskt/danskt æ motsvaras av ä och svenskt ö motsvaras av ø i skandiska grammatikformer. Behåll egennamn och citerade inhemska ord i deras ursprungliga stavning.",
@@ -74,7 +74,7 @@
         "Börja med subjekt–verb–objekt (eller en annan fras som verbet kräver). Det finita verbet uttrycker tempus eller modus.",
         "För en avslutad överlämning i dåtid använder den här utgåvan fikk (fick/ tog emot) och gav (gav). De visar vem som tog emot eller gav något utan att antyda att personen fortfarande har det.",
         "Lär dig vad som följer efter varje verb: trenger tar det man behöver direkt, medan har behov for använder prepositionen for.",
-        "Exempelmeningarna nedan är skrivna i undervisningssyfte med ord och konstruktioner från utgåva 0.2 — källordböckerna stöder delarna, inte varje hel mening."
+        "Exemplen nedan kombinerar kärnorden och verbmönstren från den här utgåvan."
       ],
       "examples": [
         {
@@ -269,7 +269,7 @@
         },
         {
           "translation": "en bok → boken → två böcker → böckerna",
-          "note": "Följer ett belagt bokmålsmönster som valts för den här utgåvan (det påstås inte gälla alla tre språken)."
+          "note": "Följer bokmålets oregelbundna pluralmönster."
         },
         {
           "translation": "Jag dricker vatten. / Jag äter frukt.",
@@ -514,7 +514,7 @@
         },
         {
           "translation": "21:a",
-          "note": "Skriftligt ordningstalsformat."
+          "note": "Skriftformat."
         },
         {
           "translation": "12 345,67 norska kronor",
@@ -537,12 +537,12 @@
     },
     "study-next": {
       "title": "Så fortsätter du lära dig",
-      "summary": "Bygg upp en stadig vana: håll ihop varje ords betydelse, stavning och ljud med dess ordboksuppslag.",
+      "summary": "Tips för att öva ordförråd ihop med grammatiklektionerna.",
       "rules": [
-        "Öva på en liten grupp ord direkt efter att du läst grammatiklektionen. Ordlistans ordning är en bra startpunkt, inte en ordning som testats empiriskt.",
-        "Öppna varje ord för att kontrollera betydelsen, lyssna på det syntetiska ljudutkastet och markera ordet som inlärt när du kan återkalla det.",
-        "Håll dig till formerna i den här utgåvan — ljud för grundord täcker inte böjningar, och en välbekant stavning garanterar inte samma betydelse i alla skandinaviska språk.",
-        "Källnoteringar och meningsskiljaktigheter finns kvar i ordinformationen och nedladdningsnoterna; testning med modersmålstalare är ett framtida steg."
+        "Öva på en handfull ord ur ordlistan efter varje grammatiklektion.",
+        "Öppna ett ord för att kolla betydelsen och lyssna på ljudet, och markera det som inlärt när du kommer ihåg det.",
+        "Kolla detaljerna även när ett ord ser bekant ut — samma stavning betyder inte alltid exakt samma sak på svenska, danska och norska, och ljudet gäller bara grundformen.",
+        "Öppna ordinformationen för att se ordbokskällorna och var de tre språken skiljer sig åt."
       ],
       "examples": [
         {

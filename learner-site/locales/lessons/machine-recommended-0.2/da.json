@@ -1,6 +1,6 @@
 {
   "edition": "machine-recommended-0.2",
-  "source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "source_sha256": "9df9acc5c26e7368f5db6d95dd84a49db4cab184dd49a06cc5c6cdd0794f85cb",
   "lessons": {
     "first-words": {
       "title": "Begynd med personer",
@@ -40,7 +40,7 @@
     },
     "spelling": {
       "title": "Læs alfabetet",
-      "summary": "Skandisk bruger et kompakt og ensartet alfabet. Behold ordbogsstavninger og egennavne, som de skrives.",
+      "summary": "Skandisk bruger a–z plus å, ä og ø. Egennavne beholder deres oprindelige stavemåde.",
       "rules": [
         "Alfabetet er a–z plus tre ekstra bogstaver: å, ä og ø.",
         "Norsk/dansk æ svarer til ä, og svensk ö svarer til ø i skandiske grammatikformer. Behold egennavne og citerede ord fra kildesprogene i deres oprindelige stavning.",
@@ -74,7 +74,7 @@
         "Begynd med subjekt–verbum–objekt (eller en anden frase, som verbet kræver). Det finitte verbum angiver tid eller modus.",
         "Ved en afsluttet overdragelse i datid bruger denne udgave fikk (modtog) og gav (gav). De viser, hvem der modtog eller gav noget, uden at antyde, at personen stadig har det.",
         "Lær, hvad der følger efter hvert verbum: trenger tager direkte det, man har brug for, mens har behov for bruger præpositionen for.",
-        "Eksempelsætningerne nedenfor er skrevet til undervisning med ord og sætningsmønstre fra udgave 0.2 — kilderne i ordbøgerne underbygger delene, ikke nødvendigvis hele sætninger."
+        "Eksemplerne nedenfor kombinerer kerneordene og verbemønstrene fra denne udgave."
       ],
       "examples": [
         {
@@ -269,7 +269,7 @@
         },
         {
           "translation": "en bog → bogen → to bøger → bøgerne",
-          "note": "Følger ét registreret bokmålsmønster valgt til denne udgave (uden at hævde, at alle tre sprog deler det)."
+          "note": "Følger det uregelmæssige flertalsmønster fra bokmål."
         },
         {
           "translation": "Jeg drikker vand. / Jeg spiser frugt.",
@@ -514,7 +514,7 @@
         },
         {
           "translation": "21. (enogtyvende)",
-          "note": "Skriftligt ordenstalsformat."
+          "note": "Skriftformat."
         },
         {
           "translation": "12.345,67 norske kroner",
@@ -537,12 +537,12 @@
     },
     "study-next": {
       "title": "Sådan lærer du videre",
-      "summary": "Opbyg en fast vane: hold hvert ords betydning, stavning og lyd knyttet til dets ordbogsopslag.",
+      "summary": "Tips til at øve ordforråd sammen med grammatiklektionerne.",
       "rules": [
-        "Øv dig på en lille gruppe ord lige efter grammatiklektionen. Rækkefølgen i ordlisten er et nyttigt udgangspunkt, men den er ikke empirisk afprøvet.",
-        "Åbn hvert ord for at tjekke betydningen, lyt til dets syntetiske lydudkast, og markér det som lært, når du kan huske det.",
-        "Hold dig til formerne i denne udgave — lyd for grundformen dækker ikke bøjninger, og en velkendt stavemåde garanterer ikke samme betydning på alle skandinaviske sprog.",
-        "Kildenoter og uenigheder vises fortsat i detaljerne for hvert ord og i downloadnoterne; afprøvning med modersmålstalende hører fremtiden til."
+        "Øv en håndfuld ord fra ordlisten efter hver grammatiklektion.",
+        "Åbn et ord for at tjekke betydningen og lytte til lyden, og markér det som lært, når du kan huske det.",
+        "Tjek detaljerne, selv når et ord ser bekendt ud — samme stavemåde har ikke altid præcis samme betydning på svensk, dansk og norsk, og lyden gælder kun grundformen.",
+        "Åbn ordets detaljer for at se ordbogskilderne, og hvor de tre sprog er uenige."
       ],
       "examples": [
         {
@@ -574,4 +574,3 @@
     }
   }
 }
-

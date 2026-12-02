@@ -1,6 +1,6 @@
 {
   "schema": "skandisk_phrase_voice_comparison_v1",
-  "lesson_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "lesson_sha256": "9df9acc5c26e7368f5db6d95dd84a49db4cab184dd49a06cc5c6cdd0794f85cb",
   "curriculum_sha256": "5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7",
   "voices": {
     "sv": {

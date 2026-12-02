@@ -29,7 +29,7 @@
   },
   "spelling": {
     "title": "Les alfabetet",
-    "summary": "Skandisk bruker et fast alfabet. Behold skrivemåten i ordlisten og i egennavn.",
+    "summary": "Skandisk bruker a–z pluss å, ä og ø. Egennavn beholder sin egen stavemåte.",
     "rules": [
       "Alfabetet har bokstavene a–z og tre til: å, ä og ø.",
       "I Skandisk grammatikk skrives norsk og dansk æ som ä, og svensk ö som ø. Behold skrivemåten i egennavn og siterte kildeord.",
@@ -416,7 +416,7 @@
       },
       {
         "translation": "Beløp i norske kroner, skrevet med desimalkomma.",
-        "note": "Skrivemåten gir ingen veiledning i uttale."
+        "note": "Skriftformat."
       },
       {
         "translation": "21. oktober 2026.",
@@ -435,7 +435,7 @@
   },
   "study-next": {
     "title": "Fortsett at läre",
-    "summary": "Hold betydningen, skrivemåten og lyden sammen med posten til hvert ord.",
+    "summary": "Tips for at øve ord sammen med grammatikkleksjonene.",
     "rules": [
       "Begynn med de grammatiske småordene. Følg ordlistens foreslåtte rekkefølge eller søk etter ord du vil läre.",
       "Åpne posten for at lese kildeopplysninger og merknader. En kjent skandinavisk skrivemåte kan ha en bestemt betydning her.",

@@ -165,8 +165,8 @@ const packageUrl = './downloads/universal-skandinavian-learner.apkg';
         output, manifest = self.build(canonical_url="https://example.github.io/skandisk")
         base = "https://example.github.io/skandisk/"
         cases = {
-            "index.sv.html": ("Lär dig Skandisk, ett ord i taget", "sv_SE"),
-            "translation.da.html": ("Prøv oversætteren til skandisk", "da_DK"),
+            "index.sv.html": ("Lär dig Skandisk", "sv_SE"),
+            "translation.da.html": ("Oversæt til Skandisk", "da_DK"),
             "words.nb.html": ("Ordliste · Skandisk", "nb_NO"),
             "learn-first-words.sv.html": ("Börja med personer · Skandisk", "sv_SE"),
         }

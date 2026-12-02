@@ -1,6 +1,6 @@
 {
   "edition": "historical-v1.0-experimental-teaching",
-  "description": "Plain-English lessons for the historical v1.0 grammar rules. Placeholder slots are shown in brackets.",
+  "description": "Grammar lessons for the v1.0 preview. Brackets mark slots to fill in.",
   "lessons": [
     {
       "id": "first-words",
@@ -44,7 +44,7 @@
     {
       "id": "spelling",
       "title": "Read the alphabet",
-      "summary": "Skandisk uses a compact, consistent alphabet. Keep dictionary spellings and proper names as written.",
+      "summary": "Skandisk uses a–z plus å, ä, and ø. Proper names keep their original spelling.",
       "duration": "4–6 min",
       "rules": [
         "The alphabet is a–z plus three extra letters: å, ä, and ø.",
@@ -559,7 +559,7 @@
         {
           "form": "12 345,67 NOK",
           "translation": "12,345.67 Norwegian kroner",
-          "note": "English gloss of the written amount, not a spoken pronunciation guide.",
+          "note": "Written format.",
           "pattern": false
         },
         {
@@ -586,7 +586,7 @@
     {
       "id": "study-next",
       "title": "How to keep learning",
-      "summary": "Build a steady habit: keep each word’s meaning, spelling, and sound linked to its dictionary entry.",
+      "summary": "Tips for practicing vocabulary alongside the grammar lessons.",
       "duration": "4–6 min",
       "rules": [
         "Start with the core grammar words, then follow the suggested wordlist order or search for words you want to learn.",
