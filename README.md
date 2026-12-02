@@ -12,6 +12,10 @@
   <strong><a href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org">Join the Matrix chat →</a></strong>
 </p>
 
+<p align="center">
+  <strong><a href="https://signal.group/#CjQKICGMGu_AxuyjhJ1YlZSdOzc7raB5SyDjhheX-iyTV3_jEhCnAlpN9yuAZUtppQwJyreT">Join the Signal group →</a></strong>
+</p>
+
 Skandisk is a shared Scandinavian language built from Swedish, Danish, and Norwegian dictionaries and pronunciation data. The idea is a common written and spoken form that speakers of all three languages can follow right away.
 
 [![Skandisk learning guide showing a vocabulary card for ni, the plural you](.github/images/skandisk-learning-guide.webp)](https://skandisk.org/)
