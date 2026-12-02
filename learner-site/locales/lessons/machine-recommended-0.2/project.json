@@ -1,6 +1,6 @@
 {
   "edition": "machine-recommended-0.2",
-  "source_sha256": "0f49b6ae2db46caa19aec782f511381e42562f8648d51be164ce77f39cc61b49",
+  "source_sha256": "9df9acc5c26e7368f5db6d95dd84a49db4cab184dd49a06cc5c6cdd0794f85cb",
   "lessons": {
     "first-words": {
       "title": "Begynn med pronomen",
@@ -40,7 +40,7 @@
     },
     "spelling": {
       "title": "Les alfabetet",
-      "summary": "Skandisk bruker et fast alfabet. Behold skrivemåten i ordlisten og i egennavn.",
+      "summary": "Skandisk bruker a–z pluss å, ä og ø. Egennavn beholder sin egen stavemåte.",
       "rules": [
         "Alfabetet har bokstavene a–z og tre til: å, ä og ø.",
         "I Skandisk grammatikk skrives norsk og dansk æ som ä, og svensk ö som ø. Behold skrivemåten i egennavn og siterte kildeord.",
@@ -457,12 +457,12 @@
           "note": ""
         },
         {
-          "translation": "Ordenstallet 21 med siffer og punktum.",
-          "note": "Punktum viser at dette er et ordenstall."
+          "translation": null,
+          "note": null
         },
         {
-          "translation": "Beløp i norske kroner, skrevet med desimalkomma.",
-          "note": "Skrivemåten gir ingen veiledning i uttale."
+          "translation": null,
+          "note": null
         },
         {
           "translation": "21. oktober 2026.",
@@ -481,7 +481,7 @@
     },
     "study-next": {
       "title": "Fortsett at läre",
-      "summary": "Hold betydningen, skrivemåten og lyden sammen med posten til hvert ord.",
+      "summary": "Tips for at øve ord sammen med grammatikkleksjonene.",
       "rules": [
         null,
         null,

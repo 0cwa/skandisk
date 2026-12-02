@@ -1,24 +1,9 @@
-# Translation preview
+# Translator notes
 
-The controlled translator makes drafts for the existing sleep clauses and
-calendar expressions, plus a bounded Bokmål frame using the selected
-Bokmålsordboka senses for `spise` and `brød`. The eating frame supports present
-and past declaratives, questions, and temporal V2 clauses, with or without
-`ikke`. Other objects and clause shapes remain unsupported. This does not
-establish sense in context or general sentence translation.
+Sentence mode handles three small groups of patterns: sleep clauses, calendar phrases, and a narrow Norwegian Bokmål pattern using *spise* and *brød* (present/past statements, yes/no questions, and V2 time clauses, with or without `ikke`). Everything else stays untouched.
 
-The object-frame syntax has a limited analogy in University of Oslo,
-“Tjekkisk 2012,” section 2.1.1, examples 5 and 15:
+The *spise*/*brød* pattern loosely follows examples 5 and 15 in section 2.1.1 of University of Oslo's "Tjekkisk 2012":
 <https://www.hf.uio.no/ilos/tjenester/kunnskap/sprak/tsjekkisk/tsjekkisk2012/kapitler/leksjon02-1.html>.
-The bundle records the page hash, normalized cell hashes, and extraction method
-under `controlled_clauses.predicates[].syntax_evidence`. Example 5 supplies an
-affirmative past declarative with a bare bread object; example 15 supplies an
-affirmative present yes/no question. Other tense and pattern combinations,
-temporal V2, and optional negation are model-proposed compositions with the
-project's accepted grammar and selected time/function mappings. The UiO page
-does not attest Bokmål grammar or the selected Bokmålsordboka senses, which bind
-the verb and object independently.
+Other tense, negation, and V2 combinations come from the project's own grammar rules, and the verb and noun senses come from Bokmålsordboka. Extraction metadata and page hashes are recorded under `controlled_clauses.predicates[].syntax_evidence`.
 
-The public calendar packet retains compact locators and hashes for restricted
-witnesses; raw source text is not included. Bundle verification checks the
-restricted form hashes against the selected forms.
+For restricted calendar sources, the public bundle keeps locators and hashes rather than raw source text. Bundle verification checks those hashes against the selected forms.

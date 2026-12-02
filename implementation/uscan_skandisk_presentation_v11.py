@@ -358,23 +358,23 @@ def _import_guide(identity: dict, receipts: dict) -> bytes:
             if row.get("from") and row.get("to"):
                 note_types.add((row["from"], row["to"]))
     lines = [identity["name"] + " — Anki import guide", "", "New collections", "",
-        "Import the .apkg file first. It installs the matching note type and any bundled audio.",
-        "If you are installing an add-on deck, import its prerequisite decks first — an add-on is not a standalone deck.",
+        "Import the .apkg file first so Anki installs the note type and any bundled audio.",
+        "If you're installing an add-on deck, import its base decks first.",
         "", "Updating an existing collection", "",
-        "1. Back up your Anki collection and finish any prerequisite deck imports.",
-        "2. In the deck list, rename your existing root deck (keep all subdecks and cards):"]
+        "1. Back up your Anki collection and finish any prerequisite imports.",
+        "2. In the deck list, rename your existing root deck (keeping all subdecks and cards):"]
     lines.extend("   " + old + " -> " + new for old, new in sorted(prefixes))
     lines.append("3. In Manage Note Types, rename the existing note type without changing its fields or templates:")
     lines.extend("   " + old + " -> " + new for old, new in sorted(note_types))
     lines.extend([
-        "4. Import the " + identity["name"] + " .apkg using the package's update settings, keeping your existing notes and cards.",
-        "5. Confirm that your existing cards, schedules, and review history are intact.",
-        "", "Importing a package does not rename an existing deck or note type automatically. If the new name already exists, resolve the conflict first — do not delete notes to make room for a rename.",
-        "This rebranded package keeps all note GUIDs, IDs, field order, card templates, modification times, and media unchanged. It does not alter meanings or bump the package revision.",
+        "4. Import the " + identity["name"] + " .apkg using the update settings so your existing notes and cards stay intact.",
+        "5. Check that your cards, schedules, and review history are still there.",
+        "", "Anki won't rename existing decks or note types for you. If the new name already exists, resolve the name conflict first instead of deleting notes.",
+        "This package keeps note GUIDs, IDs, fields, templates, timestamps, and media unchanged.",
         "", "Importing the TSV file", "",
-        "Import the matching .apkg first, then import the .tsv with HTML enabled and the declared GUID column. A TSV file alone does not install the note type or audio. Rename any older note type before importing a TSV.",
-        "On Anki's TSV import screen, make sure the selected note type matches the " + identity["name"] + " name above. If Anki defaults to Basic, switch it to the installed matching note type before importing.",
-        "", "Exact file hashes and migration receipts are recorded in the accompanying package manifest.", ""])
+        "Import the matching .apkg first, then import the .tsv with HTML enabled and the GUID column mapped (a TSV alone won't install the note type or audio).",
+        "On Anki's TSV import screen, make sure the selected note type matches the " + identity["name"] + " name above instead of Basic.",
+        "", "File hashes and migration receipts are in the accompanying package manifest.", ""])
     return "\n".join(lines).encode("utf-8")
 
 

@@ -1,7 +1,7 @@
-# Skandisk snapshot
+# Project state
 
-The learner preview and translation interface are available for local builds. The translation bundle contains 418 mappings from Swedish, Danish and Norwegian Bokmål. Controlled sentence translation covers sleep clauses, six bounded Bokmål eat-bread patterns with optional negation, and calendar constructions. The mapping counts describe the configured bundle.
+The learner site and translator can be built locally from this repo, and the live site is at [skandisk.org](https://skandisk.org/).
 
-The three aggregate receipts under `artifacts/v11/coverage/frequency_fresh_heldout_receipt_v0_1/` preserve published-format statistics for the evaluation. Item-level evidence and raw source corpora are private. The canonical project's full research pipeline, historical release archives, and complete learner edition have separate publication and replay requirements.
+The translation bundle currently has 418 mappings from Swedish, Danish, and Norwegian Bokmål. Sentence mode handles a small set of patterns: sleep clauses, six Bokmål *spise*/*brød* patterns (with optional `ikke`), and calendar phrases.
 
-The public learner site is live at [skandisk.org](https://skandisk.org/).
+Summary evaluation files live under `artifacts/v11/coverage/frequency_fresh_heldout_receipt_v0_1/`. Raw source corpora and the rest of the internal build pipeline live outside this public snapshot.

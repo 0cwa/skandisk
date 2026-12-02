@@ -1,7 +1,7 @@
 {
   "schema": "skandisk_project_identity_v1",
   "name": "Skandisk",
-  "description": "Learn Skandisk, a shared Scandinavian language experiment, with short grammar lessons, a searchable wordlist, pronunciation drafts, and Anki decks.",
+  "description": "Learn Skandisk, a shared Scandinavian language built from Swedish, Danish, and Norwegian, with grammar lessons, a searchable wordlist, audio, and Anki decks.",
   "canonical_url": "https://skandisk.org/",
   "repository_url": "https://github.com/0cwa/skandisk",
   "download_prefix": "skandisk",

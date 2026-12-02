@@ -33,14 +33,14 @@ jobs:
       - name: Verify source data and build the additive development site
         run: |
           sha256sum --check <<'EOF'
-          91126da79b961667b2a79bd2eff53f11233b26a46eddb6c258beaac4b1422863  learner-site/downloads/successor/README.txt
+          021f25f8092ba5cb70c78c7d6fbb6de78169f4cf91b51e3b9d699c146e97dc0d  learner-site/downloads/successor/README.txt
           37892e62bdb5dbf37f9fcee469eb869b64f734f2d86ce363f5f84d723137ca29  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
           4cc54d829aded35c8ce01cd361a17a1b147ba24a255dd11e6092361f9e0d4f68  learner-site/downloads/successor/successor-fresh.apkg
           4cc54d829aded35c8ce01cd361a17a1b147ba24a255dd11e6092361f9e0d4f68  learner-site/downloads/successor/successor-upgrade.apkg
           97090d987383f9ca94dd08a1eaab25662331179213d00cdc3c9109fd22c2764d  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
           6ca59c710463afe647c190941e250711e7447c2378843922c90451339c57e559  learner-site/downloads/successor/successor.tsv
           293e381d99e34830d5450118fa1514610db20db1b72ac3fd8a6a65d8236b8ee3  release-data/successor-preview/piper-audio-overlay-v1.json
-          44bc69a6aa96867f2213f07d5ba600dc8b292b2131349dea638f9c109f9f1aaf  learner-site/lesson-audio-manifest.json
+          64cb1228f459eec1dc2739435de9c4052bb562ab32b8846bf0ab52a95baa5a0b  learner-site/lesson-audio-manifest.json
           57b8b179d97b4310e397df494b81abc126adacf703440b6c3ecbcac24c29555f  learner-site/downloads/piper-reference-manifest.json
           5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7  release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json
           181aacbc19d900a309be84309428e91c220687d1ce432b3a0dfc18ce80911663  release-data/successor-preview/lineage.json

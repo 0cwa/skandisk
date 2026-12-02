@@ -5,38 +5,38 @@
 <h1 align="center">Skandisk</h1>
 
 <p align="center">
-  <strong><a href="https://skandisk.org/">Explore Skandisk at skandisk.org →</a></strong>
+  <strong><a href="https://skandisk.org/">Visit skandisk.org →</a></strong>
 </p>
 
 <p align="center">
-  <strong><a href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org">Join the Skandisk conversation on Matrix →</a></strong>
+  <strong><a href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org">Join the Matrix chat →</a></strong>
 </p>
 
-An experimental, machine-derived shared Scandinavian language for first-exposure reading and listening by Swedish, Danish and Norwegian speakers. Its forms and meanings are chosen from native lexical and pronunciation sources. No comprehension measurements or optimality claims are made.
+Skandisk is a shared Scandinavian language built from Swedish, Danish, and Norwegian dictionaries and pronunciation data. The idea is a common written and spoken form that speakers of all three languages can follow right away.
 
-[![Skandisk learning guide with its atlas-inspired design and a vocabulary card for ni, the plural you](.github/images/skandisk-learning-guide.webp)](https://skandisk.org/)
+[![Skandisk learning guide showing a vocabulary card for ni, the plural you](.github/images/skandisk-learning-guide.webp)](https://skandisk.org/)
 
-## Try Skandisk
+## Try it
 
-- **[Take your first lesson](https://skandisk.org/#learn/first-words)** and practice words for talking about people with examples, audio, and a quick quiz.
-- **[Browse the wordlist](https://skandisk.org/#words)** for meanings, grammar notes, and source references.
-- **[Listen to pronunciation drafts](https://skandisk.org/#pronunciation)** and compare synthetic recordings in Swedish, Danish, and Norwegian Bokmål.
-- **[Download Anki flashcards](https://skandisk.org/#downloads)** for offline study or get the wordlist as a TSV.
-- **[Try the translator](https://skandisk.org/translation.html)** on a small set of supported sentence patterns.
+- **[First lesson](https://skandisk.org/#learn/first-words)** — pronouns, examples, audio, and a short quiz.
+- **[Wordlist](https://skandisk.org/#words)** — meanings, grammar notes, and dictionary sources.
+- **[Pronunciation](https://skandisk.org/#pronunciation)** — IPA sound guide and text-to-speech clips in Swedish, Danish, and Norwegian voices.
+- **[Anki decks](https://skandisk.org/#downloads)** — offline flashcards and the raw `.tsv` wordlist.
+- **[Translator](https://skandisk.org/translation.html)** — word lookup plus a few basic sentence patterns.
 
-Try *sove* (“to sleep”) in the [verb lesson](https://skandisk.org/#learn/verbs-time). Open the word details and compare the source forms for that meaning.
+For a quick example, open *sove* ("to sleep") in the [verb lesson](https://skandisk.org/#learn/verbs-time) to compare the source forms side by side:
 
 | Skandisk | Swedish | Danish | Norwegian Bokmål |
 | --- | --- | --- | --- |
 | **sove** | sova | sove | sove |
 
-## About this repository
+## What's in this repo
 
-This snapshot contains the learner preview, the controlled translation interface, the pinned inputs needed to reproduce the translation bundle, and three aggregate evaluation receipts. See [project status](PROJECT_STATE.md) and [source attribution](learner-site/downloads/SOURCE_ATTRIBUTION.md).
+The learner site, the translator, the data files needed to build and verify the translation bundle, and summary evaluation files. See [PROJECT_STATE.md](PROJECT_STATE.md) for current status and [SOURCE_ATTRIBUTION.md](learner-site/downloads/SOURCE_ATTRIBUTION.md) for dictionary credits and licenses.
 
-## Build the local preview
+## Build locally
 
-Use Python 3.13 and Node.js 22.
+Requires Python 3.13 and Node.js 22.
 
 ```sh
 python implementation/uscan_translation_bundle_v11.py --verify
@@ -47,6 +47,6 @@ python implementation/uscan_skandisk_presentation_v11.py --source-site work/tran
 python -m http.server --directory work/skandisk
 ```
 
-The preview includes 1,853 entries and an Anki preview download. The translation layer provides machine drafts in a limited set of sentence frames. It preserves unmatched clauses and shows separate lexical suggestions.
+This local build includes 1,853 baseline entries and an Anki deck (the live site at skandisk.org layers the 2,008-entry successor preview on top — see `.github/workflows/deploy-pages.yml`). The translator handles word lookup and a small set of sentence patterns, leaving unsupported sentences as typed.
 
-The [browser workflow](.github/workflows/translation-browser.yml) exercises the built site. Third-party source materials retain their stated terms. A project-wide license has not been selected.
+Browser checks live in [.github/workflows/translation-browser.yml](.github/workflows/translation-browser.yml). Third-party dictionary and audio sources keep their original licenses; no project-wide license has been chosen yet.
