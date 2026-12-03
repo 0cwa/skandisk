@@ -685,6 +685,7 @@ async function testMainViewport(viewport) {
     });
     await check(viewport.width, 'share_urls_restore_locale_and_route_with_visible_community_links', async () => {
       const matrix = 'https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org';
+      const signal = 'https://signal.group/#CjQKICGMGu_AxuyjhJ1YlZSdOzc7raB5SyDjhheX-iyTV3_jEhCnAlpN9yuAZUtppQwJyreT';
       for (const [locale, language] of [['en', 'en'], ['sv', 'sv'], ['da', 'da'], ['nb', 'nb'], ['project', 'x-skandisk']]) {
         const suffix = locale === 'en' ? '' : '.' + locale;
         await page.goto(origin + '/learn-first-words' + suffix + '.html');
@@ -698,6 +699,11 @@ async function testMainViewport(viewport) {
           assert.equal(await invite.getAttribute('aria-label'), catalog.locales[locale].messages['site.matrix'].text);
           await invite.focus();
           assert.equal(await invite.evaluate(element => element === document.activeElement), true);
+          const signalInvite = page.locator('.site-header .signal-link');
+          assert.equal(await signalInvite.getAttribute('href'), signal);
+          assert.equal(await signalInvite.getAttribute('aria-label'), catalog.locales[locale].messages['site.signal'].text);
+          assert.equal(await page.locator('.site-footer .signal-link').getAttribute('href'), signal);
+          assert.equal(await page.locator('.site-footer .signal-link').textContent(), catalog.locales[locale].messages['site.signal'].text);
           for (const box of await page.locator('.site-header nav a, .site-header .header-actions a')
             .evaluateAll(links => links.map(link => link.getBoundingClientRect().toJSON()))) {
             assert.ok(box.left >= 0 && box.right <= viewport.width && box.height >= 44);

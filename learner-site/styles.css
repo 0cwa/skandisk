@@ -46,11 +46,13 @@ main:focus{outline:none}
 @media(max-width:760px){.site-header nav{column-gap:16px}}
 
 /* Keep the community actions together as the translated navigation wraps. */
-.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.header-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex-shrink:0}
 .header-actions a,.site-header nav a{min-height:44px}
 .site-header nav a{display:inline-flex;align-items:center}
 .matrix-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 13px;border:1px solid var(--green);border-radius:5px;background:var(--green);color:var(--card);font-size:12px;font-weight:700;text-decoration:none}
 .matrix-link:hover{background:#28554c}
+.signal-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 13px;border:1px solid var(--green);border-radius:5px;background:var(--card);color:var(--green);font-size:12px;font-weight:700;text-decoration:none}
+.signal-link:hover{background:var(--soft)}
 .learning-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px}
 .learning-header nav{justify-self:end;flex-wrap:wrap;gap:0 clamp(12px,1.3vw,20px);margin:0;overflow:visible}
 @media(max-width:760px){

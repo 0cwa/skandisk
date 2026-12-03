@@ -286,6 +286,12 @@
           "status": "draft",
           "text": "Deltag i Skandisk på Matrix"
         },
+        "site.signal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73cfe2f72a4426de2cdd4e57c5cb0b4710d2e91fa7299ae0ebfa75a68b07423e",
+          "status": "draft",
+          "text": "Deltag i Signal-gruppen"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
@@ -2265,6 +2271,12 @@
           "source_sha256": "a584d6193ce18da7923a7a099bebab58fea51066361f4989894d89f070278ba7",
           "status": "source",
           "text": "Join Skandisk on Matrix"
+        },
+        "site.signal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73cfe2f72a4426de2cdd4e57c5cb0b4710d2e91fa7299ae0ebfa75a68b07423e",
+          "status": "source",
+          "text": "Join the Signal group"
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
@@ -4246,6 +4258,12 @@
           "status": "draft",
           "text": "Bli med i Skandisk på Matrix"
         },
+        "site.signal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73cfe2f72a4426de2cdd4e57c5cb0b4710d2e91fa7299ae0ebfa75a68b07423e",
+          "status": "draft",
+          "text": "Bli med i Signal-gruppen"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
@@ -6226,6 +6244,12 @@
           "status": "draft",
           "text": "Bli med i Skandisk på Matrix"
         },
+        "site.signal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73cfe2f72a4426de2cdd4e57c5cb0b4710d2e91fa7299ae0ebfa75a68b07423e",
+          "status": "draft",
+          "text": "Bli med i Signal-gruppen"
+        },
         "footer.scope": {
           "evidence_class": "model_proposed",
           "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
@@ -8205,6 +8229,12 @@
           "source_sha256": "a584d6193ce18da7923a7a099bebab58fea51066361f4989894d89f070278ba7",
           "status": "draft",
           "text": "Gå med i Skandisk på Matrix"
+        },
+        "site.signal": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "73cfe2f72a4426de2cdd4e57c5cb0b4710d2e91fa7299ae0ebfa75a68b07423e",
+          "status": "draft",
+          "text": "Gå med i Signal-gruppen"
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
