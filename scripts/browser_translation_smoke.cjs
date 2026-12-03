@@ -66,7 +66,7 @@ async function startServer() {
     '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
     '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
     '.tsv': 'text/tab-separated-values; charset=utf-8', '.wav': 'audio/wav', '.mp3': 'audio/mpeg',
-    '.svg': 'image/svg+xml'};
+    '.svg': 'image/svg+xml', '.wasm': 'application/wasm'};
   server = http.createServer(async (request, response) => {
     if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405); response.end(); return; }
     try {
@@ -181,7 +181,9 @@ async function testMainViewport(viewport) {
       assert.equal(await page.locator('#translation-output').textContent(), 'brød, vann, sove');
       assert.deepEqual(await page.locator('#word-match-rows tr').evaluateAll(rows =>
         rows.map(row => Array.from(row.cells).map(cell => cell.textContent))), [
-        ['bread', 'brød', 'bread'], ['water', 'vann', 'water'], ['sleep', 'sove', 'sleep'],
+        ['bread', 'brød', 'bröd', 'brød', 'brød', 'bread'],
+        ['water', 'vann', '—', '—', '—', 'water'],
+        ['sleep', 'sove', 'sova', 'sove', 'sove', 'sleep'],
       ]);
       await page.locator('#source-text').fill('you');
       await page.locator('#translate-submit').click();
@@ -190,6 +192,18 @@ async function testMainViewport(viewport) {
       await page.locator('#source-language').selectOption('sv');
       assert.equal(await page.locator('#translation-mode option[value="controlled"]').isDisabled(), false);
       assert.equal(await page.locator('#word-matches').isHidden(), true);
+      await noOverflow(page);
+    });
+    await check(viewport.width, 'live_rules_and_hosted_model_share_the_input', async () => {
+      await page.locator('#translation-mode').selectOption('controlled');
+      await page.locator('#source-text').fill('Hon somnar.');
+      await page.locator('#beta-candidate-text').waitFor();
+      assert.equal(await page.locator('#translation-output').textContent(), 'Hon somnar.');
+      assert.equal(await page.locator('#beta-output').textContent(), 'Hon somnar.');
+      assert.ok((await page.locator('#beta-candidate-text').textContent()).trim());
+      await page.locator('#clear-input').click();
+      assert.equal(await page.locator('#beta-result').isHidden(), true);
+      assert.equal(await page.locator('#beta-candidate').isHidden(), true);
       await noOverflow(page);
     });
     await check(viewport.width, 'five_locales_accessible_selection_and_input_preservation', async () => {
@@ -316,8 +330,7 @@ async function testMainViewport(viewport) {
       assert.ok((await page.locator('#lexical-suggestions-output').textContent()).includes('Jeg sove.'));
       await page.locator('#translation-mode').selectOption('lexical');
       assert.equal(await page.locator('#source-text').inputValue(), input);
-      assert.equal(await page.locator('#translation-output').isHidden(), true);
-      assert.equal(await page.locator('#copy-output').isDisabled(), true);
+      await page.locator('#translation-output[data-mode="lexical_draft"]').waitFor();
       await page.locator('[data-locale-selector]').selectOption('project');
       assert.equal(await page.locator('#source-text').inputValue(), input);
       await submit(page, 'sv', input, expected, 'partial', false, 'controlled');
@@ -331,8 +344,8 @@ async function testMainViewport(viewport) {
       assert.equal(await page.locator('#translation-output .translation-span-unknown').getAttribute('lang'), 'sv');
       assert.equal(await page.locator('#evidence-list > li').count(), 1);
       await page.locator('#source-text').fill('sova');
-      assert.equal(await page.locator('#translation-output').isHidden(), true);
-      assert.equal(await page.locator('#copy-output').isDisabled(), true);
+      await page.waitForFunction(() => document.querySelector('#translation-output').textContent === 'sove');
+      assert.equal(await page.locator('#copy-output').isEnabled(), true);
     });
     await check(viewport.width, 'literal_markup_does_not_execute_or_create_dom', async () => {
       const payload = '<img src=x onerror="window.__translationXss=1">\n<script>window.__translationXss=2</script>';

@@ -40,6 +40,8 @@ ASSETS = (
     "translation.html", "translation.js", "translation-ui.js", "translation.css",
     "localization.js", "locales/catalog.json", "data/translation.json", "media/skandisk-emblem.svg",
     "translation-beta.js", "data/translation-beta-model.json",
+    "data/translation-beta-model/model.intgemm.alphas.bin",
+    "data/translation-beta-model/lex.s2t.bin", "data/translation-beta-model/vocab.spm",
     "bergamot/translator-worker.js", "bergamot/bergamot-translator-worker.js",
     "bergamot/bergamot-translator-worker.wasm", "bergamot/LICENSE.txt", "bergamot/SOURCE.txt",
 )

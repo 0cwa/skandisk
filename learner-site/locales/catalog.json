@@ -1836,9 +1836,9 @@
         },
         "status.changed": {
           "evidence_class": "model_proposed",
-          "source_sha256": "44bac2221e189063ecc5bc2f5b282a9eadff194995b9032540a1a9f51ac60634",
+          "source_sha256": "3b0e8d5048ee99ea9c9e0b6667539c4fd02593ccd8e6ec5fcf5bd645eccf6eb8",
           "status": "draft",
-          "text": "Teksten blev ændret. Klik på “Oversæt” for at opdatere."
+          "text": "Opdaterer oversættelsen…"
         },
         "status.loading": {
           "evidence_class": "model_proposed",
@@ -3822,9 +3822,9 @@
         },
         "status.changed": {
           "evidence_class": "model_proposed",
-          "source_sha256": "44bac2221e189063ecc5bc2f5b282a9eadff194995b9032540a1a9f51ac60634",
+          "source_sha256": "3b0e8d5048ee99ea9c9e0b6667539c4fd02593ccd8e6ec5fcf5bd645eccf6eb8",
           "status": "source",
-          "text": "Text changed. Click “Translate” to update."
+          "text": "Updating the translation…"
         },
         "status.loading": {
           "evidence_class": "model_proposed",
@@ -5808,9 +5808,9 @@
         },
         "status.changed": {
           "evidence_class": "model_proposed",
-          "source_sha256": "44bac2221e189063ecc5bc2f5b282a9eadff194995b9032540a1a9f51ac60634",
+          "source_sha256": "3b0e8d5048ee99ea9c9e0b6667539c4fd02593ccd8e6ec5fcf5bd645eccf6eb8",
           "status": "draft",
-          "text": "Teksten ble endret. Klikk på «Oversett» for å oppdatere."
+          "text": "Oppdaterer oversettelsen…"
         },
         "status.loading": {
           "evidence_class": "model_proposed",
@@ -7794,9 +7794,9 @@
         },
         "status.changed": {
           "evidence_class": "model_proposed",
-          "source_sha256": "44bac2221e189063ecc5bc2f5b282a9eadff194995b9032540a1a9f51ac60634",
+          "source_sha256": "3b0e8d5048ee99ea9c9e0b6667539c4fd02593ccd8e6ec5fcf5bd645eccf6eb8",
           "status": "draft",
-          "text": "Teksten ble ändret. Klikk på «Oversätt» for at oppdatere."
+          "text": "Oppdaterer oversättingen…"
         },
         "status.loading": {
           "evidence_class": "model_proposed",
@@ -9780,9 +9780,9 @@
         },
         "status.changed": {
           "evidence_class": "model_proposed",
-          "source_sha256": "44bac2221e189063ecc5bc2f5b282a9eadff194995b9032540a1a9f51ac60634",
+          "source_sha256": "3b0e8d5048ee99ea9c9e0b6667539c4fd02593ccd8e6ec5fcf5bd645eccf6eb8",
           "status": "draft",
-          "text": "Texten ändrades. Klicka på ”Översätt” för att uppdatera."
+          "text": "Uppdaterar översättningen…"
         },
         "status.loading": {
           "evidence_class": "model_proposed",

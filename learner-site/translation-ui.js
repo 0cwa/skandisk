@@ -30,6 +30,11 @@
   let copyKey = null;
   let loadFailed = false;
   let controller = null;
+  let translationTimer;
+  let composing = false;
+  const formLanguages = ['sv', 'da', 'nb'];
+  const relatedForms = new Map();
+  const formKey = row => JSON.stringify([row.candidate_id, row.target_slot ?? 'citation', row.target_text, row.pos]);
   const REASONS = Object.freeze({
     grammar_contract_unavailable: 'reason.grammarContract', protected_content: 'reason.protected',
     unsupported_punctuation: 'reason.punctuation', unsupported_clause_shape: 'reason.shape',
@@ -42,7 +47,7 @@
   const emergencyEnglish = {
     'status.loading': 'Loading translation data…',
     'status.ready': 'Pick a source language and enter text to start.',
-    'status.changed': 'Text changed. Click “Translate” to update.',
+    'status.changed': 'Updating the translation…',
     'error.bundle': 'Could not load the translation data. Reload the page to try again — your text is still in the box.',
     'error.request': 'Could not process this text. Check the selected language and character limit.',
     'error.tooLong': 'Text is too long. Use at most {max} characters.',
@@ -307,7 +312,12 @@
         const row = node('tr');
         const inputCell = node('th', segment.sourceText, resultSource);
         inputCell.scope = 'row';
-        row.append(inputCell, node('td', candidate.target_text, 'x-skandisk'), node('td', candidate.meaning, 'en'));
+        row.append(inputCell, node('td', candidate.target_text, 'x-skandisk'));
+        const forms = relatedForms.get(formKey(candidate));
+        for (const language of formLanguages) {
+          row.append(node('td', [...forms?.get(language) ?? []].join(' / ') || '—', language));
+        }
+        row.append(node('td', candidate.meaning, 'en'));
         matchRows.append(row);
       }
       if (more) break;
@@ -355,6 +365,7 @@
   }
 
   function clearResult(nextStatus) {
+    clearTimeout(translationTimer);
     currentResult = null;
     copyKey = null;
     evidenceLimit = EVIDENCE_PAGE_SIZE;
@@ -366,17 +377,33 @@
 
   input.maxLength = MAX;
   status.removeAttribute('data-i18n'); // This status is dynamic after startup.
+  function scheduleDraft() {
+    if (!composing && translator && input.value.trim()) {
+      translationTimer = setTimeout(translateCurrent, 200);
+    }
+  }
+  function onInputChanged() {
+    clearResult(loadFailed ? 'error.bundle' : !translator ? 'status.loading'
+      : input.value.trim() ? 'status.changed' : 'status.ready');
+    scheduleDraft();
+  }
   mode.addEventListener('change', () => {
-    clearResult(loadFailed ? 'error.bundle' : translator ? 'status.changed' : 'status.loading');
+    onInputChanged();
   });
   source.addEventListener('change', () => {
     input.lang = source.value;
     mode.querySelector('[value="controlled"]').disabled = source.value === 'en';
     if (source.value === 'en') mode.value = 'lexical';
-    clearResult(loadFailed ? 'error.bundle' : translator ? 'status.changed' : 'status.loading');
+    onInputChanged();
   });
-  input.addEventListener('input', () => {
-    clearResult(loadFailed ? 'error.bundle' : translator ? 'status.changed' : 'status.loading');
+  input.addEventListener('input', onInputChanged);
+  input.addEventListener('compositionstart', () => {
+    composing = true;
+    clearTimeout(translationTimer);
+  });
+  input.addEventListener('compositionend', () => {
+    composing = false;
+    onInputChanged();
   });
   document.querySelector('#clear-input').addEventListener('click', () => {
     input.value = '';
@@ -386,11 +413,16 @@
   document.querySelector('#use-example').addEventListener('click', () => {
     if (!examples[source.value]) return;
     input.value = examples[source.value];
-    clearResult(loadFailed ? 'error.bundle' : translator ? 'status.changed' : 'status.loading');
+    onInputChanged();
     input.focus();
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
+    translateCurrent();
+  });
+  function translateCurrent() {
+    clearTimeout(translationTimer);
+    if (composing) return;
     if (!translator) { showStatus('error.bundle'); return; }
     try {
       const request = {sourceLanguage: source.value, text: input.value};
@@ -414,7 +446,7 @@
         : error.code === 'unsupported_language' ? 'error.unsupported' : 'error.request';
       clearResult(key);
     }
-  });
+  }
   moreEvidence.addEventListener('click', () => {
     evidenceLimit += EVIDENCE_PAGE_SIZE;
     renderEvidence();
@@ -506,10 +538,19 @@
     try {
       const bundle = await loadJson('./data/translation.json');
       translator = window.UscanTranslation.createTranslator(bundle);
+      for (const row of bundle.mappings) {
+        const key = formKey(row);
+        const forms = relatedForms.get(key) ?? new Map();
+        const spellings = forms.get(row.source_language) ?? new Set();
+        spellings.add(row.source_text);
+        forms.set(row.source_language, spellings);
+        relatedForms.set(key, forms);
+      }
       examples = discoverExamples(bundle, translator);
       renderMode();
       submit.disabled = false;
       showStatus('status.ready');
+      scheduleDraft();
       const english = await vocabulary;
       if (english) {
         try {

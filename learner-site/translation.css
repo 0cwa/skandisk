@@ -22,7 +22,7 @@
 .translation-scope-note{margin:-10px 0 24px;max-width:100ch}
 .translation-example{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px}
 .translation-example .button{margin-left:5px}
-.translation-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.translation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .translation-grid>.panel{min-width:0;padding:25px}
 .translation-panel-heading{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .translation-panel-heading h2{font-size:21px;margin:0}
@@ -47,13 +47,16 @@
 .translation-span-ambiguous{background:#eee1f2;text-decoration:underline dotted #865992;text-underline-offset:4px}
 .translation-span-mapped{border-bottom:2px solid #b1c98c}
 .translation-evidence{margin-top:25px;max-width:none}
-#model-files{max-width:100%}
+.translation-model-panel h2{font-size:21px;margin:0}
+.translation-model-panel .translation-output{min-height:0}
+.beta-candidate{margin-top:16px}
+.beta-candidate summary{cursor:pointer}
 .translation-evidence ol{padding-left:26px}
 .translation-evidence li{min-width:0;overflow-wrap:anywhere}
 .translation-evidence>ol>li{padding:15px 0;border-top:1px solid var(--line)}
 .translation-evidence h3{font-size:18px;margin:0 0 7px;font-weight:500}
 .translation-matches{table-layout:fixed;overflow-wrap:anywhere}
-.translation-matches th:nth-child(-n+2){width:24%}
+.translation-matches th:last-child{width:24%}
 .translation-matches tbody th{font-weight:500;text-align:left}
 .translation-matches td[lang="x-skandisk"]{font-weight:650}
 #more-word-matches{margin-top:14px}
