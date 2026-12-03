@@ -39,6 +39,9 @@ CORE_VOCABULARY = "implementation/learner_core_additions_v11_0_2.json"
 ASSETS = (
     "translation.html", "translation.js", "translation-ui.js", "translation.css",
     "localization.js", "locales/catalog.json", "data/translation.json", "media/skandisk-emblem.svg",
+    "translation-beta.js", "data/translation-beta-model.json",
+    "bergamot/translator-worker.js", "bergamot/bergamot-translator-worker.js",
+    "bergamot/bergamot-translator-worker.wasm", "bergamot/LICENSE.txt", "bergamot/SOURCE.txt",
 )
 NAVIGATION = {
     "#start": "nav.overview", "#learn": "nav.grammar", "#words": "nav.words",

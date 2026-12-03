@@ -361,6 +361,7 @@
     matchLimit = EVIDENCE_PAGE_SIZE;
     stateKey = nextStatus;
     renderResult();
+    form.dispatchEvent(new Event('uscan:translationreset'));
   }
 
   input.maxLength = MAX;
@@ -392,7 +393,9 @@
     event.preventDefault();
     if (!translator) { showStatus('error.bundle'); return; }
     try {
-      const result = translator.translate({sourceLanguage: source.value, text: input.value, mode: mode.value});
+      const request = {sourceLanguage: source.value, text: input.value};
+      const selectedMode = mode.value;
+      const result = translator.translate({...request, mode: selectedMode});
       const expectedMode = mode.value === 'controlled' ? 'controlled_draft' : 'lexical_draft';
       if (result.mode !== expectedMode || result.completeTranslation !== false) throw new Error('Unsupported result contract');
       currentResult = result;
@@ -402,6 +405,10 @@
       matchLimit = EVIDENCE_PAGE_SIZE;
       copyKey = null;
       renderResult();
+      form.dispatchEvent(new CustomEvent('uscan:translation', {detail: {
+        request,
+        controlled: () => selectedMode === 'controlled' ? result : translator.translate({...request, mode: 'controlled'}),
+      }}));
     } catch (error) {
       const key = error.code === 'input_too_long' ? 'error.tooLong'
         : error.code === 'unsupported_language' ? 'error.unsupported' : 'error.request';

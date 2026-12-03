@@ -47,6 +47,7 @@
 .translation-span-ambiguous{background:#eee1f2;text-decoration:underline dotted #865992;text-underline-offset:4px}
 .translation-span-mapped{border-bottom:2px solid #b1c98c}
 .translation-evidence{margin-top:25px;max-width:none}
+#model-files{max-width:100%}
 .translation-evidence ol{padding-left:26px}
 .translation-evidence li{min-width:0;overflow-wrap:anywhere}
 .translation-evidence>ol>li{padding:15px 0;border-top:1px solid var(--line)}

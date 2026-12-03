@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "version": "2026-12-01",
+  "files": {
+    "model": {
+      "name": "model.intgemm.alphas.bin",
+      "bytes": 197093,
+      "sha256": "ea5f5b814baba7739b028c5c769847f0a0da08fac54dcca9219690d9fa7e650c"
+    },
+    "shortlist": {
+      "name": "lex.s2t.bin",
+      "bytes": 2360,
+      "sha256": "749ef310e9ef3c47d97173712a77a0b50afc4eebfc6f9b29fac6648a16d31f56"
+    },
+    "vocab": {
+      "name": "vocab.spm",
+      "bytes": 240226,
+      "sha256": "504429a09873527768ab6bee92305a5029321eb11034fb6ce0a3e76a59d82757"
+    }
+  }
+}
