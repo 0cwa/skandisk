@@ -10,14 +10,19 @@ For restricted calendar sources, the public bundle keeps locators and hashes rat
 
 ## Browser model beta
 
-The beta uses the translator's source text and language when a draft is
-submitted. Selecting a local model pack enables the beta for that tab. A draft
-appears as the beta result only when the model and sentence rules agree. The
-separate candidate display is opt-in.
+The rules and browser model use the same text and language as you type. The
+model downloads from the GitHub-hosted site on the first eligible input and
+runs locally. The beta keeps the rules result on a supported sentence and the
+original text outside that scope. A different model candidate is shown
+separately as unverified. The current model translates Swedish, Danish, and
+Norwegian Bokmål into Skandisk. The comparison table shows attested forms
+already in the translation bundle, where available.
 
-To update the compatible Bergamot model pack, edit
-[the model manifest](data/translation-beta-model.json). Set its version and the
-exact file name, byte length, and SHA-256 for each of the model, shortlist, and
-vocabulary files. The browser verifies the selected files against that manifest
-before loading them. The updated pack must use the same source-language tags
-and Bergamot format. The site build includes the manifest and the browser engine.
+The model pack is a project-trained experimental checkpoint built from authored,
+reviewed training pairs. The pack includes the model, vocabulary, and shortlist.
+To update it, replace those three files under
+[`data/translation-beta-model/`](data/translation-beta-model/) using the same
+filenames, then update the version, byte lengths, and SHA-256 values in
+[the model manifest](data/translation-beta-model.json). Use the same
+source-language tags and Bergamot format. The browser verifies the downloaded
+bytes before starting inference.

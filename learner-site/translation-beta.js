@@ -1,9 +1,6 @@
 const route = {from: 'nordic', to: 'skandisk'};
-const badPack = 'Select all three files from the supported Skandisk beta pack.';
+const badPack = 'The model files could not be verified.';
 const form = document.querySelector('#translation-form');
-const files = document.querySelector('#model-files');
-const inspect = document.querySelector('#beta-inspect');
-const button = document.querySelector('#beta-run');
 const status = document.querySelector('#beta-status');
 const result = document.querySelector('#beta-result');
 const output = document.querySelector('#beta-output');
@@ -13,7 +10,7 @@ let session;
 let revision = 0;
 const languages = new Set(['sv', 'da', 'nb']);
 
-async function readPack(selection) {
+async function loadPack() {
   const response = await fetch(new URL('./data/translation-beta-model.json', import.meta.url), {cache: 'no-cache'});
   if (!response.ok) throw new Error('The model pack specification could not load.');
   const manifest = await response.json();
@@ -21,15 +18,19 @@ async function readPack(selection) {
     throw new Error('Unsupported model pack specification.');
   }
   const specs = ['model', 'shortlist', 'vocab'].map(role => manifest.files?.[role]);
-  if (specs.some(file => !file || typeof file.name !== 'string' || !file.name ||
+  if (specs.some(file => !file || typeof file.name !== 'string' || !/^[a-zA-Z0-9._-]+$/.test(file.name) ||
+      file.name === '.' || file.name === '..' ||
       !Number.isSafeInteger(file.bytes) || file.bytes < 1 || !/^[0-9a-f]{64}$/.test(file.sha256)) ||
       new Set(specs.map(file => file.name)).size !== specs.length) {
     throw new Error('Invalid model pack specification.');
   }
   const bytes = await Promise.all(specs.map(async ({name, bytes: length, sha256}) => {
-    const file = selection.find(item => item.name === name);
-    if (file?.size !== length) throw new Error(badPack);
-    const data = await file.arrayBuffer();
+    const url = new URL('./data/translation-beta-model/' + name, import.meta.url);
+    url.searchParams.set('sha256', sha256);
+    const asset = await fetch(url, {redirect: 'error'});
+    if (!asset.ok) throw new Error('Model file unavailable.');
+    const data = await asset.arrayBuffer();
+    if (data.byteLength !== length) throw new Error(badPack);
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
     const hash = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
     if (hash !== sha256) throw new Error(badPack);
@@ -95,7 +96,7 @@ function resetResult() {
   revision++;
   result.hidden = true;
   candidate.hidden = true;
-  status.textContent = '';
+  status.textContent = 'Type a sentence above to try the model.';
 }
 
 function closeSession() {
@@ -104,17 +105,8 @@ function closeSession() {
 }
 
 form.addEventListener('uscan:translationreset', resetResult);
-inspect.addEventListener('change', resetResult);
-files.addEventListener('change', () => {
-  resetResult();
-  closeSession();
-  button.disabled = files.files.length !== 3;
-  if (!button.disabled) status.textContent = 'Model files selected. Create a draft to check and load them.';
-});
-
 form.addEventListener('uscan:translation', async ({detail: {request, controlled}}) => {
   resetResult();
-  if (!files.files.length) return;
   const {text, sourceLanguage: from} = request;
   if (!text.trim()) return;
   if (!languages.has(from)) {
@@ -125,22 +117,15 @@ form.addEventListener('uscan:translation', async ({detail: {request, controlled}
     status.textContent = 'The beta accepts one line of up to 400 characters.';
     return;
   }
-  if (files.files.length !== 3) {
-    status.textContent = badPack;
-    return;
-  }
   const current = revision;
-  const showCandidate = inspect.checked;
   let loading;
+  let rulesDraft;
   try {
     const ruleResult = controlled();
     const supported = ruleResult.status === 'draft' && ruleResult.counts.draftSentences === 1;
-    if (!supported && !showCandidate) {
-      show(text, from, 'This sentence is outside the beta’s verified scope. Original kept.');
-      return;
-    }
-    status.textContent = 'Running on this device…';
-    loading = session ??= readPack(Array.from(files.files));
+    if (supported) rulesDraft = ruleResult.text;
+    status.textContent = session ? 'Drafting on this device…' : 'Loading the browser model…';
+    loading = session ??= loadPack();
     const loaded = await loading;
     if (current !== revision) return;
     const [prediction] = await loaded.call('translate', {
@@ -152,9 +137,10 @@ form.addEventListener('uscan:translation', async ({detail: {request, controlled}
     if (supported && draft === ruleResult.text) {
       show(draft, 'x-skandisk', 'Model ' + loaded.version + ' and the sentence rules agree. Review this draft before using it.');
     } else {
-      show(text, from, supported ? 'The model and sentence rules differ. Original kept.' :
-        'This sentence is outside the beta’s verified scope. Original kept.');
-      if (showCandidate && draft?.trim()) {
+      show(supported ? ruleResult.text : text, supported ? 'x-skandisk' : from,
+        supported ? 'Kept the rules result because the model disagrees.' :
+          'The rules don’t cover this sentence. Original kept.');
+      if (draft?.trim()) {
         candidateText.textContent = draft;
         candidate.hidden = false;
       }
@@ -162,7 +148,9 @@ form.addEventListener('uscan:translation', async ({detail: {request, controlled}
   } catch (error) {
     if (loading && session === loading) closeSession();
     if (current === revision) {
-      show(text, from, error.message === badPack ? badPack : 'The beta could not finish. Original kept.');
+      const problem = error.message === badPack ? badPack : 'The model could not finish.';
+      show(rulesDraft ?? text, rulesDraft === undefined ? from : 'x-skandisk',
+        problem + (rulesDraft === undefined ? ' Original kept.' : ' Rules result kept.'));
     }
   }
 });

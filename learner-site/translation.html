@@ -92,27 +92,20 @@
         <button id="copy-output" type="button" class="button secondary" disabled data-i18n="action.copy">Copy result</button>
         <p id="copy-status" class="translation-help" role="status" aria-live="polite"></p>
       </section>
+      <section class="panel translation-model-panel" aria-labelledby="beta-title" lang="en">
+        <h2 id="beta-title">Browser model (beta)</h2>
+        <p id="beta-status" class="translation-help" role="status">Type a sentence above to try the model.</p>
+        <div id="beta-result" hidden>
+          <div id="beta-output" class="translation-output"></div>
+        </div>
+        <details id="beta-candidate" class="beta-candidate" open hidden>
+          <summary>Unverified model candidate</summary>
+          <p class="translation-help">The model can omit or invent details. Compare this with the original.</p>
+          <div id="beta-candidate-text" class="translation-output" lang="x-skandisk"></div>
+        </details>
+        <p class="translation-help">One line, up to 400 characters. Swedish, Danish, and Norwegian Bokmål.</p>
+      </section>
     </div>
-    <section class="panel translation-evidence" aria-labelledby="beta-title" lang="en">
-      <h2 id="beta-title">Browser model (beta)</h2>
-      <p class="translation-help">Select a Skandisk model pack to draft from the same text and source language above. The files and text stay in this tab.</p>
-      <p><label for="model-files">Model pack files</label></p>
-      <input id="model-files" type="file" multiple aria-describedby="model-help">
-      <p class="translation-help" id="model-help">Select the model, shortlist, and vocabulary together. The beta accepts one line of up to 400 characters in Swedish, Danish, or Norwegian Bokmål.</p>
-      <p><label><input id="beta-inspect" type="checkbox"> Show an unverified model candidate separately</label></p>
-      <button id="beta-run" class="button secondary" type="submit" form="translation-form" disabled>Create rules and model drafts</button>
-      <p id="beta-status" class="translation-help" role="status"></p>
-      <div id="beta-result" hidden>
-        <h3>Beta result</h3>
-        <div id="beta-output" class="translation-output"></div>
-      </div>
-      <div id="beta-candidate" hidden>
-        <h3>Unverified model candidate</h3>
-        <p class="translation-help">The model can omit or invent details. Compare this with the original.</p>
-        <div id="beta-candidate-text" class="translation-output" lang="x-skandisk"></div>
-      </div>
-      <p class="translation-help"><a href="./bergamot/SOURCE.txt">Browser engine source and license</a></p>
-    </section>
     <section id="word-matches" class="panel translation-evidence" aria-labelledby="word-matches-heading" hidden>
       <h2 id="word-matches-heading" data-i18n="matches.heading">Word matches</h2>
       <div class="table-wrap">
@@ -120,6 +113,9 @@
           <thead><tr>
             <th scope="col" data-i18n="matches.input">Input</th>
             <th scope="col">Skandisk</th>
+            <th scope="col" data-i18n="source.swedish">Swedish</th>
+            <th scope="col" data-i18n="source.danish">Danish</th>
+            <th scope="col" data-i18n="source.bokmal">Norwegian Bokmål</th>
             <th scope="col" data-i18n="matches.meaning">English meaning</th>
           </tr></thead>
           <tbody id="word-match-rows"></tbody>
