@@ -1,0 +1,84 @@
+Skandisk uses a split licensing model separating original repository code from
+third-party runtimes, synthetic voice assets, and adapted lexical datasets.
+Nothing in this file alters or replaces the upstream licenses of third-party
+materials credited in learner-site/downloads/SOURCE_ATTRIBUTION.md and
+learner-site/downloads/successor/SOURCE_ATTRIBUTION.md.
+
+================================================================================
+1. Original Code, Scripts, and Site Templates — MIT License
+================================================================================
+
+Applies to original source code, build/packaging scripts, tests, workflows, and
+HTML/CSS/JS site templates authored for this repository (excluding third-party
+vendored files under learner-site/bergamot/ and data/media assets listed below).
+
+Copyright (c) 2026 Skandisk contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+2. Adapted Lexical Data, Curricula, and Wordlists — CC BY-SA 4.0 & Upstream Terms
+================================================================================
+
+Lexical data, curricula, translation bundles, and Anki decks/TSVs incorporate
+and adapt evidence from upstream Swedish, Danish, Norwegian, and frequency
+resources. Because DanNet and wordfreq data are licensed under CC BY-SA 4.0,
+adapted lexical compilations are distributed under Creative Commons Attribution-
+ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Individual upstream resources (including SALDO/SALDOm CC BY 4.0, Bokmålsordboka
+and Nynorskordboka CC BY 4.0, COR/NST/NB Uttale CC0 1.0, and Apertium
+GPL-2.0/GPL-3.0) retain their stated licenses and attribution requirements as
+documented in learner-site/downloads/SOURCE_ATTRIBUTION.md.
+
+================================================================================
+3. Vendored Browser Translation Engine — MPL-2.0
+================================================================================
+
+Files under learner-site/bergamot/ (bergamot-translator-worker.wasm,
+bergamot-translator-worker.js, translator-worker.js) are unmodified runtime
+artifacts from @mkljczk/bergamot-translator 0.4.16, licensed under the Mozilla
+Public License Version 2.0 (MPL-2.0). See learner-site/bergamot/LICENSE.txt and
+learner-site/bergamot/SOURCE.txt.
+
+================================================================================
+4. Synthetic TTS Audio & Danish Comparison Restriction
+================================================================================
+
+Synthetic pronunciation audio clips (learner-site/media/*-piper-v1.*,
+release-data/successor-preview/word-voices/, phrase-voices/, and bundled
+successor Anki media) were generated with Piper 1.8.0 (GPL-3.0-or-later).
+
+- Norwegian (no_NO-talesyntese-medium) and Swedish (sv_SE-nst-medium) Piper
+  voices use CC0/MIT documented training chains.
+- Danish Piper comparison clips (da_DK-talesyntese-medium, including
+  word-voices/da.zip, Danish phrase comparison clips, and Danish reference
+  clips) are built on a research-only noncommercial Lessac base (Blizzard 2013
+  Lessac terms: https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html)
+  and are restricted to noncommercial speech-synthesis research comparison only.
+
+================================================================================
+5. Experimental Browser Neural Pilot (2026-12-01) — Unattributed / Experimental
+================================================================================
+
+The opt-in binary files under learner-site/data/translation-beta-model/
+(version 2026-12-01) are an early 170,816-parameter experimental diagnostic
+pilot retained pending replacement with a fully attributed, reproducible
+checkpoint. They carry no separate license grant or provenance guarantee.
