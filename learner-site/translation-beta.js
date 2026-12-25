@@ -1,6 +1,7 @@
 const route = {from: 'nordic', to: 'skandisk'};
 const badPack = 'The model files could not be verified.';
 const form = document.querySelector('#translation-form');
+const enable = document.querySelector('#beta-enable');
 const status = document.querySelector('#beta-status');
 const result = document.querySelector('#beta-result');
 const output = document.querySelector('#beta-output');
@@ -8,6 +9,7 @@ const candidate = document.querySelector('#beta-candidate');
 const candidateText = document.querySelector('#beta-candidate-text');
 let session;
 let revision = 0;
+let lastDetail = null;
 const languages = new Set(['sv', 'da', 'nb']);
 
 async function loadPack() {
@@ -96,7 +98,10 @@ function resetResult() {
   revision++;
   result.hidden = true;
   candidate.hidden = true;
-  status.textContent = 'Type a sentence above to try the model.';
+  candidate.open = false;
+  status.textContent = enable?.checked
+    ? 'Experimental pilot enabled. Type a sentence above to test it locally.'
+    : 'Experimental browser pilot is off. Enable it above to test it locally.';
 }
 
 function closeSession() {
@@ -104,17 +109,18 @@ function closeSession() {
   session = undefined;
 }
 
-form.addEventListener('uscan:translationreset', resetResult);
-form.addEventListener('uscan:translation', async ({detail: {request, controlled}}) => {
+async function runBeta(detail) {
   resetResult();
+  if (!enable?.checked) return;
+  const {request, controlled} = detail;
   const {text, sourceLanguage: from} = request;
   if (!text.trim()) return;
   if (!languages.has(from)) {
-    status.textContent = 'The beta supports Swedish, Danish, and Norwegian Bokmål.';
+    status.textContent = 'The experimental pilot supports Swedish, Danish, and Norwegian Bokmål.';
     return;
   }
   if (/[\r\n]/u.test(text) || text.length > 400) {
-    status.textContent = 'The beta accepts one line of up to 400 characters.';
+    status.textContent = 'The experimental pilot accepts one line of up to 400 characters.';
     return;
   }
   const current = revision;
@@ -124,33 +130,61 @@ form.addEventListener('uscan:translation', async ({detail: {request, controlled}
     const ruleResult = controlled();
     const supported = ruleResult.status === 'draft' && ruleResult.counts.draftSentences === 1;
     if (supported) rulesDraft = ruleResult.text;
-    status.textContent = session ? 'Drafting on this device…' : 'Loading the browser model…';
+    status.textContent = session ? 'Drafting on this device…' : 'Loading the experimental pilot…';
     loading = session ??= loadPack();
     const loaded = await loading;
-    if (current !== revision) return;
+    if (current !== revision || !enable?.checked) return;
     const [prediction] = await loaded.call('translate', {
       models: [route],
       texts: [{text: '[' + from + '] ' + text, html: false, qualityScores: false}],
     });
-    if (current !== revision) return;
+    if (current !== revision || !enable?.checked) return;
     const draft = prediction?.target?.text;
     if (supported && draft === ruleResult.text) {
-      show(draft, 'x-skandisk', 'Model ' + loaded.version + ' and the sentence rules agree. Review this draft before using it.');
+      show(draft, 'x-skandisk', 'Pilot ' + loaded.version + ' and the sentence rules agree. Review this draft before using it.');
     } else {
       show(supported ? ruleResult.text : text, supported ? 'x-skandisk' : from,
-        supported ? 'Kept the rules result because the model disagrees.' :
+        supported ? 'Kept the rules result because the pilot disagrees.' :
           'The rules don’t cover this sentence. Original kept.');
       if (draft?.trim()) {
         candidateText.textContent = draft;
+        candidate.open = false;
         candidate.hidden = false;
       }
     }
   } catch (error) {
     if (loading && session === loading) closeSession();
     if (current === revision) {
-      const problem = error.message === badPack ? badPack : 'The model could not finish.';
+      const problem = error.message === badPack ? badPack : 'The pilot could not finish.';
       show(rulesDraft ?? text, rulesDraft === undefined ? from : 'x-skandisk',
         problem + (rulesDraft === undefined ? ' Original kept.' : ' Rules result kept.'));
     }
+  }
+}
+
+form.addEventListener('uscan:translationreset', () => {
+  lastDetail = null;
+  resetResult();
+});
+
+form.addEventListener('uscan:translation', ({detail}) => {
+  lastDetail = detail;
+  if (!enable?.checked) {
+    resetResult();
+    return;
+  }
+  runBeta(detail);
+});
+
+enable?.addEventListener('change', () => {
+  if (!enable.checked) {
+    resetResult();
+    closeSession();
+    return;
+  }
+  if (lastDetail?.request?.text?.trim()) {
+    runBeta(lastDetail);
+  } else {
+    resetResult();
   }
 });

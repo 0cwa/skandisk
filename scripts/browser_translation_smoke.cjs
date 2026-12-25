@@ -194,16 +194,38 @@ async function testMainViewport(viewport) {
       assert.equal(await page.locator('#word-matches').isHidden(), true);
       await noOverflow(page);
     });
-    await check(viewport.width, 'live_rules_and_hosted_model_share_the_input', async () => {
+    await check(viewport.width, 'live_rules_and_opt_in_hosted_model_share_the_input', async () => {
+      const betaAssetRequests = () => observed.requests.filter(row =>
+        /\/(?:data\/translation-beta-model(?:\.json|\/)|bergamot\/)/.test(new URL(row.url).pathname));
+      assert.equal(await page.locator('#beta-enable').isChecked(), false);
+      assert.equal(betaAssetRequests().length, 0);
       await page.locator('#translation-mode').selectOption('controlled');
       await page.locator('#source-text').fill('Hon somnar.');
-      await page.locator('#beta-candidate-text').waitFor();
+      await page.waitForFunction(() => document.querySelector('#translation-output')?.textContent === 'Hon somnar.'
+        && document.querySelector('#translation-status')?.dataset.state === 'unsupported');
+      await page.waitForTimeout(350);
+      assert.equal(betaAssetRequests().length, 0, 'model/WASM must not download before opt-in');
+      assert.equal(await page.locator('#beta-result').isHidden(), true);
+      assert.equal(await page.locator('#beta-candidate').isHidden(), true);
+      assert.equal(await page.locator('#beta-candidate').getAttribute('open'), null);
+      assert.match(await page.locator('#beta-status').textContent(), /off/i);
+
+      await page.locator('#beta-enable').check();
+      await page.locator('#beta-candidate').waitFor({state: 'visible'});
+      assert.ok(betaAssetRequests().length > 0, 'opt-in must load local pilot assets');
+      assert.equal(observed.external.length, 0);
       assert.equal(await page.locator('#translation-output').textContent(), 'Hon somnar.');
       assert.equal(await page.locator('#beta-output').textContent(), 'Hon somnar.');
+      assert.equal(await page.locator('#beta-candidate').getAttribute('open'), null, 'pilot candidate must stay collapsed by default');
+      assert.equal(await page.locator('#beta-candidate-text').isVisible(), false);
+      await page.locator('#beta-candidate summary').click();
+      await page.locator('#beta-candidate-text').waitFor({state: 'visible'});
       assert.ok((await page.locator('#beta-candidate-text').textContent()).trim());
       await page.locator('#clear-input').click();
       assert.equal(await page.locator('#beta-result').isHidden(), true);
       assert.equal(await page.locator('#beta-candidate').isHidden(), true);
+      await page.locator('#beta-enable').uncheck();
+      assert.equal(await page.locator('#beta-enable').isChecked(), false);
       await noOverflow(page);
     });
     await check(viewport.width, 'five_locales_accessible_selection_and_input_preservation', async () => {
