@@ -108,9 +108,9 @@
         },
         "controlled.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e93bff69db7cbbfa8aff41476192f99ce4c02995da3b4ed5314c7cd394cf1e94",
+          "source_sha256": "b76c77759b6a33c5440d4c8de730ba06811e12d73332d427c137164f6559c005",
           "status": "draft",
-          "text": "Håndterer kun en håndfuld enkle sætningsmønstre indtil videre. Alt andet bliver stående."
+          "text": "Eksperimentelt udkast: håndterer kun en håndfuld enkle sætningsmønstre indtil videre, ikke fulde oversættelser. Alt andet bliver stående."
         },
         "copy.failure": {
           "evidence_class": "model_proposed",
@@ -294,9 +294,9 @@
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
+          "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
           "status": "draft",
-          "text": "Skandisk oversætter."
+          "text": "Eksperimentel Skandisk-oversætter."
         },
         "learner.about.attribution": {
           "evidence_class": "model_proposed",
@@ -306,9 +306,9 @@
         },
         "learner.about.checks": {
           "evidence_class": "model_proposed",
-          "source_sha256": "609920221560c0ce940d298aef46f3c448102d8e23b4f5fea496ce5e4936c3a6",
+          "source_sha256": "3934587434b5978b5d541888e53448f8fff33310e18542fef53be944512698cf",
           "status": "draft",
-          "text": "Automatiske tjek holder buildet og ordbogslinkene i orden. Sproget og materialet udvikler sig stadig."
+          "text": "Automatiske tjek holder buildet og ordbogslinkene i orden. Betydninger, IPA og talesynteselyd er eksperimentelle, automatiserede udkast — de er endnu ikke afprøvet af modersmålstalere, og der er ikke lavet målinger af forståelse eller undervisningseffekt."
         },
         "learner.about.evidence": {
           "evidence_class": "model_proposed",
@@ -402,9 +402,9 @@
         },
         "learner.about.studySequence": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8578ca509ddff3a168020b4c6b40d7e2294c7dd00b60dc85cad17beadb4d80a6",
+          "source_sha256": "51baec6b34aa117b87be66c9bbe15829ab28ac619365ecd408e70f91b074ef56",
           "status": "draft",
-          "text": "Ordlisten sætter grundlæggende grammatikord først og derefter almindeligt ordforråd. Fremskridt i browseren holdes adskilt fra Anki."
+          "text": "Ordlisten sætter grundlæggende grammatikord først og derefter almindeligt ordforråd — rækkefølgen er et automatiseret udgangspunkt, ikke en testet optimal rækkefølge. Fremskridt i browseren holdes adskilt fra Anki."
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -462,9 +462,9 @@
         },
         "learner.downloads.historicalInclusion": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f43b3d2e861a5add82d394ea6359be147e92e9007837fc2528b0569ab43d0168",
+          "source_sha256": "b0c3b07ce0979ab63d4c1cdf3d339d2a7c59f85487b5acec01d30b1682e9f9ff",
           "status": "draft",
-          "text": "Ordlisten har {total} opslag og Anki-pakken har {cards} kort. Betydninger, IPA og lyd er tidlige udkast."
+          "text": "Ordlisten har {total} opslag og Anki-pakken har {cards} kort. Betydninger, IPA og lyd er eksperimentelle, automatiserede udkast; enighed og forståelse er ikke målt."
         },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
@@ -864,9 +864,9 @@
         },
         "learner.lesson.unverifiedSynthetic": {
           "evidence_class": "model_proposed",
-          "source_sha256": "dadf0e02503dac2febbfc8c382772e779280620ffacaccba2f1707f000cbdec6",
+          "source_sha256": "e7adb8eb313dcd9cf764d2f3009148b32bb0541d52083efb8c3b84286803df6f",
           "status": "draft",
-          "text": "Talesyntese"
+          "text": "Talesyntese (uprøvet udkast)"
         },
         "learner.lesson.wordPronunciation": {
           "evidence_class": "model_proposed",
@@ -1026,9 +1026,9 @@
         },
         "learner.sounds.draftNote": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e847f1642fa4d73ea2694288ba963b0d2975dc36ad1f43d2499bfc7f7737661c",
+          "source_sha256": "56439b3e762b1a3312a20bce71767a9e4500a07a4e21022f5f4d9548d9e00ca0",
           "status": "draft",
-          "text": "IPA-transskriptionerne og lydklippene her er computergenererede udkast med Piper TTS."
+          "text": "IPA-transskriptionerne og Piper-lydklippene her er eksperimentelle, automatiserede udkast. Ingen af dem er afprøvet af modersmålstalere."
         },
         "learner.sounds.find": {
           "evidence_class": "model_proposed",
@@ -1068,9 +1068,9 @@
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "87f355abd897798a5d05297c5e2ca898a1c010680751d56a140f87d94c0319bc",
+          "source_sha256": "07d9202c5932ecba2cbb8ed62941c12e409e69e0d5f524dfdef000364e05bcd9",
           "status": "draft",
-          "text": "Talesyntesestemmer, der læser tilsvarende ord på svensk, dansk og norsk bokmål."
+          "text": "Syntetiske talesyntesestemmer, der læser tilsvarende ord på svensk, dansk og norsk bokmål (ikketjekkede udkast; danske klip bruger en ikke-kommerciel Lessac-base kun til forskning)."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -1872,9 +1872,9 @@
         },
         "learner.about.provisionalValidation": {
           "evidence_class": "model_proposed",
-          "source_sha256": "651e63e5d8378750c32052e856f2c39481e908826d8b458187eefea968c60db3",
+          "source_sha256": "1af7bfea5ed8ab31ea455527fea64916d2c79ba1fa3410aa40328082d1d88391",
           "status": "draft",
-          "text": "Udtalen er stadig under arbejde."
+          "text": "Foreslåede udtaler og talesynteselyd er automatiserede udkast og er endnu ikke afprøvet af lyttere med sprogene som modersmål."
         },
         "learner.downloads.freshDeck": {
           "evidence_class": "model_proposed",
@@ -2094,9 +2094,9 @@
         },
         "controlled.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e93bff69db7cbbfa8aff41476192f99ce4c02995da3b4ed5314c7cd394cf1e94",
+          "source_sha256": "b76c77759b6a33c5440d4c8de730ba06811e12d73332d427c137164f6559c005",
           "status": "source",
-          "text": "Only handles a handful of simple sentence patterns so far. Anything else stays as typed."
+          "text": "Experimental draft: only handles a handful of simple sentence patterns so far, not full translations. Anything else stays as typed."
         },
         "copy.failure": {
           "evidence_class": "model_proposed",
@@ -2280,9 +2280,9 @@
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
+          "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
           "status": "source",
-          "text": "Skandisk translator."
+          "text": "Experimental Skandisk translator."
         },
         "learner.about.attribution": {
           "evidence_class": "model_proposed",
@@ -2292,9 +2292,9 @@
         },
         "learner.about.checks": {
           "evidence_class": "model_proposed",
-          "source_sha256": "609920221560c0ce940d298aef46f3c448102d8e23b4f5fea496ce5e4936c3a6",
+          "source_sha256": "3934587434b5978b5d541888e53448f8fff33310e18542fef53be944512698cf",
           "status": "source",
-          "text": "Automated checks keep the build and dictionary links in sync. Everything is still evolving as the project grows."
+          "text": "Automated checks keep the build and dictionary links in sync. Meanings, IPA, and TTS audio are experimental, automated drafts — they have not yet been validated by native listeners, and no comprehension or teaching-effectiveness measurements have been made."
         },
         "learner.about.evidence": {
           "evidence_class": "model_proposed",
@@ -2388,9 +2388,9 @@
         },
         "learner.about.studySequence": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8578ca509ddff3a168020b4c6b40d7e2294c7dd00b60dc85cad17beadb4d80a6",
+          "source_sha256": "51baec6b34aa117b87be66c9bbe15829ab28ac619365ecd408e70f91b074ef56",
           "status": "source",
-          "text": "The wordlist puts basic grammar words first, then general vocabulary. Browser progress stays separate from Anki."
+          "text": "The wordlist puts basic grammar words first, then general vocabulary — this sequence is an automated starting point, not a tested optimal order. Browser progress stays separate from Anki."
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -2448,9 +2448,9 @@
         },
         "learner.downloads.historicalInclusion": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f43b3d2e861a5add82d394ea6359be147e92e9007837fc2528b0569ab43d0168",
+          "source_sha256": "b0c3b07ce0979ab63d4c1cdf3d339d2a7c59f85487b5acec01d30b1682e9f9ff",
           "status": "source",
-          "text": "The wordlist has {total} entries and the Anki deck has {cards} cards. Meanings, IPA, and audio are early drafts."
+          "text": "The wordlist has {total} entries and the Anki deck has {cards} cards. Meanings, IPA, and audio are experimental, automated drafts; native-speaker agreement and comprehension have not been measured."
         },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
@@ -2850,9 +2850,9 @@
         },
         "learner.lesson.unverifiedSynthetic": {
           "evidence_class": "model_proposed",
-          "source_sha256": "dadf0e02503dac2febbfc8c382772e779280620ffacaccba2f1707f000cbdec6",
+          "source_sha256": "e7adb8eb313dcd9cf764d2f3009148b32bb0541d52083efb8c3b84286803df6f",
           "status": "source",
-          "text": "TTS audio"
+          "text": "TTS audio (unverified draft)"
         },
         "learner.lesson.wordPronunciation": {
           "evidence_class": "model_proposed",
@@ -3012,9 +3012,9 @@
         },
         "learner.sounds.draftNote": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e847f1642fa4d73ea2694288ba963b0d2975dc36ad1f43d2499bfc7f7737661c",
+          "source_sha256": "56439b3e762b1a3312a20bce71767a9e4500a07a4e21022f5f4d9548d9e00ca0",
           "status": "source",
-          "text": "The IPA and audio clips here are computer-generated drafts using Piper TTS."
+          "text": "The IPA and Piper TTS audio clips here are experimental, automated drafts. None have been validated by native listeners."
         },
         "learner.sounds.find": {
           "evidence_class": "model_proposed",
@@ -3054,9 +3054,9 @@
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "87f355abd897798a5d05297c5e2ca898a1c010680751d56a140f87d94c0319bc",
+          "source_sha256": "07d9202c5932ecba2cbb8ed62941c12e409e69e0d5f524dfdef000364e05bcd9",
           "status": "source",
-          "text": "Text-to-speech voices reading comparable words in Swedish, Danish, and Norwegian Bokmål."
+          "text": "Synthetic TTS voices reading comparable words in Swedish, Danish, and Norwegian Bokmål (unreviewed drafts; Danish clips use a research-only noncommercial Lessac base)."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -3858,9 +3858,9 @@
         },
         "learner.about.provisionalValidation": {
           "evidence_class": "model_proposed",
-          "source_sha256": "651e63e5d8378750c32052e856f2c39481e908826d8b458187eefea968c60db3",
+          "source_sha256": "1af7bfea5ed8ab31ea455527fea64916d2c79ba1fa3410aa40328082d1d88391",
           "status": "source",
-          "text": "Pronunciations are still a work in progress."
+          "text": "Proposed pronunciations and TTS audio are automated drafts and have not yet been validated by native listeners."
         },
         "learner.downloads.freshDeck": {
           "evidence_class": "model_proposed",
@@ -4080,9 +4080,9 @@
         },
         "controlled.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e93bff69db7cbbfa8aff41476192f99ce4c02995da3b4ed5314c7cd394cf1e94",
+          "source_sha256": "b76c77759b6a33c5440d4c8de730ba06811e12d73332d427c137164f6559c005",
           "status": "draft",
-          "text": "Håndterer bare en håndfull enkle setningsmønstre foreløpig. Alt annet blir stående som skrevet."
+          "text": "Eksperimentelt utkast: håndterer bare en håndfull enkle setningsmønstre foreløpig, ikke fulle oversettelser. Alt annet blir stående som skrevet."
         },
         "copy.failure": {
           "evidence_class": "model_proposed",
@@ -4266,9 +4266,9 @@
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
+          "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
           "status": "draft",
-          "text": "Skandisk oversetter."
+          "text": "Eksperimentell Skandisk-oversetter."
         },
         "learner.about.attribution": {
           "evidence_class": "model_proposed",
@@ -4278,9 +4278,9 @@
         },
         "learner.about.checks": {
           "evidence_class": "model_proposed",
-          "source_sha256": "609920221560c0ce940d298aef46f3c448102d8e23b4f5fea496ce5e4936c3a6",
+          "source_sha256": "3934587434b5978b5d541888e53448f8fff33310e18542fef53be944512698cf",
           "status": "draft",
-          "text": "Automatiske sjekker holder bygget og ordbokslenkene i orden. Språket og innholdet er fortsatt i utvikling."
+          "text": "Automatiske sjekker holder bygget og ordbokslenkene i orden. Betydninger, IPA og talesynteselyd er eksperimentelle, automatiserte utkast — de er ennå ikke prøvd av morsmålsbrukere, og det er ikke gjort målinger av forståelse eller undervisningseffekt."
         },
         "learner.about.evidence": {
           "evidence_class": "model_proposed",
@@ -4374,9 +4374,9 @@
         },
         "learner.about.studySequence": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8578ca509ddff3a168020b4c6b40d7e2294c7dd00b60dc85cad17beadb4d80a6",
+          "source_sha256": "51baec6b34aa117b87be66c9bbe15829ab28ac619365ecd408e70f91b074ef56",
           "status": "draft",
-          "text": "Ordlisten setter grunnleggende grammatikkord først og deretter vanlig ordforråd. Framgang i nettleseren holdes adskilt fra Anki."
+          "text": "Ordlisten setter grunnleggende grammatikkord først og deretter vanlig ordforråd — rekkefølgen er et automatisert utgangspunkt, ikke en testet optimal rekkefølge. Framgang i nettleseren holdes adskilt fra Anki."
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -4434,9 +4434,9 @@
         },
         "learner.downloads.historicalInclusion": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f43b3d2e861a5add82d394ea6359be147e92e9007837fc2528b0569ab43d0168",
+          "source_sha256": "b0c3b07ce0979ab63d4c1cdf3d339d2a7c59f85487b5acec01d30b1682e9f9ff",
           "status": "draft",
-          "text": "Ordlisten har {total} oppslag og Anki-stokken har {cards} kort. Betydninger, IPA og lyd er tidlige utkast."
+          "text": "Ordlisten har {total} oppslag og Anki-stokken har {cards} kort. Betydninger, IPA og lyd er eksperimentelle, automatiserte utkast; enighet og forståelse er ikke målt."
         },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
@@ -4836,9 +4836,9 @@
         },
         "learner.lesson.unverifiedSynthetic": {
           "evidence_class": "model_proposed",
-          "source_sha256": "dadf0e02503dac2febbfc8c382772e779280620ffacaccba2f1707f000cbdec6",
+          "source_sha256": "e7adb8eb313dcd9cf764d2f3009148b32bb0541d52083efb8c3b84286803df6f",
           "status": "draft",
-          "text": "Talesyntese"
+          "text": "Talesyntese (uprøvd utkast)"
         },
         "learner.lesson.wordPronunciation": {
           "evidence_class": "model_proposed",
@@ -4998,9 +4998,9 @@
         },
         "learner.sounds.draftNote": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e847f1642fa4d73ea2694288ba963b0d2975dc36ad1f43d2499bfc7f7737661c",
+          "source_sha256": "56439b3e762b1a3312a20bce71767a9e4500a07a4e21022f5f4d9548d9e00ca0",
           "status": "draft",
-          "text": "IPA-transkripsjonene og lydklippene her er datagenererte utkast med Piper TTS."
+          "text": "IPA-transkripsjonene og Piper-lydklippene her er eksperimentelle, automatiserte utkast. Ingen av dem er prøvd av morsmålsbrukere."
         },
         "learner.sounds.find": {
           "evidence_class": "model_proposed",
@@ -5040,9 +5040,9 @@
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "87f355abd897798a5d05297c5e2ca898a1c010680751d56a140f87d94c0319bc",
+          "source_sha256": "07d9202c5932ecba2cbb8ed62941c12e409e69e0d5f524dfdef000364e05bcd9",
           "status": "draft",
-          "text": "Talesyntesestemmer som leser tilsvarende ord på svensk, dansk og norsk bokmål."
+          "text": "Syntetiske talesyntesestemmer som leser tilsvarende ord på svensk, dansk og norsk bokmål (ikke-gjennomgåtte utkast; danske klipp bruker en ikke-kommersiell Lessac-base kun til forskning)."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -5844,9 +5844,9 @@
         },
         "learner.about.provisionalValidation": {
           "evidence_class": "model_proposed",
-          "source_sha256": "651e63e5d8378750c32052e856f2c39481e908826d8b458187eefea968c60db3",
+          "source_sha256": "1af7bfea5ed8ab31ea455527fea64916d2c79ba1fa3410aa40328082d1d88391",
           "status": "draft",
-          "text": "Uttalen er fortsatt under arbeid."
+          "text": "Foreslåtte uttaler og talesynteselyd er automatiserte utkast og er ennå ikke prøvd av lyttere med språkene som morsmål."
         },
         "learner.downloads.freshDeck": {
           "evidence_class": "model_proposed",
@@ -6066,9 +6066,9 @@
         },
         "controlled.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e93bff69db7cbbfa8aff41476192f99ce4c02995da3b4ed5314c7cd394cf1e94",
+          "source_sha256": "b76c77759b6a33c5440d4c8de730ba06811e12d73332d427c137164f6559c005",
           "status": "draft",
-          "text": "Klarer ennå bare noen få enkle setningsmønster. Alt annet står som før."
+          "text": "Eksperimentelt utkast: klarer ennå bare noen få enkle setningsmønster, ikke fulle oversättelser. Alt annet står som før."
         },
         "copy.failure": {
           "evidence_class": "model_proposed",
@@ -6252,9 +6252,9 @@
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
+          "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
           "status": "draft",
-          "text": "Skandisk oversätter."
+          "text": "Eksperimentell Skandisk-oversätter."
         },
         "learner.about.attribution": {
           "evidence_class": "model_proposed",
@@ -6264,9 +6264,9 @@
         },
         "learner.about.checks": {
           "evidence_class": "model_proposed",
-          "source_sha256": "609920221560c0ce940d298aef46f3c448102d8e23b4f5fea496ce5e4936c3a6",
+          "source_sha256": "3934587434b5978b5d541888e53448f8fff33310e18542fef53be944512698cf",
           "status": "draft",
-          "text": "Automatiske sjekker holder siden og kildelenkene i orden. Språket utvikler sig ennå."
+          "text": "Automatiske sjekker holder siden og kildelenkene i orden. Betydninger, IPA og talesyntese er eksperimentelle, automatiserte utkast — de er ennå ikke prøvd av modersmålstalere, og ingen målinger av forståelse er gjort."
         },
         "learner.about.evidence": {
           "evidence_class": "model_proposed",
@@ -6360,9 +6360,9 @@
         },
         "learner.about.studySequence": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8578ca509ddff3a168020b4c6b40d7e2294c7dd00b60dc85cad17beadb4d80a6",
+          "source_sha256": "51baec6b34aa117b87be66c9bbe15829ab28ac619365ecd408e70f91b074ef56",
           "status": "draft",
-          "text": "Ordlisten setter vanlige grammatikkord først, så resten av ordforrådet. Framgangen i nettleseren og i Anki holdes hver for sig."
+          "text": "Ordlisten setter vanlige grammatikord først, så resten av ordforrådet — rekkefølgen er et automatisert utgangspunkt, ikke en testet optimal rekkefølge. Framgangen i nettleseren og i Anki holdes hver for sig."
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -6420,9 +6420,9 @@
         },
         "learner.downloads.historicalInclusion": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f43b3d2e861a5add82d394ea6359be147e92e9007837fc2528b0569ab43d0168",
+          "source_sha256": "b0c3b07ce0979ab63d4c1cdf3d339d2a7c59f85487b5acec01d30b1682e9f9ff",
           "status": "draft",
-          "text": "Ordlisten har {total} poster og Anki-pakken har {cards} kort. Betydninger, IPA og lyd er tidlige utkast."
+          "text": "Ordlisten har {total} poster og Anki-pakken har {cards} kort. Betydninger, IPA og lyd er eksperimentelle, automatiserte utkast; enighet og forståelse er ikke målt."
         },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
@@ -6822,9 +6822,9 @@
         },
         "learner.lesson.unverifiedSynthetic": {
           "evidence_class": "model_proposed",
-          "source_sha256": "dadf0e02503dac2febbfc8c382772e779280620ffacaccba2f1707f000cbdec6",
+          "source_sha256": "e7adb8eb313dcd9cf764d2f3009148b32bb0541d52083efb8c3b84286803df6f",
           "status": "draft",
-          "text": "Talesyntese"
+          "text": "Talesyntese (uprøvd utkast)"
         },
         "learner.lesson.wordPronunciation": {
           "evidence_class": "model_proposed",
@@ -6984,9 +6984,9 @@
         },
         "learner.sounds.draftNote": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e847f1642fa4d73ea2694288ba963b0d2975dc36ad1f43d2499bfc7f7737661c",
+          "source_sha256": "56439b3e762b1a3312a20bce71767a9e4500a07a4e21022f5f4d9548d9e00ca0",
           "status": "draft",
-          "text": "IPA og lydklippene her er laget med Piper talesyntese."
+          "text": "IPA og Piper-lydklippene her er eksperimentelle, automatiserte utkast. Ingen av dem er prøvd av modersmålstalere."
         },
         "learner.sounds.find": {
           "evidence_class": "model_proposed",
@@ -7026,9 +7026,9 @@
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "87f355abd897798a5d05297c5e2ca898a1c010680751d56a140f87d94c0319bc",
+          "source_sha256": "07d9202c5932ecba2cbb8ed62941c12e409e69e0d5f524dfdef000364e05bcd9",
           "status": "draft",
-          "text": "Talesyntesestemmer som leser tilsvarende ord på svensk, dansk og norsk bokmål."
+          "text": "Syntetiske talesyntesestemmer som leser tilsvarende ord på svensk, dansk og norsk bokmål (ikke gjennomgått; danske klipp bruker en ikke-kommersiell Lessac-base kun for forskning)."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -7830,9 +7830,9 @@
         },
         "learner.about.provisionalValidation": {
           "evidence_class": "model_proposed",
-          "source_sha256": "651e63e5d8378750c32052e856f2c39481e908826d8b458187eefea968c60db3",
+          "source_sha256": "1af7bfea5ed8ab31ea455527fea64916d2c79ba1fa3410aa40328082d1d88391",
           "status": "draft",
-          "text": "Uttalen er ennå under arbeid."
+          "text": "Foreslåtte uttaler og talesyntese er automatiserte utkast og er ennå ikke prøvd av modersmålstalere."
         },
         "learner.downloads.freshDeck": {
           "evidence_class": "model_proposed",
@@ -8052,9 +8052,9 @@
         },
         "controlled.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e93bff69db7cbbfa8aff41476192f99ce4c02995da3b4ed5314c7cd394cf1e94",
+          "source_sha256": "b76c77759b6a33c5440d4c8de730ba06811e12d73332d427c137164f6559c005",
           "status": "draft",
-          "text": "Klarar bara en handfull enkla meningsmönster än så länge. Allt annat lämnas som det står."
+          "text": "Experimentellt utkast: klarar bara en handfull enkla meningsmönster än så länge, inte fullständiga översättningar. Allt annat lämnas som det står."
         },
         "copy.failure": {
           "evidence_class": "model_proposed",
@@ -8238,9 +8238,9 @@
         },
         "footer.scope": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ab47cc2070e0e182e304372bb6b6490902ec3dc93aea48a39b3cf1a47e9b4b4b",
+          "source_sha256": "e3a54525f24d7825cd8a7219d909710dff34aa9a0f58457c9b053291ba43440e",
           "status": "draft",
-          "text": "Skandisk översättare."
+          "text": "Experimentell Skandisk-översättare."
         },
         "learner.about.attribution": {
           "evidence_class": "model_proposed",
@@ -8250,9 +8250,9 @@
         },
         "learner.about.checks": {
           "evidence_class": "model_proposed",
-          "source_sha256": "609920221560c0ce940d298aef46f3c448102d8e23b4f5fea496ce5e4936c3a6",
+          "source_sha256": "3934587434b5978b5d541888e53448f8fff33310e18542fef53be944512698cf",
           "status": "draft",
-          "text": "Automatiska kontroller håller bygget och ordbokslänkarna i ordning. Språket och materialet fortsätter att utvecklas efter hand."
+          "text": "Automatiska kontroller håller bygget och ordbokslänkarna i ordning. Betydelser, IPA och talsyntesljud är experimentella, automatiserade utkast — de har ännu inte prövats av modersmålstalare, och inga mätningar av förståelse eller undervisningseffekt har gjorts."
         },
         "learner.about.evidence": {
           "evidence_class": "model_proposed",
@@ -8346,9 +8346,9 @@
         },
         "learner.about.studySequence": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8578ca509ddff3a168020b4c6b40d7e2294c7dd00b60dc85cad17beadb4d80a6",
+          "source_sha256": "51baec6b34aa117b87be66c9bbe15829ab28ac619365ecd408e70f91b074ef56",
           "status": "draft",
-          "text": "Ordlistan börjar med grundläggande grammatikord och fortsätter med vanligt ordförråd. Framsteg i webbläsaren hålls isär från Anki."
+          "text": "Ordlistan börjar med grundläggande grammatikord och fortsätter med vanligt ordförråd — ordningen är en automatiserad startpunkt, inte en testad optimal ordning. Framsteg i webbläsaren hålls isär från Anki."
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -8406,9 +8406,9 @@
         },
         "learner.downloads.historicalInclusion": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f43b3d2e861a5add82d394ea6359be147e92e9007837fc2528b0569ab43d0168",
+          "source_sha256": "b0c3b07ce0979ab63d4c1cdf3d339d2a7c59f85487b5acec01d30b1682e9f9ff",
           "status": "draft",
-          "text": "Ordlistan har {total} poster och Anki-kortleken har {cards} kort. Betydelser, IPA och ljud är tidiga utkast."
+          "text": "Ordlistan har {total} poster och Anki-kortleken har {cards} kort. Betydelser, IPA och ljud är experimentella, automatiserade utkast; samstämmighet och förståelse har inte mätts."
         },
         "learner.downloads.import": {
           "evidence_class": "model_proposed",
@@ -8808,9 +8808,9 @@
         },
         "learner.lesson.unverifiedSynthetic": {
           "evidence_class": "model_proposed",
-          "source_sha256": "dadf0e02503dac2febbfc8c382772e779280620ffacaccba2f1707f000cbdec6",
+          "source_sha256": "e7adb8eb313dcd9cf764d2f3009148b32bb0541d52083efb8c3b84286803df6f",
           "status": "draft",
-          "text": "Talsyntes"
+          "text": "Talsyntes (ogranskat utkast)"
         },
         "learner.lesson.wordPronunciation": {
           "evidence_class": "model_proposed",
@@ -8970,9 +8970,9 @@
         },
         "learner.sounds.draftNote": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e847f1642fa4d73ea2694288ba963b0d2975dc36ad1f43d2499bfc7f7737661c",
+          "source_sha256": "56439b3e762b1a3312a20bce71767a9e4500a07a4e21022f5f4d9548d9e00ca0",
           "status": "draft",
-          "text": "IPA-transkriptionerna och ljudklippen här är datorgenererade utkast med Piper TTS."
+          "text": "IPA-transkriptionerna och Piper-ljudklippen här är experimentella, automatiserade utkast. Inget av dem har prövats av modersmålstalare."
         },
         "learner.sounds.find": {
           "evidence_class": "model_proposed",
@@ -9012,9 +9012,9 @@
         },
         "learner.sounds.nativeDetails": {
           "evidence_class": "model_proposed",
-          "source_sha256": "87f355abd897798a5d05297c5e2ca898a1c010680751d56a140f87d94c0319bc",
+          "source_sha256": "07d9202c5932ecba2cbb8ed62941c12e409e69e0d5f524dfdef000364e05bcd9",
           "status": "draft",
-          "text": "Talsyntesröster som läser motsvarande ord på svenska, danska och norskt bokmål."
+          "text": "Syntetiska talsyntesröster som läser motsvarande ord på svenska, danska och norskt bokmål (ogranskade utkast; danska klipp använder en icke-kommersiell Lessac-bas endast för forskning)."
         },
         "learner.sounds.noAudio": {
           "evidence_class": "model_proposed",
@@ -9816,9 +9816,9 @@
         },
         "learner.about.provisionalValidation": {
           "evidence_class": "model_proposed",
-          "source_sha256": "651e63e5d8378750c32052e856f2c39481e908826d8b458187eefea968c60db3",
+          "source_sha256": "1af7bfea5ed8ab31ea455527fea64916d2c79ba1fa3410aa40328082d1d88391",
           "status": "draft",
-          "text": "Uttalet är fortfarande under arbete."
+          "text": "Föreslagna uttal och talsyntesljud är automatiserade utkast och har ännu inte prövats av lyssnare med språken som modersmål."
         },
         "learner.downloads.freshDeck": {
           "evidence_class": "model_proposed",

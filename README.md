@@ -16,7 +16,7 @@
   <strong><a href="https://signal.group/#CjQKICGMGu_AxuyjhJ1YlZSdOzc7raB5SyDjhheX-iyTV3_jEhCnAlpN9yuAZUtppQwJyreT">Join the Signal group →</a></strong>
 </p>
 
-Skandisk is a shared Scandinavian language built from Swedish, Danish, and Norwegian dictionaries and pronunciation data. The idea is a common written and spoken form that speakers of all three languages can follow right away.
+Skandisk is an experimental, automated draft of a shared Scandinavian language built from Swedish, Danish, and Norwegian dictionaries and pronunciation data. Meanings, IPA, and synthetic TTS audio have not yet been validated by native listeners, and no comprehension or optimality measurements have been made.
 
 [![Skandisk learning guide showing a vocabulary card for ni, the plural you](.github/images/skandisk-learning-guide.webp)](https://skandisk.org/)
 
@@ -24,7 +24,7 @@ Skandisk is a shared Scandinavian language built from Swedish, Danish, and Norwe
 
 - **[First lesson](https://skandisk.org/#learn/first-words)** — pronouns, examples, audio, and a short quiz.
 - **[Wordlist](https://skandisk.org/#words)** — meanings, grammar notes, and dictionary sources.
-- **[Pronunciation](https://skandisk.org/#pronunciation)** — IPA sound guide and text-to-speech clips in Swedish, Danish, and Norwegian voices.
+- **[Pronunciation](https://skandisk.org/#pronunciation)** — draft IPA sound guide and synthetic text-to-speech clips in Swedish, Danish (noncommercial research comparison), and Norwegian voices.
 - **[Anki decks](https://skandisk.org/#downloads)** — offline flashcards and the raw `.tsv` wordlist.
 - **[Translator](https://skandisk.org/translation.html)** — word lookup plus a few basic sentence patterns.
 
@@ -51,6 +51,15 @@ python implementation/uscan_skandisk_presentation_v11.py --source-site work/tran
 python -m http.server --directory work/skandisk
 ```
 
-This local build includes 1,853 baseline entries and an Anki deck (the live site at skandisk.org layers the 2,008-entry successor preview on top — see `.github/workflows/deploy-pages.yml`). The translator handles word lookup and a small set of sentence patterns, leaving unsupported sentences as typed.
+This local build includes 1,853 baseline entries and an Anki deck (the live site at skandisk.org layers the 2,008-entry successor preview on top — see `.github/workflows/deploy-pages.yml`). The rule-based translator handles word lookup and a small set of sentence patterns, leaving unsupported sentences as typed; the hosted browser neural pilot is opt-in and experimental.
 
-Browser checks live in [.github/workflows/translation-browser.yml](.github/workflows/translation-browser.yml). Third-party dictionary and audio sources keep their original licenses; no project-wide license has been chosen yet.
+Browser checks live in [.github/workflows/translation-browser.yml](.github/workflows/translation-browser.yml).
+
+## Licensing
+
+See [LICENSE](LICENSE) and [SOURCE_ATTRIBUTION.md](learner-site/downloads/SOURCE_ATTRIBUTION.md) for full split terms:
+
+- Original code, build scripts, and site templates in this repository are under the **MIT License**.
+- Adapted lexical compilations and wordlists are under **CC BY-SA 4.0** (due to DanNet and `wordfreq` ShareAlike terms), while upstream dictionaries retain their original licenses (`CC BY 4.0`, `CC0 1.0`, `GPL-2.0`/`GPL-3.0`).
+- Vendored Bergamot (`learner-site/bergamot/`) is under **MPL-2.0**; Piper TTS is **GPL-3.0-or-later**; Danish Piper comparison audio uses a **research-only noncommercial Lessac base** (Blizzard 2013 terms).
+- The opt-in `2026-12-01` browser neural pilot (`learner-site/data/translation-beta-model/*`) is an unattributed experimental diagnostic checkpoint pending replacement.

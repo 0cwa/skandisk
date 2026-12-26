@@ -27,17 +27,27 @@ jobs:
       - name: Build and verify the learner site
         run: |
           sha256sum --check <<'EOF'
-          021f25f8092ba5cb70c78c7d6fbb6de78169f4cf91b51e3b9d699c146e97dc0d  learner-site/downloads/successor/README.txt
+          e418c4aa08e550813b36f820b481e95127b35b6b8ee2739f1a64c00c6065a607  learner-site/downloads/successor/README.txt
           37892e62bdb5dbf37f9fcee469eb869b64f734f2d86ce363f5f84d723137ca29  learner-site/downloads/successor/SOURCE_ATTRIBUTION.md
           4cc54d829aded35c8ce01cd361a17a1b147ba24a255dd11e6092361f9e0d4f68  learner-site/downloads/successor/successor-fresh.apkg
           4cc54d829aded35c8ce01cd361a17a1b147ba24a255dd11e6092361f9e0d4f68  learner-site/downloads/successor/successor-upgrade.apkg
           97090d987383f9ca94dd08a1eaab25662331179213d00cdc3c9109fd22c2764d  learner-site/downloads/successor/successor-upgrade-prior-preview.apkg
           6ca59c710463afe647c190941e250711e7447c2378843922c90451339c57e559  learner-site/downloads/successor/successor.tsv
+          25cb291e6135eff5deb6fb9ebdf29e161dac89c9a46cc187aaac759a1c8b73b6  learner-site/downloads/manifest.json
+          f14e5df9aeb5eb189ec733848b914b7470a9409d0fbea13f57a2b498c1eb09f3  learner-site/downloads/README.txt
+          ef08ad85180b7a1d0c453f338f375b937494db627f9424cfa7817a47c704acc7  learner-site/downloads/SOURCE_ATTRIBUTION.md
           293e381d99e34830d5450118fa1514610db20db1b72ac3fd8a6a65d8236b8ee3  release-data/successor-preview/piper-audio-overlay-v1.json
           64cb1228f459eec1dc2739435de9c4052bb562ab32b8846bf0ab52a95baa5a0b  learner-site/lesson-audio-manifest.json
           57b8b179d97b4310e397df494b81abc126adacf703440b6c3ecbcac24c29555f  learner-site/downloads/piper-reference-manifest.json
           5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7  release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json
           181aacbc19d900a309be84309428e91c220687d1ce432b3a0dfc18ce80911663  release-data/successor-preview/lineage.json
+          d24dc83c7bfcd1fd2f1b717b2179839b020a09fd6e86ef61ca2124f8315e738d  learner-site/data/translation-beta-model.json
+          ea5f5b814baba7739b028c5c769847f0a0da08fac54dcca9219690d9fa7e650c  learner-site/data/translation-beta-model/model.intgemm.alphas.bin
+          749ef310e9ef3c47d97173712a77a0b50afc4eebfc6f9b29fac6648a16d31f56  learner-site/data/translation-beta-model/lex.s2t.bin
+          504429a09873527768ab6bee92305a5029321eb11034fb6ce0a3e76a59d82757  learner-site/data/translation-beta-model/vocab.spm
+          735d4d95ede043c48f146b9a89336077f18885ad30b7e9a6a86c51a73ca02e7b  learner-site/bergamot/bergamot-translator-worker.wasm
+          bc2fc98d859845162817f9526c39eb1ca4805f7149dfebc0fbcda4d2af68e13c  learner-site/bergamot/bergamot-translator-worker.js
+          90257af9ee0758983501bdce77ca7ec168cd7360d4689298c20a81b0251d6b62  learner-site/bergamot/translator-worker.js
           EOF
           python implementation/uscan_translation_bundle_v11.py --verify
           python scripts/build_translation_site.py --base-site learner-site --output work/translated --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --audio-mapping release-data/successor-preview/piper-audio-overlay-v1.json --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json

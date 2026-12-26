@@ -49,6 +49,9 @@
 .translation-evidence{margin-top:25px;max-width:none}
 .translation-model-panel h2{font-size:21px;margin:0}
 .translation-model-panel .translation-output{min-height:0}
+.beta-opt-in{margin:12px 0}
+.beta-opt-in label{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.beta-opt-in input{margin-top:3px;flex:0 0 auto}
 .beta-candidate{margin-top:16px}
 .beta-candidate summary{cursor:pointer}
 .translation-evidence ol{padding-left:26px}

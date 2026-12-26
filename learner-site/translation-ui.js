@@ -80,7 +80,7 @@
     'result.legend': 'Highlighted words were either unmatched or had more than one meaning. Check the breakdown below for options.',
     'evidence.description': "Dictionary matches don't read sentence context, so check other meanings below if a word looks off.",
     'controlled.heading': 'Sentence result',
-    'controlled.warning': 'Only handles a handful of simple sentence patterns so far. Anything else stays as typed.',
+    'controlled.warning': 'Experimental draft: only handles a handful of simple sentence patterns so far, not full translations. Anything else stays as typed.',
     'controlled.draft': 'Matched supported sentence patterns',
     'controlled.partial': 'Partial draft — some sentences were left unchanged',
     'controlled.unsupported': 'No sentence matched a supported pattern',

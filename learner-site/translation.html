@@ -48,7 +48,7 @@
       <h1 data-i18n="page.heading">Translate to Skandisk</h1>
       <p class="lead" data-i18n="page.intro">Look up words and phrases from English, Swedish, Danish, or Norwegian Bokmål, or try a few simple sentence patterns.</p>
     </header>
-    <p id="translation-warning" class="notice translation-limit">Only handles a handful of simple sentence patterns so far. Anything else stays as typed.</p>
+    <p id="translation-warning" class="notice translation-limit">Experimental draft: only handles a handful of simple sentence patterns so far, not full translations. Anything else stays as typed.</p>
     <div class="translation-scope-note">
       <p class="translation-help" data-i18n="controlled.scope">For single words or anything outside those patterns, switch to “Words and phrases”.</p>
       <p class="translation-example" hidden><span id="translation-example"></span> <button id="use-example" type="button" class="button small secondary" data-i18n="controlled.useExample">Try this example</button></p>
@@ -93,17 +93,21 @@
         <p id="copy-status" class="translation-help" role="status" aria-live="polite"></p>
       </section>
       <section class="panel translation-model-panel" aria-labelledby="beta-title" lang="en">
-        <h2 id="beta-title">Browser model (beta)</h2>
-        <p id="beta-status" class="translation-help" role="status">Type a sentence above to try the model.</p>
+        <h2 id="beta-title">Experimental browser pilot (opt-in)</h2>
+        <p class="translation-help">Off by default. The hosted <code>2026-12-01</code> file is a tiny experimental diagnostic pilot with an incomplete vocabulary—it can omit or invent words and is not a general Skandisk translator.</p>
+        <p class="beta-opt-in">
+          <label for="beta-enable"><input id="beta-enable" type="checkbox" autocomplete="off"> Enable experimental browser model (pilot)</label>
+        </p>
+        <p id="beta-status" class="translation-help" role="status">Experimental browser pilot is off. Enable it above to test it locally.</p>
         <div id="beta-result" hidden>
           <div id="beta-output" class="translation-output"></div>
         </div>
-        <details id="beta-candidate" class="beta-candidate" open hidden>
-          <summary>Unverified model candidate</summary>
-          <p class="translation-help">The model can omit or invent details. Compare this with the original.</p>
+        <details id="beta-candidate" class="beta-candidate" hidden>
+          <summary>Unverified pilot output</summary>
+          <p class="translation-help">The pilot can omit or invent details. Compare this with the original.</p>
           <div id="beta-candidate-text" class="translation-output" lang="x-skandisk"></div>
         </details>
-        <p class="translation-help">One line, up to 400 characters. Swedish, Danish, and Norwegian Bokmål.</p>
+        <p class="translation-help">When enabled, runs locally in your browser with SHA-256 verification, zero external requests, and zero saved input. One line, up to 400 characters (Swedish, Danish, or Norwegian Bokmål).</p>
       </section>
     </div>
     <section id="word-matches" class="panel translation-evidence" aria-labelledby="word-matches-heading" hidden>
@@ -138,7 +142,7 @@
     <noscript><p class="notice">JavaScript is required to run the translator. You can still browse the <a href="./index.html">learning guide</a> and download the wordlists.</p></noscript>
   </main>
   <footer class="site-footer translation-footer">
-    <div><strong>Skandisk</strong><p data-i18n="footer.scope">Skandisk translator.</p></div>
+    <div><strong>Skandisk</strong><p data-i18n="footer.scope">Experimental Skandisk translator.</p></div>
     <a class="contribute-link" href="https://github.com/0cwa/skandisk">
       <img src="./media/github.svg" width="17" height="17" alt="">
       <span data-i18n="site.contribute">Contribute on GitHub</span>
