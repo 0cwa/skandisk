@@ -1,59 +1,69 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-i18n-title="v2dict.title">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#193d37">
-  <meta name="description" content="Search the Skandisk v2 dictionary: 3,225 concepts with full inflections, Norwegian-anchored IPA, å æ ø / å ä ö equivalence, and false-friend warnings for English, Danish, Swedish, and Norwegian speakers.">
+  <meta name="description" content="Search the Skandisk v2 dictionary: 3,225 concepts with full inflections, Norwegian-anchored IPA, Piper audio, å æ ø / å ä ö equivalence, and false-friend warnings.">
   <title>v2 Dictionary · Skandisk</title>
   <link rel="icon" type="image/svg+xml" href="./media/skandisk-emblem.svg">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./translation.css">
   <link rel="stylesheet" href="./v2-dictionary.css">
+  <script src="./localization.js" defer></script>
   <script src="./v2-dictionary.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#v2-main">Skip to content</a>
+  <a class="skip-link" href="#v2-main" data-i18n="learner.skip">Skip to content</a>
   <header class="site-header learning-header">
-    <a class="brand" href="./index.html#start" aria-label="Skandisk home">
+    <a class="brand" href="./index.html#start" data-locale-href="./index.html#start" aria-label="Skandisk home" data-i18n-aria-label="learner.homeLink">
       <img class="brand-emblem" src="./media/skandisk-emblem.svg" width="48" height="48" alt="">
       <span><strong>Skandisk</strong></span>
     </a>
-    <nav aria-label="Main navigation">
-      <a href="./index.html#start">Overview</a>
-      <a href="./index.html#learn">Grammar</a>
-      <a href="./dictionary.html" aria-current="page">v2 Dictionary</a>
-      <a href="./index.html#words">Wordlist (0.4)</a>
-      <a href="./index.html#pronunciation">Pronunciation</a>
-      <a href="./index.html#downloads">Downloads</a>
-      <a href="./translation.html">Translate</a>
+    <div class="locale-control">
+      <label for="interface-locale" data-i18n="locale.label">Interface language</label>
+      <select id="interface-locale" data-locale-selector aria-label="Interface language" data-i18n-aria-label="locale.label"><option value="en">English</option></select>
+    </div>
+    <nav aria-label="Main navigation" data-i18n-aria-label="learner.navigation">
+      <a href="./index.html#start" data-locale-href="./index.html#start" data-i18n="nav.overview">Overview</a>
+      <a href="./index.html#learn" data-locale-href="./index.html#learn" data-i18n="nav.grammar">Grammar</a>
+      <a href="./dictionary.html" data-locale-href="./dictionary.html" data-i18n="nav.v2Dictionary" aria-current="page">v2 Dictionary</a>
+      <a href="./index.html#words" data-locale-href="./index.html#words" data-i18n="nav.legacyWordlist">Wordlist (0.4)</a>
+      <a href="./index.html#pronunciation" data-locale-href="./index.html#pronunciation" data-i18n="nav.pronunciation">Pronunciation</a>
+      <a href="./index.html#downloads" data-locale-href="./index.html#downloads" data-i18n="nav.downloads">Downloads</a>
+      <a href="./translation.html" data-locale-href="./translation.html" data-i18n="nav.translate">Translate</a>
     </nav>
     <div class="header-actions">
-      <a class="contribute-link" href="https://github.com/0cwa/skandisk" aria-label="Contribute on GitHub">
+      <a class="contribute-link" href="https://github.com/0cwa/skandisk" aria-label="Contribute on GitHub" data-i18n-aria-label="site.contribute">
         <img src="./media/github.svg" width="17" height="17" alt="">
         <span>GitHub</span>
       </a>
-      <a class="matrix-link" href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org" aria-label="Join Skandisk on Matrix">Matrix</a>
-      <a class="signal-link" href="https://signal.group/#CjQKICGMGu_AxuyjhJ1YlZSdOzc7raB5SyDjhheX-iyTV3_jEhCnAlpN9yuAZUtppQwJyreT" aria-label="Join the Signal group">Signal</a>
+      <a class="matrix-link" href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org" aria-label="Join Skandisk on Matrix" data-i18n-aria-label="site.matrix">Matrix</a>
+      <a class="signal-link" href="https://signal.group/#CjQKICGMGu_AxuyjhJ1YlZSdOzc7raB5SyDjhheX-iyTV3_jEhCnAlpN9yuAZUtppQwJyreT" aria-label="Join the Signal group" data-i18n-aria-label="site.signal">Signal</a>
     </div>
   </header>
+  <div class="localization-notes">
+    <p data-localization-status role="status">Loading interface translations…</p>
+    <p data-locale-warning class="notice" hidden></p>
+  </div>
   <main id="v2-main" tabindex="-1">
-    <div class="loading">Loading the Skandisk v2 dictionary…</div>
+    <div class="loading" data-i18n="v2dict.loading">Loading the Skandisk v2 dictionary…</div>
   </main>
   <footer class="site-footer">
-    <div><strong>Skandisk</strong><br><span>A shared Scandinavian language.</span></div>
-    <p><span>Skandisk v2 draft · model-proposed, not yet validated by native listeners</span><br><a href="./index.html#about">About &amp; sources</a> <span aria-hidden="true">↗</span></p>
+    <div><strong>Skandisk</strong><br><span data-i18n="learner.footDesc">A shared Scandinavian language.</span></div>
+    <p><span data-i18n="v2dict.footerStatus">Skandisk v2 draft · automated, not yet validated by native listeners</span><br><a href="./index.html#about" data-locale-href="./index.html#about" data-i18n="nav.about">About &amp; sources</a> <span aria-hidden="true">↗</span></p>
     <a class="contribute-link" href="https://github.com/0cwa/skandisk">
       <img src="./media/github.svg" width="17" height="17" alt="">
-      <span>Contribute on GitHub</span>
+      <span data-i18n="site.contribute">Contribute on GitHub</span>
     </a>
-    <a class="matrix-link" href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org">Join Skandisk on Matrix</a>
-    <a class="signal-link" href="https://signal.group/#CjQKICGMGu_AxuyjhJ1YlZSdOzc7raB5SyDjhheX-iyTV3_jEhCnAlpN9yuAZUtppQwJyreT">Join the Signal group</a>
+    <a class="matrix-link" href="https://link.sable.moe/#/%23skandisk%3Aworldethicaldataforum.org" data-i18n="site.matrix">Join Skandisk on Matrix</a>
+    <a class="signal-link" href="https://signal.group/#CjQKICGMGu_AxuyjhJ1YlZSdOzc7raB5SyDjhheX-iyTV3_jEhCnAlpN9yuAZUtppQwJyreT" data-i18n="site.signal">Join the Signal group</a>
   </footer>
   <noscript><p class="notice">JavaScript is required to search the interactive v2 dictionary. You can still download the <a href="./downloads/v2/skandisk-v2-dictionary.tsv">full v2 wordlist (.tsv)</a> directly.</p></noscript>
   <dialog id="v2-dialog" aria-labelledby="v2-word-title">
     <div class="dialog-top">
-      <span class="eyebrow">Skandisk v2 entry</span>
-      <button id="v2-close" type="button" class="icon-button" aria-label="Close word details">✕</button>
+      <span class="eyebrow" data-i18n="v2dict.entryEyebrow">Skandisk v2 entry</span>
+      <button id="v2-close" type="button" class="icon-button" aria-label="Close word details" data-i18n-aria-label="learner.closeDictionary">✕</button>
     </div>
     <div id="v2-dialog-content"></div>
   </dialog>

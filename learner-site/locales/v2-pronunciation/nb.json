@@ -1,0 +1,199 @@
+{
+  "schema": "skandisk_v2_pronunciation_locale_v1",
+  "locale": "nb",
+  "source_sha256": "637287160c6b389ad43fe50c6b34e777fe41913f5525b2811f0d4657fd1f71f8",
+  "claim_boundary": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordboken (3 225 begreper). IPA-mål og syntetiske Piper TTS-klipp er automatiske utkast og er ennå ikke validert av morsmålstalere.",
+  "rules": {
+    "anchor": {
+      "title": "Norskforankret tydelig uttale",
+      "rule": "Hvert ord i Skandisk v2 har ett tydelig uttalt, norskforankret IPA-mål. Verken svensk/norsk tonelag eller dansk stød kreves."
+    },
+    "orthography": {
+      "title": "å æ ø og å ä ö uttales likt",
+      "rule": "Enten et ord skrives med norsk/dansk å æ ø eller svensk å ä ö (f.eks. køre / köre, være / väre), er uttalen helt lik."
+    },
+    "soft-k": {
+      "title": "Myk k foran fremre vokaler: /kj/ (godkjent: [ç, ɕ, kʲ])",
+      "rule": "I hjemlige ord uttales k foran i, y, ø/ö eller ei/øy som /kj/. Norsk [ç], svensk [ɕ] og palatalisert [kʲ] er alle godkjente talervarianter."
+    },
+    "soft-g": {
+      "title": "Myk g foran fremre vokaler: /j/ (godkjent: [ɡ])",
+      "rule": "I hjemlige ord uttales g foran i, y, ø/ö eller ei/øy som /j/. Hard [ɡ] er en godkjent talervariant."
+    },
+    "soft-sk": {
+      "title": "Hjemlig sk + fremre vokal: /ʃ/ (lånord beholder hard /sk/)",
+      "rule": "Hjemlige ord med sk foran e/æ/i/y/ø/øy bruker /ʃ/ (med [sk] godkjent i sk+e/æ). Internasjonale lånord beholder hard /sk/."
+    },
+    "length-stress": {
+      "title": "Trykk og vokallengde",
+      "rule": "ˈ markerer hovedtrykk, ˌ markerer bitrykk, og ː markerer lang vokal. Utrykt -e i utlyd uttales som schwa /ə/."
+    }
+  },
+  "categories": {
+    "i": {
+      "plain_name": "trang fremre urundet vokal",
+      "how_to_make": "Løft tungen høyt og frem; hold leppene urundet, som i «tid» /tiː/.",
+      "common_confusion": "ɪ er kortere og litt lavere."
+    },
+    "ɪ": {
+      "plain_name": "halvtrang fremre urundet vokal",
+      "how_to_make": "Hold tungen høyt og fremme, litt mer avslappet enn /i/, som i «min» /mɪn/.",
+      "common_confusion": "i er høyere og oftest lang (/iː/)."
+    },
+    "e": {
+      "plain_name": "halvtrang fremre urundet e-vokal",
+      "how_to_make": "Plasser tungen fremme i middels høy stilling med urundede lepper, som i «del» /deːl/.",
+      "common_confusion": "ɛ er mer åpen."
+    },
+    "ɛ": {
+      "plain_name": "halvåpen fremre urundet vokal",
+      "how_to_make": "Senk fremre del av tungen til middels lav stilling med urundede lepper, som i «den» /dɛn/.",
+      "common_confusion": "e er høyere; æ er mer åpen."
+    },
+    "æ": {
+      "plain_name": "åpen fremre urundet vokal",
+      "how_to_make": "Åpne munnen bredere enn for /ɛ/ med tungen fremme, som i «være» /ˈvæː.rə/.",
+      "common_confusion": "ɛ er litt høyere; ɑ ligger lenger bak."
+    },
+    "y": {
+      "plain_name": "trang fremre rundet vokal",
+      "how_to_make": "Si /i/ med tungen høyt og fremme, og rund leppene tydelig, som i «by» /byː/.",
+      "common_confusion": "i har urundede lepper; ʉ er sentral."
+    },
+    "ʏ": {
+      "plain_name": "halvtrang fremre rundet vokal",
+      "how_to_make": "Litt mer avslappet og kortere enn /y/ med rundede lepper, som i «høj» /hœʏ/.",
+      "common_confusion": "y er høyere og oftest lang."
+    },
+    "ø": {
+      "plain_name": "halvtrang fremre rundet ø-vokal",
+      "how_to_make": "Si /e/ med tungen fremme og rund leppene, som i «dø» /døː/.",
+      "common_confusion": "œ er litt mer åpen; o ligger bak."
+    },
+    "œ": {
+      "plain_name": "halvåpen fremre rundet vokal",
+      "how_to_make": "Si /ɛ/ med rundede lepper, som i «høj» /hœʏ/ eller «større» /ˈstœ.rə/.",
+      "common_confusion": "ø er høyere; ɔ ligger bak."
+    },
+    "ʉ": {
+      "plain_name": "trang sentral rundet vokal",
+      "how_to_make": "Løft tungen høyt nær midten av munnen med rundede lepper, som i «hus» /hʉːs/ eller «hun» /hʉn/.",
+      "common_confusion": "u ligger lenger bak; y ligger lenger frem."
+    },
+    "u": {
+      "plain_name": "trang bakre rundet vokal",
+      "how_to_make": "Løft bakre del av tungen høyt og rund leppene tett, som i «bo» /buː/.",
+      "common_confusion": "ʊ er litt lavere; ʉ er sentral."
+    },
+    "ʊ": {
+      "plain_name": "halvtrang bakre rundet vokal",
+      "how_to_make": "Bakre rundet vokal, litt mer avslappet enn /u/, som i «hos» /hʊs/.",
+      "common_confusion": "u er høyere; ɔ er mer åpen."
+    },
+    "o": {
+      "plain_name": "halvtrang bakre rundet å-vokal",
+      "how_to_make": "Middels høy bakre vokal med rundede lepper, som i «på» /poː/ eller «så» /soː/.",
+      "common_confusion": "ɔ er mer åpen; u er høyere."
+    },
+    "ɔ": {
+      "plain_name": "halvåpen bakre rundet vokal",
+      "how_to_make": "Middels lav bakre vokal med rundede lepper, som i «komme» /ˈkɔ.mə/.",
+      "common_confusion": "o er høyere; ɑ er urundet."
+    },
+    "ɑ": {
+      "plain_name": "åpen bakre urundet vokal",
+      "how_to_make": "Åpne munnen vidt med tungen lavt og litt bak, som i «dag» /dɑːɡ/.",
+      "common_confusion": "ɔ er rundet og litt høyere."
+    },
+    "ə": {
+      "plain_name": "sentral utrykt vokal (schwa)",
+      "how_to_make": "Slapp av med tungen midt i munnen for utrykte endelser, som i «bare» /ˈbɑː.rə/.",
+      "common_confusion": "Bærer aldri hovedtrykk."
+    },
+    "p": {
+      "plain_name": "ustemt bilabial plosiv",
+      "how_to_make": "Lukk begge leppene og slipp ut et tydelig pust, som i «på» /poː/.",
+      "common_confusion": "b er stemt."
+    },
+    "b": {
+      "plain_name": "stemt bilabial plosiv",
+      "how_to_make": "Lukk begge leppene og slipp med stemme, som i «bok» /buːk/.",
+      "common_confusion": "p er ustemt."
+    },
+    "t": {
+      "plain_name": "ustemt alveolar plosiv",
+      "how_to_make": "Sett tungespissen bak overtennene og slipp rent, som i «tid» /tiː/.",
+      "common_confusion": "d er stemt."
+    },
+    "d": {
+      "plain_name": "stemt alveolar plosiv",
+      "how_to_make": "Sett tungespissen bak overtennene med stemme, som i «dag» /dɑːɡ/.",
+      "common_confusion": "Tydelig plosiv — dansk bløtt d [ð] kreves ikke."
+    },
+    "k": {
+      "plain_name": "ustemt velar plosiv",
+      "how_to_make": "Løft bakre del av tungen mot den bløte ganen, som i «kan» /kɑn/. Foran fremre vokaler i hjemlige ord, se myk k (/kj/).",
+      "common_confusion": "ɡ er stemt."
+    },
+    "ɡ": {
+      "plain_name": "stemt velar plosiv",
+      "how_to_make": "Løft bakre del av tungen mot den bløte ganen med stemme, som i «god» /ɡuː/. Foran fremre vokaler i hjemlige ord, se myk g (/j/).",
+      "common_confusion": "k er ustemt."
+    },
+    "f": {
+      "plain_name": "ustemt labiodental frikativ",
+      "how_to_make": "Hvil overtennene lett mot underleppen og blås luft igjennom, som i «få» /foː/.",
+      "common_confusion": "v er stemt."
+    },
+    "v": {
+      "plain_name": "stemt labiodental frikativ",
+      "how_to_make": "Samme leppestilling som /f/, men med stemme, som i «vann» /vɑn/.",
+      "common_confusion": "f er ustemt."
+    },
+    "s": {
+      "plain_name": "ustemt alveolar frikativ",
+      "how_to_make": "La luften hvisle forbi tungespissen bak overtennene, som i «se» /seː/.",
+      "common_confusion": "ʃ ligger lenger bak med lett lepperunding."
+    },
+    "ʃ": {
+      "plain_name": "ustemt postalveolar frikativ",
+      "how_to_make": "Trekk tungen litt tilbake fra /s/ med lett lepperunding (sj-lyd), brukt for hjemlig sk foran fremre vokaler og sj/skj, som i «skje» /ʃeː/.",
+      "common_confusion": "Godkjent variant [sk] i ord med sk+e/æ; lånord beholder hard /sk/."
+    },
+    "h": {
+      "plain_name": "ustemt glottal frikativ",
+      "how_to_make": "Pust rolig ut med åpen hals foran en vokal, som i «hus» /hʉːs/.",
+      "common_confusion": "Stum foran v/j i ord som «hvad» /vɑːd/ og «hjem» /jɛm/."
+    },
+    "m": {
+      "plain_name": "bilabial nasal",
+      "how_to_make": "Lukk begge leppene og la lyden klinge gjennom nesen, som i «min» /mɪn/.",
+      "common_confusion": "n bruker tungespissen."
+    },
+    "n": {
+      "plain_name": "alveolar nasal",
+      "how_to_make": "Sett tungespissen bak overtennene og la lyden klinge gjennom nesen, som i «ni» /niː/.",
+      "common_confusion": "ŋ bruker bakre del av tungen."
+    },
+    "ŋ": {
+      "plain_name": "velar nasal",
+      "how_to_make": "Løft bakre del av tungen som ved /ɡ/ og la lyden klinge gjennom nesen (ng-lyd), som i «lang» /lɑŋ/.",
+      "common_confusion": "Ingen hard /ɡ/-uttale til slutt."
+    },
+    "l": {
+      "plain_name": "alveolar lateral approksimant",
+      "how_to_make": "Sett tungespissen bak overtennene og la luften slippe forbi på sidene, som i «liv» /liːv/.",
+      "common_confusion": "Hold den lys og tydelig."
+    },
+    "r": {
+      "plain_name": "r-lyd (tungespiss-r)",
+      "how_to_make": "En lett tungespiss-r er den norskforankrede standarden, som i «rett» /rɛt/.",
+      "common_confusion": "Skarre-r /ʁ/ (dansk/sørsvensk) forstås like godt."
+    },
+    "j": {
+      "plain_name": "palatal approksimant",
+      "how_to_make": "Løft midten av tungen opp mot den harde ganen, som i «ja» /jɑː/ og myk g i «ge» /jeː/.",
+      "common_confusion": "Danner også /kj/ ved myk k (som i «køre» /ˈkjøː.rə/)."
+    }
+  }
+}

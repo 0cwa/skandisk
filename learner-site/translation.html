@@ -28,7 +28,7 @@
     </div>
     <nav data-i18n-aria-label="learner.navigation" aria-label="Main navigation">
       <a href="./index.html" data-locale-href="./index.html" data-i18n="nav.back">Back to learning guide</a>
-      <a href="./dictionary.html">v2 Dictionary</a>
+      <a href="./dictionary.html" data-locale-href="./dictionary.html" data-i18n="nav.v2Dictionary">v2 Dictionary</a>
     </nav>
     <div class="header-actions">
       <a class="contribute-link" href="https://github.com/0cwa/skandisk" data-i18n-aria-label="site.contribute" aria-label="Contribute on GitHub">
@@ -75,10 +75,10 @@
             </select>
           </div>
           <div class="translation-mode-control">
-            <label for="translation-orthography">Skandisk spelling</label>
+            <label for="translation-orthography" data-i18n="translator.orthoLabel">Skandisk spelling</label>
             <select id="translation-orthography" name="translation-orthography">
-              <option value="ae_oe" selected>å æ ø (default)</option>
-              <option value="a_o">å ä ö (equally accepted)</option>
+              <option value="ae_oe" data-i18n="translator.orthoAe" selected>å æ ø (default)</option>
+              <option value="a_o" data-i18n="translator.orthoAo">å ä ö (equally accepted)</option>
             </select>
           </div>
           <label for="source-text" class="translation-text-label" data-i18n="source.inputLabel">Source text</label>
@@ -101,22 +101,22 @@
         <button id="copy-output" type="button" class="button secondary" disabled data-i18n="action.copy">Copy result</button>
         <p id="copy-status" class="translation-help" role="status" aria-live="polite"></p>
       </section>
-      <section class="panel translation-model-panel" aria-labelledby="beta-title" lang="en">
-        <h2 id="beta-title">Experimental browser pilot (opt-in)</h2>
-        <p class="translation-help">Off by default. The hosted <code>2026-12-01</code> file is a tiny experimental diagnostic pilot with an incomplete vocabulary—it can omit or invent words and is not a general Skandisk translator.</p>
+      <section class="panel translation-model-panel" aria-labelledby="beta-title">
+        <h2 id="beta-title" data-i18n="beta.title">Experimental browser pilot (opt-in)</h2>
+        <p class="translation-help" data-i18n="beta.intro">Off by default. The hosted 2026-12-01 file is a tiny experimental diagnostic pilot with an incomplete vocabulary — it can omit or invent words and is not a general Skandisk translator.</p>
         <p class="beta-opt-in">
-          <label for="beta-enable"><input id="beta-enable" type="checkbox" autocomplete="off"> Enable experimental browser model (pilot)</label>
+          <label for="beta-enable"><input id="beta-enable" type="checkbox" autocomplete="off"> <span data-i18n="beta.enable">Enable experimental browser model (pilot)</span></label>
         </p>
-        <p id="beta-status" class="translation-help" role="status">Experimental browser pilot is off. Enable it above to test it locally.</p>
+        <p id="beta-status" class="translation-help" role="status" data-i18n="beta.statusOff">Experimental browser pilot is off. Enable it above to test it locally.</p>
         <div id="beta-result" hidden>
           <div id="beta-output" class="translation-output"></div>
         </div>
         <details id="beta-candidate" class="beta-candidate" hidden>
-          <summary>Unverified pilot output</summary>
-          <p class="translation-help">The pilot can omit or invent details. Compare this with the original.</p>
+          <summary data-i18n="beta.candidateSummary">Unverified pilot output</summary>
+          <p class="translation-help" data-i18n="beta.candidateWarning">The pilot can omit or invent details. Compare this with the original.</p>
           <div id="beta-candidate-text" class="translation-output" lang="x-skandisk"></div>
         </details>
-        <p class="translation-help">When enabled, runs locally in your browser with SHA-256 verification, zero external requests, and zero saved input. One line, up to 400 characters (Swedish, Danish, or Norwegian Bokmål).</p>
+        <p class="translation-help" data-i18n="beta.footer">When enabled, runs locally in your browser with SHA-256 verification, zero external requests, and zero saved input. One line, up to 400 characters (Swedish, Danish, or Norwegian Bokmål).</p>
       </section>
     </div>
     <section id="word-matches" class="panel translation-evidence" aria-labelledby="word-matches-heading" hidden>

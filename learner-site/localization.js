@@ -168,7 +168,8 @@
       if (titleKey) document.title = translate(titleKey).text;
       scope.querySelectorAll('[data-locale-href]').forEach(link => {
         const href = withLocale(link.dataset.localeHref, locale, document.baseURI);
-        const page = link.dataset.localeHref === './translation.html' ? 'translation' : 'index';
+        const rawPath = link.dataset.localeHref.split(/[?#]/)[0];
+        const page = rawPath === './translation.html' ? 'translation' : rawPath === './dictionary.html' ? 'dictionary' : 'index';
         link.href = sharePage ? shareAddress(new URL(href), page, locale) : href;
       });
       scope.querySelectorAll('[data-legacy-fallback]').forEach(element => setText(element, translate('locale.legacyFallback')));
@@ -225,7 +226,7 @@
     controller = Object.freeze({catalog, get locale() { return locale; }, message: translate,
       setLocale, apply, syncShareRoute, coverage: () => coverage(catalog, locale), setText});
     apply();
-    if (sharePage === 'translation') syncShareRoute();
+    if (sharePage === 'translation' || sharePage === 'dictionary') syncShareRoute();
     document.querySelectorAll('[data-localization-status]').forEach(element => { element.hidden = true; });
     return controller;
   }
