@@ -837,6 +837,7 @@
         text: segments.map(s => s.targetText).join(''),
         segments,
         sentences,
+        counts: { draftSentences: drafted, abstainedSentences: abstained },
         lexicalSuggestions,
       };
     }
@@ -860,6 +861,7 @@
           text: '',
           segments: [],
           sentences: [],
+          counts: { draftSentences: 0, abstainedSentences: 0 },
         };
       }
       if (mode === 'controlled') return translateControlled(sourceLanguage, text, orthography);

@@ -23,7 +23,11 @@ for (const lang of ['sv', 'da', 'nb']) {
   assert.equal(res.status, 'draft', `${lang} controlled example failed: ${examples[lang]}`);
   assert.equal(res.sentences.length, 1);
   assert.equal(res.sentences[0].status, 'draft');
+  assert.equal(res.counts.draftSentences, 1);
+  assert.equal(res.counts.abstainedSentences, 0);
 }
+const emptyRes = translator.translate({sourceLanguage: 'sv', text: '   ', mode: 'controlled'});
+assert.equal(emptyRes.counts.draftSentences, 0);
 const enRes = translator.translate({sourceLanguage: 'en', text: examples.en, mode: 'lexical'});
 assert.equal(enRes.status, 'draft', `en lexical example failed: ${examples.en} -> ${enRes.text}`);
 

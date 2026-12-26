@@ -110,7 +110,9 @@
   };
 
   function translation(key, params = {}) {
-    if (controller) return controller.message(key, params);
+    if (controller) {
+      try { return controller.message(key, params); } catch { /* fall back to emergencyEnglish */ }
+    }
     return {
       text: (emergencyEnglish[key] || '').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name])),
       lang: 'en', fallback: true, status: 'source',
