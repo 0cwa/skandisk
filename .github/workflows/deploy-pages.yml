@@ -48,6 +48,11 @@ jobs:
           735d4d95ede043c48f146b9a89336077f18885ad30b7e9a6a86c51a73ca02e7b  learner-site/bergamot/bergamot-translator-worker.wasm
           bc2fc98d859845162817f9526c39eb1ca4805f7149dfebc0fbcda4d2af68e13c  learner-site/bergamot/bergamot-translator-worker.js
           90257af9ee0758983501bdce77ca7ec168cd7360d4689298c20a81b0251d6b62  learner-site/bergamot/translator-worker.js
+          7d9b5a6cafea1296194da932e25a87c2b37b26de2988631d4b8af76080716012  learner-site/data/v2-dictionary.json
+          0eb85ee97bb6fb153f0a404e48c3a16745e022a0a04f0362f24ac9c67dc33f2c  learner-site/downloads/v2/skandisk-v2-dictionary.tsv
+          f7010340b0f16836268a01bbc6be71dab33310e1dd954a5dcb491d118cb50a15  learner-site/downloads/v2/skandisk-v2-dictionary.jsonl.gz
+          59924c9b3ad9da592da01ac5dd9e9d7f27f88258128fb994a594a052ce073302  learner-site/downloads/v2/skandisk-v2-conflicts.json
+          31f509fd73e96109aab56ae3eb3fc97bb2a9bc7ad2d364f78446d20d8fa34d0e  learner-site/downloads/v2/skandisk-v2-summary.json
           EOF
           python implementation/uscan_translation_bundle_v11.py --verify
           python scripts/build_translation_site.py --base-site learner-site --output work/translated --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --audio-mapping release-data/successor-preview/piper-audio-overlay-v1.json --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json

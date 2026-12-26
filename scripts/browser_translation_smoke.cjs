@@ -787,6 +787,37 @@ async function testMainViewport(viewport) {
       assert.equal(new URL(page.url()).searchParams.get('lang'), 'project');
       await waitForText('main h1[lang="x-skandisk"]', strings['page.heading'].text);
     });
+    await check(viewport.width, 'v2_dictionary_page_search_orthography_and_conflicts', async () => {
+      await page.goto(origin + '/dictionary.html', {waitUntil: 'domcontentloaded'});
+      const search = page.locator('#v2-search');
+      await search.waitFor({state: 'visible'});
+      assert.ok((await page.locator('.v2-stats').textContent()).includes('3,225'));
+      await noOverflow(page);
+
+      await search.fill('köre');
+      const koreBtn = page.locator('[data-v2-word="c_f727516668"]');
+      await koreBtn.waitFor({state: 'visible'});
+      assert.equal(await koreBtn.textContent(), 'køre');
+      await page.locator('#v2-ortho-ao').click();
+      assert.equal(await koreBtn.textContent(), 'köre');
+      await koreBtn.click();
+      const dialog = page.locator('#v2-dialog');
+      await dialog.waitFor({state: 'visible'});
+      assert.equal(await dialog.locator('#v2-word-title').textContent(), 'köre');
+      assert.ok((await dialog.locator('#v2-dialog-content').textContent()).includes('/ˈkjøː.rə/'));
+      await page.locator('#v2-close').click();
+      await page.locator('#v2-ortho-ae').click();
+
+      await page.locator('#v2-speaker').selectOption('en');
+      await page.locator('#v2-conflicts-only').check();
+      await search.fill('gift');
+      const giftBtn = page.locator('[data-v2-word="c_25d5d5bcac"]');
+      await giftBtn.waitFor({state: 'visible'});
+      await giftBtn.click();
+      assert.ok((await dialog.locator('#v2-dialog-content').textContent()).includes('English false friend'));
+      await page.locator('#v2-close').click();
+      await noOverflow(page);
+    });
     await check(viewport.width, 'no_browser_exceptions_external_requests_or_missing_assets', async () => {
       assert.deepEqual(observed.pageErrors, []);
       assert.deepEqual(observed.external, []);

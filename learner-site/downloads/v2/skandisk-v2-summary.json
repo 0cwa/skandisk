@@ -1,0 +1,362 @@
+{
+ "concepts": 3225,
+ "by_origin": {
+  "core_3000": 3003,
+  "heldout_200": 181,
+  "reserved_67": 41
+ },
+ "labels": {
+  "check": 33,
+  "learn:da": 61,
+  "learn:no": 21,
+  "learn:sv": 251,
+  "shared": 2859
+ },
+ "accepted_forms": 3375,
+ "concepts_with_several_forms": 141,
+ "owner_selected": 21,
+ "sense_basis": {
+  "matcher": 647,
+  "model": 2578
+ },
+ "morphology": {
+  "cells": 24700,
+  "null_cells": 0,
+  "null_rate": 0.0
+ },
+ "ipa": {
+  "forms": 3375,
+  "null": 0,
+  "outside_inventory": 0,
+  "stress_provenance_primary_forms": {
+   "compound_rule": 47,
+   "nb_uttale": 3022,
+   "nst_agreement": 81,
+   "rule_fallback": 75
+  }
+ },
+ "conflicts": {
+  "entries_with_conflicts": 528,
+  "total_conflicts": 724,
+  "by_severity": {
+   "high": 50,
+   "medium": 432,
+   "low": 242
+  },
+  "by_kind": {
+   "english_false_friend": 18,
+   "false_friend": 147,
+   "homograph": 221,
+   "internal_homograph": 262,
+   "lookalike": 25,
+   "near_homograph": 46,
+   "register": 5
+  },
+  "audience_counts": {
+   "en": 291,
+   "da": 591,
+   "sv": 533,
+   "no": 649
+  },
+  "audience_high_counts": {
+   "en": 18,
+   "da": 35,
+   "sv": 39,
+   "no": 41
+  }
+ },
+ "coverage": {
+  "top_100": {
+   "concepts": {
+    "found": 98,
+    "of": 100,
+    "rate": 0.98
+   },
+   "words_sv": {
+    "found": 81,
+    "of": 82,
+    "rate": 0.9878
+   },
+   "words_da": {
+    "found": 83,
+    "of": 83,
+    "rate": 1.0
+   },
+   "words_nb": {
+    "found": 85,
+    "of": 85,
+    "rate": 1.0
+   }
+  },
+  "top_1000": {
+   "concepts": {
+    "found": 936,
+    "of": 1000,
+    "rate": 0.936
+   },
+   "words_sv": {
+    "found": 885,
+    "of": 901,
+    "rate": 0.9822
+   },
+   "words_da": {
+    "found": 892,
+    "of": 910,
+    "rate": 0.9802
+   },
+   "words_nb": {
+    "found": 891,
+    "of": 904,
+    "rate": 0.9856
+   }
+  },
+  "top_3000": {
+   "concepts": {
+    "found": 2680,
+    "of": 3000,
+    "rate": 0.8933
+   },
+   "words_sv": {
+    "found": 2565,
+    "of": 2693,
+    "rate": 0.9525
+   },
+   "words_da": {
+    "found": 2571,
+    "of": 2716,
+    "rate": 0.9466
+   },
+   "words_nb": {
+    "found": 2595,
+    "of": 2727,
+    "rate": 0.9516
+   }
+  }
+ },
+ "canaries": {
+  "passed": 39,
+  "total": 39,
+  "cases": [
+   {
+    "case": "ny",
+    "passed": true,
+    "decision": "new: ny [shared]"
+   },
+   {
+    "case": "vindu / fönster",
+    "passed": true,
+    "decision": "window: vindu [learn:sv]"
+   },
+   {
+    "case": "vindöga filtered as unfamiliar",
+    "passed": true,
+    "decision": "window: vindu [learn:sv]"
+   },
+   {
+    "case": "weekend / ukeslutt",
+    "passed": true,
+    "decision": "weekend: weekend + helg + ukeslutt [shared]"
+   },
+   {
+    "case": "ukeslutt is uke + slutt",
+    "passed": true,
+    "decision": "weekend: weekend + helg + ukeslutt [shared]"
+   },
+   {
+    "case": "helg flags Danish helgen (saint)",
+    "passed": true,
+    "decision": "weekend: weekend + helg + ukeslutt [shared]"
+   },
+   {
+    "case": "spørre / fråga",
+    "passed": true,
+    "decision": "ask (a question): spørge [learn:sv]"
+   },
+   {
+    "case": "spörja filtered as unfamiliar",
+    "passed": true,
+    "decision": "ask (a question): spørge [learn:sv]"
+   },
+   {
+    "case": "takk (thanks) is not spelled like tak (roof)",
+    "passed": true,
+    "decision": "thanks, thank you: takk [shared]"
+   },
+   {
+    "case": "tak (roof) vetoed: Danish tak is thanks",
+    "passed": true,
+    "decision": "roof: tag [shared]"
+   },
+   {
+    "case": "tøs vetoed as derogatory",
+    "passed": true,
+    "decision": "girl: pige [learn:sv]"
+   },
+   {
+    "case": "flicka and pige are different roots",
+    "passed": true,
+    "decision": "girl: pige [learn:sv]"
+   },
+   {
+    "case": "gi, ge and give are one root",
+    "passed": true,
+    "decision": "give, hand over: ge [shared]"
+   },
+   {
+    "case": "uppdaga and hitte filtered under find",
+    "passed": true,
+    "decision": "find, come across: finne [shared]"
+   },
+   {
+    "case": "sove",
+    "passed": true,
+    "decision": "sleep: sove [shared]"
+   },
+   {
+    "case": "spise accepted",
+    "passed": true,
+    "decision": "eat: ete + spise [shared]"
+   },
+   {
+    "case": "gammel, eldre, eldst",
+    "passed": true,
+    "decision": "old: gammel [shared]"
+   },
+   {
+    "case": "kald",
+    "passed": true,
+    "decision": "cold: kald [shared]"
+   },
+   {
+    "case": "kjøpe / købe / köpa one shared form",
+    "passed": true,
+    "decision": "buy: købe [shared]"
+   },
+   {
+    "case": "betale",
+    "passed": true,
+    "decision": "pay: betale [shared]"
+   },
+   {
+    "case": "hus, huset, husene",
+    "passed": true,
+    "decision": "house: hus [shared]"
+   },
+   {
+    "case": "jeres with deres / er / era understood",
+    "passed": true,
+    "decision": "your (several owners): jeres [learn:sv]"
+   },
+   {
+    "case": "ni / jer / jeres paradigm",
+    "passed": true,
+    "decision": "you (several people, subject): ni [check]"
+   },
+   {
+    "case": "rolig (calm) vetoed: Swedish rolig is fun",
+    "passed": true,
+    "decision": "calm, quiet: stille [shared]"
+   },
+   {
+    "case": "tenke: e wins over æ",
+    "passed": true,
+    "decision": "think, use the mind: tenke [shared]"
+   },
+   {
+    "case": "legge: e wins over æ",
+    "passed": true,
+    "decision": "lay, put down: legge [shared]"
+   },
+   {
+    "case": "sette: e wins over æ",
+    "passed": true,
+    "decision": "set, place: sette [shared]"
+   },
+   {
+    "case": "egg: e wins over æ",
+    "passed": true,
+    "decision": "egg: egg [shared]"
+   },
+   {
+    "case": "velger: e wins over æ",
+    "passed": true,
+    "decision": "voter: velger [shared]"
+   },
+   {
+    "case": "nærhet and militær keep æ",
+    "passed": true,
+    "decision": "nearness, vicinity: nærhet [shared]"
+   },
+   {
+    "case": "køre has soft k as /kj/",
+    "passed": true,
+    "decision": "drive (a vehicle): køre [shared]"
+   },
+   {
+    "case": "købe has soft k as /kj/",
+    "passed": true,
+    "decision": "buy: købe [shared]"
+   },
+   {
+    "case": "køkken has soft k as /kj/",
+    "passed": true,
+    "decision": "kitchen: køkken [shared]"
+   },
+   {
+    "case": "kino has soft k as /kj/",
+    "passed": true,
+    "decision": "cinema: kino + biograf [check]"
+   },
+   {
+    "case": "before (time) is innen + føre, før warned",
+    "passed": true,
+    "decision": "before (in time): innen + føre [shared]"
+   },
+   {
+    "case": "before (clauses) is innen + føre, før warned",
+    "passed": true,
+    "decision": "before (joining clauses: before it rains): innen + føre [shared]"
+   },
+   {
+    "case": "breakfast is morgenmad + frukost, frokost vetoed and tracked for Danish",
+    "passed": true,
+    "decision": "breakfast: morgenmad + frukost [learn:no]"
+   },
+   {
+    "case": "soft g before front vowels is /j/ (ge, gerne, genom, gemme)",
+    "passed": true,
+    "decision": "gladly, willingly: gerne [shared]"
+   },
+   {
+    "case": "native sk before æ is /ʃ/ (skære) while loan skeptisk keeps /sk/",
+    "passed": true,
+    "decision": "cut (with a blade): skære [shared]"
+   }
+  ]
+ },
+ "evidence": {
+  "sense_selection": "model_proposed",
+  "morphology": "rule_derived",
+  "scores": "spelling and frequency proxies, not comprehension",
+  "human_validated": false,
+  "listener_measured": false
+ },
+ "audit": {
+  "auditor": "Claude Opus 5.6 (independent cross-provider Round 4)",
+  "independent": true,
+  "round": 4,
+  "rows": 200,
+  "error_rows": 6,
+  "error_rate": 0.03,
+  "limit": 0.05,
+  "passed": true,
+  "stale_rows": [],
+  "errors_by_criterion": {
+   "sense": 2,
+   "form": 2,
+   "register": 0,
+   "morphology": 1,
+   "ipa": 1
+  }
+ }
+}
