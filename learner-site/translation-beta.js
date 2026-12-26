@@ -11,33 +11,45 @@ let session;
 let revision = 0;
 let lastDetail = null;
 let localeCtrl = null;
-let lastStatusSpec = {key: 'beta.statusOff', fallback: 'Experimental browser pilot is off. Enable it above to test it locally.', params: {}};
+let lastStatusParts = [{key: 'beta.statusOff', fallback: 'Experimental browser pilot is off. Enable it above to test it locally.', params: {}}];
 const languages = new Set(['sv', 'da', 'nb']);
 
-function betaMsg(key, fallback, params = {}) {
+function betaMsgInfo(key, fallback, params = {}) {
   if (localeCtrl && Object.hasOwn(localeCtrl.catalog.locales.en.messages, key)) {
-    return localeCtrl.message(key, params).text;
+    return localeCtrl.message(key, params);
   }
-  return String(fallback).replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name]));
+  return {
+    text: String(fallback).replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name])),
+    lang: 'en',
+  };
+}
+
+function renderStatus() {
+  if (!status) return;
+  const resolved = lastStatusParts.map(part => betaMsgInfo(part.key, part.fallback, part.params));
+  status.textContent = resolved.map(item => item.text).join(' ');
+  if (localeCtrl && resolved.length) status.lang = resolved[0].lang;
 }
 
 function setStatus(key, fallback, params = {}) {
-  lastStatusSpec = {key, fallback, params};
-  if (status) {
-    status.textContent = betaMsg(key, fallback, params);
-    if (localeCtrl) status.lang = localeCtrl.message(key, params).lang;
-  }
+  lastStatusParts = [{key, fallback, params}];
+  renderStatus();
+}
+
+function setCompositeStatus(parts) {
+  lastStatusParts = parts;
+  renderStatus();
 }
 
 if (typeof globalThis.UscanLocalization?.ready === 'function') {
   globalThis.UscanLocalization.ready().then(ctrl => {
     localeCtrl = ctrl;
-    setStatus(lastStatusSpec.key, lastStatusSpec.fallback, lastStatusSpec.params);
+    renderStatus();
   }).catch(() => {});
 }
 if (typeof document.addEventListener === 'function') {
   document.addEventListener('uscan:localechange', () => {
-    setStatus(lastStatusSpec.key, lastStatusSpec.fallback, lastStatusSpec.params);
+    renderStatus();
   });
 }
 
@@ -191,14 +203,13 @@ async function runBeta(detail) {
     if (loading && session === loading) closeSession();
     if (current === revision) {
       const isBad = error.message === badPack;
-      const problem = betaMsg(isBad ? 'beta.statusBadPack' : 'beta.statusFailed',
-        isBad ? badPack : 'The pilot could not finish.');
-      const kept = betaMsg(rulesDraft === undefined ? 'beta.statusKeptOriginal' : 'beta.statusKeptRules',
-        rulesDraft === undefined ? 'Original kept.' : 'Rules result kept.');
       output.textContent = rulesDraft ?? text;
       output.lang = rulesDraft === undefined ? from : 'x-skandisk';
       result.hidden = false;
-      status.textContent = problem + ' ' + kept;
+      setCompositeStatus([
+        {key: isBad ? 'beta.statusBadPack' : 'beta.statusFailed', fallback: isBad ? badPack : 'The pilot could not finish.', params: {}},
+        {key: rulesDraft === undefined ? 'beta.statusKeptOriginal' : 'beta.statusKeptRules', fallback: rulesDraft === undefined ? 'Original kept.' : 'Rules result kept.', params: {}},
+      ]);
     }
   }
 }

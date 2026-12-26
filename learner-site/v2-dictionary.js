@@ -344,11 +344,12 @@
     const posList = [...new Set(state.data.entries.map(e => e.p))].sort();
     const labelList = Object.keys(s.labels).sort();
 
+    const uiLang = msg('v2dict.heading', 'Skandisk v2 Dictionary').lang;
     main.innerHTML = `
       <header class="page-heading">
-        <span class="eyebrow">${t('v2dict.eyebrow', 'Skandisk v2 release dictionary')}</span>
-        <h1>${t('v2dict.heading', 'Skandisk v2 Dictionary')}</h1>
-        <p class="lead">${t('v2dict.intro', 'Search all {count} concepts with full inflection paradigms, Norwegian-anchored clear IPA, Piper audio, equal å æ ø / å ä ö spelling support, and false-friend warnings for English, Danish, Swedish, and Norwegian speakers.', { count: num(s.concepts) })}</p>
+        <span class="eyebrow" lang="${esc(uiLang)}">${t('v2dict.eyebrow', 'Skandisk v2 release dictionary')}</span>
+        <h1 lang="${esc(uiLang)}">${t('v2dict.heading', 'Skandisk v2 Dictionary')}</h1>
+        <p class="lead" lang="${esc(uiLang)}">${t('v2dict.intro', 'Search all {count} concepts with full inflection paradigms, Norwegian-anchored clear IPA, Piper audio, equal å æ ø / å ä ö spelling support, and false-friend warnings for English, Danish, Swedish, and Norwegian speakers.', { count: num(s.concepts) })}</p>
       </header>
       <section class="v2-stats" aria-label="${t('v2dict.statsLabel', 'Dictionary summary')}">
         <div><strong>${num(s.concepts)}</strong>${t('v2dict.statConcepts', 'Concepts ({forms} accepted forms)', { forms: num(s.accepted_forms) })}</div>
