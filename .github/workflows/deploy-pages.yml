@@ -53,6 +53,12 @@ jobs:
           f7010340b0f16836268a01bbc6be71dab33310e1dd954a5dcb491d118cb50a15  learner-site/downloads/v2/skandisk-v2-dictionary.jsonl.gz
           59924c9b3ad9da592da01ac5dd9e9d7f27f88258128fb994a594a052ce073302  learner-site/downloads/v2/skandisk-v2-conflicts.json
           31f509fd73e96109aab56ae3eb3fc97bb2a9bc7ad2d364f78446d20d8fa34d0e  learner-site/downloads/v2/skandisk-v2-summary.json
+          57f46b33f81e5bf19da4e237cd971073f78538fbce381ecc6d614da9c404235e  learner-site/downloads/v2/skandisk-v2.apkg
+          8f472bb0b79c3f67467c0a757c47d10bd6e4f5b59316b0a76515b501cc852d3e  learner-site/downloads/v2/skandisk-v2-audio-manifest.json
+          455e99d9912362c7b02e6e0b4a08a7b9618423930bd7a8aa79a662b0544d27d3  learner-site/downloads/v2/README.txt
+          73c8c0f625613366552ca3cdb9b29294595018eb7fef5f2c96cd2da042be7f13  learner-site/lessons-v2.json
+          637287160c6b389ad43fe50c6b34e777fe41913f5525b2811f0d4657fd1f71f8  learner-site/data/v2-pronunciation.json
+          1982abdb6f9ca7fec4ceddaa9fd1c2aee1408e57a70d1b52a495f7d0fad1b178  learner-site/data/v2-translation.json
           EOF
           python implementation/uscan_translation_bundle_v11.py --verify
           python scripts/build_translation_site.py --base-site learner-site --output work/translated --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --audio-mapping release-data/successor-preview/piper-audio-overlay-v1.json --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json

@@ -5,6 +5,7 @@
   if (!form) return;
   const source = document.querySelector('#source-language');
   const mode = document.querySelector('#translation-mode');
+  const orthoSelect = document.querySelector('#translation-orthography');
   const input = document.querySelector('#source-text');
   const submit = document.querySelector('#translate-submit');
   const output = document.querySelector('#translation-output');
@@ -18,10 +19,15 @@
   const moreMatches = document.querySelector('#more-word-matches');
   const copyButton = document.querySelector('#copy-output');
   const copyStatus = document.querySelector('#copy-status');
-  const MAX = window.UscanTranslation?.MAX_TEXT_LENGTH || 20000;
+  const MAX = window.UscanV2Translation?.MAX_TEXT_LENGTH || window.UscanTranslation?.MAX_TEXT_LENGTH || 20000;
   const EVIDENCE_PAGE_SIZE = 60;
   let translator = null;
-  let examples = {};
+  let examples = {
+    sv: 'I dag läser jag boken.',
+    da: 'I går sov jeg ikke.',
+    nb: 'Jeg ser dere ikke i dag.',
+    en: 'bread, car, breakfast',
+  };
   let currentResult = null;
   let resultSource = source.value;
   let evidenceLimit = EVIDENCE_PAGE_SIZE;
@@ -33,8 +39,6 @@
   let translationTimer;
   let composing = false;
   const formLanguages = ['sv', 'da', 'nb'];
-  const relatedForms = new Map();
-  const formKey = row => JSON.stringify([row.candidate_id, row.target_slot ?? 'citation', row.target_text, row.pos]);
   const REASONS = Object.freeze({
     grammar_contract_unavailable: 'reason.grammarContract', protected_content: 'reason.protected',
     unsupported_punctuation: 'reason.punctuation', unsupported_clause_shape: 'reason.shape',
@@ -42,10 +46,8 @@
     unsupported_predicate: 'reason.predicate',
   });
 
-  // A failed catalog fetch must not turn a usable English page into a blank
-  // interface. Static labels already exist in HTML; these are its dynamic peers.
   const emergencyEnglish = {
-    'status.loading': 'Loading translation data…',
+    'status.loading': 'Loading Skandisk v2 translation data…',
     'status.ready': 'Pick a source language and enter text to start.',
     'status.changed': 'Updating the translation…',
     'error.bundle': 'Could not load the translation data. Reload the page to try again — your text is still in the box.',
@@ -60,32 +62,32 @@
     'result.unsupported': 'No matching words found',
     'result.summary': 'Matched words: {mapped}. Unmatched or ambiguous: {unresolved}.',
     'result.mapped': 'Suggested match',
-    'result.unknown': 'Not in dictionary — left unchanged',
+    'result.unknown': 'Not in v2 dictionary — left unchanged',
     'result.ambiguousSpan': 'Multiple meanings — left unchanged',
     'result.preserved': 'Kept as written',
     'evidence.meaning': 'Meaning',
-    'evidence.entry': 'Entry ID',
+    'evidence.entry': 'Concept ID',
     'evidence.intent': 'Meaning ID',
     'evidence.pos': 'Part of speech',
     'evidence.sourceSlot': 'Source form',
     'evidence.targetSlot': 'Target form',
-    'evidence.provenance': 'Source records & hashes',
-    'evidence.machine': 'Automated match',
-    'evidence.none': 'No match found for this word.',
+    'evidence.provenance': 'Source records & v2 metadata',
+    'evidence.machine': 'Skandisk v2 draft',
+    'evidence.none': 'No match found in the 3,225-concept v2 dictionary.',
     'evidence.count': 'Showing {shown} of {total} items.',
     'copy.success': 'Copied.',
     'copy.failure': 'Could not copy automatically. Select the text and copy it manually.',
-    'target.heading': 'Word lookup',
-    'target.warning': 'Looks up words and phrases one by one without sentence grammar. Unknown or ambiguous words stay as typed.',
+    'target.heading': 'Word lookup (v2)',
+    'target.warning': 'Looks up words, inflected forms, and phrases in the 3,225-concept Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed.',
     'result.legend': 'Highlighted words were either unmatched or had more than one meaning. Check the breakdown below for options.',
     'evidence.description': "Dictionary matches don't read sentence context, so check other meanings below if a word looks off.",
-    'controlled.heading': 'Sentence result',
-    'controlled.warning': 'Experimental draft: only handles a handful of simple sentence patterns so far, not full translations. Anything else stays as typed.',
+    'controlled.heading': 'Sentence result (v2)',
+    'controlled.warning': 'Experimental Skandisk v2 draft: handles common Scandinavian clause patterns (SVO, V2, yes/no and wh-questions, negation, modals, and perfect tense). Unsupported sentences stay untouched.',
     'controlled.draft': 'Matched supported sentence patterns',
     'controlled.partial': 'Partial draft — some sentences were left unchanged',
     'controlled.unsupported': 'No sentence matched a supported pattern',
     'controlled.summary': 'Drafted sentences: {drafted}. Left unchanged: {abstained}.',
-    'controlled.sentenceDraft': 'Matched a supported pattern',
+    'controlled.sentenceDraft': 'Matched a supported v2 pattern',
     'controlled.sentenceAbstained': 'Left unchanged',
     'controlled.legend': 'Highlighted sentences were skipped. See the breakdown below for why.',
     'controlled.evidenceDescription': 'Shows how each part of the sentence matched, plus other dictionary matches.',
@@ -98,18 +100,23 @@
     'reason.protected': 'This sentence contains a link, number, email, or code, so it was left untouched.',
     'reason.punctuation': 'This punctuation or sentence type is not supported in sentence mode.',
     'reason.shape': 'This word order or clause shape is not supported in sentence mode.',
-    'reason.unknown': 'At least one word in this sentence is not in the supported vocabulary yet.',
+    'reason.unknown': 'At least one word in this sentence is not in the v2 dictionary yet.',
     'reason.ambiguity': 'More than one grammar reading is possible, so this sentence was skipped.',
     'reason.predicate': 'This verb or sentence pattern is not supported in sentence mode yet.',
     'reason.fallback': 'This sentence does not match a supported rule.',
     'slot.subject': 'Subject', 'slot.predicate': 'Verb', 'slot.negation': 'Negation',
-    'slot.time': 'Time phrase', 'slot.object': 'Object', 'slot.fallback': 'Grammar role',
+    'slot.time': 'Time / place', 'slot.object': 'Object / complement', 'slot.wh': 'Question word',
+    'slot.subordinator': 'Subordinator', 'slot.fallback': 'Grammar role',
   };
 
   function translation(key, params = {}) {
-    if (controller) return controller.message(key, params);
-    return {text: (emergencyEnglish[key] || '').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name])),
-      lang: 'en', fallback: true, status: 'source'};
+    if (controller) {
+      try { return controller.message(key, params); } catch { /* fall back to emergencyEnglish */ }
+    }
+    return {
+      text: (emergencyEnglish[key] || '').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name])),
+      lang: 'en', fallback: true, status: 'source',
+    };
   }
 
   function label(element, key, params = {}) {
@@ -154,10 +161,12 @@
     if (candidate.meaning) {
       item.append(label(node('strong'), 'evidence.meaning'), node('p', candidate.meaning, 'en'));
     }
+    if (candidate.ipa) {
+      item.append(node('p', `/${candidate.ipa}/`, 'en'));
+    }
     const metadata = node('dl');
     for (const [key, value] of [
       ['evidence.entry', candidate.candidate_id],
-      ['evidence.intent', candidate.intent_id],
       ['evidence.pos', candidate.pos],
       ['evidence.sourceSlot', candidate.source_slot],
       ['evidence.targetSlot', candidate.target_slot],
@@ -169,10 +178,15 @@
     item.append(metadata);
     const provenance = node('details');
     provenance.append(label(node('summary'), 'evidence.provenance'));
-    const records = {mapping_id: candidate.id, evidence_class: candidate.evidence_class,
-      source_kind: candidate.source_kind, origin: candidate.origin,
-      target_evidence_class: candidate.target_evidence_class,
-      source_refs: candidate.source_refs, input_ref: candidate.input_ref};
+    const records = {
+      mapping_id: candidate.id,
+      concept_id: candidate.candidate_id,
+      evidence_class: candidate.evidence_class,
+      source_kind: candidate.source_kind,
+      label: candidate.label,
+      native_equivalents: candidate.native_equivalents,
+      conflicts_count: candidate.conflicts_count,
+    };
     provenance.append(node('pre', JSON.stringify(records, null, 2), 'en'));
     item.append(provenance);
     return item;
@@ -193,7 +207,7 @@
   }
 
   function renderSentenceEvidence() {
-    const sentences = currentResult.sentences;
+    const sentences = currentResult.sentences || [];
     evidence.hidden = sentences.length === 0;
     for (const sentence of sentences.slice(0, evidenceLimit)) {
       const item = node('li');
@@ -204,13 +218,13 @@
       item.append(heading, label(node('p'), sentence.status === 'draft' ? 'controlled.sentenceDraft' : 'controlled.sentenceAbstained'));
       const reasons = node('ul');
       reasons.className = 'sentence-reasons';
-      for (const code of sentence.reasonCodes) {
+      for (const code of sentence.reasonCodes || []) {
         const reason = label(node('li'), REASONS[code] || 'reason.fallback');
         reason.dataset.reasonCode = code;
         reasons.append(reason);
       }
-      if (sentence.reasonCodes.length) item.append(reasons);
-      if (sentence.decisions.length) {
+      if ((sentence.reasonCodes || []).length) item.append(reasons);
+      if ((sentence.decisions || []).length) {
         item.append(label(node('h4'), 'evidence.contextDecisions'));
         const decisions = node('ul');
         decisions.className = 'context-decisions';
@@ -219,8 +233,11 @@
           choice.className = 'context-decision';
           choice.dataset.slot = decision.slot;
           choice.dataset.selectedMappingId = decision.selectedMappingId;
-          const slotKey = ({subject:'slot.subject', predicate:'slot.predicate', verb:'slot.predicate',
-            negation:'slot.negation', time:'slot.time', temporal:'slot.time', object:'slot.object'})[decision.slot] || 'slot.fallback';
+          const slotKey = ({
+            subject: 'slot.subject', predicate: 'slot.predicate', verb: 'slot.predicate',
+            negation: 'slot.negation', time: 'slot.time', temporal: 'slot.time',
+            object: 'slot.object', wh: 'slot.wh', subordinator: 'slot.subordinator',
+          })[decision.slot] || 'slot.fallback';
           const choiceText = node('p');
           choiceText.append(label(node('strong'), slotKey), node('span', ': '),
             node('span', decision.sourceText, resultSource), node('span', ' → '), node('span', decision.targetText, 'x-skandisk'));
@@ -230,7 +247,9 @@
             details.append(label(node('summary'), 'evidence.alternatives'));
             const alternatives = node('ul');
             alternatives.className = 'candidate-list';
-            for (const candidate of decision.candidates) alternatives.append(candidateDetails(candidate, candidate.id === decision.selectedMappingId));
+            for (const candidate of decision.candidates) {
+              alternatives.append(candidateDetails(candidate, candidate.id === decision.selectedMappingId));
+            }
             details.append(alternatives);
             choice.append(details);
           }
@@ -240,13 +259,13 @@
       }
       const technical = node('details');
       technical.append(label(node('summary'), 'evidence.clauseDetails'));
-      technical.append(node('pre', JSON.stringify({sourceStart: sentence.sourceStart, sourceEnd: sentence.sourceEnd,
+      technical.append(node('pre', JSON.stringify({
+        sourceStart: sentence.sourceStart, sourceEnd: sentence.sourceEnd,
         reasonCodes: sentence.reasonCodes, ruleIds: sentence.ruleIds,
-        evidenceClass: sentence.evidenceClass, tense: sentence.tense, frame: sentence.frame,
-        grammarInputRefs: sentence.grammarInputRefs, predicateInputRefs: sentence.predicateInputRefs,
-        predicateScopeInputRef: sentence.predicateScopeInputRef,
-        decisions: sentence.decisions.map(({slot, selectedMappingId, candidateId, sourceSlot, targetSlot, ruleIds}) =>
-          ({slot, selectedMappingId, candidateId, sourceSlot, targetSlot, ruleIds}))}, null, 2), 'en'));
+        evidenceClass: sentence.evidenceClass, frame: sentence.frame,
+        decisions: (sentence.decisions || []).map(({slot, selectedMappingId, candidateId, sourceSlot, targetSlot, ruleIds}) =>
+          ({slot, selectedMappingId, candidateId, sourceSlot, targetSlot, ruleIds})),
+      }, null, 2), 'en'));
       item.append(technical);
       evidenceList.append(item);
     }
@@ -303,24 +322,41 @@
     const lexical = currentResult?.lexicalSuggestions || currentResult;
     const seen = new Set();
     let more = false;
-    for (const segment of lexical?.segments || []) {
-      for (const candidate of segment.candidates) {
-        const key = [segment.sourceText.toLocaleLowerCase(resultSource), candidate.id].join('\0');
-        if (seen.has(key)) continue;
-        seen.add(key);
-        if (matchRows.childElementCount >= matchLimit) { more = true; break; }
-        const row = node('tr');
-        const inputCell = node('th', segment.sourceText, resultSource);
-        inputCell.scope = 'row';
-        row.append(inputCell, node('td', candidate.target_text, 'x-skandisk'));
-        const forms = relatedForms.get(formKey(candidate));
-        for (const language of formLanguages) {
-          row.append(node('td', [...forms?.get(language) ?? []].join(' / ') || '—', language));
-        }
-        row.append(node('td', candidate.meaning, 'en'));
-        matchRows.append(row);
+    const addCandidateRow = (sourceText, candidate) => {
+      const key = [sourceText.toLocaleLowerCase(resultSource), candidate.id].join('\0');
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (matchRows.childElementCount >= matchLimit) { more = true; return; }
+      const row = node('tr');
+      const inputCell = node('th', sourceText, resultSource);
+      inputCell.scope = 'row';
+      row.append(inputCell, node('td', candidate.target_text, 'x-skandisk'));
+      const ne = candidate.native_equivalents || {};
+      for (const language of formLanguages) {
+        row.append(node('td', (ne[language] || []).join(' / ') || '—', language));
       }
-      if (more) break;
+      row.append(node('td', candidate.meaning || '—', 'en'));
+      matchRows.append(row);
+    };
+
+    if (currentResult?.mode === 'controlled_draft') {
+      for (const sentence of currentResult.sentences || []) {
+        for (const decision of sentence.decisions || []) {
+          const chosen = (decision.candidates || []).find(c => c.id === decision.selectedMappingId) || decision.candidates?.[0];
+          if (chosen) addCandidateRow(decision.sourceText, chosen);
+          if (more) break;
+        }
+        if (more) break;
+      }
+    }
+    if (!more && lexical?.segments) {
+      for (const segment of lexical.segments) {
+        for (const candidate of segment.candidates || []) {
+          addCandidateRow(segment.sourceText, candidate);
+          if (more) break;
+        }
+        if (more) break;
+      }
     }
     matches.hidden = !matchRows.childElementCount;
     moreMatches.hidden = !more;
@@ -336,7 +372,9 @@
     copyButton.disabled = !hasResultText;
     document.querySelector('#translation-legend').hidden = !hasResultText;
     if (currentResult) {
-      if (currentResult.segments.map(segment => segment.targetText).join('') !== currentResult.text) throw new Error('Output partition mismatch');
+      if (currentResult.segments.map(segment => segment.targetText).join('') !== currentResult.text) {
+        throw new Error('Output partition mismatch');
+      }
       for (const segment of currentResult.segments) {
         const span = node('span', segment.targetText, segment.status === 'mapped' ? 'x-skandisk' : resultSource);
         span.className = 'translation-span-' + segment.status;
@@ -376,7 +414,7 @@
   }
 
   input.maxLength = MAX;
-  status.removeAttribute('data-i18n'); // This status is dynamic after startup.
+  status.removeAttribute('data-i18n');
   function scheduleDraft() {
     if (!composing && translator && input.value.trim()) {
       translationTimer = setTimeout(translateCurrent, 200);
@@ -387,8 +425,9 @@
       : input.value.trim() ? 'status.changed' : 'status.ready');
     scheduleDraft();
   }
-  mode.addEventListener('change', () => {
-    onInputChanged();
+  mode.addEventListener('change', () => onInputChanged());
+  orthoSelect?.addEventListener('change', () => {
+    if (input.value.trim() && translator) translateCurrent();
   });
   source.addEventListener('change', () => {
     input.lang = source.value;
@@ -425,11 +464,14 @@
     if (composing) return;
     if (!translator) { showStatus('error.bundle'); return; }
     try {
-      const request = {sourceLanguage: source.value, text: input.value};
+      const orthography = orthoSelect?.value === 'a_o' ? 'a_o' : 'ae_oe';
+      const request = {sourceLanguage: source.value, text: input.value, orthography};
       const selectedMode = mode.value;
       const result = translator.translate({...request, mode: selectedMode});
       const expectedMode = mode.value === 'controlled' ? 'controlled_draft' : 'lexical_draft';
-      if (result.mode !== expectedMode || result.completeTranslation !== false) throw new Error('Unsupported result contract');
+      if (result.mode !== expectedMode || result.completeTranslation !== false) {
+        throw new Error('Unsupported result contract');
+      }
       currentResult = result;
       resultSource = source.value;
       stateKey = (result.mode === 'controlled_draft' && result.status !== 'empty' ? 'controlled.' : 'result.') + result.status;
@@ -474,53 +516,6 @@
     renderResult();
   });
 
-  function discoverExamples(bundle, engine) {
-    const found = {};
-    const contract = bundle.controlled_clauses;
-    if (!contract || !Array.isArray(contract.predicates) || !Array.isArray(bundle.mappings)) return found;
-    const byId = new Map(bundle.mappings.map(mapping => [mapping.id, mapping]));
-    // Reserve a share for each language so one cannot exhaust startup work.
-    const MAX_CANDIDATES_PER_LANGUAGE = 100;
-    for (const language of ['sv', 'da', 'nb']) {
-      let attempted = 0;
-      const subjects = bundle.mappings.filter(m => m.source_language === language &&
-        m.origin === 'function_role_declaration' && /^pronoun\.(?:1sg|2sg|3sg_masc|3sg_fem|1pl|2pl|3pl)\.subject$/.test(m.role_id));
-      const predicates = contract.predicates.filter(p => p.source_language === language);
-      // Bound work even if a future validated bundle contains many mappings.
-      outer: for (const predicate of predicates.slice(0, 100)) {
-        const objectFrame = predicate.frame === 'selected_bread_object';
-        const suffix = objectFrame ? 'bread_object' : predicate.frame === 'intransitive_no_complement' ? 'intransitive' : null;
-        if (!suffix || !contract.patterns.includes(`declarative_${predicate.source_slot}_${suffix}`)) continue;
-        const objects = objectFrame && Array.isArray(predicate.object_mapping_ids)
-          ? predicate.object_mapping_ids.slice(0, 20).map(id => byId.get(id)).filter(Boolean) : objectFrame ? [] : [null];
-        for (const id of predicate.mapping_ids.slice(0, 20)) {
-          const verb = byId.get(id);
-          if (!verb || typeof verb.source_text !== 'string') continue;
-          for (const subject of subjects.slice(0, 30)) for (const object of objects) {
-            if (attempted >= MAX_CANDIDATES_PER_LANGUAGE) break outer;
-            attempted += 1;
-            if (typeof subject.source_text !== 'string') continue;
-            if (object && typeof object.source_text !== 'string') continue;
-            const text = subject.source_text.charAt(0).toLocaleUpperCase(language) + subject.source_text.slice(1) + ' ' + verb.source_text + (object ? ' ' + object.source_text : '') + '.';
-            try {
-              const result = engine.translate({sourceLanguage: language, text, mode: 'controlled'});
-              const sentence = result.sentences?.[0];
-              if (result.sentences?.length === 1 && sentence.status === 'draft' &&
-                  sentence.decisions.length === (object ? 3 : 2) &&
-                  (!object || sentence.decisions.some(d => d.slot === 'object' && d.selectedMappingId === object.id)) &&
-                  sentence.decisions.some(d => d.slot === 'subject' && d.selectedMappingId === subject.id) &&
-                  sentence.decisions.some(d => d.slot === 'predicate' && d.selectedMappingId === id)) {
-                found[language] = text;
-                break outer;
-              }
-            } catch { /* A candidate that cannot be translated is not an example. */ }
-          }
-        }
-      }
-    }
-    return found;
-  }
-
   async function initialize() {
     async function loadJson(path) {
       const response = await fetch(path);
@@ -532,33 +527,16 @@
       label(document.querySelector('#input-limit'), 'source.limit', {max: number(MAX)});
       renderResult();
     }).catch(() => { /* The English labels remain available. */ });
-    const vocabulary = loadJson('./data/english-vocabulary.json').catch(() => null);
     renderMode();
     label(document.querySelector('#input-limit'), 'source.limit', {max: number(MAX)});
     try {
-      const bundle = await loadJson('./data/translation.json');
-      translator = window.UscanTranslation.createTranslator(bundle);
-      for (const row of bundle.mappings) {
-        const key = formKey(row);
-        const forms = relatedForms.get(key) ?? new Map();
-        const spellings = forms.get(row.source_language) ?? new Set();
-        spellings.add(row.source_text);
-        forms.set(row.source_language, spellings);
-        relatedForms.set(key, forms);
-      }
-      examples = discoverExamples(bundle, translator);
+      const bundle = await loadJson('./data/v2-translation.json');
+      translator = window.UscanV2Translation.createTranslator(bundle);
+      source.querySelector('[value="en"]').disabled = false;
       renderMode();
       submit.disabled = false;
       showStatus('status.ready');
       scheduleDraft();
-      const english = await vocabulary;
-      if (english) {
-        try {
-          translator = window.UscanTranslation.createTranslator(bundle, {englishVocabulary: english.entries});
-          examples.en = 'bread, water, sleep';
-          source.querySelector('[value="en"]').disabled = false;
-        } catch { /* The other source languages still work. */ }
-      }
     } catch {
       loadFailed = true;
       submit.disabled = true;
