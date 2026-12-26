@@ -438,9 +438,9 @@
         },
         "learner.about.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c0372da106ae5214f0d1c39c3ba452f6a6db85314f561b759c724e3884663890",
+          "source_sha256": "fc041365bce2bdbc7a65b4a29993708553ae4cd293b65bcc4ddbea60dbb11fc6",
           "status": "draft",
-          "text": "Skandisk v2 (3.225 begreber)"
+          "text": "Skandisk v2 (3.226 begreber)"
         },
         "learner.about.ipaDescription": {
           "evidence_class": "model_proposed",
@@ -534,9 +534,9 @@
         },
         "learner.about.v2AudioManifestLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "089f3411673319719a0ad08270553f38b9e434336b7bcdf3547f483f7acb7f42",
+          "source_sha256": "32ae39d37b7d394d61407b473538933b98788bf0720c040276879d18dee9f846",
           "status": "draft",
-          "text": "Skandisk v2 Piper-lydmanifest (3.225 klip)"
+          "text": "Skandisk v2 Piper-lydmanifest (3.226 klip)"
         },
         "learner.about.v2DictJsonLink": {
           "evidence_class": "model_proposed",
@@ -546,9 +546,9 @@
         },
         "learner.about.v2EditionDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "2d6c5be404092bd9d26c15987f926b89195e4208e4379fde3499a3e0bda0c010",
+          "source_sha256": "98f8662fecb3df21327e9650aab556b79fdf57eac8ec147d2e804b7ae6c881c6",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begreber; 88,7 % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde 4 af uafhængig blindgennemgang med 6/200 = 3,0 %) er den aktuelle udgave på hele siden. Både å æ ø og å ä ö er ligestillet overalt. Ældre 0.4-sæt findes stadig under Downloads til tidligere Anki-brugere."
+          "text": "Skandisk v2 ({count} begreber; {sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde {round} af uafhængig genkontrol af samme stikprøve med {errors}/{rows} = {auditPct} %) er den aktuelle udgave på hele siden. Både å æ ø og å ä ö er ligestillet overalt. Ældre 0.4-sæt findes stadig under Downloads til tidligere Anki-brugere."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -558,9 +558,9 @@
         },
         "learner.about.v2SummaryLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bbb8371b11d3f2cea772cabc71d31d0c67394e8b1abc30726c8ade2b115d3ca4",
+          "source_sha256": "1ac5635908b746d2bb3f3fae46b83c5e870554b98e0eeb6560e8961325344282",
           "status": "draft",
-          "text": "Skandisk v2 bygge- & gennemgangsoversigt (runde 4)"
+          "text": "Skandisk v2 bygge- & gennemgangsoversigt (runde {round})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -810,9 +810,9 @@
         },
         "learner.downloads.v2AnkiDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8f7b9dd9bc59a6fe424ac52de3799e20649929d6b94ebe55f61a7a5c914de62b",
+          "source_sha256": "d2b4c6985ac04066dbb816240611e2dd269b862cd9f3f8d21a8981dac63c7bb7",
           "status": "draft",
-          "text": "Alle 3.225 v2-begreber med indlejret Piper TTS MP3-lyd, stavning med å æ ø og å ä ö, fulde bøjninger, IPA samt noter om falske venner (en/da/sv/no)."
+          "text": "Alle 3.226 v2-begreber med indlejret Piper TTS MP3-lyd, stavning med å æ ø og å ä ö, fulde bøjninger, IPA samt noter om falske venner (en/da/sv/no)."
         },
         "learner.downloads.v2AnkiTitle": {
           "evidence_class": "model_proposed",
@@ -828,9 +828,9 @@
         },
         "learner.downloads.v2LinkAudioManifest": {
           "evidence_class": "model_proposed",
-          "source_sha256": "90bf4338811371e13049b6d85fe79465f4f072429ab8df97592595c802d3250b",
+          "source_sha256": "f39254e45af18ac7fe10f3ff548f5d51958dad775f7145c06c2910159781dd89",
           "status": "draft",
-          "text": "Piper TTS MP3-lydmanifest (.json, 3.225 klip) ↓"
+          "text": "Piper TTS MP3-lydmanifest (.json, 3.226 klip) ↓"
         },
         "learner.downloads.v2LinkConflicts": {
           "evidence_class": "model_proposed",
@@ -852,9 +852,9 @@
         },
         "learner.downloads.v2LinkSummary": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c68fe032a23ce24e8b674ed93788e264523997bced9ec75ada50cbc10918fe11",
+          "source_sha256": "f3e7d503ce1c5db4468338db0fc620d61620acf0c78fb7f3590ae3803099dbb8",
           "status": "draft",
-          "text": "Byggeoversigt & kvittering fra blindgennemgang runde 4 (.json) ↓"
+          "text": "Byggeoversigt & kvittering fra genkontrol af samme stikprøve runde {round} (.json) ↓"
         },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
@@ -882,15 +882,15 @@
         },
         "learner.downloads.v2SectionBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "fd3db2d0afca292a52b76f5d2e509c90ebbadddf2560d558274ee84f63a2e7bf",
+          "source_sha256": "55c028163164c92289dd5683916d1495f1ba8104e746b14191ad7ce8e8c1886f",
           "status": "draft",
-          "text": "Fuld v2-ordbog (88,7 % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde 4 af uafhængig blindgennemgang med 6/200 = 3,0 %). Betydninger, IPA og Piper TTS-lyd er automatiske udkast og endnu ikke valideret af modersmålstalere."
+          "text": "Fuld v2-ordbog ({sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde {round} af uafhængig genkontrol af samme stikprøve med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske udkast og endnu ikke valideret af modersmålstalere."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d7ac2fbf6ed085902fee03f82406a1a8808b74edc307cddfb94cf00333bcb7ba",
+          "source_sha256": "31f610dc4b504f5cad5f16308855907da4119e30c893b8c6d9fc4876c50f9681",
           "status": "draft",
-          "text": "Skandisk v2 (3.225 begreber · aktuel udgave)"
+          "text": "Skandisk v2 (3.226 begreber · aktuel udgave)"
         },
         "learner.downloads.v2TsvBtn": {
           "evidence_class": "model_proposed",
@@ -900,9 +900,9 @@
         },
         "learner.downloads.v2TsvDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ff049f30ec36b8ea3aec4a67439f110c9a74d0b1c93093c7968dbf654247cf77",
+          "source_sha256": "2223dea8875fc7150b0d3e7ea2ac02d2edfb330d0445d06f78917809528dd069",
           "status": "draft",
-          "text": "Tabulatorsepareret tabel med alle 3.225 begreber til regneark eller egne flashcard-værktøjer."
+          "text": "Tabulatorsepareret tabel med alle 3.226 begreber til regneark eller egne flashcard-værktøjer."
         },
         "learner.downloads.v2TsvTitle": {
           "evidence_class": "model_proposed",
@@ -1026,9 +1026,9 @@
         },
         "learner.home.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b11ad450501a94b002d0e98fb656df1d8fcadce4bad06fefeef6b37ec5af24fa",
+          "source_sha256": "ccb4f70e07a6c3e971958d8c8212eca4364248dd8e51daedb5c1234db4996d08",
           "status": "draft",
-          "text": "Grammatiklektioner, en søgbar v2-ordbog med 3.225 begreber, Piper TTS-lyd, en v2-oversætter og Anki-kort til et fælles sprog bygget på svensk, dansk og norsk."
+          "text": "Grammatiklektioner, en søgbar v2-ordbog med 3.226 begreber, Piper TTS-lyd, en v2-oversætter og Anki-kort til et fælles sprog bygget på svensk, dansk og norsk."
         },
         "learner.home.practice": {
           "evidence_class": "model_proposed",
@@ -1110,9 +1110,9 @@
         },
         "learner.home.v2BannerBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b671875e513ad5b4c947b483b59f0df15763e4635967f29bd4b00bc7823eb427",
+          "source_sha256": "4a675c5e9763e212634050aedd07f38de0f7c7f78094415c9bcdc28e4d73fff2",
           "status": "draft",
-          "text": "{count} begreber (88,7 % fælles, 0 % manglende bøjninger/IPA, 3,0 % i uafhængig blindgennemgang), 14 v2-lektioner, Piper TTS-lyd, v2 Anki-sæt og v2-oversætter med støtte til å æ ø og å ä ö."
+          "text": "{count} begreber, 14 v2-lektioner, Piper TTS-lyd, v2 Anki-sæt og v2-oversætter med støtte til å æ ø og å ä ö."
         },
         "learner.home.v2BannerOpen": {
           "evidence_class": "model_proposed",
@@ -1152,9 +1152,9 @@
         },
         "learner.home.v2PracticeCopy": {
           "evidence_class": "model_proposed",
-          "source_sha256": "85670a0c01448eb9bccd6dde2acd8d2f1ed2813262ff1839d8e36fe4e0ca11fe",
+          "source_sha256": "56aa4c3e563f8f9572cc00e3c18c27f080f9063e43a8f237433954b3e13cf478",
           "status": "draft",
-          "text": "Download Skandisk v2 Anki-sættet (3.225 begreber med indlejret Piper TTS-lyd, fulde bøjninger og noter om falske venner), eller hent .tsv- og .jsonl.gz-filerne."
+          "text": "Download Skandisk v2 Anki-sættet (3.226 begreber med indlejret Piper TTS-lyd, fulde bøjninger og noter om falske venner), eller hent .tsv- og .jsonl.gz-filerne."
         },
         "learner.home.v2TranslateCta": {
           "evidence_class": "model_proposed",
@@ -1644,9 +1644,9 @@
         },
         "learner.sounds.v2Intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "7d80e5e73f58b469ba28fe28dc40139ff1a0df392d26cfae7b737e5a1179b55c",
+          "source_sha256": "3a123a51a6c3de43418f08c9bd32375cfe286fe3f074b4092fcb58491b08780d",
           "status": "draft",
-          "text": "Skandisk v2's norskforankrede tydelige IPA-guide, 3.225 Piper TTS-klip samt svenske, danske og norske stemmesammenligninger."
+          "text": "Skandisk v2's norskforankrede tydelige IPA-guide, 3.226 Piper TTS-klip samt svenske, danske og norske stemmesammenligninger."
         },
         "learner.sounds.v2LetterSet": {
           "evidence_class": "model_proposed",
@@ -2016,9 +2016,9 @@
         },
         "learner.words.v2NoticeTitle": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f722a3e80a60f4ea7035bbba4f260c59afdea0621ebe906ad4bc69a40ef09bfd",
+          "source_sha256": "2ff28288f30a8b643229d57b90d9eda84e51208fea9dc96b0e60cd996b6857ea",
           "status": "draft",
-          "text": "Nyt — Skandisk v2-ordbog (3.225 begreber):"
+          "text": "Nyt — Skandisk v2-ordbog (3.226 begreber):"
         },
         "learner.words.word": {
           "evidence_class": "model_proposed",
@@ -2166,9 +2166,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5ec5fb61538fd5c95920c349114e46d9d8f8311a1a4291f5efe9171888e47324",
+          "source_sha256": "c6fecc8a0dc14ba4c76102416ad46f819350c5622f8d40389bed229be48b4096",
           "status": "draft",
-          "text": "Oversæt ord, bøjede former og kontrollerede skandinaviske sætninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordbogen (3.225 begreber)."
+          "text": "Oversæt ord, bøjede former og kontrollerede skandinaviske sætninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordbogen (3.226 begreber)."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -2454,9 +2454,9 @@
         },
         "target.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f8b04513d28fffb15d523c9acd4cf408898a3c63f3802bfcab927c15cc7a9fb1",
+          "source_sha256": "d1493774204c160e8d5233933aa205e78d283c2ecc9b705a31f57d8ae776f78d",
           "status": "draft",
-          "text": "Slår ord, bøjede former og udtryk op i Skandisk v2-ordbogen (3.225 begreber) uden sætningsgrammatik. Ukendte eller flertydige ord bliver stående."
+          "text": "Slår ord, bøjede former og udtryk op i Skandisk v2-ordbogen (3.226 begreber) uden sætningsgrammatik. Ukendte eller flertydige ord bliver stående."
         },
         "translator.orthoAe": {
           "evidence_class": "model_proposed",
@@ -2526,9 +2526,9 @@
         },
         "v2dict.band4": {
           "evidence_class": "model_proposed",
-          "source_sha256": "cdc023ce421cd17555893b5c9e990937ce02e6e4f654688577f71fb7cacfdc10",
+          "source_sha256": "1b762b9cf95686862e1e83db2b2ee846687752a578b2c5eb47e5262e5479ffea",
           "status": "draft",
-          "text": "Bånd 4 (1.501–3.225)"
+          "text": "Bånd 4 (1.501–3.226)"
         },
         "v2dict.bandAll": {
           "evidence_class": "model_proposed",
@@ -2604,9 +2604,9 @@
         },
         "v2dict.draftNoticeBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d4a7c6e719faf9c3796f430e840566cf65a26bcc9a953dd1eff3d6594e9ec6b6",
+          "source_sha256": "191cac9342964e9dd1988863b8d03fa4946120f5c4d4ba84ba5fc13a2d6f20c0",
           "status": "draft",
-          "text": "Betydningsvalgene i Skandisk v2 er automatiske udkast (kontrolleret i en uafhængig blindgennemgang med {errors}/{rows} = {pct} % mod en 5 %-grænse). Former, bøjninger, IPA og Piper-lyd er endnu ikke valideret af modersmålstalere."
+          "text": "Betydningsvalgene i Skandisk v2 er automatiske udkast (kontrolleret i en uafhængig genkontrol af samme stikprøve med {errors}/{rows} = {pct} % mod en 5 %-grænse). Former, bøjninger, IPA og Piper-lyd er endnu ikke valideret af modersmålstalere."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -2682,9 +2682,9 @@
         },
         "v2dict.metaDescription": {
           "evidence_class": "model_proposed",
-          "source_sha256": "9d21173ae347fce64d0b051252edfca14785884442f0d46302a6784f4007251a",
+          "source_sha256": "13086e8150fd5d1abc3368f38a3ef1bb90e854ac477df4fc4387b95ce7ac4ca7",
           "status": "draft",
-          "text": "Søg i Skandisk v2-ordbogen: 3.225 begreber med fulde bøjninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mod falske venner."
+          "text": "Søg i Skandisk v2-ordbogen: 3.226 begreber med fulde bøjninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mod falske venner."
         },
         "v2dict.modalAltOrthoAe": {
           "evidence_class": "model_proposed",
@@ -3060,9 +3060,9 @@
         },
         "v2dict.statAudit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e991eca0def18a8e5650b98c86684f9ca04d9c9e5f92a16ee237b39500570b94",
+          "source_sha256": "b242445e2338488096376e5d5a77952d852547b29c836ac00a6454e248d0e254",
           "status": "draft",
-          "text": "Uafhængig blindgennemgang ({errors}/{rows} BESTÅET)"
+          "text": "Uafhængig genkontrol af samme stikprøve ({errors}/{rows} BESTÅET)"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -3552,9 +3552,9 @@
         },
         "learner.about.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c0372da106ae5214f0d1c39c3ba452f6a6db85314f561b759c724e3884663890",
+          "source_sha256": "fc041365bce2bdbc7a65b4a29993708553ae4cd293b65bcc4ddbea60dbb11fc6",
           "status": "source",
-          "text": "Skandisk v2 (3,225 concepts)"
+          "text": "Skandisk v2 (3,226 concepts)"
         },
         "learner.about.ipaDescription": {
           "evidence_class": "model_proposed",
@@ -3648,9 +3648,9 @@
         },
         "learner.about.v2AudioManifestLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "089f3411673319719a0ad08270553f38b9e434336b7bcdf3547f483f7acb7f42",
+          "source_sha256": "32ae39d37b7d394d61407b473538933b98788bf0720c040276879d18dee9f846",
           "status": "source",
-          "text": "Skandisk v2 Piper audio manifest (3,225 clips)"
+          "text": "Skandisk v2 Piper audio manifest (3,226 clips)"
         },
         "learner.about.v2DictJsonLink": {
           "evidence_class": "model_proposed",
@@ -3660,9 +3660,9 @@
         },
         "learner.about.v2EditionDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "2d6c5be404092bd9d26c15987f926b89195e4208e4379fde3499a3e0bda0c010",
+          "source_sha256": "98f8662fecb3df21327e9650aab556b79fdf57eac8ec147d2e804b7ae6c881c6",
           "status": "source",
-          "text": "Skandisk v2 ({count} concepts; 88.7% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round 4 independent blind audit at 6/200 = 3.0%) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users."
+          "text": "Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind recheck at {errors}/{rows} = {auditPct}%) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -3672,9 +3672,9 @@
         },
         "learner.about.v2SummaryLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bbb8371b11d3f2cea772cabc71d31d0c67394e8b1abc30726c8ade2b115d3ca4",
+          "source_sha256": "1ac5635908b746d2bb3f3fae46b83c5e870554b98e0eeb6560e8961325344282",
           "status": "source",
-          "text": "Skandisk v2 build & Round 4 audit summary"
+          "text": "Skandisk v2 build & Round {round} audit summary"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -3924,9 +3924,9 @@
         },
         "learner.downloads.v2AnkiDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8f7b9dd9bc59a6fe424ac52de3799e20649929d6b94ebe55f61a7a5c914de62b",
+          "source_sha256": "d2b4c6985ac04066dbb816240611e2dd269b862cd9f3f8d21a8981dac63c7bb7",
           "status": "source",
-          "text": "All 3,225 v2 concepts with embedded Piper TTS MP3 audio, å æ ø & å ä ö spellings, full inflections, IPA, and en/da/sv/no false-friend notes."
+          "text": "All 3,226 v2 concepts with embedded Piper TTS MP3 audio, å æ ø & å ä ö spellings, full inflections, IPA, and en/da/sv/no false-friend notes."
         },
         "learner.downloads.v2AnkiTitle": {
           "evidence_class": "model_proposed",
@@ -3942,9 +3942,9 @@
         },
         "learner.downloads.v2LinkAudioManifest": {
           "evidence_class": "model_proposed",
-          "source_sha256": "90bf4338811371e13049b6d85fe79465f4f072429ab8df97592595c802d3250b",
+          "source_sha256": "f39254e45af18ac7fe10f3ff548f5d51958dad775f7145c06c2910159781dd89",
           "status": "source",
-          "text": "Piper TTS MP3 audio manifest (.json, 3,225 clips) ↓"
+          "text": "Piper TTS MP3 audio manifest (.json, 3,226 clips) ↓"
         },
         "learner.downloads.v2LinkConflicts": {
           "evidence_class": "model_proposed",
@@ -3966,9 +3966,9 @@
         },
         "learner.downloads.v2LinkSummary": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c68fe032a23ce24e8b674ed93788e264523997bced9ec75ada50cbc10918fe11",
+          "source_sha256": "f3e7d503ce1c5db4468338db0fc620d61620acf0c78fb7f3590ae3803099dbb8",
           "status": "source",
-          "text": "Build summary & Round 4 blind audit receipt (.json) ↓"
+          "text": "Build summary & Round {round} blind recheck receipt (.json) ↓"
         },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
@@ -3996,15 +3996,15 @@
         },
         "learner.downloads.v2SectionBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "fd3db2d0afca292a52b76f5d2e509c90ebbadddf2560d558274ee84f63a2e7bf",
+          "source_sha256": "55c028163164c92289dd5683916d1495f1ba8104e746b14191ad7ce8e8c1886f",
           "status": "source",
-          "text": "Full v2 release dictionary (88.7% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round 4 independent blind audit at 6/200 = 3.0%). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners."
+          "text": "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind recheck at {errors}/{rows} = {auditPct}%). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d7ac2fbf6ed085902fee03f82406a1a8808b74edc307cddfb94cf00333bcb7ba",
+          "source_sha256": "31f610dc4b504f5cad5f16308855907da4119e30c893b8c6d9fc4876c50f9681",
           "status": "source",
-          "text": "Skandisk v2 (3,225 concepts · current release)"
+          "text": "Skandisk v2 (3,226 concepts · current release)"
         },
         "learner.downloads.v2TsvBtn": {
           "evidence_class": "model_proposed",
@@ -4014,9 +4014,9 @@
         },
         "learner.downloads.v2TsvDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ff049f30ec36b8ea3aec4a67439f110c9a74d0b1c93093c7968dbf654247cf77",
+          "source_sha256": "2223dea8875fc7150b0d3e7ea2ac02d2edfb330d0445d06f78917809528dd069",
           "status": "source",
-          "text": "Tab-separated table of all 3,225 concepts for spreadsheets or your own flashcard tools."
+          "text": "Tab-separated table of all 3,226 concepts for spreadsheets or your own flashcard tools."
         },
         "learner.downloads.v2TsvTitle": {
           "evidence_class": "model_proposed",
@@ -4140,9 +4140,9 @@
         },
         "learner.home.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b11ad450501a94b002d0e98fb656df1d8fcadce4bad06fefeef6b37ec5af24fa",
+          "source_sha256": "ccb4f70e07a6c3e971958d8c8212eca4364248dd8e51daedb5c1234db4996d08",
           "status": "source",
-          "text": "Grammar lessons, a searchable 3,225-concept v2 dictionary, Piper TTS audio, a v2 translator, and Anki decks for a shared language built from Swedish, Danish, and Norwegian."
+          "text": "Grammar lessons, a searchable 3,226-concept v2 dictionary, Piper TTS audio, a v2 translator, and Anki decks for a shared language built from Swedish, Danish, and Norwegian."
         },
         "learner.home.practice": {
           "evidence_class": "model_proposed",
@@ -4224,9 +4224,9 @@
         },
         "learner.home.v2BannerBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b671875e513ad5b4c947b483b59f0df15763e4635967f29bd4b00bc7823eb427",
+          "source_sha256": "4a675c5e9763e212634050aedd07f38de0f7c7f78094415c9bcdc28e4d73fff2",
           "status": "source",
-          "text": "{count} concepts (88.7% shared, 0% missing inflections/IPA, 3.0% independent blind audit), 14 v2 lessons, Piper TTS audio, v2 Anki deck, and v2 translator with å æ ø / å ä ö support."
+          "text": "{count} concepts, 14 v2 lessons, Piper TTS audio, v2 Anki deck, and v2 translator with å æ ø / å ä ö support."
         },
         "learner.home.v2BannerOpen": {
           "evidence_class": "model_proposed",
@@ -4266,9 +4266,9 @@
         },
         "learner.home.v2PracticeCopy": {
           "evidence_class": "model_proposed",
-          "source_sha256": "85670a0c01448eb9bccd6dde2acd8d2f1ed2813262ff1839d8e36fe4e0ca11fe",
+          "source_sha256": "56aa4c3e563f8f9572cc00e3c18c27f080f9063e43a8f237433954b3e13cf478",
           "status": "source",
-          "text": "Download the Skandisk v2 Anki deck (3,225 concepts with embedded Piper TTS audio, full inflections, and false-friend notes), or grab the .tsv / .jsonl.gz files."
+          "text": "Download the Skandisk v2 Anki deck (3,226 concepts with embedded Piper TTS audio, full inflections, and false-friend notes), or grab the .tsv / .jsonl.gz files."
         },
         "learner.home.v2TranslateCta": {
           "evidence_class": "model_proposed",
@@ -4758,9 +4758,9 @@
         },
         "learner.sounds.v2Intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "7d80e5e73f58b469ba28fe28dc40139ff1a0df392d26cfae7b737e5a1179b55c",
+          "source_sha256": "3a123a51a6c3de43418f08c9bd32375cfe286fe3f074b4092fcb58491b08780d",
           "status": "source",
-          "text": "Skandisk v2 Norwegian-anchored clear IPA guide, 3,225 Piper TTS clips, and Swedish, Danish, and Norwegian voice comparisons."
+          "text": "Skandisk v2 Norwegian-anchored clear IPA guide, 3,226 Piper TTS clips, and Swedish, Danish, and Norwegian voice comparisons."
         },
         "learner.sounds.v2LetterSet": {
           "evidence_class": "model_proposed",
@@ -5130,9 +5130,9 @@
         },
         "learner.words.v2NoticeTitle": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f722a3e80a60f4ea7035bbba4f260c59afdea0621ebe906ad4bc69a40ef09bfd",
+          "source_sha256": "2ff28288f30a8b643229d57b90d9eda84e51208fea9dc96b0e60cd996b6857ea",
           "status": "source",
-          "text": "New — Skandisk v2 Dictionary (3,225 concepts):"
+          "text": "New — Skandisk v2 Dictionary (3,226 concepts):"
         },
         "learner.words.word": {
           "evidence_class": "model_proposed",
@@ -5280,9 +5280,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5ec5fb61538fd5c95920c349114e46d9d8f8311a1a4291f5efe9171888e47324",
+          "source_sha256": "c6fecc8a0dc14ba4c76102416ad46f819350c5622f8d40389bed229be48b4096",
           "status": "source",
-          "text": "Translate words, inflected forms, and controlled Scandinavian sentences from Swedish, Danish, Norwegian Bokmål, or English using the 3,225-concept Skandisk v2 dictionary."
+          "text": "Translate words, inflected forms, and controlled Scandinavian sentences from Swedish, Danish, Norwegian Bokmål, or English using the 3,226-concept Skandisk v2 dictionary."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -5568,9 +5568,9 @@
         },
         "target.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f8b04513d28fffb15d523c9acd4cf408898a3c63f3802bfcab927c15cc7a9fb1",
+          "source_sha256": "d1493774204c160e8d5233933aa205e78d283c2ecc9b705a31f57d8ae776f78d",
           "status": "source",
-          "text": "Looks up words, inflected forms, and phrases in the 3,225-concept Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed."
+          "text": "Looks up words, inflected forms, and phrases in the 3,226-concept Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed."
         },
         "translator.orthoAe": {
           "evidence_class": "model_proposed",
@@ -5640,9 +5640,9 @@
         },
         "v2dict.band4": {
           "evidence_class": "model_proposed",
-          "source_sha256": "cdc023ce421cd17555893b5c9e990937ce02e6e4f654688577f71fb7cacfdc10",
+          "source_sha256": "1b762b9cf95686862e1e83db2b2ee846687752a578b2c5eb47e5262e5479ffea",
           "status": "source",
-          "text": "Band 4 (1,501–3,225)"
+          "text": "Band 4 (1,501–3,226)"
         },
         "v2dict.bandAll": {
           "evidence_class": "model_proposed",
@@ -5718,9 +5718,9 @@
         },
         "v2dict.draftNoticeBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d4a7c6e719faf9c3796f430e840566cf65a26bcc9a953dd1eff3d6594e9ec6b6",
+          "source_sha256": "191cac9342964e9dd1988863b8d03fa4946120f5c4d4ba84ba5fc13a2d6f20c0",
           "status": "source",
-          "text": "Skandisk v2 sense choices are automated drafts (cross-checked by an independent blind audit at {errors}/{rows} = {pct}% against a 5% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners."
+          "text": "Skandisk v2 sense choices are automated drafts (cross-checked by an independent blind recheck at {errors}/{rows} = {pct}% against a 5% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -5796,9 +5796,9 @@
         },
         "v2dict.metaDescription": {
           "evidence_class": "model_proposed",
-          "source_sha256": "9d21173ae347fce64d0b051252edfca14785884442f0d46302a6784f4007251a",
+          "source_sha256": "13086e8150fd5d1abc3368f38a3ef1bb90e854ac477df4fc4387b95ce7ac4ca7",
           "status": "source",
-          "text": "Search the Skandisk v2 dictionary: 3,225 concepts with full inflections, Norwegian-anchored IPA, Piper audio, å æ ø / å ä ö equivalence, and false-friend warnings."
+          "text": "Search the Skandisk v2 dictionary: 3,226 concepts with full inflections, Norwegian-anchored IPA, Piper audio, å æ ø / å ä ö equivalence, and false-friend warnings."
         },
         "v2dict.modalAltOrthoAe": {
           "evidence_class": "model_proposed",
@@ -6174,9 +6174,9 @@
         },
         "v2dict.statAudit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e991eca0def18a8e5650b98c86684f9ca04d9c9e5f92a16ee237b39500570b94",
+          "source_sha256": "b242445e2338488096376e5d5a77952d852547b29c836ac00a6454e248d0e254",
           "status": "source",
-          "text": "Independent blind audit ({errors}/{rows} PASS)"
+          "text": "Independent blind recheck ({errors}/{rows} PASS)"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -6666,9 +6666,9 @@
         },
         "learner.about.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c0372da106ae5214f0d1c39c3ba452f6a6db85314f561b759c724e3884663890",
+          "source_sha256": "fc041365bce2bdbc7a65b4a29993708553ae4cd293b65bcc4ddbea60dbb11fc6",
           "status": "draft",
-          "text": "Skandisk v2 (3 225 begreper)"
+          "text": "Skandisk v2 (3 226 begreper)"
         },
         "learner.about.ipaDescription": {
           "evidence_class": "model_proposed",
@@ -6762,9 +6762,9 @@
         },
         "learner.about.v2AudioManifestLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "089f3411673319719a0ad08270553f38b9e434336b7bcdf3547f483f7acb7f42",
+          "source_sha256": "32ae39d37b7d394d61407b473538933b98788bf0720c040276879d18dee9f846",
           "status": "draft",
-          "text": "Skandisk v2 Piper-lydmanifest (3 225 klipp)"
+          "text": "Skandisk v2 Piper-lydmanifest (3 226 klipp)"
         },
         "learner.about.v2DictJsonLink": {
           "evidence_class": "model_proposed",
@@ -6774,9 +6774,9 @@
         },
         "learner.about.v2EditionDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "2d6c5be404092bd9d26c15987f926b89195e4208e4379fde3499a3e0bda0c010",
+          "source_sha256": "98f8662fecb3df21327e9650aab556b79fdf57eac8ec147d2e804b7ae6c881c6",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begreper; 88,7 % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde 4 av uavhengig blindkontroll med 6/200 = 3,0 %) er den gjeldende utgaven på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kortstokker ligger fortsatt under Nedlastinger for tidligere Anki-brukere."
+          "text": "Skandisk v2 ({count} begreper; {sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %) er den gjeldende utgaven på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kortstokker ligger fortsatt under Nedlastinger for tidligere Anki-brukere."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -6786,9 +6786,9 @@
         },
         "learner.about.v2SummaryLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bbb8371b11d3f2cea772cabc71d31d0c67394e8b1abc30726c8ade2b115d3ca4",
+          "source_sha256": "1ac5635908b746d2bb3f3fae46b83c5e870554b98e0eeb6560e8961325344282",
           "status": "draft",
-          "text": "Skandisk v2 bygg- & blindkontrolloversikt (runde 4)"
+          "text": "Skandisk v2 bygg- & ny kontroll av samme utvalgoversikt (runde {round})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -7038,9 +7038,9 @@
         },
         "learner.downloads.v2AnkiDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8f7b9dd9bc59a6fe424ac52de3799e20649929d6b94ebe55f61a7a5c914de62b",
+          "source_sha256": "d2b4c6985ac04066dbb816240611e2dd269b862cd9f3f8d21a8981dac63c7bb7",
           "status": "draft",
-          "text": "Alle 3 225 v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no)."
+          "text": "Alle 3 226 v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no)."
         },
         "learner.downloads.v2AnkiTitle": {
           "evidence_class": "model_proposed",
@@ -7056,9 +7056,9 @@
         },
         "learner.downloads.v2LinkAudioManifest": {
           "evidence_class": "model_proposed",
-          "source_sha256": "90bf4338811371e13049b6d85fe79465f4f072429ab8df97592595c802d3250b",
+          "source_sha256": "f39254e45af18ac7fe10f3ff548f5d51958dad775f7145c06c2910159781dd89",
           "status": "draft",
-          "text": "Piper TTS MP3-lydmanifest (.json, 3 225 klipp) ↓"
+          "text": "Piper TTS MP3-lydmanifest (.json, 3 226 klipp) ↓"
         },
         "learner.downloads.v2LinkConflicts": {
           "evidence_class": "model_proposed",
@@ -7080,9 +7080,9 @@
         },
         "learner.downloads.v2LinkSummary": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c68fe032a23ce24e8b674ed93788e264523997bced9ec75ada50cbc10918fe11",
+          "source_sha256": "f3e7d503ce1c5db4468338db0fc620d61620acf0c78fb7f3590ae3803099dbb8",
           "status": "draft",
-          "text": "Byggsammendrag & kvittering fra blindkontroll runde 4 (.json) ↓"
+          "text": "Byggsammendrag & kvittering fra ny kontroll av samme utvalg runde {round} (.json) ↓"
         },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
@@ -7110,15 +7110,15 @@
         },
         "learner.downloads.v2SectionBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "fd3db2d0afca292a52b76f5d2e509c90ebbadddf2560d558274ee84f63a2e7bf",
+          "source_sha256": "55c028163164c92289dd5683916d1495f1ba8104e746b14191ad7ce8e8c1886f",
           "status": "draft",
-          "text": "Full v2-ordbok (88,7 % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde 4 av uavhengig blindkontroll med 6/200 = 3,0 %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
+          "text": "Full v2-ordbok ({sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d7ac2fbf6ed085902fee03f82406a1a8808b74edc307cddfb94cf00333bcb7ba",
+          "source_sha256": "31f610dc4b504f5cad5f16308855907da4119e30c893b8c6d9fc4876c50f9681",
           "status": "draft",
-          "text": "Skandisk v2 (3 225 begreper · gjeldende utgave)"
+          "text": "Skandisk v2 (3 226 begreper · gjeldende utgave)"
         },
         "learner.downloads.v2TsvBtn": {
           "evidence_class": "model_proposed",
@@ -7128,9 +7128,9 @@
         },
         "learner.downloads.v2TsvDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ff049f30ec36b8ea3aec4a67439f110c9a74d0b1c93093c7968dbf654247cf77",
+          "source_sha256": "2223dea8875fc7150b0d3e7ea2ac02d2edfb330d0445d06f78917809528dd069",
           "status": "draft",
-          "text": "Tabulatorseparert tabell med alle 3 225 begreper for regneark eller egne øvingsverktøy."
+          "text": "Tabulatorseparert tabell med alle 3 226 begreper for regneark eller egne øvingsverktøy."
         },
         "learner.downloads.v2TsvTitle": {
           "evidence_class": "model_proposed",
@@ -7254,9 +7254,9 @@
         },
         "learner.home.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b11ad450501a94b002d0e98fb656df1d8fcadce4bad06fefeef6b37ec5af24fa",
+          "source_sha256": "ccb4f70e07a6c3e971958d8c8212eca4364248dd8e51daedb5c1234db4996d08",
           "status": "draft",
-          "text": "Grammatikkleksjoner, en søkbar v2-ordbok med 3 225 begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk."
+          "text": "Grammatikkleksjoner, en søkbar v2-ordbok med 3 226 begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk."
         },
         "learner.home.practice": {
           "evidence_class": "model_proposed",
@@ -7338,9 +7338,9 @@
         },
         "learner.home.v2BannerBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b671875e513ad5b4c947b483b59f0df15763e4635967f29bd4b00bc7823eb427",
+          "source_sha256": "4a675c5e9763e212634050aedd07f38de0f7c7f78094415c9bcdc28e4d73fff2",
           "status": "draft",
-          "text": "{count} begreper (88,7 % felles, 0 % manglende bøyninger/IPA, 3,0 % i uavhengig blindkontroll), 14 v2-leksjoner, Piper TTS-lyd, v2 Anki-kortstokk og v2-oversetter med støtte for å æ ø og å ä ö."
+          "text": "{count} begreper, 14 v2-leksjoner, Piper TTS-lyd, v2 Anki-kortstokk og v2-oversetter med støtte for å æ ø og å ä ö."
         },
         "learner.home.v2BannerOpen": {
           "evidence_class": "model_proposed",
@@ -7380,9 +7380,9 @@
         },
         "learner.home.v2PracticeCopy": {
           "evidence_class": "model_proposed",
-          "source_sha256": "85670a0c01448eb9bccd6dde2acd8d2f1ed2813262ff1839d8e36fe4e0ca11fe",
+          "source_sha256": "56aa4c3e563f8f9572cc00e3c18c27f080f9063e43a8f237433954b3e13cf478",
           "status": "draft",
-          "text": "Last ned Skandisk v2 Anki-kortstokken (3 225 begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene."
+          "text": "Last ned Skandisk v2 Anki-kortstokken (3 226 begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene."
         },
         "learner.home.v2TranslateCta": {
           "evidence_class": "model_proposed",
@@ -7872,9 +7872,9 @@
         },
         "learner.sounds.v2Intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "7d80e5e73f58b469ba28fe28dc40139ff1a0df392d26cfae7b737e5a1179b55c",
+          "source_sha256": "3a123a51a6c3de43418f08c9bd32375cfe286fe3f074b4092fcb58491b08780d",
           "status": "draft",
-          "text": "Skandisk v2s norskforankrede tydelige IPA-guide, 3 225 Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger."
+          "text": "Skandisk v2s norskforankrede tydelige IPA-guide, 3 226 Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger."
         },
         "learner.sounds.v2LetterSet": {
           "evidence_class": "model_proposed",
@@ -8244,9 +8244,9 @@
         },
         "learner.words.v2NoticeTitle": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f722a3e80a60f4ea7035bbba4f260c59afdea0621ebe906ad4bc69a40ef09bfd",
+          "source_sha256": "2ff28288f30a8b643229d57b90d9eda84e51208fea9dc96b0e60cd996b6857ea",
           "status": "draft",
-          "text": "Nytt — Skandisk v2-ordbok (3 225 begreper):"
+          "text": "Nytt — Skandisk v2-ordbok (3 226 begreper):"
         },
         "learner.words.word": {
           "evidence_class": "model_proposed",
@@ -8394,9 +8394,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5ec5fb61538fd5c95920c349114e46d9d8f8311a1a4291f5efe9171888e47324",
+          "source_sha256": "c6fecc8a0dc14ba4c76102416ad46f819350c5622f8d40389bed229be48b4096",
           "status": "draft",
-          "text": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (3 225 begreper)."
+          "text": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (3 226 begreper)."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -8682,9 +8682,9 @@
         },
         "target.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f8b04513d28fffb15d523c9acd4cf408898a3c63f3802bfcab927c15cc7a9fb1",
+          "source_sha256": "d1493774204c160e8d5233933aa205e78d283c2ecc9b705a31f57d8ae776f78d",
           "status": "draft",
-          "text": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (3 225 begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet."
+          "text": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (3 226 begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet."
         },
         "translator.orthoAe": {
           "evidence_class": "model_proposed",
@@ -8754,9 +8754,9 @@
         },
         "v2dict.band4": {
           "evidence_class": "model_proposed",
-          "source_sha256": "cdc023ce421cd17555893b5c9e990937ce02e6e4f654688577f71fb7cacfdc10",
+          "source_sha256": "1b762b9cf95686862e1e83db2b2ee846687752a578b2c5eb47e5262e5479ffea",
           "status": "draft",
-          "text": "Bånd 4 (1 501–3 225)"
+          "text": "Bånd 4 (1 501–3 226)"
         },
         "v2dict.bandAll": {
           "evidence_class": "model_proposed",
@@ -8832,9 +8832,9 @@
         },
         "v2dict.draftNoticeBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d4a7c6e719faf9c3796f430e840566cf65a26bcc9a953dd1eff3d6594e9ec6b6",
+          "source_sha256": "191cac9342964e9dd1988863b8d03fa4946120f5c4d4ba84ba5fc13a2d6f20c0",
           "status": "draft",
-          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en uavhengig blindkontroll med {errors}/{rows} = {pct} % mot en 5 %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
+          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {pct} % mot en 5 %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -8910,9 +8910,9 @@
         },
         "v2dict.metaDescription": {
           "evidence_class": "model_proposed",
-          "source_sha256": "9d21173ae347fce64d0b051252edfca14785884442f0d46302a6784f4007251a",
+          "source_sha256": "13086e8150fd5d1abc3368f38a3ef1bb90e854ac477df4fc4387b95ce7ac4ca7",
           "status": "draft",
-          "text": "Søk i Skandisk v2-ordboken: 3 225 begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner."
+          "text": "Søk i Skandisk v2-ordboken: 3 226 begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner."
         },
         "v2dict.modalAltOrthoAe": {
           "evidence_class": "model_proposed",
@@ -9288,9 +9288,9 @@
         },
         "v2dict.statAudit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e991eca0def18a8e5650b98c86684f9ca04d9c9e5f92a16ee237b39500570b94",
+          "source_sha256": "b242445e2338488096376e5d5a77952d852547b29c836ac00a6454e248d0e254",
           "status": "draft",
-          "text": "Uavhengig blindkontroll ({errors}/{rows} BESTÅTT)"
+          "text": "Ny uavhengig kontroll av samme utvalg ({errors}/{rows} BESTÅTT)"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -9780,9 +9780,9 @@
         },
         "learner.about.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c0372da106ae5214f0d1c39c3ba452f6a6db85314f561b759c724e3884663890",
+          "source_sha256": "fc041365bce2bdbc7a65b4a29993708553ae4cd293b65bcc4ddbea60dbb11fc6",
           "status": "draft",
-          "text": "Skandisk v2 (3 225 begreper)"
+          "text": "Skandisk v2 (3 226 begreper)"
         },
         "learner.about.ipaDescription": {
           "evidence_class": "model_proposed",
@@ -9876,9 +9876,9 @@
         },
         "learner.about.v2AudioManifestLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "089f3411673319719a0ad08270553f38b9e434336b7bcdf3547f483f7acb7f42",
+          "source_sha256": "32ae39d37b7d394d61407b473538933b98788bf0720c040276879d18dee9f846",
           "status": "draft",
-          "text": "Skandisk v2 Piper-lydmanifest (3 225 klipp)"
+          "text": "Skandisk v2 Piper-lydmanifest (3 226 klipp)"
         },
         "learner.about.v2DictJsonLink": {
           "evidence_class": "model_proposed",
@@ -9888,9 +9888,9 @@
         },
         "learner.about.v2EditionDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "2d6c5be404092bd9d26c15987f926b89195e4208e4379fde3499a3e0bda0c010",
+          "source_sha256": "98f8662fecb3df21327e9650aab556b79fdf57eac8ec147d2e804b7ae6c881c6",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begreper; 88,7 % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde 4 av uavhengig blindkontroll med 6/200 = 3,0 %) er nåværende utgave på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kort ligger ennå under Nedlastinger for tidligere Anki-brukere."
+          "text": "Skandisk v2 ({count} begreper; {sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %) er nåværende utgave på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kort ligger ennå under Nedlastinger for tidligere Anki-brukere."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -9900,9 +9900,9 @@
         },
         "learner.about.v2SummaryLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bbb8371b11d3f2cea772cabc71d31d0c67394e8b1abc30726c8ade2b115d3ca4",
+          "source_sha256": "1ac5635908b746d2bb3f3fae46b83c5e870554b98e0eeb6560e8961325344282",
           "status": "draft",
-          "text": "Skandisk v2 bygg- og blindkontrolloversikt (runde 4)"
+          "text": "Skandisk v2 bygg- og ny kontroll av samme utvalgoversikt (runde {round})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -10152,9 +10152,9 @@
         },
         "learner.downloads.v2AnkiDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8f7b9dd9bc59a6fe424ac52de3799e20649929d6b94ebe55f61a7a5c914de62b",
+          "source_sha256": "d2b4c6985ac04066dbb816240611e2dd269b862cd9f3f8d21a8981dac63c7bb7",
           "status": "draft",
-          "text": "Alle 3 225 v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no)."
+          "text": "Alle 3 226 v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no)."
         },
         "learner.downloads.v2AnkiTitle": {
           "evidence_class": "model_proposed",
@@ -10170,9 +10170,9 @@
         },
         "learner.downloads.v2LinkAudioManifest": {
           "evidence_class": "model_proposed",
-          "source_sha256": "90bf4338811371e13049b6d85fe79465f4f072429ab8df97592595c802d3250b",
+          "source_sha256": "f39254e45af18ac7fe10f3ff548f5d51958dad775f7145c06c2910159781dd89",
           "status": "draft",
-          "text": "Piper TTS MP3-lydmanifest (.json, 3 225 klipp) ↓"
+          "text": "Piper TTS MP3-lydmanifest (.json, 3 226 klipp) ↓"
         },
         "learner.downloads.v2LinkConflicts": {
           "evidence_class": "model_proposed",
@@ -10194,9 +10194,9 @@
         },
         "learner.downloads.v2LinkSummary": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c68fe032a23ce24e8b674ed93788e264523997bced9ec75ada50cbc10918fe11",
+          "source_sha256": "f3e7d503ce1c5db4468338db0fc620d61620acf0c78fb7f3590ae3803099dbb8",
           "status": "draft",
-          "text": "Byggsammendrag og kvittering fra blindkontroll runde 4 (.json) ↓"
+          "text": "Byggsammendrag og kvittering fra ny kontroll av samme utvalg runde {round} (.json) ↓"
         },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
@@ -10224,15 +10224,15 @@
         },
         "learner.downloads.v2SectionBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "fd3db2d0afca292a52b76f5d2e509c90ebbadddf2560d558274ee84f63a2e7bf",
+          "source_sha256": "55c028163164c92289dd5683916d1495f1ba8104e746b14191ad7ce8e8c1886f",
           "status": "draft",
-          "text": "Full v2-ordbok (88,7 % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde 4 av uavhengig blindkontroll med 6/200 = 3,0 %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
+          "text": "Full v2-ordbok ({sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d7ac2fbf6ed085902fee03f82406a1a8808b74edc307cddfb94cf00333bcb7ba",
+          "source_sha256": "31f610dc4b504f5cad5f16308855907da4119e30c893b8c6d9fc4876c50f9681",
           "status": "draft",
-          "text": "Skandisk v2 (3 225 begreper · nåværende utgave)"
+          "text": "Skandisk v2 (3 226 begreper · nåværende utgave)"
         },
         "learner.downloads.v2TsvBtn": {
           "evidence_class": "model_proposed",
@@ -10242,9 +10242,9 @@
         },
         "learner.downloads.v2TsvDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ff049f30ec36b8ea3aec4a67439f110c9a74d0b1c93093c7968dbf654247cf77",
+          "source_sha256": "2223dea8875fc7150b0d3e7ea2ac02d2edfb330d0445d06f78917809528dd069",
           "status": "draft",
-          "text": "Tabulatorseparert tabell med alle 3 225 begreper for regneark eller egne øvingsverktøy."
+          "text": "Tabulatorseparert tabell med alle 3 226 begreper for regneark eller egne øvingsverktøy."
         },
         "learner.downloads.v2TsvTitle": {
           "evidence_class": "model_proposed",
@@ -10368,9 +10368,9 @@
         },
         "learner.home.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b11ad450501a94b002d0e98fb656df1d8fcadce4bad06fefeef6b37ec5af24fa",
+          "source_sha256": "ccb4f70e07a6c3e971958d8c8212eca4364248dd8e51daedb5c1234db4996d08",
           "status": "draft",
-          "text": "Grammatikkleksjoner, en søkbar v2-ordbok med 3 225 begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk."
+          "text": "Grammatikkleksjoner, en søkbar v2-ordbok med 3 226 begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk."
         },
         "learner.home.practice": {
           "evidence_class": "model_proposed",
@@ -10452,9 +10452,9 @@
         },
         "learner.home.v2BannerBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b671875e513ad5b4c947b483b59f0df15763e4635967f29bd4b00bc7823eb427",
+          "source_sha256": "4a675c5e9763e212634050aedd07f38de0f7c7f78094415c9bcdc28e4d73fff2",
           "status": "draft",
-          "text": "{count} begreper (88,7 % felles, 0 % manglende bøyninger/IPA, 3,0 % i uavhengig blindkontroll), 14 v2-leksjoner, Piper TTS-lyd, v2 Anki-kort og v2-oversetter med støtte for å æ ø og å ä ö."
+          "text": "{count} begreper, 14 v2-leksjoner, Piper TTS-lyd, v2 Anki-kort og v2-oversetter med støtte for å æ ø og å ä ö."
         },
         "learner.home.v2BannerOpen": {
           "evidence_class": "model_proposed",
@@ -10494,9 +10494,9 @@
         },
         "learner.home.v2PracticeCopy": {
           "evidence_class": "model_proposed",
-          "source_sha256": "85670a0c01448eb9bccd6dde2acd8d2f1ed2813262ff1839d8e36fe4e0ca11fe",
+          "source_sha256": "56aa4c3e563f8f9572cc00e3c18c27f080f9063e43a8f237433954b3e13cf478",
           "status": "draft",
-          "text": "Last ned Skandisk v2 Anki-kortene (3 225 begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene."
+          "text": "Last ned Skandisk v2 Anki-kortene (3 226 begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene."
         },
         "learner.home.v2TranslateCta": {
           "evidence_class": "model_proposed",
@@ -10986,9 +10986,9 @@
         },
         "learner.sounds.v2Intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "7d80e5e73f58b469ba28fe28dc40139ff1a0df392d26cfae7b737e5a1179b55c",
+          "source_sha256": "3a123a51a6c3de43418f08c9bd32375cfe286fe3f074b4092fcb58491b08780d",
           "status": "draft",
-          "text": "Skandisk v2s norskforankrede tydelige IPA-guide, 3 225 Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger."
+          "text": "Skandisk v2s norskforankrede tydelige IPA-guide, 3 226 Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger."
         },
         "learner.sounds.v2LetterSet": {
           "evidence_class": "model_proposed",
@@ -11358,9 +11358,9 @@
         },
         "learner.words.v2NoticeTitle": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f722a3e80a60f4ea7035bbba4f260c59afdea0621ebe906ad4bc69a40ef09bfd",
+          "source_sha256": "2ff28288f30a8b643229d57b90d9eda84e51208fea9dc96b0e60cd996b6857ea",
           "status": "draft",
-          "text": "Nytt — Skandisk v2-ordbok (3 225 begreper):"
+          "text": "Nytt — Skandisk v2-ordbok (3 226 begreper):"
         },
         "learner.words.word": {
           "evidence_class": "model_proposed",
@@ -11508,9 +11508,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5ec5fb61538fd5c95920c349114e46d9d8f8311a1a4291f5efe9171888e47324",
+          "source_sha256": "c6fecc8a0dc14ba4c76102416ad46f819350c5622f8d40389bed229be48b4096",
           "status": "draft",
-          "text": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (3 225 begreper)."
+          "text": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (3 226 begreper)."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -11796,9 +11796,9 @@
         },
         "target.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f8b04513d28fffb15d523c9acd4cf408898a3c63f3802bfcab927c15cc7a9fb1",
+          "source_sha256": "d1493774204c160e8d5233933aa205e78d283c2ecc9b705a31f57d8ae776f78d",
           "status": "draft",
-          "text": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (3 225 begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet."
+          "text": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (3 226 begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet."
         },
         "translator.orthoAe": {
           "evidence_class": "model_proposed",
@@ -11868,9 +11868,9 @@
         },
         "v2dict.band4": {
           "evidence_class": "model_proposed",
-          "source_sha256": "cdc023ce421cd17555893b5c9e990937ce02e6e4f654688577f71fb7cacfdc10",
+          "source_sha256": "1b762b9cf95686862e1e83db2b2ee846687752a578b2c5eb47e5262e5479ffea",
           "status": "draft",
-          "text": "Bånd 4 (1 501–3 225)"
+          "text": "Bånd 4 (1 501–3 226)"
         },
         "v2dict.bandAll": {
           "evidence_class": "model_proposed",
@@ -11946,9 +11946,9 @@
         },
         "v2dict.draftNoticeBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d4a7c6e719faf9c3796f430e840566cf65a26bcc9a953dd1eff3d6594e9ec6b6",
+          "source_sha256": "191cac9342964e9dd1988863b8d03fa4946120f5c4d4ba84ba5fc13a2d6f20c0",
           "status": "draft",
-          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en uavhengig blindkontroll med {errors}/{rows} = {pct} % mot en 5 %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
+          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {pct} % mot en 5 %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -12024,9 +12024,9 @@
         },
         "v2dict.metaDescription": {
           "evidence_class": "model_proposed",
-          "source_sha256": "9d21173ae347fce64d0b051252edfca14785884442f0d46302a6784f4007251a",
+          "source_sha256": "13086e8150fd5d1abc3368f38a3ef1bb90e854ac477df4fc4387b95ce7ac4ca7",
           "status": "draft",
-          "text": "Søk i Skandisk v2-ordboken: 3 225 begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner."
+          "text": "Søk i Skandisk v2-ordboken: 3 226 begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner."
         },
         "v2dict.modalAltOrthoAe": {
           "evidence_class": "model_proposed",
@@ -12402,9 +12402,9 @@
         },
         "v2dict.statAudit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e991eca0def18a8e5650b98c86684f9ca04d9c9e5f92a16ee237b39500570b94",
+          "source_sha256": "b242445e2338488096376e5d5a77952d852547b29c836ac00a6454e248d0e254",
           "status": "draft",
-          "text": "Uavhengig blindkontroll ({errors}/{rows} BESTÅTT)"
+          "text": "Ny uavhengig kontroll av samme utvalg ({errors}/{rows} BESTÅTT)"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -12894,9 +12894,9 @@
         },
         "learner.about.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c0372da106ae5214f0d1c39c3ba452f6a6db85314f561b759c724e3884663890",
+          "source_sha256": "fc041365bce2bdbc7a65b4a29993708553ae4cd293b65bcc4ddbea60dbb11fc6",
           "status": "draft",
-          "text": "Skandisk v2 (3 225 begrepp)"
+          "text": "Skandisk v2 (3 226 begrepp)"
         },
         "learner.about.ipaDescription": {
           "evidence_class": "model_proposed",
@@ -12990,9 +12990,9 @@
         },
         "learner.about.v2AudioManifestLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "089f3411673319719a0ad08270553f38b9e434336b7bcdf3547f483f7acb7f42",
+          "source_sha256": "32ae39d37b7d394d61407b473538933b98788bf0720c040276879d18dee9f846",
           "status": "draft",
-          "text": "Skandisk v2 Piper-ljudmanifest (3 225 klipp)"
+          "text": "Skandisk v2 Piper-ljudmanifest (3 226 klipp)"
         },
         "learner.about.v2DictJsonLink": {
           "evidence_class": "model_proposed",
@@ -13002,9 +13002,9 @@
         },
         "learner.about.v2EditionDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "2d6c5be404092bd9d26c15987f926b89195e4208e4379fde3499a3e0bda0c010",
+          "source_sha256": "98f8662fecb3df21327e9650aab556b79fdf57eac8ec147d2e804b7ae6c881c6",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begrepp; 88,7 % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; godkänd i omgång 4 av oberoende blindgranskning med 6/200 = 3,0 %) är den aktuella utgåvan på hela webbplatsen. Både å æ ø och å ä ö godkänns överallt. Äldre 0.4-kortlekar finns kvar under Nedladdningar för tidigare Anki-användare."
+          "text": "Skandisk v2 ({count} begrepp; {sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; godkänd i omgång {round} av oberoende omgranskning av samma urval med {errors}/{rows} = {auditPct} %) är den aktuella utgåvan på hela webbplatsen. Både å æ ø och å ä ö godkänns överallt. Äldre 0.4-kortlekar finns kvar under Nedladdningar för tidigare Anki-användare."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -13014,9 +13014,9 @@
         },
         "learner.about.v2SummaryLink": {
           "evidence_class": "model_proposed",
-          "source_sha256": "bbb8371b11d3f2cea772cabc71d31d0c67394e8b1abc30726c8ade2b115d3ca4",
+          "source_sha256": "1ac5635908b746d2bb3f3fae46b83c5e870554b98e0eeb6560e8961325344282",
           "status": "draft",
-          "text": "Skandisk v2 bygg- & blindgranskningsöversikt (omgång 4)"
+          "text": "Skandisk v2 bygg- & omgranskning av samma urvalsöversikt (omgång {round})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -13266,9 +13266,9 @@
         },
         "learner.downloads.v2AnkiDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "8f7b9dd9bc59a6fe424ac52de3799e20649929d6b94ebe55f61a7a5c914de62b",
+          "source_sha256": "d2b4c6985ac04066dbb816240611e2dd269b862cd9f3f8d21a8981dac63c7bb7",
           "status": "draft",
-          "text": "Alla 3 225 v2-begrepp med inbäddat Piper TTS MP3-ljud, stavning med å æ ø och å ä ö, fullständiga böjningar, IPA samt varningar för falska vänner (en/da/sv/no)."
+          "text": "Alla 3 226 v2-begrepp med inbäddat Piper TTS MP3-ljud, stavning med å æ ø och å ä ö, fullständiga böjningar, IPA samt varningar för falska vänner (en/da/sv/no)."
         },
         "learner.downloads.v2AnkiTitle": {
           "evidence_class": "model_proposed",
@@ -13284,9 +13284,9 @@
         },
         "learner.downloads.v2LinkAudioManifest": {
           "evidence_class": "model_proposed",
-          "source_sha256": "90bf4338811371e13049b6d85fe79465f4f072429ab8df97592595c802d3250b",
+          "source_sha256": "f39254e45af18ac7fe10f3ff548f5d51958dad775f7145c06c2910159781dd89",
           "status": "draft",
-          "text": "Piper TTS MP3-ljudmanifest (.json, 3 225 klipp) ↓"
+          "text": "Piper TTS MP3-ljudmanifest (.json, 3 226 klipp) ↓"
         },
         "learner.downloads.v2LinkConflicts": {
           "evidence_class": "model_proposed",
@@ -13308,9 +13308,9 @@
         },
         "learner.downloads.v2LinkSummary": {
           "evidence_class": "model_proposed",
-          "source_sha256": "c68fe032a23ce24e8b674ed93788e264523997bced9ec75ada50cbc10918fe11",
+          "source_sha256": "f3e7d503ce1c5db4468338db0fc620d61620acf0c78fb7f3590ae3803099dbb8",
           "status": "draft",
-          "text": "Byggsammanfattning & kvitto från blindgranskning omgång 4 (.json) ↓"
+          "text": "Byggsammanfattning & kvitto från omgranskning av samma urval omgång {round} (.json) ↓"
         },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
@@ -13338,15 +13338,15 @@
         },
         "learner.downloads.v2SectionBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "fd3db2d0afca292a52b76f5d2e509c90ebbadddf2560d558274ee84f63a2e7bf",
+          "source_sha256": "55c028163164c92289dd5683916d1495f1ba8104e746b14191ad7ce8e8c1886f",
           "status": "draft",
-          "text": "Fullständig v2-ordbok (88,7 % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; godkänd i omgång 4 av oberoende blindgranskning med 6/200 = 3,0 %). Betydelser, IPA och Piper TTS-ljud är automatiska utkast och ännu inte granskade av modersmålstalare."
+          "text": "Fullständig v2-ordbok ({sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; godkänd i omgång {round} av oberoende omgranskning av samma urval med {errors}/{rows} = {auditPct} %). Betydelser, IPA och Piper TTS-ljud är automatiska utkast och ännu inte granskade av modersmålstalare."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d7ac2fbf6ed085902fee03f82406a1a8808b74edc307cddfb94cf00333bcb7ba",
+          "source_sha256": "31f610dc4b504f5cad5f16308855907da4119e30c893b8c6d9fc4876c50f9681",
           "status": "draft",
-          "text": "Skandisk v2 (3 225 begrepp · aktuell utgåva)"
+          "text": "Skandisk v2 (3 226 begrepp · aktuell utgåva)"
         },
         "learner.downloads.v2TsvBtn": {
           "evidence_class": "model_proposed",
@@ -13356,9 +13356,9 @@
         },
         "learner.downloads.v2TsvDesc": {
           "evidence_class": "model_proposed",
-          "source_sha256": "ff049f30ec36b8ea3aec4a67439f110c9a74d0b1c93093c7968dbf654247cf77",
+          "source_sha256": "2223dea8875fc7150b0d3e7ea2ac02d2edfb330d0445d06f78917809528dd069",
           "status": "draft",
-          "text": "Tabbseparerad tabell med alla 3 225 begrepp för kalkylblad eller egna flashcard-verktyg."
+          "text": "Tabbseparerad tabell med alla 3 226 begrepp för kalkylblad eller egna flashcard-verktyg."
         },
         "learner.downloads.v2TsvTitle": {
           "evidence_class": "model_proposed",
@@ -13482,9 +13482,9 @@
         },
         "learner.home.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b11ad450501a94b002d0e98fb656df1d8fcadce4bad06fefeef6b37ec5af24fa",
+          "source_sha256": "ccb4f70e07a6c3e971958d8c8212eca4364248dd8e51daedb5c1234db4996d08",
           "status": "draft",
-          "text": "Grammatiklektioner, en sökbar v2-ordbok med 3 225 begrepp, Piper TTS-ljud, en v2-översättare och Anki-kortlekar för ett gemensamt språk byggt på svenska, danska och norska."
+          "text": "Grammatiklektioner, en sökbar v2-ordbok med 3 226 begrepp, Piper TTS-ljud, en v2-översättare och Anki-kortlekar för ett gemensamt språk byggt på svenska, danska och norska."
         },
         "learner.home.practice": {
           "evidence_class": "model_proposed",
@@ -13566,9 +13566,9 @@
         },
         "learner.home.v2BannerBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b671875e513ad5b4c947b483b59f0df15763e4635967f29bd4b00bc7823eb427",
+          "source_sha256": "4a675c5e9763e212634050aedd07f38de0f7c7f78094415c9bcdc28e4d73fff2",
           "status": "draft",
-          "text": "{count} begrepp (88,7 % gemensamma, 0 % saknade böjningar/IPA, 3,0 % i oberoende blindgranskning), 14 v2-lektioner, Piper TTS-ljud, v2 Anki-kortlek och v2-översättare med stöd för å æ ø och å ä ö."
+          "text": "{count} begrepp, 14 v2-lektioner, Piper TTS-ljud, v2 Anki-kortlek och v2-översättare med stöd för å æ ø och å ä ö."
         },
         "learner.home.v2BannerOpen": {
           "evidence_class": "model_proposed",
@@ -13608,9 +13608,9 @@
         },
         "learner.home.v2PracticeCopy": {
           "evidence_class": "model_proposed",
-          "source_sha256": "85670a0c01448eb9bccd6dde2acd8d2f1ed2813262ff1839d8e36fe4e0ca11fe",
+          "source_sha256": "56aa4c3e563f8f9572cc00e3c18c27f080f9063e43a8f237433954b3e13cf478",
           "status": "draft",
-          "text": "Ladda ner Skandisk v2 Anki-kortleken (3 225 begrepp med inbäddat Piper TTS-ljud, fullständiga böjningar och varningar för falska vänner), eller hämta .tsv- och .jsonl.gz-filerna."
+          "text": "Ladda ner Skandisk v2 Anki-kortleken (3 226 begrepp med inbäddat Piper TTS-ljud, fullständiga böjningar och varningar för falska vänner), eller hämta .tsv- och .jsonl.gz-filerna."
         },
         "learner.home.v2TranslateCta": {
           "evidence_class": "model_proposed",
@@ -14100,9 +14100,9 @@
         },
         "learner.sounds.v2Intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "7d80e5e73f58b469ba28fe28dc40139ff1a0df392d26cfae7b737e5a1179b55c",
+          "source_sha256": "3a123a51a6c3de43418f08c9bd32375cfe286fe3f074b4092fcb58491b08780d",
           "status": "draft",
-          "text": "Skandisk v2:s norskförankrade tydliga IPA-guide, 3 225 Piper TTS-klipp samt svenska, danska och norska röstjämförelser."
+          "text": "Skandisk v2:s norskförankrade tydliga IPA-guide, 3 226 Piper TTS-klipp samt svenska, danska och norska röstjämförelser."
         },
         "learner.sounds.v2LetterSet": {
           "evidence_class": "model_proposed",
@@ -14472,9 +14472,9 @@
         },
         "learner.words.v2NoticeTitle": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f722a3e80a60f4ea7035bbba4f260c59afdea0621ebe906ad4bc69a40ef09bfd",
+          "source_sha256": "2ff28288f30a8b643229d57b90d9eda84e51208fea9dc96b0e60cd996b6857ea",
           "status": "draft",
-          "text": "Nytt — Skandisk v2-ordbok (3 225 begrepp):"
+          "text": "Nytt — Skandisk v2-ordbok (3 226 begrepp):"
         },
         "learner.words.word": {
           "evidence_class": "model_proposed",
@@ -14622,9 +14622,9 @@
         },
         "page.intro": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5ec5fb61538fd5c95920c349114e46d9d8f8311a1a4291f5efe9171888e47324",
+          "source_sha256": "c6fecc8a0dc14ba4c76102416ad46f819350c5622f8d40389bed229be48b4096",
           "status": "draft",
-          "text": "Översätt ord, böjda former och kontrollerade skandinaviska meningar från svenska, danska, norskt bokmål eller engelska med Skandisk v2-ordboken (3 225 begrepp)."
+          "text": "Översätt ord, böjda former och kontrollerade skandinaviska meningar från svenska, danska, norskt bokmål eller engelska med Skandisk v2-ordboken (3 226 begrepp)."
         },
         "page.kicker": {
           "evidence_class": "model_proposed",
@@ -14910,9 +14910,9 @@
         },
         "target.warning": {
           "evidence_class": "model_proposed",
-          "source_sha256": "f8b04513d28fffb15d523c9acd4cf408898a3c63f3802bfcab927c15cc7a9fb1",
+          "source_sha256": "d1493774204c160e8d5233933aa205e78d283c2ecc9b705a31f57d8ae776f78d",
           "status": "draft",
-          "text": "Slår upp ord, böjda former och uttryck i Skandisk v2-ordboken (3 225 begrepp) utan meningsgrammatik. Okända eller flertydiga ord lämnas som skrivna."
+          "text": "Slår upp ord, böjda former och uttryck i Skandisk v2-ordboken (3 226 begrepp) utan meningsgrammatik. Okända eller flertydiga ord lämnas som skrivna."
         },
         "translator.orthoAe": {
           "evidence_class": "model_proposed",
@@ -14982,9 +14982,9 @@
         },
         "v2dict.band4": {
           "evidence_class": "model_proposed",
-          "source_sha256": "cdc023ce421cd17555893b5c9e990937ce02e6e4f654688577f71fb7cacfdc10",
+          "source_sha256": "1b762b9cf95686862e1e83db2b2ee846687752a578b2c5eb47e5262e5479ffea",
           "status": "draft",
-          "text": "Band 4 (1 501–3 225)"
+          "text": "Band 4 (1 501–3 226)"
         },
         "v2dict.bandAll": {
           "evidence_class": "model_proposed",
@@ -15060,9 +15060,9 @@
         },
         "v2dict.draftNoticeBody": {
           "evidence_class": "model_proposed",
-          "source_sha256": "d4a7c6e719faf9c3796f430e840566cf65a26bcc9a953dd1eff3d6594e9ec6b6",
+          "source_sha256": "191cac9342964e9dd1988863b8d03fa4946120f5c4d4ba84ba5fc13a2d6f20c0",
           "status": "draft",
-          "text": "Betydelsevalen i Skandisk v2 är automatiska utkast (kontrollerade i en oberoende blindgranskning med {errors}/{rows} = {pct} % mot en 5 %-gräns). Former, böjningar, IPA och Piper-ljud har ännu inte granskats av modersmålstalare."
+          "text": "Betydelsevalen i Skandisk v2 är automatiska utkast (kontrollerade i en oberoende omgranskning av samma urval med {errors}/{rows} = {pct} % mot en 5 %-gräns). Former, böjningar, IPA och Piper-ljud har ännu inte granskats av modersmålstalare."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -15138,9 +15138,9 @@
         },
         "v2dict.metaDescription": {
           "evidence_class": "model_proposed",
-          "source_sha256": "9d21173ae347fce64d0b051252edfca14785884442f0d46302a6784f4007251a",
+          "source_sha256": "13086e8150fd5d1abc3368f38a3ef1bb90e854ac477df4fc4387b95ce7ac4ca7",
           "status": "draft",
-          "text": "Sök i Skandisk v2-ordboken: 3 225 begrepp med fullständiga böjningar, norskförankrad IPA, Piper-ljud, å æ ø / å ä ö och varningar för falska vänner."
+          "text": "Sök i Skandisk v2-ordboken: 3 226 begrepp med fullständiga böjningar, norskförankrad IPA, Piper-ljud, å æ ø / å ä ö och varningar för falska vänner."
         },
         "v2dict.modalAltOrthoAe": {
           "evidence_class": "model_proposed",
@@ -15516,9 +15516,9 @@
         },
         "v2dict.statAudit": {
           "evidence_class": "model_proposed",
-          "source_sha256": "e991eca0def18a8e5650b98c86684f9ca04d9c9e5f92a16ee237b39500570b94",
+          "source_sha256": "b242445e2338488096376e5d5a77952d852547b29c836ac00a6454e248d0e254",
           "status": "draft",
-          "text": "Oberoende blindgranskning ({errors}/{rows} GODKÄND)"
+          "text": "Oberoende omgranskning av samma urval ({errors}/{rows} GODKÄND)"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",

@@ -2,7 +2,7 @@
   "schema": "skandisk_v2_lesson_locale_v1",
   "edition": "skandisk-v2",
   "locale": "sv",
-  "source_sha256": "73c8c0f625613366552ca3cdb9b29294595018eb7fef5f2c96cd2da042be7f13",
+  "source_sha256": "39e329970ae8fda9e6c3c5fdbd917cb403f43910688cb6a97f00abd6c0a4f8ec",
   "lessons": {
     "first-words": {
       "title": "Börja med personer",
@@ -597,10 +597,10 @@
       "title": "Så lär du dig vidare",
       "summary": "Kombinera v2-ordboken, Piper-ljudet, Anki-kortleken och översättaren i en enkel daglig studierutin.",
       "rules": [
-        "Öppna v2-ordboken (3 225 begrepp) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
+        "Öppna v2-ordboken (3 226 begrepp) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
         "Växla fritt mellan å æ ø och å ä ö — båda stavningarna är likställda i ordboken, översättaren och Anki-kortleken.",
         "Ladda ner Skandisk v2 Anki-kortleken (.apkg) med inbäddat Piper TTS-ljud för att öva ord i frekvensordning (band 1 först).",
-        "Kom ihåg att v2-betydelser, böjningar och syntetiskt Piper-ljud är automatiska utkast (3,0 % fel i oberoende blindgranskning) och ännu inte har granskats av modersmålstalare."
+        "Kom ihåg att v2-betydelser, böjningar och syntetiskt Piper-ljud är automatiska utkast och ännu inte har granskats av modersmålstalare."
       ],
       "examples": [
         {

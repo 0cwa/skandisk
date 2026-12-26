@@ -1,7 +1,7 @@
 'use strict';
 
 // Dependency-free browser/Node Skandisk v2 translator.
-// Covers all 3,225 v2 concepts (SV, DA, NB inflected forms + EN glosses) with
+// Covers all 3,226 v2 concepts (SV, DA, NB inflected forms + EN glosses) with
 // lexical lookup and expanded Scandinavian controlled-clause translation.
 // Outputs remain model_proposed drafts (`completeTranslation: false`).
 (function (root) {

@@ -450,7 +450,7 @@ def export(uscan_dir: Path, source_commit: str) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uscan-dir", type=Path, default=DEFAULT_USCAN)
-    parser.add_argument("--source-commit", default="ca595a6")
+    parser.add_argument("--source-commit", required=True)
     args = parser.parse_args(argv)
     print(json.dumps(export(args.uscan_dir.resolve(), args.source_commit), indent=2, sort_keys=True))
     return 0

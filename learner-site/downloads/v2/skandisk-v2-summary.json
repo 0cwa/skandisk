@@ -1,68 +1,69 @@
 {
- "concepts": 3225,
+ "concepts": 3226,
  "by_origin": {
   "core_3000": 3003,
   "heldout_200": 181,
-  "reserved_67": 41
+  "reserved_67": 41,
+  "restored": 1
  },
  "labels": {
-  "check": 33,
+  "check": 28,
   "learn:da": 61,
-  "learn:no": 21,
-  "learn:sv": 251,
-  "shared": 2859
+  "learn:no": 20,
+  "learn:sv": 245,
+  "shared": 2872
  },
- "accepted_forms": 3375,
- "concepts_with_several_forms": 141,
+ "accepted_forms": 3397,
+ "concepts_with_several_forms": 160,
  "owner_selected": 21,
  "sense_basis": {
-  "matcher": 647,
-  "model": 2578
+  "matcher": 641,
+  "model": 2585
  },
  "morphology": {
-  "cells": 24700,
+  "cells": 24851,
   "null_cells": 0,
   "null_rate": 0.0
  },
  "ipa": {
-  "forms": 3375,
+  "forms": 3397,
   "null": 0,
   "outside_inventory": 0,
   "stress_provenance_primary_forms": {
    "compound_rule": 47,
-   "nb_uttale": 3022,
-   "nst_agreement": 81,
-   "rule_fallback": 75
+   "nb_uttale": 3023,
+   "nst_agreement": 80,
+   "rule_fallback": 76
   }
  },
  "conflicts": {
-  "entries_with_conflicts": 528,
-  "total_conflicts": 724,
+  "entries_with_conflicts": 487,
+  "total_conflicts": 616,
   "by_severity": {
-   "high": 50,
-   "medium": 432,
-   "low": 242
+   "high": 46,
+   "medium": 320,
+   "low": 250
   },
   "by_kind": {
    "english_false_friend": 18,
-   "false_friend": 147,
-   "homograph": 221,
-   "internal_homograph": 262,
-   "lookalike": 25,
-   "near_homograph": 46,
+   "false_friend": 143,
+   "homograph": 104,
+   "internal_homograph": 279,
+   "lookalike": 20,
+   "near_homograph": 47,
    "register": 5
   },
   "audience_counts": {
-   "en": 291,
-   "da": 591,
-   "sv": 533,
-   "no": 649
+   "en": 309,
+   "da": 512,
+   "sv": 462,
+   "no": 553
   },
   "audience_high_counts": {
-   "en": 18,
+   "en": 19,
    "da": 35,
-   "sv": 39,
-   "no": 41
+   "sv": 36,
+   "no": 37
   }
  },
  "coverage": {
@@ -112,19 +113,19 @@
   },
   "top_3000": {
    "concepts": {
-    "found": 2680,
+    "found": 2681,
     "of": 3000,
-    "rate": 0.8933
+    "rate": 0.8937
    },
    "words_sv": {
-    "found": 2565,
+    "found": 2567,
     "of": 2693,
-    "rate": 0.9525
+    "rate": 0.9532
    },
    "words_da": {
-    "found": 2571,
+    "found": 2572,
     "of": 2716,
-    "rate": 0.9466
+    "rate": 0.947
    },
    "words_nb": {
     "found": 2595,
@@ -342,21 +343,29 @@
   "listener_measured": false
  },
  "audit": {
-  "auditor": "Claude Opus 5.6 (independent cross-provider Round 4)",
+  "auditor": "Claude Opus 5.6 (independent blind recheck of Round 8)",
   "independent": true,
-  "round": 4,
+  "round": 8,
+  "initial_review": {
+   "rows": 200,
+   "error_rows": 16,
+   "error_rate": 0.08,
+   "passed": false,
+   "same_sample": true,
+   "first_recheck_error_rows": 15
+  },
   "rows": 200,
-  "error_rows": 6,
-  "error_rate": 0.03,
+  "error_rows": 5,
+  "error_rate": 0.025,
   "limit": 0.05,
   "passed": true,
   "stale_rows": [],
   "errors_by_criterion": {
-   "sense": 2,
-   "form": 2,
+   "sense": 3,
+   "form": 1,
    "register": 0,
-   "morphology": 1,
-   "ipa": 1
+   "morphology": 0,
+   "ipa": 2
   }
  }
 }
