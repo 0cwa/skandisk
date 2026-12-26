@@ -396,7 +396,7 @@ async function testMainViewport(viewport) {
     });
     await check(viewport.width, 'mobile_and_desktop_layout_and_screenshot', async () => {
       await page.locator('[data-locale-selector]').selectOption('sv');
-      await submit(page, 'sv', 'sova köpa qzxwunknown', 'sove køpa qzxwunknown', 'partial');
+      await submit(page, 'sv', 'sova köpa qzxwunknown', 'sove købe qzxwunknown', 'partial');
       await noOverflow(page);
       await screenshot(page, 'translation-' + viewport.width);
       await submit(page, 'sv', 'Jag sov inte.\n  Jag sova.', 'Jeg sov ikke.\n  Jag sova.', 'partial', false, 'controlled');
