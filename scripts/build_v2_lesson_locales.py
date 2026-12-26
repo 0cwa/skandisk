@@ -1243,10 +1243,10 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Slik lærer du videre",
             "summary": "Sett sammen v2-ordboken, Piper-lyden, Anki-kortene og oversetteren i en enkel daglig rutine.",
             "rules": [
-                "Åpne v2-ordboken (3 225 begreper) og velg ditt eget språk (engelsk, dansk, svensk eller norsk) for at markere falske venner som gjelder dig.",
+                "Åpne v2-ordboken (3 226 begreper) og velg ditt eget språk (engelsk, dansk, svensk eller norsk) for at markere falske venner som gjelder dig.",
                 "Bytt fritt mellom å æ ø og å ä ö — begge stavemåter er likestilt i ordboken, oversetteren og Anki-kortene.",
                 "Last ned Skandisk v2 Anki-kortene (.apkg) med innebygd Piper TTS-lyd for at øve ord i frekvensrekkefølge (bånd 1 først).",
-                "Husk at v2-betydninger, bøyninger og syntetisk Piper-lyd er automatiske utkast (3,0 % feil i uavhengig blindkontroll) og ennå ikke er validert av morsmålstalere.",
+                "Husk at v2-betydninger, bøyninger og syntetisk Piper-lyd er automatiske utkast og ennå ikke er validert av morsmålstalere.",
             ],
             "examples": [
                 {"translation": "Jeg bor i et lite hus.", "note": "Kombinerer bo → bor, intetkjønn hus og uregelrett adjektiv lite."},
@@ -1268,10 +1268,10 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Så lär du dig vidare",
             "summary": "Kombinera v2-ordboken, Piper-ljudet, Anki-kortleken och översättaren i en enkel daglig studierutin.",
             "rules": [
-                "Öppna v2-ordboken (3 225 begrepp) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
+                "Öppna v2-ordboken (3 226 begrepp) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
                 "Växla fritt mellan å æ ø och å ä ö — båda stavningarna är likställda i ordboken, översättaren och Anki-kortleken.",
                 "Ladda ner Skandisk v2 Anki-kortleken (.apkg) med inbäddat Piper TTS-ljud för att öva ord i frekvensordning (band 1 först).",
-                "Kom ihåg att v2-betydelser, böjningar och syntetiskt Piper-ljud är automatiska utkast (3,0 % fel i oberoende blindgranskning) och ännu inte har granskats av modersmålstalare.",
+                "Kom ihåg att v2-betydelser, böjningar och syntetiskt Piper-ljud är automatiska utkast och ännu inte har granskats av modersmålstalare.",
             ],
             "examples": [
                 {"translation": "Jag bor i ett litet hus.", "note": "Kombinerar bo → bor, neutrum hus och oregelbundet adjektiv lite."},
@@ -1293,10 +1293,10 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Sådan lærer du videre",
             "summary": "Saml v2-ordbogen, Piper-lyden, Anki-sættet og oversætteren i en enkel daglig studierutine.",
             "rules": [
-                "Åbn v2-ordbogen (3.225 begreber) og vælg dit modersmål (engelsk, dansk, svensk eller norsk) for at fremhæve falske venner for netop dig.",
+                "Åbn v2-ordbogen (3.226 begreber) og vælg dit modersmål (engelsk, dansk, svensk eller norsk) for at fremhæve falske venner for netop dig.",
                 "Skift frit mellem å æ ø og å ä ö — begge stavemåder er ligestillede i ordbogen, oversætteren og Anki-sættet.",
                 "Download Skandisk v2 Anki-sættet (.apkg) med indlejret Piper TTS-lyd for at øve ord i frekvensorden (bånd 1 først).",
-                "Husk at v2-betydninger, bøjninger og syntetisk Piper-lyd er automatiske udkast (3,0 % fejl i uafhængig blindgennemgang) og endnu ikke er valideret af modersmålstalere.",
+                "Husk at v2-betydninger, bøjninger og syntetisk Piper-lyd er automatiske udkast og endnu ikke er valideret af modersmålstalere.",
             ],
             "examples": [
                 {"translation": "Jeg bor i et lille hus.", "note": "Kombinerer bo → bor, intetkøn hus og uregelmæssigt tillægsord lite."},
@@ -1318,10 +1318,10 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Slik lærer du videre",
             "summary": "Sett sammen v2-ordboken, Piper-lyden, Anki-kortstokken og oversetteren i en enkel daglig rutine.",
             "rules": [
-                "Åpne v2-ordboken (3 225 begreper) og velg morsmålet ditt (engelsk, dansk, svensk eller norsk) for å fremheve falske venner som gjelder deg.",
+                "Åpne v2-ordboken (3 226 begreper) og velg morsmålet ditt (engelsk, dansk, svensk eller norsk) for å fremheve falske venner som gjelder deg.",
                 "Bytt fritt mellom å æ ø og å ä ö — begge skrivemåter er likestilt i ordboken, oversetteren og Anki-kortstokken.",
                 "Last ned Skandisk v2 Anki-kortstokken (.apkg) med innebygd Piper TTS-lyd for å øve ord i frekvensrekkefølge (bånd 1 først).",
-                "Husk at v2-betydninger, bøyninger og syntetisk Piper-lyd er automatiske utkast (3,0 % feil i uavhengig blindkontroll) og ennå ikke er validert av morsmålstalere.",
+                "Husk at v2-betydninger, bøyninger og syntetisk Piper-lyd er automatiske utkast og ennå ikke er validert av morsmålstalere.",
             ],
             "examples": [
                 {"translation": "Jeg bor i et lite hus.", "note": "Kombinerer bo → bor, intetkjønn hus og uregelrett adjektiv lite."},

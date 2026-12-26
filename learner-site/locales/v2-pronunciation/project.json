@@ -1,8 +1,8 @@
 {
   "schema": "skandisk_v2_pronunciation_locale_v1",
   "locale": "project",
-  "source_sha256": "637287160c6b389ad43fe50c6b34e777fe41913f5525b2811f0d4657fd1f71f8",
-  "claim_boundary": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordboken (3 225 begreper). IPA-mål og syntetiske Piper TTS-klipp er automatiske utkast og er ennå ikke validert av morsmålstalere.",
+  "source_sha256": "7667e7f55dca5497a03493d688521651021ca20ab725de0ff96a5a84652925ba",
+  "claim_boundary": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordboken (3 226 begreper). IPA-mål og syntetiske Piper TTS-klipp er automatiske utkast og er ennå ikke validert av morsmålstalere.",
   "rules": {
     "anchor": {
       "title": "Norskforankret tydelig uttale",

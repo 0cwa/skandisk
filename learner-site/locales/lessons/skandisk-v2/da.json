@@ -2,7 +2,7 @@
   "schema": "skandisk_v2_lesson_locale_v1",
   "edition": "skandisk-v2",
   "locale": "da",
-  "source_sha256": "73c8c0f625613366552ca3cdb9b29294595018eb7fef5f2c96cd2da042be7f13",
+  "source_sha256": "39e329970ae8fda9e6c3c5fdbd917cb403f43910688cb6a97f00abd6c0a4f8ec",
   "lessons": {
     "first-words": {
       "title": "Begynd med personer",
@@ -597,10 +597,10 @@
       "title": "Sådan lærer du videre",
       "summary": "Saml v2-ordbogen, Piper-lyden, Anki-sættet og oversætteren i en enkel daglig studierutine.",
       "rules": [
-        "Åbn v2-ordbogen (3.225 begreber) og vælg dit modersmål (engelsk, dansk, svensk eller norsk) for at fremhæve falske venner for netop dig.",
+        "Åbn v2-ordbogen (3.226 begreber) og vælg dit modersmål (engelsk, dansk, svensk eller norsk) for at fremhæve falske venner for netop dig.",
         "Skift frit mellem å æ ø og å ä ö — begge stavemåder er ligestillede i ordbogen, oversætteren og Anki-sættet.",
         "Download Skandisk v2 Anki-sættet (.apkg) med indlejret Piper TTS-lyd for at øve ord i frekvensorden (bånd 1 først).",
-        "Husk at v2-betydninger, bøjninger og syntetisk Piper-lyd er automatiske udkast (3,0 % fejl i uafhængig blindgennemgang) og endnu ikke er valideret af modersmålstalere."
+        "Husk at v2-betydninger, bøjninger og syntetisk Piper-lyd er automatiske udkast og endnu ikke er valideret af modersmålstalere."
       ],
       "examples": [
         {

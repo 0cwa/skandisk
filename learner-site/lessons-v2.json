@@ -1,7 +1,7 @@
 {
   "schema": "skandisk_v2_lessons_1",
   "edition": "skandisk-v2",
-  "description": "Fourteen grammar, spelling, and pronunciation lessons for Skandisk v2 (3,225-concept release).",
+  "description": "Fourteen grammar, spelling, and pronunciation lessons for Skandisk v2 (3,226-concept release).",
   "lessons": [
     {
       "id": "first-words",
@@ -804,10 +804,10 @@
       "summary": "Put the v2 dictionary, Piper audio, Anki deck, and translator together into a daily study routine.",
       "duration": "4–6 min",
       "rules": [
-        "Open the v2 Dictionary (3,225 concepts) and pick your native language (English, Danish, Swedish, or Norwegian) to highlight false friends that specifically affect you.",
+        "Open the v2 Dictionary (3,226 concepts) and pick your native language (English, Danish, Swedish, or Norwegian) to highlight false friends that specifically affect you.",
         "Toggle between å æ ø and å ä ö freely — both spellings are equal across the dictionary, translator, and Anki deck.",
         "Download the Skandisk v2 Anki deck (.apkg) with embedded Piper TTS audio to review words in frequency order (Band 1 first).",
-        "Remember that v2 meanings, inflections, and synthetic Piper audio are automated drafts (3.0% independent blind audit error rate) and have not yet been validated by native listeners."
+        "Remember that v2 meanings, inflections, and synthetic Piper audio are automated drafts and have not yet been validated by native listeners."
       ],
       "examples": [
         {
@@ -850,7 +850,7 @@
         "explanation": "Familiar-looking words can be false friends across English, Swedish, Danish, and Norwegian — v2 flags 528 entries with speaker-specific conflict notes."
       },
       "source": [
-        "Skandisk v2 · 3,225-concept dictionary, conflicts.json, v2 Anki deck, and v2 translator"
+        "Skandisk v2 · 3,226-concept dictionary, conflicts.json, v2 Anki deck, and v2 translator"
       ]
     }
   ]

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the Skandisk v2 Anki deck (.apkg) and Piper TTS MP3 audio for all 3,225 concepts.
+"""Build the Skandisk v2 Anki deck (.apkg) and Piper TTS MP3 audio for all concepts.
 
 Synthesizes citation-word audio from the exact v2 IPA field using Piper's raw-IPA
 block (`[[ <ipa> ]]`) with the pinned Norwegian Talesyntese medium voice, encodes
-each clip to compact mono MP3, and packages all 3,225 concepts into a deterministic
+each clip to compact mono MP3, and packages all concepts into a deterministic
 Anki 2.1 `.apkg` archive plus a manifest and README under `learner-site/downloads/v2/`.
 """
 from __future__ import annotations
@@ -33,6 +33,7 @@ CONFIG_SHA256 = "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b0586
 MODEL_CARD_SHA256 = "d728ecea4943d315ee7e4cd5de00f425a40b79c691e01f72062f4c9ebaaa8bb6"
 
 ANKI_EPOCH = 1798243200  # 2026-12-26T00:00:00Z
+NOTE_UPDATED = 1798308000  # v2.1 content revision for imports into an existing collection
 MODEL_ID = 1798243201
 DECK_ID = 1798243202
 FIXED_ZIP_TIME = (2026, 12, 26, 0, 0, 0)
@@ -287,12 +288,13 @@ def build_apkg(entries: list[dict], audio_map: dict[str, tuple[str, bytes]], des
         },
         str(DECK_ID): {
             "id": DECK_ID,
+            # Anki matches decks by name on import. Renaming would put new cards in a second deck.
             "name": "Skandisk v2 (3,225 concepts)",
             "mod": ANKI_EPOCH,
             "usn": -1,
             "lrnToday": [0, 0], "revToday": [0, 0], "newToday": [0, 0],
             "timeToday": [0, 0], "collapsed": False,
-            "desc": "Skandisk v2 release dictionary (3,225 concepts, full inflections, Norwegian-anchored clear IPA, synthetic Piper audio, å æ ø / å ä ö support, and en/da/sv/no false-friend notes). Model-proposed draft.",
+            "desc": f"Skandisk v2 release dictionary ({len(entries):,} concepts, full inflections, Norwegian-anchored clear IPA, synthetic Piper audio, å æ ø / å ä ö support, and en/da/sv/no false-friend notes). Model-proposed draft.",
             "dyn": 0, "conf": 1, "extendNew": 10, "extendRev": 50,
         },
     }
@@ -356,7 +358,7 @@ def build_apkg(entries: list[dict], audio_map: dict[str, tuple[str, bytes]], des
         tags = f" skandisk-v2 band-{entry['b']} pos-{entry['p'].lower()} status-{entry['l'].replace(':', '-')} "
         conn.execute(
             "INSERT INTO notes VALUES (?, ?, ?, ?, -1, ?, ?, ?, ?, 0, '')",
-            (note_id, guid, MODEL_ID, ANKI_EPOCH, tags, flds, sfld, field_checksum(field_values[0])),
+            (note_id, guid, MODEL_ID, NOTE_UPDATED, tags, flds, sfld, field_checksum(field_values[0])),
         )
         conn.execute(
             "INSERT INTO cards VALUES (?, ?, ?, 0, ?, -1, 0, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, '')",
@@ -405,8 +407,13 @@ Contents of learner-site/downloads/v2/:
 - skandisk-v2-dictionary.tsv       UTF-8 tab-separated wordlist ({summary['concepts']} concepts)
 - skandisk-v2-dictionary.jsonl.gz  Full structured v2 release (inflections, IPA, sense IDs, conflicts)
 - skandisk-v2-conflicts.json       Per-language false-friend & homograph index (en, da, sv, no)
-- skandisk-v2-summary.json         Build metrics and passing Round 4 independent blind audit (6/200 = 3.0%)
+- skandisk-v2-summary.json         Build metrics and passing Round {summary['audit']['round']} independent blind recheck ({summary['audit']['error_rows']}/{summary['audit']['rows']} = {summary['audit']['error_rate']:.1%})
 - skandisk-v2-audio-manifest.json  SHA-256 manifest for all {apkg_info['media_files']} Piper TTS MP3 clips ({audio_bytes_total:,} bytes total)
+
+The initial Round 8 review flagged 16 of 200 rows (8%). The first recheck
+found 15 of 200 (7.5%). Each recheck used the same sample after corrections and
+a separate model reviewer who had not seen the previous findings.
+The recheck measures residual issues in that sample only.
 
 How to import into Anki:
 1. Install Anki (https://apps.ankiweb.net/).
@@ -414,6 +421,8 @@ How to import into Anki:
 3. Cards are ordered by everyday frequency rank (#1 to #{summary['concepts']}).
    Each note uses a stable concept GUID (`skandisk-v2-<concept_id>`) so future v2.x updates
    can refresh card content without losing your review history.
+4. The deck keeps its original name, Skandisk v2 (3,225 concepts), so updates add cards
+   to the same deck. This package contains {apkg_info['notes']:,} notes.
 
 What each Anki card includes:
 - Primary Skandisk form (å æ ø), automatic å ä ö equivalent when different, and accepted alternatives

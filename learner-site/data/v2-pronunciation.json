@@ -1,7 +1,7 @@
 {
   "schema": "skandisk_v2_pronunciation_guide_v1",
-  "source_dictionary_sha256": "f7010340b0f16836268a01bbc6be71dab33310e1dd954a5dcb491d118cb50a15",
-  "claim_boundary": "Norwegian-anchored clear IPA guide derived from the Skandisk v2 dictionary (3,225 concepts). IPA targets and synthetic Piper TTS clips are automated model_proposed drafts and have not yet been validated by native listeners.",
+  "source_dictionary_sha256": "f2a1cad268c1abd30d8cdb03545acd68f3f96218e969c69508001679fa9f2b64",
+  "claim_boundary": "Norwegian-anchored clear IPA guide derived from the Skandisk v2 dictionary (3,226 concepts). IPA targets and synthetic Piper TTS clips are automated model_proposed drafts and have not yet been validated by native listeners.",
   "rules": [
     {
       "id": "anchor",
@@ -72,7 +72,7 @@
       "plain_name": "close front unrounded vowel",
       "how_to_make": "Raise the tongue high and forward; keep the lips unrounded, as in 'tid' /tiː/.",
       "common_confusion": "ɪ is shorter and slightly lower.",
-      "word_count": 254,
+      "word_count": 252,
       "examples": [
         {
           "id": "c_96f2ca5be2",
@@ -107,7 +107,7 @@
       "plain_name": "near-close near-front unrounded vowel",
       "how_to_make": "Keep the tongue high and forward, slightly more relaxed than /i/, as in 'min' /mɪn/.",
       "common_confusion": "i is higher and usually long (/iː/).",
-      "word_count": 962,
+      "word_count": 966,
       "examples": [
         {
           "id": "c_4dd670873b",
@@ -177,7 +177,7 @@
       "plain_name": "open-mid front unrounded vowel",
       "how_to_make": "Lower the front of the tongue to a mid-low position, as in 'den' /dɛn/.",
       "common_confusion": "e is higher; æ is more open.",
-      "word_count": 499,
+      "word_count": 495,
       "examples": [
         {
           "id": "c_d9a8a2b835",
@@ -212,7 +212,7 @@
       "plain_name": "near-open front unrounded vowel",
       "how_to_make": "Open the mouth wider than for /ɛ/ with the tongue forward, as in 'være' /ˈvæː.rə/.",
       "common_confusion": "ɛ is slightly higher; ɑ is further back.",
-      "word_count": 185,
+      "word_count": 186,
       "examples": [
         {
           "id": "c_6864aebbd2",
@@ -317,7 +317,7 @@
       "plain_name": "close-mid front rounded vowel",
       "how_to_make": "Say /e/ with the tongue forward, then round the lips, as in 'dø' /døː/.",
       "common_confusion": "œ is slightly more open; o is back.",
-      "word_count": 120,
+      "word_count": 121,
       "examples": [
         {
           "id": "c_8066de0a9a",
@@ -387,7 +387,7 @@
       "plain_name": "close central rounded vowel",
       "how_to_make": "Raise the tongue high near the center of the mouth with rounded lips, as in 'hus' /hʉːs/ or 'hun' /hʉn/.",
       "common_confusion": "u is further back; y is further front.",
-      "word_count": 388,
+      "word_count": 391,
       "examples": [
         {
           "id": "c_d9c26afeac",
@@ -422,7 +422,7 @@
       "plain_name": "close back rounded vowel",
       "how_to_make": "Raise the back of the tongue high and round the lips tightly, as in 'bo' /buː/.",
       "common_confusion": "ʊ is slightly lower; ʉ is central.",
-      "word_count": 191,
+      "word_count": 190,
       "examples": [
         {
           "id": "c_fad7dd9e03",
@@ -480,7 +480,7 @@
           "form": "hvorfor",
           "a_o": "hvorfor",
           "meaning": "why",
-          "ipa": "ˈvʊ.fɔr",
+          "ipa": "ˈvʊr.fɔr",
           "rank": 99
         }
       ]
@@ -492,7 +492,7 @@
       "plain_name": "close-mid back rounded vowel",
       "how_to_make": "Mid-high back vowel with rounded lips, as in 'på' /poː/ or 'så' /soː/.",
       "common_confusion": "ɔ is more open; u is higher.",
-      "word_count": 180,
+      "word_count": 181,
       "examples": [
         {
           "id": "c_f7e885aeee",
@@ -562,7 +562,7 @@
       "plain_name": "open back unrounded vowel",
       "how_to_make": "Open the mouth wide with the tongue low and slightly back, as in 'dag' /dɑːɡ/.",
       "common_confusion": "ɔ is rounded and slightly higher.",
-      "word_count": 1019,
+      "word_count": 1021,
       "examples": [
         {
           "id": "c_052f2adf7b",
@@ -597,7 +597,7 @@
       "plain_name": "mid central unstressed vowel (schwa)",
       "how_to_make": "Relax the tongue in the middle of the mouth for unstressed endings, as in 'bare' /ˈbɑː.rə/.",
       "common_confusion": "Never carries main stress.",
-      "word_count": 1660,
+      "word_count": 1661,
       "examples": [
         {
           "id": "c_6864aebbd2",
@@ -702,7 +702,7 @@
       "plain_name": "voiceless alveolar stop",
       "how_to_make": "Touch the tongue tip behind the upper teeth and release cleanly, as in 'tid' /tiː/.",
       "common_confusion": "d is voiced.",
-      "word_count": 1199,
+      "word_count": 1197,
       "examples": [
         {
           "id": "c_345e3b188c",
@@ -772,7 +772,7 @@
       "plain_name": "voiceless velar stop",
       "how_to_make": "Raise the back of the tongue to the soft palate, as in 'kan' /kɑn/. Before front vowels in native words, see soft k (/kj/).",
       "common_confusion": "ɡ is voiced.",
-      "word_count": 838,
+      "word_count": 842,
       "examples": [
         {
           "id": "c_1bc7fdfc19",
@@ -807,7 +807,7 @@
       "plain_name": "voiced velar stop",
       "how_to_make": "Raise the back of the tongue to the soft palate with voice, as in 'god' /ɡuː/. Before front vowels in native words, see soft g (/j/).",
       "common_confusion": "k is voiceless.",
-      "word_count": 329,
+      "word_count": 328,
       "examples": [
         {
           "id": "c_fad7dd9e03",
@@ -877,7 +877,7 @@
       "plain_name": "voiced labiodental fricative",
       "how_to_make": "Same lip position as /f/, adding voice, as in 'vann' /vɑn/.",
       "common_confusion": "f is voiceless.",
-      "word_count": 486,
+      "word_count": 487,
       "examples": [
         {
           "id": "c_6864aebbd2",
@@ -912,7 +912,7 @@
       "plain_name": "voiceless alveolar fricative",
       "how_to_make": "Hiss air past the tongue tip near the ridge behind the upper teeth, as in 'se' /seː/.",
       "common_confusion": "ʃ is farther back with slight lip rounding.",
-      "word_count": 1149,
+      "word_count": 1152,
       "examples": [
         {
           "id": "c_9957dce997",
@@ -1052,7 +1052,7 @@
       "plain_name": "alveolar nasal",
       "how_to_make": "Touch the tongue tip behind the upper teeth and let sound resonate through the nose, as in 'ni' /niː/.",
       "common_confusion": "ŋ uses the back of the tongue.",
-      "word_count": 983,
+      "word_count": 984,
       "examples": [
         {
           "id": "c_03968a1de5",
@@ -1122,7 +1122,7 @@
       "plain_name": "alveolar lateral approximant",
       "how_to_make": "Touch the tongue tip behind the upper teeth and let air pass along the sides, as in 'liv' /liːv/.",
       "common_confusion": "Keep it clear rather than dark.",
-      "word_count": 1058,
+      "word_count": 1059,
       "examples": [
         {
           "id": "c_f9caf38d48",
@@ -1157,7 +1157,7 @@
       "plain_name": "rhotic (tap or trill)",
       "how_to_make": "A light alveolar tap or trill is the Norwegian-anchored default, as in 'rett' /rɛt/.",
       "common_confusion": "Uvular /ʁ/ (Danish/southern Swedish) is equally understood.",
-      "word_count": 1399,
+      "word_count": 1401,
       "examples": [
         {
           "id": "c_6864aebbd2",
@@ -1192,7 +1192,7 @@
       "plain_name": "palatal approximant",
       "how_to_make": "Raise the middle of the tongue close to the hard palate (English 'y' in 'yes'), as in 'ja' /jɑː/ and soft g in 'ge' /jeː/.",
       "common_confusion": "Also forms /kj/ for soft k (as in 'køre' /ˈkjøː.rə/).",
-      "word_count": 184,
+      "word_count": 183,
       "examples": [
         {
           "id": "c_4dd670873b",
@@ -1222,7 +1222,7 @@
     }
   ],
   "counts": {
-    "concepts": 3225,
+    "concepts": 3226,
     "phonemes": 33,
     "vowels": 16,
     "consonants": 17

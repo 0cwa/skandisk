@@ -711,13 +711,14 @@ async function testMainViewport(viewport) {
       const strings = catalog.locales.project.messages;
       const projectLessons = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/skandisk-v2/project.json'), 'utf8')).lessons;
       const projectPron = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/v2-pronunciation/project.json'), 'utf8'));
+      const {audit} = JSON.parse(await fs.readFile(path.join(siteDir, 'downloads/v2/skandisk-v2-summary.json'), 'utf8'));
       const bannedEnglishUi = [
         'Browse v2 Dictionary', 'Translate (v2)', 'Skandisk v2 live across the site',
         'Letter set', 'How Skandisk v2 sounds', 'Word audio (Skandisk v2)',
         'Recommended · Spaced repetition', 'Download v2 .apkg', 'Legacy 0.4 preview',
         'Browse the 33 Skandisk v2 IPA sounds', 'Open v2 Dictionary',
         'New — Skandisk v2 Dictionary', 'Site file manifest', 'v2 entry details',
-        'Skandisk v2 build & Round 4 audit summary', 'This lesson is shown in English.',
+        'Skandisk v2 build & Round', 'This lesson is shown in English.',
         'Experimental browser pilot (opt-in)', 'Skandisk spelling',
         'Skandisk v2 Dictionary', 'Speaker notes for', 'False friends & conflict notes only',
         'Frequency band', 'Forms, pronunciation & inflections', 'False friends & speaker notes',
@@ -741,6 +742,11 @@ async function testMainViewport(viewport) {
           await page.waitForFunction(expected => document.querySelector('.sound-guide')?.textContent.includes(expected),
             projectPron.claim_boundary);
           assert.ok((await page.locator('.sound-guide').textContent()).includes(projectPron.rules['soft-k'].title));
+        }
+        if (route === 'downloads' || route === 'about') {
+          const text = await page.locator('main').innerText();
+          assert.ok(text.includes(`${audit.error_rows}/${audit.rows}`), route + ': current audit sample');
+          assert.ok(text.includes('runde ' + audit.round), route + ': current audit round');
         }
         await assertZeroEnglishLeaks('index#' + route);
         await noOverflow(page);
@@ -795,7 +801,7 @@ async function testMainViewport(viewport) {
       await page.goto(origin + '/dictionary.html?lang=en', {waitUntil: 'domcontentloaded'});
       const search = page.locator('#v2-search');
       await search.waitFor({state: 'visible'});
-      assert.ok((await page.locator('.v2-stats').textContent()).includes('3,225'));
+      assert.ok((await page.locator('.v2-stats').textContent()).includes('3,226'));
       await noOverflow(page);
 
       await search.fill('köre');

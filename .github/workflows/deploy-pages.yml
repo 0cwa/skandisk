@@ -48,17 +48,17 @@ jobs:
           735d4d95ede043c48f146b9a89336077f18885ad30b7e9a6a86c51a73ca02e7b  learner-site/bergamot/bergamot-translator-worker.wasm
           bc2fc98d859845162817f9526c39eb1ca4805f7149dfebc0fbcda4d2af68e13c  learner-site/bergamot/bergamot-translator-worker.js
           90257af9ee0758983501bdce77ca7ec168cd7360d4689298c20a81b0251d6b62  learner-site/bergamot/translator-worker.js
-          7d9b5a6cafea1296194da932e25a87c2b37b26de2988631d4b8af76080716012  learner-site/data/v2-dictionary.json
-          0eb85ee97bb6fb153f0a404e48c3a16745e022a0a04f0362f24ac9c67dc33f2c  learner-site/downloads/v2/skandisk-v2-dictionary.tsv
-          f7010340b0f16836268a01bbc6be71dab33310e1dd954a5dcb491d118cb50a15  learner-site/downloads/v2/skandisk-v2-dictionary.jsonl.gz
-          59924c9b3ad9da592da01ac5dd9e9d7f27f88258128fb994a594a052ce073302  learner-site/downloads/v2/skandisk-v2-conflicts.json
-          31f509fd73e96109aab56ae3eb3fc97bb2a9bc7ad2d364f78446d20d8fa34d0e  learner-site/downloads/v2/skandisk-v2-summary.json
-          57f46b33f81e5bf19da4e237cd971073f78538fbce381ecc6d614da9c404235e  learner-site/downloads/v2/skandisk-v2.apkg
-          8f472bb0b79c3f67467c0a757c47d10bd6e4f5b59316b0a76515b501cc852d3e  learner-site/downloads/v2/skandisk-v2-audio-manifest.json
-          455e99d9912362c7b02e6e0b4a08a7b9618423930bd7a8aa79a662b0544d27d3  learner-site/downloads/v2/README.txt
-          73c8c0f625613366552ca3cdb9b29294595018eb7fef5f2c96cd2da042be7f13  learner-site/lessons-v2.json
-          637287160c6b389ad43fe50c6b34e777fe41913f5525b2811f0d4657fd1f71f8  learner-site/data/v2-pronunciation.json
-          1982abdb6f9ca7fec4ceddaa9fd1c2aee1408e57a70d1b52a495f7d0fad1b178  learner-site/data/v2-translation.json
+          8557c409cd56121da4f7148907eab94038ae675dfe22eb8161050fbf1e4bdc2f  learner-site/data/v2-dictionary.json
+          4cb4fc49bf4165c8878384d82646ff0cfa734434f82dae9a6e94685f7f7119c6  learner-site/downloads/v2/skandisk-v2-dictionary.tsv
+          f2a1cad268c1abd30d8cdb03545acd68f3f96218e969c69508001679fa9f2b64  learner-site/downloads/v2/skandisk-v2-dictionary.jsonl.gz
+          8720129b70d054d88f78e979b4a5b1670904949f63ec3361f519f774681762eb  learner-site/downloads/v2/skandisk-v2-conflicts.json
+          d0448b86634642b5e702852003382665f2a7eee3cd60b01d78402c36beb39f84  learner-site/downloads/v2/skandisk-v2-summary.json
+          a819a3dc7e5b36b168e3da95803bd1106c2f658c74e9e367c9453c86e52f49d5  learner-site/downloads/v2/skandisk-v2.apkg
+          3435d7e54bb74e2cc44c44b1f1aa0ea241831e1a874274d622be80fe8697188c  learner-site/downloads/v2/skandisk-v2-audio-manifest.json
+          eb4d8fce630cf6aa120d7fb6c7403235c5d5d210309480e1b9272d623c9b329d  learner-site/downloads/v2/README.txt
+          39e329970ae8fda9e6c3c5fdbd917cb403f43910688cb6a97f00abd6c0a4f8ec  learner-site/lessons-v2.json
+          7667e7f55dca5497a03493d688521651021ca20ab725de0ff96a5a84652925ba  learner-site/data/v2-pronunciation.json
+          d533f69d634905854bd1cc16c761c21911f5cefdc72adab5aa44ce89a0896334  learner-site/data/v2-translation.json
           EOF
           python implementation/uscan_translation_bundle_v11.py --verify
           python scripts/build_translation_site.py --base-site learner-site --output work/translated --audio-apkg learner-site/downloads/successor/successor-fresh.apkg --audio-mapping release-data/successor-preview/piper-audio-overlay-v1.json --successor-curriculum release-data/successor-preview/curriculum-5b58178b30f22809b3dd25846ab3d77c0308ad64f24a20c6e30bd0f7035cdcf7.json --successor-lineage release-data/successor-preview/lineage.json

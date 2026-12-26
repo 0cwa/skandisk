@@ -182,7 +182,7 @@ def export(release_dir: Path, source_commit: str) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release-dir", type=Path, default=DEFAULT_RELEASE)
-    parser.add_argument("--source-commit", default="ca595a6")
+    parser.add_argument("--source-commit", required=True)
     args = parser.parse_args(argv)
     result = export(args.release_dir.resolve(), args.source_commit)
     print(json.dumps(result, indent=2, sort_keys=True))

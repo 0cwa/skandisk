@@ -14,10 +14,10 @@ OUT_DIR = ROOT / "learner-site" / "locales" / "v2-pronunciation"
 LOCALES = ("project", "sv", "da", "nb")
 
 CLAIM_BOUNDARY = {
-    "project": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordboken (3 225 begreper). IPA-mål og syntetiske Piper TTS-klipp er automatiske utkast og er ennå ikke validert av morsmålstalere.",
-    "sv": "Norskförankrad tydlig IPA-guide från Skandisk v2-ordboken (3 225 begrepp). IPA-mål och syntetiska Piper TTS-klipp är automatiska utkast och har ännu inte granskats av modersmålstalare.",
-    "da": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordbogen (3.225 begreber). IPA-mål og syntetiske Piper TTS-klip er automatiske udkast og er endnu ikke valideret af modersmålstalere.",
-    "nb": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordboken (3 225 begreper). IPA-mål og syntetiske Piper TTS-klipp er automatiske utkast og er ennå ikke validert av morsmålstalere.",
+    "project": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordboken (3 226 begreper). IPA-mål og syntetiske Piper TTS-klipp er automatiske utkast og er ennå ikke validert av morsmålstalere.",
+    "sv": "Norskförankrad tydlig IPA-guide från Skandisk v2-ordboken (3 226 begrepp). IPA-mål och syntetiska Piper TTS-klipp är automatiska utkast och har ännu inte granskats av modersmålstalare.",
+    "da": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordbogen (3.226 begreber). IPA-mål og syntetiske Piper TTS-klip er automatiske udkast og er endnu ikke valideret af modersmålstalere.",
+    "nb": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordboken (3 226 begreper). IPA-mål og syntetiske Piper TTS-klipp er automatiske utkast og er ennå ikke validert av morsmålstalere.",
 }
 
 RULES: dict[str, dict[str, tuple[str, str]]] = {

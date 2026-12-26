@@ -356,10 +356,10 @@
         <div><strong>${sharedPct}%</strong>${t('v2dict.statShared', 'Shared across SV / DA / NO ({shared})', { shared: num(shared) })}</div>
         <div><strong>${top100}%</strong>${t('v2dict.statTop100', 'Top-100 everyday coverage')}</div>
         <div><strong>0%</strong>${t('v2dict.statMissing', 'Missing inflections & IPA')}</div>
-        <div><strong>${auditPct}%</strong>${t('v2dict.statAudit', 'Independent blind audit ({errors}/{rows} PASS)', { errors: num(s.audit.error_rows), rows: num(s.audit.rows) })}</div>
+        <div><strong>${auditPct}%</strong>${t('v2dict.statAudit', 'Independent blind recheck ({errors}/{rows} PASS)', { errors: num(s.audit.error_rows), rows: num(s.audit.rows) })}</div>
         <div><strong>${num(s.conflicts.entries_with_conflicts)}</strong>${t('v2dict.statConflicts', 'Entries with speaker conflict notes')}</div>
       </section>
-      <p class="notice"><strong>${t('v2dict.draftNoticeTitle', 'Draft notice:')}</strong> ${t('v2dict.draftNoticeBody', 'Skandisk v2 sense choices are automated drafts (cross-checked by an independent blind audit at {errors}/{rows} = {pct}% against a 5% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.', { errors: num(s.audit.error_rows), rows: num(s.audit.rows), pct: auditPct })}</p>
+      <p class="notice"><strong>${t('v2dict.draftNoticeTitle', 'Draft notice:')}</strong> ${t('v2dict.draftNoticeBody', 'Skandisk v2 sense choices are automated drafts (cross-checked by an independent blind recheck at {errors}/{rows} = {pct}% against a 5% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.', { errors: num(s.audit.error_rows), rows: num(s.audit.rows), pct: auditPct })}</p>
       <div class="v2-controls-row">
         <div class="field">
           <span>${t('v2dict.letterSetLabel', 'Letter set (both accepted)')}</span>
@@ -402,7 +402,7 @@
             <option value="1"${state.band === '1' ? ' selected' : ''}>${t('v2dict.band1', 'Band 1 (top 250)')}</option>
             <option value="2"${state.band === '2' ? ' selected' : ''}>${t('v2dict.band2', 'Band 2 (251–750)')}</option>
             <option value="3"${state.band === '3' ? ' selected' : ''}>${t('v2dict.band3', 'Band 3 (751–1,500)')}</option>
-            <option value="4"${state.band === '4' ? ' selected' : ''}>${t('v2dict.band4', 'Band 4 (1,501–3,225)')}</option>
+            <option value="4"${state.band === '4' ? ' selected' : ''}>${t('v2dict.band4', 'Band 4 (1,501–3,226)')}</option>
           </select>
         </label>
         <label class="field">

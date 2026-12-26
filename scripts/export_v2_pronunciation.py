@@ -160,7 +160,7 @@ def export() -> dict:
         "source_dictionary_sha256": payload["source_dictionary_sha256"],
         "claim_boundary": (
             "Norwegian-anchored clear IPA guide derived from the Skandisk v2 dictionary "
-            "(3,225 concepts). IPA targets and synthetic Piper TTS clips are automated "
+            f"({len(entries):,} concepts). IPA targets and synthetic Piper TTS clips are automated "
             "model_proposed drafts and have not yet been validated by native listeners."
         ),
         "rules": V2_RULES,
