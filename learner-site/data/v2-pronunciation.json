@@ -1,0 +1,1230 @@
+{
+  "schema": "skandisk_v2_pronunciation_guide_v1",
+  "source_dictionary_sha256": "f7010340b0f16836268a01bbc6be71dab33310e1dd954a5dcb491d118cb50a15",
+  "claim_boundary": "Norwegian-anchored clear IPA guide derived from the Skandisk v2 dictionary (3,225 concepts). IPA targets and synthetic Piper TTS clips are automated model_proposed drafts and have not yet been validated by native listeners.",
+  "rules": [
+    {
+      "id": "anchor",
+      "title": "Norwegian-anchored clear pronunciation",
+      "rule": "Every Skandisk v2 word has one clearly articulated, Norwegian-anchored IPA target. Neither Swedish/Norwegian tonal pitch accent nor Danish stød is required.",
+      "examples": [
+        "dag /ˈdɑːɡ/",
+        "tid /ˈtiː/",
+        "hus /ˈhʉːs/"
+      ]
+    },
+    {
+      "id": "orthography",
+      "title": "å æ ø and å ä ö are pronounced the same",
+      "rule": "Whether a word is written with Norwegian/Danish å æ ø or Swedish å ä ö (e.g. køre / köre, være / väre), its pronunciation is identical.",
+      "examples": [
+        "køre · köre /ˈkjøː.rə/",
+        "være · väre /ˈvæː.rə/",
+        "dø · dö /ˈdøː/"
+      ]
+    },
+    {
+      "id": "soft-k",
+      "title": "Soft k before front vowels: /kj/ (accepted: [ç, ɕ, kʲ])",
+      "rule": "In native words, k before i, y, ø/ö, or ei/øy is pronounced /kj/. Norwegian [ç], Swedish [ɕ], and palatalized [kʲ] are all accepted speaker variants.",
+      "examples": [
+        "køre /ˈkjøː.rə/",
+        "købe /ˈkjøː.bə/",
+        "kende /ˈkjɛ.nə/"
+      ]
+    },
+    {
+      "id": "soft-g",
+      "title": "Soft g before front vowels: /j/ (accepted: [ɡ])",
+      "rule": "In native words, g before i, y, ø/ö, or ei/øy is pronounced /j/. Hard [ɡ] is an accepted speaker variant.",
+      "examples": [
+        "gøre /ˈjøː.rə/",
+        "ge /ˈjeː/",
+        "gjerne /ˈjær.nə/"
+      ]
+    },
+    {
+      "id": "soft-sk",
+      "title": "Native sk + front vowel: /ʃ/ (loans stay hard /sk/)",
+      "rule": "Native words with sk before e/æ/i/y/ø/øy use /ʃ/ (with [sk] accepted in sk+e/æ). International loanwords keep hard /sk/.",
+      "examples": [
+        "skip /ˈʃiːp/",
+        "skje /ˈʃeː/",
+        "skepsis (loan, hard /sk/)"
+      ]
+    },
+    {
+      "id": "length-stress",
+      "title": "Stress and vowel length",
+      "rule": "ˈ marks primary stress, ˌ marks secondary stress, and ː marks a long vowel. Unstressed final -e is pronounced as schwa /ə/.",
+      "examples": [
+        "bare /ˈbɑː.rə/",
+        "forstå /fɔrˈstoː/",
+        "morgenmad /ˈmɔr.ɡənˌmɑːd/"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "ipa-i",
+      "ipa": "i",
+      "type": "vowel",
+      "plain_name": "close front unrounded vowel",
+      "how_to_make": "Raise the tongue high and forward; keep the lips unrounded, as in 'tid' /tiː/.",
+      "common_confusion": "ɪ is shorter and slightly lower.",
+      "word_count": 254,
+      "examples": [
+        {
+          "id": "c_96f2ca5be2",
+          "form": "i",
+          "a_o": "i",
+          "meaning": "in, inside (place)",
+          "ipa": "ˈiː",
+          "rank": 3
+        },
+        {
+          "id": "c_37695f611e",
+          "form": "vi",
+          "a_o": "vi",
+          "meaning": "we",
+          "ipa": "ˈviː",
+          "rank": 18
+        },
+        {
+          "id": "c_f9caf38d48",
+          "form": "bli",
+          "a_o": "bli",
+          "meaning": "become",
+          "ipa": "ˈbliː",
+          "rank": 19
+        }
+      ]
+    },
+    {
+      "id": "ipa-ɪ",
+      "ipa": "ɪ",
+      "type": "vowel",
+      "plain_name": "near-close near-front unrounded vowel",
+      "how_to_make": "Keep the tongue high and forward, slightly more relaxed than /i/, as in 'min' /mɪn/.",
+      "common_confusion": "i is higher and usually long (/iː/).",
+      "word_count": 962,
+      "examples": [
+        {
+          "id": "c_4dd670873b",
+          "form": "jeg",
+          "a_o": "jeg",
+          "meaning": "I",
+          "ipa": "ˈjæɪ",
+          "rank": 5
+        },
+        {
+          "id": "c_1bc7fdfc19",
+          "form": "ikke",
+          "a_o": "ikke",
+          "meaning": "not",
+          "ipa": "ˈɪ.kə",
+          "rank": 6
+        },
+        {
+          "id": "c_82243b9e31",
+          "form": "til",
+          "a_o": "til",
+          "meaning": "to, towards (destination)",
+          "ipa": "ˈtɪl",
+          "rank": 20
+        }
+      ]
+    },
+    {
+      "id": "ipa-e",
+      "ipa": "e",
+      "type": "vowel",
+      "plain_name": "close-mid front unrounded vowel",
+      "how_to_make": "Place the tongue forward at mid-high height with unrounded lips, as in 'del' /deːl/.",
+      "common_confusion": "ɛ is more open.",
+      "word_count": 388,
+      "examples": [
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "a_o": "en",
+          "meaning": "a, an",
+          "ipa": "ˈeːn",
+          "rank": 8
+        },
+        {
+          "id": "c_a659b3999b",
+          "form": "det",
+          "a_o": "det",
+          "meaning": "it",
+          "ipa": "ˈdeː",
+          "rank": 12
+        },
+        {
+          "id": "c_7ad68991fa",
+          "form": "med",
+          "a_o": "med",
+          "meaning": "with, together with",
+          "ipa": "ˈmeː",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "id": "ipa-ɛ",
+      "ipa": "ɛ",
+      "type": "vowel",
+      "plain_name": "open-mid front unrounded vowel",
+      "how_to_make": "Lower the front of the tongue to a mid-low position, as in 'den' /dɛn/.",
+      "common_confusion": "e is higher; æ is more open.",
+      "word_count": 499,
+      "examples": [
+        {
+          "id": "c_d9a8a2b835",
+          "form": "den",
+          "a_o": "den",
+          "meaning": "it; that one (common gender)",
+          "ipa": "ˈdɛn",
+          "rank": 11
+        },
+        {
+          "id": "c_d5d64565ce",
+          "form": "men",
+          "a_o": "men",
+          "meaning": "but",
+          "ipa": "ˈmɛn",
+          "rank": 25
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "a_o": "eller",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər",
+          "rank": 41
+        }
+      ]
+    },
+    {
+      "id": "ipa-æ",
+      "ipa": "æ",
+      "type": "vowel",
+      "plain_name": "near-open front unrounded vowel",
+      "how_to_make": "Open the mouth wider than for /ɛ/ with the tongue forward, as in 'være' /ˈvæː.rə/.",
+      "common_confusion": "ɛ is slightly higher; ɑ is further back.",
+      "word_count": 185,
+      "examples": [
+        {
+          "id": "c_6864aebbd2",
+          "form": "være",
+          "a_o": "väre",
+          "meaning": "be",
+          "ipa": "ˈvæː.rə",
+          "rank": 1
+        },
+        {
+          "id": "c_4dd670873b",
+          "form": "jeg",
+          "a_o": "jeg",
+          "meaning": "I",
+          "ipa": "ˈjæɪ",
+          "rank": 5
+        },
+        {
+          "id": "c_5324f4975d",
+          "form": "der",
+          "a_o": "der",
+          "meaning": "there, in that place",
+          "ipa": "ˈdæːr",
+          "rank": 32
+        }
+      ]
+    },
+    {
+      "id": "ipa-y",
+      "ipa": "y",
+      "type": "vowel",
+      "plain_name": "close front rounded vowel",
+      "how_to_make": "Say /i/ with the tongue high and forward, then round the lips tightly, as in 'by' /byː/.",
+      "common_confusion": "i has unrounded lips; ʉ is central.",
+      "word_count": 82,
+      "examples": [
+        {
+          "id": "c_aa061f2f69",
+          "form": "ny",
+          "a_o": "ny",
+          "meaning": "new",
+          "ipa": "ˈnyː",
+          "rank": 67
+        },
+        {
+          "id": "c_417e17843b",
+          "form": "by",
+          "a_o": "by",
+          "meaning": "city, town",
+          "ipa": "ˈbyː",
+          "rank": 168
+        },
+        {
+          "id": "c_2add14aab4",
+          "form": "betyde",
+          "a_o": "betyde",
+          "meaning": "mean, signify",
+          "ipa": "bəˈtyː.də",
+          "rank": 216
+        }
+      ]
+    },
+    {
+      "id": "ipa-ʏ",
+      "ipa": "ʏ",
+      "type": "vowel",
+      "plain_name": "near-close near-front rounded vowel",
+      "how_to_make": "Slightly more relaxed and shorter than /y/, with rounded lips, as in 'høj' /hœʏ/.",
+      "common_confusion": "y is higher and usually long.",
+      "word_count": 139,
+      "examples": [
+        {
+          "id": "c_47a0406235",
+          "form": "høj",
+          "a_o": "höj",
+          "meaning": "high, tall",
+          "ipa": "ˈhœʏ",
+          "rank": 119
+        },
+        {
+          "id": "c_b57316eff3",
+          "form": "bygge",
+          "a_o": "bygge",
+          "meaning": "build",
+          "ipa": "ˈbʏ.ɡə",
+          "rank": 253
+        },
+        {
+          "id": "c_22b0a16d22",
+          "form": "flytte",
+          "a_o": "flytte",
+          "meaning": "move, shift",
+          "ipa": "ˈflʏ.tə",
+          "rank": 299
+        }
+      ]
+    },
+    {
+      "id": "ipa-ø",
+      "ipa": "ø",
+      "type": "vowel",
+      "plain_name": "close-mid front rounded vowel",
+      "how_to_make": "Say /e/ with the tongue forward, then round the lips, as in 'dø' /døː/.",
+      "common_confusion": "œ is slightly more open; o is back.",
+      "word_count": 120,
+      "examples": [
+        {
+          "id": "c_8066de0a9a",
+          "form": "gøre",
+          "a_o": "göre",
+          "meaning": "do",
+          "ipa": "ˈjøː.rə",
+          "rank": 31
+        },
+        {
+          "id": "c_7bcfeca9b5",
+          "form": "høre",
+          "a_o": "höre",
+          "meaning": "hear",
+          "ipa": "ˈhøː.rə",
+          "rank": 112
+        },
+        {
+          "id": "c_9ec6cee6ef",
+          "form": "købe",
+          "a_o": "köbe",
+          "meaning": "buy",
+          "ipa": "ˈkjøː.bə",
+          "rank": 124
+        }
+      ]
+    },
+    {
+      "id": "ipa-œ",
+      "ipa": "œ",
+      "type": "vowel",
+      "plain_name": "open-mid front rounded vowel",
+      "how_to_make": "Say /ɛ/ with rounded lips, as in 'høj' /hœʏ/ or 'større' /ˈstœ.rə/.",
+      "common_confusion": "ø is higher; ɔ is back.",
+      "word_count": 100,
+      "examples": [
+        {
+          "id": "c_47a0406235",
+          "form": "høj",
+          "a_o": "höj",
+          "meaning": "high, tall",
+          "ipa": "ˈhœʏ",
+          "rank": 119
+        },
+        {
+          "id": "c_17b1bfe00a",
+          "form": "følge",
+          "a_o": "fölge",
+          "meaning": "follow",
+          "ipa": "ˈfœ.lə",
+          "rank": 130
+        },
+        {
+          "id": "c_63dc0230bd",
+          "form": "spørgsmål",
+          "a_o": "spörgsmål",
+          "meaning": "question",
+          "ipa": "ˈspœrɡsˌmoːl",
+          "rank": 173
+        }
+      ]
+    },
+    {
+      "id": "ipa-ʉ",
+      "ipa": "ʉ",
+      "type": "vowel",
+      "plain_name": "close central rounded vowel",
+      "how_to_make": "Raise the tongue high near the center of the mouth with rounded lips, as in 'hus' /hʉːs/ or 'hun' /hʉn/.",
+      "common_confusion": "u is further back; y is further front.",
+      "word_count": 388,
+      "examples": [
+        {
+          "id": "c_d9c26afeac",
+          "form": "du",
+          "a_o": "du",
+          "meaning": "you (one person, subject)",
+          "ipa": "ˈdʉː",
+          "rank": 9
+        },
+        {
+          "id": "c_821014c088",
+          "form": "kunne",
+          "a_o": "kunne",
+          "meaning": "can, be able to",
+          "ipa": "ˈkʉ.nə",
+          "rank": 16
+        },
+        {
+          "id": "c_ffd0bec1a2",
+          "form": "skulle",
+          "a_o": "skulle",
+          "meaning": "shall, should, be supposed to",
+          "ipa": "ˈskʉ.lə",
+          "rank": 27
+        }
+      ]
+    },
+    {
+      "id": "ipa-u",
+      "ipa": "u",
+      "type": "vowel",
+      "plain_name": "close back rounded vowel",
+      "how_to_make": "Raise the back of the tongue high and round the lips tightly, as in 'bo' /buː/.",
+      "common_confusion": "ʊ is slightly lower; ʉ is central.",
+      "word_count": 191,
+      "examples": [
+        {
+          "id": "c_fad7dd9e03",
+          "form": "god",
+          "a_o": "god",
+          "meaning": "good",
+          "ipa": "ˈɡuː",
+          "rank": 34
+        },
+        {
+          "id": "c_327b543e07",
+          "form": "stor",
+          "a_o": "stor",
+          "meaning": "big, large",
+          "ipa": "ˈstuːr",
+          "rank": 46
+        },
+        {
+          "id": "c_fcef7fce82",
+          "form": "tro",
+          "a_o": "tro",
+          "meaning": "believe, think",
+          "ipa": "ˈtruː",
+          "rank": 66
+        }
+      ]
+    },
+    {
+      "id": "ipa-ʊ",
+      "ipa": "ʊ",
+      "type": "vowel",
+      "plain_name": "near-close near-back rounded vowel",
+      "how_to_make": "Back rounded vowel, slightly more relaxed than /u/, as in 'hos' /hʊs/.",
+      "common_confusion": "u is higher; ɔ is more open.",
+      "word_count": 233,
+      "examples": [
+        {
+          "id": "c_fbc69a4ced",
+          "form": "hvordan",
+          "a_o": "hvordan",
+          "meaning": "how",
+          "ipa": "ˈvʊr.dɑn",
+          "rank": 63
+        },
+        {
+          "id": "c_0048fe22ab",
+          "form": "hvor",
+          "a_o": "hvor",
+          "meaning": "where",
+          "ipa": "ˈvʊr",
+          "rank": 89
+        },
+        {
+          "id": "c_602cbfb5c3",
+          "form": "hvorfor",
+          "a_o": "hvorfor",
+          "meaning": "why",
+          "ipa": "ˈvʊ.fɔr",
+          "rank": 99
+        }
+      ]
+    },
+    {
+      "id": "ipa-o",
+      "ipa": "o",
+      "type": "vowel",
+      "plain_name": "close-mid back rounded vowel",
+      "how_to_make": "Mid-high back vowel with rounded lips, as in 'på' /poː/ or 'så' /soː/.",
+      "common_confusion": "ɔ is more open; u is higher.",
+      "word_count": 180,
+      "examples": [
+        {
+          "id": "c_f7e885aeee",
+          "form": "og",
+          "a_o": "og",
+          "meaning": "and",
+          "ipa": "ˈoː",
+          "rank": 2
+        },
+        {
+          "id": "c_70d2454610",
+          "form": "på",
+          "a_o": "på",
+          "meaning": "on, upon",
+          "ipa": "ˈpoː",
+          "rank": 13
+        },
+        {
+          "id": "c_82cf1eeb68",
+          "form": "få",
+          "a_o": "få",
+          "meaning": "get, receive",
+          "ipa": "ˈfoː",
+          "rank": 22
+        }
+      ]
+    },
+    {
+      "id": "ipa-ɔ",
+      "ipa": "ɔ",
+      "type": "vowel",
+      "plain_name": "open-mid back rounded vowel",
+      "how_to_make": "Mid-low back vowel with rounded lips, as in 'komme' /ˈkɔ.mə/.",
+      "common_confusion": "o is higher; ɑ is unrounded.",
+      "word_count": 428,
+      "examples": [
+        {
+          "id": "c_9957dce997",
+          "form": "som",
+          "a_o": "som",
+          "meaning": "as, like",
+          "ipa": "ˈsɔm",
+          "rank": 10
+        },
+        {
+          "id": "c_2bf4bfa62c",
+          "form": "for",
+          "a_o": "for",
+          "meaning": "for",
+          "ipa": "ˈfɔr",
+          "rank": 28
+        },
+        {
+          "id": "c_5e85a82c7e",
+          "form": "for",
+          "a_o": "for",
+          "meaning": "too, excessively",
+          "ipa": "ˈfɔr",
+          "rank": 29
+        }
+      ]
+    },
+    {
+      "id": "ipa-ɑ",
+      "ipa": "ɑ",
+      "type": "vowel",
+      "plain_name": "open back unrounded vowel",
+      "how_to_make": "Open the mouth wide with the tongue low and slightly back, as in 'dag' /dɑːɡ/.",
+      "common_confusion": "ɔ is rounded and slightly higher.",
+      "word_count": 1019,
+      "examples": [
+        {
+          "id": "c_052f2adf7b",
+          "form": "ha",
+          "a_o": "ha",
+          "meaning": "have, own",
+          "ipa": "ˈhɑː",
+          "rank": 4
+        },
+        {
+          "id": "c_345e3b188c",
+          "form": "at",
+          "a_o": "at",
+          "meaning": "that (joining clauses)",
+          "ipa": "ˈɑt",
+          "rank": 7
+        },
+        {
+          "id": "c_2a534a12e8",
+          "form": "av",
+          "a_o": "av",
+          "meaning": "of, by, from",
+          "ipa": "ˈɑːv",
+          "rank": 14
+        }
+      ]
+    },
+    {
+      "id": "ipa-ə",
+      "ipa": "ə",
+      "type": "vowel",
+      "plain_name": "mid central unstressed vowel (schwa)",
+      "how_to_make": "Relax the tongue in the middle of the mouth for unstressed endings, as in 'bare' /ˈbɑː.rə/.",
+      "common_confusion": "Never carries main stress.",
+      "word_count": 1660,
+      "examples": [
+        {
+          "id": "c_6864aebbd2",
+          "form": "være",
+          "a_o": "väre",
+          "meaning": "be",
+          "ipa": "ˈvæː.rə",
+          "rank": 1
+        },
+        {
+          "id": "c_1bc7fdfc19",
+          "form": "ikke",
+          "a_o": "ikke",
+          "meaning": "not",
+          "ipa": "ˈɪ.kə",
+          "rank": 6
+        },
+        {
+          "id": "c_821014c088",
+          "form": "kunne",
+          "a_o": "kunne",
+          "meaning": "can, be able to",
+          "ipa": "ˈkʉ.nə",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "id": "ipa-p",
+      "ipa": "p",
+      "type": "consonant",
+      "plain_name": "voiceless bilabial stop",
+      "how_to_make": "Close both lips and release a crisp puff of air, as in 'på' /poː/.",
+      "common_confusion": "b is voiced.",
+      "word_count": 385,
+      "examples": [
+        {
+          "id": "c_70d2454610",
+          "form": "på",
+          "a_o": "på",
+          "meaning": "on, upon",
+          "ipa": "ˈpoː",
+          "rank": 13
+        },
+        {
+          "id": "c_a51c5a9aa1",
+          "form": "op",
+          "a_o": "op",
+          "meaning": "up",
+          "ipa": "ˈɔp",
+          "rank": 50
+        },
+        {
+          "id": "c_02eff04109",
+          "form": "hjelpe",
+          "a_o": "hjelpe",
+          "meaning": "help",
+          "ipa": "ˈjɛl.pə",
+          "rank": 102
+        }
+      ]
+    },
+    {
+      "id": "ipa-b",
+      "ipa": "b",
+      "type": "consonant",
+      "plain_name": "voiced bilabial stop",
+      "how_to_make": "Close both lips and release with voice, as in 'bok' /buːk/.",
+      "common_confusion": "p is voiceless.",
+      "word_count": 335,
+      "examples": [
+        {
+          "id": "c_f9caf38d48",
+          "form": "bli",
+          "a_o": "bli",
+          "meaning": "become",
+          "ipa": "ˈbliː",
+          "rank": 19
+        },
+        {
+          "id": "c_54678db2a4",
+          "form": "bare",
+          "a_o": "bare",
+          "meaning": "if only, as long as",
+          "ipa": "ˈbɑː.rə",
+          "rank": 71
+        },
+        {
+          "id": "c_aee78837c3",
+          "form": "bare",
+          "a_o": "bare",
+          "meaning": "only, just",
+          "ipa": "ˈbɑː.rə",
+          "rank": 72
+        }
+      ]
+    },
+    {
+      "id": "ipa-t",
+      "ipa": "t",
+      "type": "consonant",
+      "plain_name": "voiceless alveolar stop",
+      "how_to_make": "Touch the tongue tip behind the upper teeth and release cleanly, as in 'tid' /tiː/.",
+      "common_confusion": "d is voiced.",
+      "word_count": 1199,
+      "examples": [
+        {
+          "id": "c_345e3b188c",
+          "form": "at",
+          "a_o": "at",
+          "meaning": "that (joining clauses)",
+          "ipa": "ˈɑt",
+          "rank": 7
+        },
+        {
+          "id": "c_82243b9e31",
+          "form": "til",
+          "a_o": "til",
+          "meaning": "to, towards (destination)",
+          "ipa": "ˈtɪl",
+          "rank": 20
+        },
+        {
+          "id": "c_d24d9f6186",
+          "form": "til",
+          "a_o": "til",
+          "meaning": "more, additional (one more)",
+          "ipa": "ˈtɪl",
+          "rank": 21
+        }
+      ]
+    },
+    {
+      "id": "ipa-d",
+      "ipa": "d",
+      "type": "consonant",
+      "plain_name": "voiced alveolar stop",
+      "how_to_make": "Touch the tongue tip behind the upper teeth with voice, as in 'dag' /dɑːɡ/.",
+      "common_confusion": "Clear stop — Danish soft d [ð] is not required.",
+      "word_count": 538,
+      "examples": [
+        {
+          "id": "c_d9c26afeac",
+          "form": "du",
+          "a_o": "du",
+          "meaning": "you (one person, subject)",
+          "ipa": "ˈdʉː",
+          "rank": 9
+        },
+        {
+          "id": "c_d9a8a2b835",
+          "form": "den",
+          "a_o": "den",
+          "meaning": "it; that one (common gender)",
+          "ipa": "ˈdɛn",
+          "rank": 11
+        },
+        {
+          "id": "c_a659b3999b",
+          "form": "det",
+          "a_o": "det",
+          "meaning": "it",
+          "ipa": "ˈdeː",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "id": "ipa-k",
+      "ipa": "k",
+      "type": "consonant",
+      "plain_name": "voiceless velar stop",
+      "how_to_make": "Raise the back of the tongue to the soft palate, as in 'kan' /kɑn/. Before front vowels in native words, see soft k (/kj/).",
+      "common_confusion": "ɡ is voiced.",
+      "word_count": 838,
+      "examples": [
+        {
+          "id": "c_1bc7fdfc19",
+          "form": "ikke",
+          "a_o": "ikke",
+          "meaning": "not",
+          "ipa": "ˈɪ.kə",
+          "rank": 6
+        },
+        {
+          "id": "c_821014c088",
+          "form": "kunne",
+          "a_o": "kunne",
+          "meaning": "can, be able to",
+          "ipa": "ˈkʉ.nə",
+          "rank": 16
+        },
+        {
+          "id": "c_ffd0bec1a2",
+          "form": "skulle",
+          "a_o": "skulle",
+          "meaning": "shall, should, be supposed to",
+          "ipa": "ˈskʉ.lə",
+          "rank": 27
+        }
+      ]
+    },
+    {
+      "id": "ipa-ɡ",
+      "ipa": "ɡ",
+      "type": "consonant",
+      "plain_name": "voiced velar stop",
+      "how_to_make": "Raise the back of the tongue to the soft palate with voice, as in 'god' /ɡuː/. Before front vowels in native words, see soft g (/j/).",
+      "common_confusion": "k is voiceless.",
+      "word_count": 329,
+      "examples": [
+        {
+          "id": "c_fad7dd9e03",
+          "form": "god",
+          "a_o": "god",
+          "meaning": "good",
+          "ipa": "ˈɡuː",
+          "rank": 34
+        },
+        {
+          "id": "c_d491a669a9",
+          "form": "sige",
+          "a_o": "sige",
+          "meaning": "say",
+          "ipa": "ˈsiː.ɡə",
+          "rank": 35
+        },
+        {
+          "id": "c_92e6d37ea9",
+          "form": "gå",
+          "a_o": "gå",
+          "meaning": "go, walk",
+          "ipa": "ˈɡoː",
+          "rank": 36
+        }
+      ]
+    },
+    {
+      "id": "ipa-f",
+      "ipa": "f",
+      "type": "consonant",
+      "plain_name": "voiceless labiodental fricative",
+      "how_to_make": "Rest the upper teeth lightly on the lower lip and blow air through, as in 'få' /foː/.",
+      "common_confusion": "v is voiced.",
+      "word_count": 453,
+      "examples": [
+        {
+          "id": "c_82cf1eeb68",
+          "form": "få",
+          "a_o": "få",
+          "meaning": "get, receive",
+          "ipa": "ˈfoː",
+          "rank": 22
+        },
+        {
+          "id": "c_2bf4bfa62c",
+          "form": "for",
+          "a_o": "for",
+          "meaning": "for",
+          "ipa": "ˈfɔr",
+          "rank": 28
+        },
+        {
+          "id": "c_5e85a82c7e",
+          "form": "for",
+          "a_o": "for",
+          "meaning": "too, excessively",
+          "ipa": "ˈfɔr",
+          "rank": 29
+        }
+      ]
+    },
+    {
+      "id": "ipa-v",
+      "ipa": "v",
+      "type": "consonant",
+      "plain_name": "voiced labiodental fricative",
+      "how_to_make": "Same lip position as /f/, adding voice, as in 'vann' /vɑn/.",
+      "common_confusion": "f is voiceless.",
+      "word_count": 486,
+      "examples": [
+        {
+          "id": "c_6864aebbd2",
+          "form": "være",
+          "a_o": "väre",
+          "meaning": "be",
+          "ipa": "ˈvæː.rə",
+          "rank": 1
+        },
+        {
+          "id": "c_2a534a12e8",
+          "form": "av",
+          "a_o": "av",
+          "meaning": "of, by, from",
+          "ipa": "ˈɑːv",
+          "rank": 14
+        },
+        {
+          "id": "c_b4ae5bdff5",
+          "form": "av",
+          "a_o": "av",
+          "meaning": "off, away",
+          "ipa": "ˈɑːv",
+          "rank": 15
+        }
+      ]
+    },
+    {
+      "id": "ipa-s",
+      "ipa": "s",
+      "type": "consonant",
+      "plain_name": "voiceless alveolar fricative",
+      "how_to_make": "Hiss air past the tongue tip near the ridge behind the upper teeth, as in 'se' /seː/.",
+      "common_confusion": "ʃ is farther back with slight lip rounding.",
+      "word_count": 1149,
+      "examples": [
+        {
+          "id": "c_9957dce997",
+          "form": "som",
+          "a_o": "som",
+          "meaning": "as, like",
+          "ipa": "ˈsɔm",
+          "rank": 10
+        },
+        {
+          "id": "c_bbaee01547",
+          "form": "se",
+          "a_o": "se",
+          "meaning": "see",
+          "ipa": "ˈseː",
+          "rank": 23
+        },
+        {
+          "id": "c_ffd0bec1a2",
+          "form": "skulle",
+          "a_o": "skulle",
+          "meaning": "shall, should, be supposed to",
+          "ipa": "ˈskʉ.lə",
+          "rank": 27
+        }
+      ]
+    },
+    {
+      "id": "ipa-ʃ",
+      "ipa": "ʃ",
+      "type": "consonant",
+      "plain_name": "voiceless postalveolar fricative",
+      "how_to_make": "Pull the tongue slightly back from /s/ with gentle lip rounding ('sh'), used for native sk before front vowels and sj/skj, as in 'skje' /ʃeː/.",
+      "common_confusion": "Accepted variant [sk] in sk+e/æ words; loans keep hard /sk/.",
+      "word_count": 133,
+      "examples": [
+        {
+          "id": "c_126aa44fe0",
+          "form": "kanske",
+          "a_o": "kanske",
+          "meaning": "perhaps, maybe",
+          "ipa": "ˈkɑn.ʃə",
+          "rank": 86
+        },
+        {
+          "id": "c_aa2592af35",
+          "form": "ske",
+          "a_o": "ske",
+          "meaning": "happen",
+          "ipa": "ˈʃeː",
+          "rank": 123
+        },
+        {
+          "id": "c_3ccaefa7a4",
+          "form": "forskel",
+          "a_o": "forskel",
+          "meaning": "difference",
+          "ipa": "ˈfɔrˌʃɛl",
+          "rank": 395
+        }
+      ]
+    },
+    {
+      "id": "ipa-h",
+      "ipa": "h",
+      "type": "consonant",
+      "plain_name": "voiceless glottal fricative",
+      "how_to_make": "Exhale gently with an open throat before a vowel, as in 'hus' /hʉːs/.",
+      "common_confusion": "Silent before v/j in words like 'hvad' /vɑːd/ and 'hjem' /jɛm/.",
+      "word_count": 185,
+      "examples": [
+        {
+          "id": "c_052f2adf7b",
+          "form": "ha",
+          "a_o": "ha",
+          "meaning": "have, own",
+          "ipa": "ˈhɑː",
+          "rank": 4
+        },
+        {
+          "id": "c_f244be733d",
+          "form": "han",
+          "a_o": "han",
+          "meaning": "he",
+          "ipa": "ˈhɑn",
+          "rank": 24
+        },
+        {
+          "id": "c_0b5468a4d5",
+          "form": "her",
+          "a_o": "her",
+          "meaning": "here",
+          "ipa": "ˈhæːr",
+          "rank": 42
+        }
+      ]
+    },
+    {
+      "id": "ipa-m",
+      "ipa": "m",
+      "type": "consonant",
+      "plain_name": "bilabial nasal",
+      "how_to_make": "Close both lips and let sound resonate through the nose, as in 'min' /mɪn/.",
+      "common_confusion": "n uses the tongue tip.",
+      "word_count": 533,
+      "examples": [
+        {
+          "id": "c_9957dce997",
+          "form": "som",
+          "a_o": "som",
+          "meaning": "as, like",
+          "ipa": "ˈsɔm",
+          "rank": 10
+        },
+        {
+          "id": "c_7ad68991fa",
+          "form": "med",
+          "a_o": "med",
+          "meaning": "with, together with",
+          "ipa": "ˈmeː",
+          "rank": 17
+        },
+        {
+          "id": "c_d5d64565ce",
+          "form": "men",
+          "a_o": "men",
+          "meaning": "but",
+          "ipa": "ˈmɛn",
+          "rank": 25
+        }
+      ]
+    },
+    {
+      "id": "ipa-n",
+      "ipa": "n",
+      "type": "consonant",
+      "plain_name": "alveolar nasal",
+      "how_to_make": "Touch the tongue tip behind the upper teeth and let sound resonate through the nose, as in 'ni' /niː/.",
+      "common_confusion": "ŋ uses the back of the tongue.",
+      "word_count": 983,
+      "examples": [
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "a_o": "en",
+          "meaning": "a, an",
+          "ipa": "ˈeːn",
+          "rank": 8
+        },
+        {
+          "id": "c_d9a8a2b835",
+          "form": "den",
+          "a_o": "den",
+          "meaning": "it; that one (common gender)",
+          "ipa": "ˈdɛn",
+          "rank": 11
+        },
+        {
+          "id": "c_821014c088",
+          "form": "kunne",
+          "a_o": "kunne",
+          "meaning": "can, be able to",
+          "ipa": "ˈkʉ.nə",
+          "rank": 16
+        }
+      ]
+    },
+    {
+      "id": "ipa-ŋ",
+      "ipa": "ŋ",
+      "type": "consonant",
+      "plain_name": "velar nasal",
+      "how_to_make": "Raise the back of the tongue as for /ɡ/ and resonate through the nose ('ng'), as in 'lang' /lɑŋ/.",
+      "common_confusion": "No hard /ɡ/ release at the end.",
+      "word_count": 262,
+      "examples": [
+        {
+          "id": "c_0f8050ea5f",
+          "form": "ingen",
+          "a_o": "ingen",
+          "meaning": "no, none, nobody",
+          "ipa": "ˈɪ.ŋən",
+          "rank": 68
+        },
+        {
+          "id": "c_023f34c115",
+          "form": "gang",
+          "a_o": "gang",
+          "meaning": "time, occasion",
+          "ipa": "ˈɡɑŋ",
+          "rank": 81
+        },
+        {
+          "id": "c_eafdb4bd44",
+          "form": "tenke",
+          "a_o": "tenke",
+          "meaning": "think, use the mind",
+          "ipa": "ˈtɛŋ.kə",
+          "rank": 94
+        }
+      ]
+    },
+    {
+      "id": "ipa-l",
+      "ipa": "l",
+      "type": "consonant",
+      "plain_name": "alveolar lateral approximant",
+      "how_to_make": "Touch the tongue tip behind the upper teeth and let air pass along the sides, as in 'liv' /liːv/.",
+      "common_confusion": "Keep it clear rather than dark.",
+      "word_count": 1058,
+      "examples": [
+        {
+          "id": "c_f9caf38d48",
+          "form": "bli",
+          "a_o": "bli",
+          "meaning": "become",
+          "ipa": "ˈbliː",
+          "rank": 19
+        },
+        {
+          "id": "c_82243b9e31",
+          "form": "til",
+          "a_o": "til",
+          "meaning": "to, towards (destination)",
+          "ipa": "ˈtɪl",
+          "rank": 20
+        },
+        {
+          "id": "c_d24d9f6186",
+          "form": "til",
+          "a_o": "til",
+          "meaning": "more, additional (one more)",
+          "ipa": "ˈtɪl",
+          "rank": 21
+        }
+      ]
+    },
+    {
+      "id": "ipa-r",
+      "ipa": "r",
+      "type": "consonant",
+      "plain_name": "rhotic (tap or trill)",
+      "how_to_make": "A light alveolar tap or trill is the Norwegian-anchored default, as in 'rett' /rɛt/.",
+      "common_confusion": "Uvular /ʁ/ (Danish/southern Swedish) is equally understood.",
+      "word_count": 1399,
+      "examples": [
+        {
+          "id": "c_6864aebbd2",
+          "form": "være",
+          "a_o": "väre",
+          "meaning": "be",
+          "ipa": "ˈvæː.rə",
+          "rank": 1
+        },
+        {
+          "id": "c_2bf4bfa62c",
+          "form": "for",
+          "a_o": "for",
+          "meaning": "for",
+          "ipa": "ˈfɔr",
+          "rank": 28
+        },
+        {
+          "id": "c_5e85a82c7e",
+          "form": "for",
+          "a_o": "for",
+          "meaning": "too, excessively",
+          "ipa": "ˈfɔr",
+          "rank": 29
+        }
+      ]
+    },
+    {
+      "id": "ipa-j",
+      "ipa": "j",
+      "type": "consonant",
+      "plain_name": "palatal approximant",
+      "how_to_make": "Raise the middle of the tongue close to the hard palate (English 'y' in 'yes'), as in 'ja' /jɑː/ and soft g in 'ge' /jeː/.",
+      "common_confusion": "Also forms /kj/ for soft k (as in 'køre' /ˈkjøː.rə/).",
+      "word_count": 184,
+      "examples": [
+        {
+          "id": "c_4dd670873b",
+          "form": "jeg",
+          "a_o": "jeg",
+          "meaning": "I",
+          "ipa": "ˈjæɪ",
+          "rank": 5
+        },
+        {
+          "id": "c_8066de0a9a",
+          "form": "gøre",
+          "a_o": "göre",
+          "meaning": "do",
+          "ipa": "ˈjøː.rə",
+          "rank": 31
+        },
+        {
+          "id": "c_4f856844a5",
+          "form": "ge",
+          "a_o": "ge",
+          "meaning": "give, hand over",
+          "ipa": "ˈjeː",
+          "rank": 61
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "concepts": 3225,
+    "phonemes": 33,
+    "vowels": 16,
+    "consonants": 17
+  }
+}

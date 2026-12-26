@@ -37,8 +37,9 @@ ENGLISH_VOCABULARY = "data/english-vocabulary.json"
 SOURCE_FORM_COMPARISONS = "data/source-form-comparisons.json"
 CORE_VOCABULARY = "implementation/learner_core_additions_v11_0_2.json"
 ASSETS = (
-    "translation.html", "translation.js", "translation-ui.js", "translation.css",
-    "localization.js", "locales/catalog.json", "data/translation.json", "media/skandisk-emblem.svg",
+    "translation.html", "translation.js", "v2-translator.js", "translation-ui.js", "translation.css",
+    "localization.js", "locales/catalog.json", "data/translation.json", "data/v2-translation.json",
+    "media/skandisk-emblem.svg",
     "translation-beta.js", "data/translation-beta-model.json",
     "data/translation-beta-model/model.intgemm.alphas.bin",
     "data/translation-beta-model/lex.s2t.bin", "data/translation-beta-model/vocab.spm",
@@ -431,6 +432,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
         except (AudioBuildError, OSError) as exc:
             raise BuildError("APKG audio extraction failed before site manifest creation: " + str(exc)) from exc
         audio_receipt = {"apkg_sha256": sha_file(audio_apkg), **audio_result}
+    v2_audio_receipt = extract_v2_audio(output, verify_only=False)
     check_lesson_pronunciation(output, root, successor_curriculum)
     manifest = {
         "schema": SCHEMA, "producer": "scripts/build_translation_site.py",
@@ -441,6 +443,7 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
                  "previously_audited_by_this_step": False},
         "installed_assets": source_files, "files": files_at(output),
         "learner_audio": audio_receipt,
+        "v2_audio": v2_audio_receipt,
         "word_voice_comparison": word_voices,
         "project_pronunciation": project_pronunciation_receipt,
         "successor_overlay": (None if successor_raw is None else {
@@ -453,6 +456,51 @@ def build(base_site: Path, output: Path, root: Path = ROOT, *, audio_apkg: Path 
     (output / MANIFEST).write_bytes(encoded(manifest))
     return verify(output, root, audio_apkg=audio_apkg, audio_mapping=audio_mapping,
                   successor_curriculum=successor_curriculum, successor_lineage=successor_lineage)
+
+
+def extract_v2_audio(output: Path, *, verify_only: bool) -> dict | None:
+    """Extract and hash-verify Skandisk v2 MP3 clips from downloads/v2/skandisk-v2.apkg."""
+    apkg = output / "downloads/v2/skandisk-v2.apkg"
+    manifest_path = output / "downloads/v2/skandisk-v2-audio-manifest.json"
+    if not apkg.is_file() and not manifest_path.is_file():
+        return None
+    if not apkg.is_file() or not manifest_path.is_file():
+        raise BuildError("v2 audio requires both downloads/v2/skandisk-v2.apkg and skandisk-v2-audio-manifest.json")
+    import zipfile
+    audio_manifest = json.loads(manifest_path.read_bytes())
+    if audio_manifest.get("schema") != "skandisk_v2_audio_manifest_v1":
+        raise BuildError("unsupported v2 audio manifest schema")
+    apkg_sha = sha_file(apkg)
+    if audio_manifest.get("apkg", {}).get("apkg_sha256") != apkg_sha:
+        raise BuildError("skandisk-v2.apkg hash differs from skandisk-v2-audio-manifest.json")
+    expected = {row["file"]: row["sha256"] for row in audio_manifest.get("entries", [])}
+    media_dir = output / "media/v2"
+    if verify_only:
+        if not media_dir.is_dir():
+            raise BuildError("missing extracted media/v2 directory")
+        actual = {p.name: sha_file(p) for p in media_dir.iterdir() if p.is_file()}
+        if actual != expected:
+            raise BuildError("extracted media/v2 MP3 closure differs from v2 audio manifest")
+    else:
+        media_dir.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(apkg) as zf:
+            media_map = json.loads(zf.read("media"))
+            seen = set()
+            for idx, fname in media_map.items():
+                if Path(fname).name != fname or not fname.endswith(".mp3") or fname not in expected:
+                    raise BuildError(f"unexpected v2 APKG media member: {fname}")
+                payload = zf.read(idx)
+                if sha(payload) != expected[fname]:
+                    raise BuildError(f"v2 APKG audio hash mismatch for {fname}")
+                (media_dir / fname).write_bytes(payload)
+                seen.add(fname)
+            if seen != set(expected):
+                raise BuildError("v2 APKG audio extraction is incomplete")
+    return {
+        "apkg_sha256": apkg_sha,
+        "manifest_sha256": sha_file(manifest_path),
+        "clips": len(expected),
+    }
 
 
 def check_lesson_pronunciation(output: Path, root: Path,
@@ -554,6 +602,8 @@ def verify(output: Path, root: Path = ROOT, *, audio_apkg: Path | None = None,
     if SOURCE_FORM_COMPARISONS not in actual or (output / SOURCE_FORM_COMPARISONS).read_bytes() != source_form_comparisons(curriculum, mappings):
         raise BuildError("source-form comparison projection differs from its validated inputs")
     audio_receipt = manifest.get("learner_audio")
+    if manifest.get("v2_audio") != extract_v2_audio(output, verify_only=True):
+        raise BuildError("v2 audio closure differs from site manifest")
     if manifest.get("project_pronunciation") != validate_piper_project_samples(root, successor_curriculum, audio_mapping):
         raise BuildError("live project pronunciation assets differ from their 0.4 IPA mapping")
     if audio_receipt is None:

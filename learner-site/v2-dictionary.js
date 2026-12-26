@@ -177,6 +177,7 @@
       return `<dt>${esc(name)}</dt><dd>${esc(vals.join(', ') || '—')}</dd>`;
     }).join('');
 
+    const audioUrl = `./media/v2/skandisk-v2-${encodeURIComponent(e.id)}.mp3`;
     dialogContent.innerHTML = `
       <h2 id="v2-word-title" lang="x-skandisk">${esc(displayForm(e))}</h2>
       <div>
@@ -187,6 +188,9 @@
       </div>
       <h3>Meaning</h3>
       <p class="definition" lang="en">${esc(e.m)}</p>
+      <h3>Audio (Piper TTS from v2 IPA)</h3>
+      <audio controls preload="none" aria-label="Synthetic pronunciation draft: ${esc(displayForm(e))}" src="${esc(audioUrl)}"></audio>
+      <p class="example-note">Synthetic citation-word audio rendered from /${esc(e.af[0]?.ipa || '')}/ using Norwegian Piper TTS (not a native recording).</p>
       ${conflictHtml}
       <h3>Forms, pronunciation &amp; inflections</h3>
       ${formsHtml}
@@ -216,6 +220,7 @@
         <td class="rank">${esc(e.r)}</td>
         <td>
           <button type="button" class="form-button" lang="x-skandisk" data-v2-word="${esc(e.id)}">${esc(displayForm(e))}</button>
+          <button type="button" class="listen-link" data-v2-listen="${esc(e.id)}" aria-label="Listen to ${esc(displayForm(e))}">Listen ◖))</button>
           ${altText}
           ${conflictBadge(e)}
         </td>
@@ -263,6 +268,12 @@
 
     host.querySelectorAll('[data-v2-word]').forEach(btn => {
       btn.addEventListener('click', () => openEntry(btn.dataset.v2Word));
+    });
+    host.querySelectorAll('[data-v2-listen]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const audio = new Audio(`./media/v2/skandisk-v2-${encodeURIComponent(btn.dataset.v2Listen)}.mp3`);
+        audio.play().catch(() => {});
+      });
     });
     document.getElementById('v2-prev')?.addEventListener('click', () => { state.page--; renderResults(); });
     document.getElementById('v2-next')?.addEventListener('click', () => { state.page++; renderResults(); });
@@ -347,7 +358,8 @@
       </div>
       <div id="v2-results" aria-live="polite"></div>
       <div class="v2-downloads-bar" aria-label="Download Skandisk v2 dictionary files">
-        <a class="button small" href="./downloads/v2/skandisk-v2-dictionary.tsv" download>Download v2 wordlist (.tsv) ↓</a>
+        <a class="button small" href="./downloads/v2/skandisk-v2.apkg" download>Download v2 Anki deck (.apkg + audio) ↓</a>
+        <a class="button small secondary" href="./downloads/v2/skandisk-v2-dictionary.tsv" download>Wordlist (.tsv) ↓</a>
         <a class="button small secondary" href="./downloads/v2/skandisk-v2-dictionary.jsonl.gz" download>Full release (.jsonl.gz) ↓</a>
         <a class="button small secondary" href="./downloads/v2/skandisk-v2-conflicts.json" download>Speaker conflicts (.json) ↓</a>
         <a class="button small secondary" href="./downloads/v2/skandisk-v2-summary.json" download>Build &amp; audit summary (.json) ↓</a>

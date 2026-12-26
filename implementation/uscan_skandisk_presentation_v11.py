@@ -399,7 +399,7 @@ def _verify_downloads(manifest, files, source_manifest, originals, identity, tra
     for name in sorted(originals):
         if not name.startswith("downloads/") or not name.endswith(".apkg"):
             continue
-        if name in protected_paths:
+        if name in protected_paths or name.startswith("downloads/v2/"):
             require(name in files and files[name].read_bytes() == originals[name].read_bytes(),
                     "reviewed successor package bytes were changed: " + name)
             require(manifest.get("download_names", {}).get(name) == name,
@@ -553,7 +553,7 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
     for name in sorted(originals):
         if not name.startswith("downloads/") or not name.endswith(".apkg"):
             continue
-        if name in successor_paths:
+        if name in successor_paths or name.startswith("downloads/v2/"):
             mapping[name] = name
             packages[name] = {"sha256": sha(originals[name].read_bytes()),
                               "bytes": originals[name].stat().st_size,
@@ -589,7 +589,8 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
                           "source_path": name,
                           "source_sha256": source_manifest["files"][name]}
     for name, path in originals.items():
-        if (name not in successor_paths and name.startswith("downloads/")
+        if (name not in successor_paths and not name.startswith("downloads/v2/")
+                and name.startswith("downloads/")
                 and PurePosixPath(name).suffix in {".md", ".txt"}):
             new_name = _branded_path(name, identity)
             require(new_name not in originals and new_name not in changed, "branded document path collision")
