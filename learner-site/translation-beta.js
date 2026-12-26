@@ -10,7 +10,36 @@ const candidateText = document.querySelector('#beta-candidate-text');
 let session;
 let revision = 0;
 let lastDetail = null;
+let localeCtrl = null;
+let lastStatusSpec = {key: 'beta.statusOff', fallback: 'Experimental browser pilot is off. Enable it above to test it locally.', params: {}};
 const languages = new Set(['sv', 'da', 'nb']);
+
+function betaMsg(key, fallback, params = {}) {
+  if (localeCtrl && Object.hasOwn(localeCtrl.catalog.locales.en.messages, key)) {
+    return localeCtrl.message(key, params).text;
+  }
+  return String(fallback).replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name]));
+}
+
+function setStatus(key, fallback, params = {}) {
+  lastStatusSpec = {key, fallback, params};
+  if (status) {
+    status.textContent = betaMsg(key, fallback, params);
+    if (localeCtrl) status.lang = localeCtrl.message(key, params).lang;
+  }
+}
+
+if (typeof globalThis.UscanLocalization?.ready === 'function') {
+  globalThis.UscanLocalization.ready().then(ctrl => {
+    localeCtrl = ctrl;
+    setStatus(lastStatusSpec.key, lastStatusSpec.fallback, lastStatusSpec.params);
+  }).catch(() => {});
+}
+if (typeof document.addEventListener === 'function') {
+  document.addEventListener('uscan:localechange', () => {
+    setStatus(lastStatusSpec.key, lastStatusSpec.fallback, lastStatusSpec.params);
+  });
+}
 
 async function loadPack() {
   const response = await fetch(new URL('./data/translation-beta-model.json', import.meta.url), {cache: 'no-cache'});
@@ -87,11 +116,11 @@ async function startSession([model, shortlist, vocab]) {
   }
 }
 
-function show(text, locale, message) {
+function show(text, locale, key, fallback, params = {}) {
   output.textContent = text;
   output.lang = locale;
   result.hidden = false;
-  status.textContent = message;
+  setStatus(key, fallback, params);
 }
 
 function resetResult() {
@@ -99,9 +128,11 @@ function resetResult() {
   result.hidden = true;
   candidate.hidden = true;
   candidate.open = false;
-  status.textContent = enable?.checked
-    ? 'Experimental pilot enabled. Type a sentence above to test it locally.'
-    : 'Experimental browser pilot is off. Enable it above to test it locally.';
+  if (enable?.checked) {
+    setStatus('beta.statusOn', 'Experimental pilot enabled. Type a sentence above to test it locally.');
+  } else {
+    setStatus('beta.statusOff', 'Experimental browser pilot is off. Enable it above to test it locally.');
+  }
 }
 
 function closeSession() {
@@ -116,11 +147,11 @@ async function runBeta(detail) {
   const {text, sourceLanguage: from} = request;
   if (!text.trim()) return;
   if (!languages.has(from)) {
-    status.textContent = 'The experimental pilot supports Swedish, Danish, and Norwegian Bokmål.';
+    setStatus('beta.statusUnsupportedLang', 'The experimental pilot supports Swedish, Danish, and Norwegian Bokmål.');
     return;
   }
   if (/[\r\n]/u.test(text) || text.length > 400) {
-    status.textContent = 'The experimental pilot accepts one line of up to 400 characters.';
+    setStatus('beta.statusLineLimit', 'The experimental pilot accepts one line of up to 400 characters.');
     return;
   }
   const current = revision;
@@ -130,7 +161,8 @@ async function runBeta(detail) {
     const ruleResult = controlled();
     const supported = ruleResult.status === 'draft' && ruleResult.counts.draftSentences === 1;
     if (supported) rulesDraft = ruleResult.text;
-    status.textContent = session ? 'Drafting on this device…' : 'Loading the experimental pilot…';
+    if (session) setStatus('beta.statusDrafting', 'Drafting on this device…');
+    else setStatus('beta.statusLoading', 'Loading the experimental pilot…');
     loading = session ??= loadPack();
     const loaded = await loading;
     if (current !== revision || !enable?.checked) return;
@@ -141,9 +173,12 @@ async function runBeta(detail) {
     if (current !== revision || !enable?.checked) return;
     const draft = prediction?.target?.text;
     if (supported && draft === ruleResult.text) {
-      show(draft, 'x-skandisk', 'Pilot ' + loaded.version + ' and the sentence rules agree. Review this draft before using it.');
+      show(draft, 'x-skandisk', 'beta.statusAgree',
+        'Pilot {version} and the sentence rules agree. Review this draft before using it.',
+        {version: loaded.version});
     } else {
       show(supported ? ruleResult.text : text, supported ? 'x-skandisk' : from,
+        supported ? 'beta.statusDisagree' : 'beta.statusNoRule',
         supported ? 'Kept the rules result because the pilot disagrees.' :
           'The rules don’t cover this sentence. Original kept.');
       if (draft?.trim()) {
@@ -155,9 +190,15 @@ async function runBeta(detail) {
   } catch (error) {
     if (loading && session === loading) closeSession();
     if (current === revision) {
-      const problem = error.message === badPack ? badPack : 'The pilot could not finish.';
-      show(rulesDraft ?? text, rulesDraft === undefined ? from : 'x-skandisk',
-        problem + (rulesDraft === undefined ? ' Original kept.' : ' Rules result kept.'));
+      const isBad = error.message === badPack;
+      const problem = betaMsg(isBad ? 'beta.statusBadPack' : 'beta.statusFailed',
+        isBad ? badPack : 'The pilot could not finish.');
+      const kept = betaMsg(rulesDraft === undefined ? 'beta.statusKeptOriginal' : 'beta.statusKeptRules',
+        rulesDraft === undefined ? 'Original kept.' : 'Rules result kept.');
+      output.textContent = rulesDraft ?? text;
+      output.lang = rulesDraft === undefined ? from : 'x-skandisk';
+      result.hidden = false;
+      status.textContent = problem + ' ' + kept;
     }
   }
 }

@@ -2,14 +2,14 @@
 
 (function () {
   const PAGE_SIZE = 50;
-  const POS_NAMES = {
+  const POS_FALLBACK = {
     N: 'Noun', V: 'Verb', A: 'Adjective', ADV: 'Adverb', PREP: 'Preposition',
     CONJ: 'Conjunction', PD: 'Pronoun / determiner', NUM: 'Numeral', INTJ: 'Interjection',
   };
-  const AUDIENCE_NAMES = {
+  const AUDIENCE_FALLBACK = {
     en: 'English', da: 'Danish', sv: 'Swedish', no: 'Norwegian',
   };
-  const SLOT_LABELS = {
+  const SLOT_FALLBACK = {
     base: 'Base form',
     sg_ind: 'Singular indefinite', sg_def: 'Singular definite',
     pl_ind: 'Plural indefinite', pl_def: 'Plural definite',
@@ -38,6 +38,7 @@
     page: 1,
   };
 
+  let localeController = null;
   const main = document.getElementById('v2-main');
   const dialog = document.getElementById('v2-dialog');
   const dialogContent = document.getElementById('v2-dialog-content');
@@ -46,6 +47,43 @@
     return String(value ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     }[c]));
+  }
+
+  function msg(key, fallback, params = {}) {
+    if (localeController && Object.hasOwn(localeController.catalog.locales.en.messages, key)) {
+      return localeController.message(key, params);
+    }
+    return {
+      text: String(fallback ?? '').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name])),
+      lang: 'en',
+    };
+  }
+
+  function t(key, fallback, params = {}) {
+    return esc(msg(key, fallback, params).text);
+  }
+
+  function num(value) {
+    const loc = window.UscanLocalization?.definitions?.[localeController?.locale]?.formatLocale || 'en';
+    return Number(value).toLocaleString(loc);
+  }
+
+  function posName(pos) {
+    return msg('v2dict.pos.' + pos, POS_FALLBACK[pos] || pos).text;
+  }
+
+  function slotName(slot) {
+    return msg('v2dict.slot.' + slot, SLOT_FALLBACK[slot] || slot.replace(/_/g, ' ')).text;
+  }
+
+  function audienceName(code) {
+    return msg('v2dict.aud.' + code, AUDIENCE_FALLBACK[code] || code).text;
+  }
+
+  function statusLabelText(label) {
+    if (label === 'shared') return msg('v2dict.label.shared', 'shared').text;
+    if (label === 'check') return msg('v2dict.label.check', 'check').text;
+    return label;
   }
 
   function toOrtho(text) {
@@ -109,16 +147,20 @@
   }
 
   function labelMarkup(label) {
-    if (label === 'shared') return '<span class="tag v2-shared">shared</span>';
-    return `<span class="tag pending">${esc(label)}</span>`;
+    const txt = esc(statusLabelText(label));
+    if (label === 'shared') return `<span class="tag v2-shared">${txt}</span>`;
+    return `<span class="tag pending">${txt}</span>`;
   }
 
   function conflictBadge(entry) {
     const relevant = conflictsForSpeaker(entry, state.speaker);
     if (!relevant.length) return '';
     const text = state.speaker
-      ? `${AUDIENCE_NAMES[state.speaker]} trap (${relevant.length})`
-      : `Conflict note (${relevant.length})`;
+      ? msg('v2dict.conflictBadgeSpeaker', '{language} trap ({count})', {
+          language: audienceName(state.speaker),
+          count: num(relevant.length),
+        }).text
+      : msg('v2dict.conflictBadge', 'Conflict note ({count})', { count: num(relevant.length) }).text;
     return `<br><span class="tag v2-conflict">${esc(text)}</span>`;
   }
 
@@ -126,7 +168,11 @@
     const e = state.data.entries.find(row => row.id === id);
     if (!e) return;
     dialog.dataset.entryId = id;
-    const altOrtho = e.o ? (state.ortho === 'a_o' ? `å æ ø spelling: ${e.f}` : `å ä ö spelling: ${e.o}`) : '';
+    const altOrtho = e.o
+      ? (state.ortho === 'a_o'
+          ? msg('v2dict.modalAltOrthoAe', 'å æ ø spelling: {form}', { form: e.f }).text
+          : msg('v2dict.modalAltOrthoAo', 'å ä ö spelling: {form}', { form: e.o }).text)
+      : '';
     const conflicts = e.cf || [];
     const orderedConflicts = state.speaker
       ? [
@@ -136,17 +182,17 @@
       : conflicts;
 
     const conflictHtml = orderedConflicts.length
-      ? `<h3>False friends &amp; speaker notes</h3>${orderedConflicts.map(c => {
+      ? `<h3>${t('v2dict.modalConflictsHeading', 'False friends & speaker notes')}</h3>${orderedConflicts.map(c => {
           const matchedSpeaker = state.speaker && c.a && Object.hasOwn(c.a, state.speaker);
           const audienceOrder = state.speaker
             ? [state.speaker, ...Object.keys(c.a || {}).filter(k => k !== state.speaker)]
             : Object.keys(c.a || {});
           const notes = audienceOrder
             .filter(k => c.a && c.a[k])
-            .map(k => `<p><strong>${esc(AUDIENCE_NAMES[k] || k)} speakers:</strong> ${esc(c.a[k])}</p>`)
+            .map(k => `<p><strong>${t('v2dict.speakerNoteLabel', '{language} speakers:', { language: audienceName(k) })}</strong> <span lang="en">${esc(c.a[k])}</span></p>`)
             .join('');
           const kindLabel = `${c.k.replace(/_/g, ' ')} · ${c.s || 'note'}${c.t ? ` · “${toOrtho(c.t)}”` : ''}`;
-          return `<div class="v2-conflict-card${matchedSpeaker ? ' v2-conflict-highlight' : ''}"><div class="v2-conflict-meta">${esc(kindLabel)}</div>${notes}</div>`;
+          return `<div class="v2-conflict-card${matchedSpeaker ? ' v2-conflict-highlight' : ''}"><div class="v2-conflict-meta" lang="en">${esc(kindLabel)}</div>${notes}</div>`;
         }).join('')}`
       : '';
 
@@ -154,16 +200,16 @@
       const formText = displayAccepted(af);
       const twin = af.o ? (state.ortho === 'a_o' ? ` (${af.f})` : ` (${af.o})`) : '';
       const variants = af.sv && af.sv.length
-        ? `<p class="example-note">Accepted speaker variants: [${esc(af.sv.join(', '))}]</p>`
+        ? `<p class="example-note">${t('v2dict.modalSpeakerVariants', 'Accepted speaker variants: [{variants}]', { variants: af.sv.join(', ') })}</p>`
         : '';
       const slots = Object.entries(af.sl || {})
-        .map(([k, v]) => `<dt>${esc(SLOT_LABELS[k] || k.replace(/_/g, ' '))}</dt><dd lang="x-skandisk">${esc(toOrtho(v))}</dd>`)
+        .map(([k, v]) => `<dt>${esc(slotName(k))}</dt><dd lang="x-skandisk">${esc(toOrtho(v))}</dd>`)
         .join('');
       return `<div class="v2-form-card">
         <div class="v2-form-head">
           <strong lang="x-skandisk">${esc(formText)}</strong>
           ${twin ? `<span class="example-note">${esc(twin)}</span>` : ''}
-          <span class="tag">${idx === 0 ? 'Primary form' : 'Accepted alternative'}</span>
+          <span class="tag">${idx === 0 ? t('v2dict.modalPrimary', 'Primary form') : t('v2dict.modalAlternative', 'Accepted alternative')}</span>
           <span class="v2-ipa-cell">/${esc(af.ipa)}/</span>
         </div>
         ${variants}
@@ -172,31 +218,34 @@
     }).join('');
 
     const sourcesHtml = ['sv', 'da', 'nb'].map(lang => {
-      const name = { sv: 'Swedish (SALDO)', da: 'Danish (DanNet / COR)', nb: 'Norwegian Bokmål (UiB)' }[lang];
+      const nameKey = { sv: 'source.swedish', da: 'source.danish', nb: 'source.bokmal' }[lang];
+      const fallbackName = { sv: 'Swedish', da: 'Danish', nb: 'Norwegian Bokmål' }[lang];
+      const dictTag = { sv: 'SALDO', da: 'DanNet / COR', nb: 'UiB' }[lang];
       const vals = (e.se && e.se[lang]) || (e.ne && e.ne[lang]) || [];
-      return `<dt>${esc(name)}</dt><dd>${esc(vals.join(', ') || '—')}</dd>`;
+      return `<dt>${t(nameKey, fallbackName)} (${dictTag})</dt><dd>${esc(vals.join(', ') || '—')}</dd>`;
     }).join('');
 
     const audioUrl = `./media/v2/skandisk-v2-${encodeURIComponent(e.id)}.mp3`;
+    const listenAria = msg('learner.words.listenTo', 'Listen to {word}', { word: displayForm(e) }).text;
     dialogContent.innerHTML = `
       <h2 id="v2-word-title" lang="x-skandisk">${esc(displayForm(e))}</h2>
       <div>
-        <span class="tag">${esc(POS_NAMES[e.p] || e.p)}</span>
+        <span class="tag">${esc(posName(e.p))}</span>
         ${labelMarkup(e.l)}
-        <span class="tag">Rank #${esc(e.r)} · Band ${esc(e.b)}</span>
+        <span class="tag">${t('v2dict.modalRankBand', 'Rank #{rank} · Band {band}', { rank: num(e.r), band: num(e.b) })}</span>
         ${altOrtho ? `<span class="tag">${esc(altOrtho)}</span>` : ''}
       </div>
-      <h3>Meaning</h3>
+      <h3>${t('learner.words.meaningHeading', 'Meaning')}</h3>
       <p class="definition" lang="en">${esc(e.m)}</p>
-      <h3>Audio (Piper TTS from v2 IPA)</h3>
-      <audio controls preload="none" aria-label="Synthetic pronunciation draft: ${esc(displayForm(e))}" src="${esc(audioUrl)}"></audio>
-      <p class="example-note">Synthetic citation-word audio rendered from /${esc(e.af[0]?.ipa || '')}/ using Norwegian Piper TTS (not a native recording).</p>
+      <h3>${t('v2dict.modalAudioHeading', 'Audio (Piper TTS from v2 IPA)')}</h3>
+      <audio controls preload="none" aria-label="${esc(listenAria)}" src="${esc(audioUrl)}"></audio>
+      <p class="example-note">${t('v2dict.modalAudioNote', 'Synthetic citation-word audio rendered from /{ipa}/ using Norwegian Piper TTS (not a native recording).', { ipa: e.af[0]?.ipa || '' })}</p>
       ${conflictHtml}
-      <h3>Forms, pronunciation &amp; inflections</h3>
+      <h3>${t('v2dict.modalFormsHeading', 'Forms, pronunciation & inflections')}</h3>
       ${formsHtml}
-      <h3>Source dictionaries</h3>
-      <dl>${sourcesHtml}<dt>Concept ID</dt><dd><code>${esc(e.id)}</code></dd></dl>
-      <p class="example-note">Skandisk v2 draft (model-proposed sense choices, rule-derived inflections, Norwegian-anchored clear IPA; not yet validated by native listeners).</p>
+      <h3>${t('v2dict.modalSourcesHeading', 'Source dictionaries')}</h3>
+      <dl>${sourcesHtml}<dt>${t('v2dict.modalConceptId', 'Concept ID')}</dt><dd><code>${esc(e.id)}</code></dd></dl>
+      <p class="example-note">${t('v2dict.modalDraftNote', 'Skandisk v2 draft (automated sense choices, rule-derived inflections, Norwegian-anchored clear IPA; not yet validated by native listeners).')}</p>
     `;
     if (!dialog.open) dialog.showModal();
   }
@@ -211,20 +260,21 @@
 
     const rowsHtml = shown.map(e => {
       const alts = e.af.slice(1).map(displayAccepted);
-      const altText = alts.length ? `<span class="v2-alt-forms">also: ${esc(alts.join(', '))}</span>` : '';
+      const altText = alts.length ? `<span class="v2-alt-forms">${t('v2dict.altAlso', 'also: {forms}', { forms: alts.join(', ') })}</span>` : '';
       const ipa = e.af[0] ? `/${e.af[0].ipa}/` : '';
       const sv = (e.ne.sv || []).join(', ');
       const da = (e.ne.da || []).join(', ');
       const nb = (e.ne.nb || []).join(', ');
+      const listenAria = msg('learner.words.listenTo', 'Listen to {word}', { word: displayForm(e) }).text;
       return `<tr>
         <td class="rank">${esc(e.r)}</td>
         <td>
           <button type="button" class="form-button" lang="x-skandisk" data-v2-word="${esc(e.id)}">${esc(displayForm(e))}</button>
-          <button type="button" class="listen-link" data-v2-listen="${esc(e.id)}" aria-label="Listen to ${esc(displayForm(e))}">Listen ◖))</button>
+          <button type="button" class="listen-link" data-v2-listen="${esc(e.id)}" aria-label="${esc(listenAria)}">${t('learner.words.listen', 'Listen ◖))')}</button>
           ${altText}
           ${conflictBadge(e)}
         </td>
-        <td class="pos pos-col">${esc(POS_NAMES[e.p] || e.p)}</td>
+        <td class="pos pos-col">${esc(posName(e.p))}</td>
         <td lang="en">${esc(e.m)}</td>
         <td class="v2-ipa-cell v2-ipa-col">${esc(ipa)}</td>
         <td class="v2-natives-cell v2-natives-col">
@@ -236,34 +286,39 @@
       </tr>`;
     }).join('');
 
+    const rangeText = shown.length ? `${num(offset + 1)}–${num(offset + shown.length)}` : '0';
+    const orthoNotice = state.ortho === 'a_o'
+      ? t('v2dict.orthoNoticeAo', 'Orthography: å ä ö (both letter sets accepted)')
+      : t('v2dict.orthoNoticeAe', 'Orthography: å æ ø (both letter sets accepted)');
+
     host.innerHTML = `
       <div class="result-summary">
-        <span>Showing ${shown.length ? `${offset + 1}–${offset + shown.length}` : '0'} of ${matches.length.toLocaleString('en')} concepts</span>
-        <span>Orthography: ${state.ortho === 'a_o' ? 'å ä ö (both letter sets accepted)' : 'å æ ø (both letter sets accepted)'}</span>
+        <span>${t('v2dict.showingRange', 'Showing {range} of {total} concepts', { range: rangeText, total: num(matches.length) })}</span>
+        <span>${orthoNotice}</span>
       </div>
       ${shown.length ? `
         <div class="table-wrap">
           <table class="word-table">
             <thead>
               <tr>
-                <th class="rank" scope="col">Rank</th>
+                <th class="rank" scope="col">${t('v2dict.colRank', 'Rank')}</th>
                 <th scope="col">Skandisk</th>
-                <th class="pos-col" scope="col">Type</th>
-                <th scope="col">English</th>
-                <th class="v2-ipa-col" scope="col">IPA</th>
-                <th class="v2-natives-col" scope="col">SV / DA / NO</th>
-                <th class="status-col" scope="col">Status</th>
+                <th class="pos-col" scope="col">${t('learner.words.type', 'Type')}</th>
+                <th scope="col">${t('learner.words.english', 'English')}</th>
+                <th class="v2-ipa-col" scope="col">${t('learner.sounds.provisionalIpa', 'IPA')}</th>
+                <th class="v2-natives-col" scope="col">${t('v2dict.colNatives', 'SV / DA / NO')}</th>
+                <th class="status-col" scope="col">${t('learner.words.coverage', 'Status')}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
         </div>
         <div class="pagination">
-          <button type="button" id="v2-prev" class="button small secondary"${state.page === 1 ? ' disabled' : ''}>← Previous</button>
-          <span>Page ${state.page} of ${pages}</span>
-          <button type="button" id="v2-next" class="button small secondary"${state.page === pages ? ' disabled' : ''}>Next →</button>
+          <button type="button" id="v2-prev" class="button small secondary"${state.page === 1 ? ' disabled' : ''}>${t('learner.page.previous', '← Previous')}</button>
+          <span>${t('learner.page.number', 'Page {count} of {total}', { count: num(state.page), total: num(pages) })}</span>
+          <button type="button" id="v2-next" class="button small secondary"${state.page === pages ? ' disabled' : ''}>${t('learner.page.next', 'Next →')}</button>
         </div>
-      ` : '<div class="panel empty">No concepts match these filters. Try clearing a filter or searching in Skandisk, English, Swedish, Danish, or Norwegian.</div>'}
+      ` : `<div class="panel empty">${t('v2dict.emptyState', 'No concepts match these filters. Try clearing a filter or searching in Skandisk, English, Swedish, Danish, or Norwegian.')}</div>`}
     `;
 
     host.querySelectorAll('[data-v2-word]').forEach(btn => {
@@ -280,6 +335,7 @@
   }
 
   function renderPage() {
+    if (!state.data) return;
     const s = state.data.summary;
     const shared = s.labels.shared || 0;
     const sharedPct = ((shared / s.concepts) * 100).toFixed(1);
@@ -290,79 +346,79 @@
 
     main.innerHTML = `
       <header class="page-heading">
-        <span class="eyebrow">Skandisk v2 release dictionary</span>
-        <h1>Skandisk v2 Dictionary</h1>
-        <p class="lead">Search all ${s.concepts.toLocaleString('en')} concepts with full inflection paradigms, Norwegian-anchored clear IPA, equal <strong>å æ ø</strong> / <strong>å ä ö</strong> spelling support, and false-friend warnings tailored for English, Danish, Swedish, and Norwegian speakers.</p>
+        <span class="eyebrow">${t('v2dict.eyebrow', 'Skandisk v2 release dictionary')}</span>
+        <h1>${t('v2dict.heading', 'Skandisk v2 Dictionary')}</h1>
+        <p class="lead">${t('v2dict.intro', 'Search all {count} concepts with full inflection paradigms, Norwegian-anchored clear IPA, Piper audio, equal å æ ø / å ä ö spelling support, and false-friend warnings for English, Danish, Swedish, and Norwegian speakers.', { count: num(s.concepts) })}</p>
       </header>
-      <section class="v2-stats" aria-label="Dictionary summary">
-        <div><strong>${s.concepts.toLocaleString('en')}</strong>Concepts (${s.accepted_forms.toLocaleString('en')} accepted forms)</div>
-        <div><strong>${sharedPct}%</strong>Shared across SV / DA / NO (${shared.toLocaleString('en')})</div>
-        <div><strong>${top100}%</strong>Top-100 everyday coverage</div>
-        <div><strong>0%</strong>Missing inflections &amp; IPA</div>
-        <div><strong>${auditPct}%</strong>Independent blind audit (${s.audit.error_rows}/${s.audit.rows} PASS)</div>
-        <div><strong>${s.conflicts.entries_with_conflicts}</strong>Entries with speaker conflict notes</div>
+      <section class="v2-stats" aria-label="${t('v2dict.statsLabel', 'Dictionary summary')}">
+        <div><strong>${num(s.concepts)}</strong>${t('v2dict.statConcepts', 'Concepts ({forms} accepted forms)', { forms: num(s.accepted_forms) })}</div>
+        <div><strong>${sharedPct}%</strong>${t('v2dict.statShared', 'Shared across SV / DA / NO ({shared})', { shared: num(shared) })}</div>
+        <div><strong>${top100}%</strong>${t('v2dict.statTop100', 'Top-100 everyday coverage')}</div>
+        <div><strong>0%</strong>${t('v2dict.statMissing', 'Missing inflections & IPA')}</div>
+        <div><strong>${auditPct}%</strong>${t('v2dict.statAudit', 'Independent blind audit ({errors}/{rows} PASS)', { errors: num(s.audit.error_rows), rows: num(s.audit.rows) })}</div>
+        <div><strong>${num(s.conflicts.entries_with_conflicts)}</strong>${t('v2dict.statConflicts', 'Entries with speaker conflict notes')}</div>
       </section>
-      <p class="notice"><strong>Draft notice:</strong> Skandisk v2 sense choices are <code>model_proposed</code> (cross-checked by an independent blind audit at ${s.audit.error_rows}/${s.audit.rows} = ${auditPct}% against a 5% limit). Forms, inflections, and IPA have not yet been validated by native listeners.</p>
+      <p class="notice"><strong>${t('v2dict.draftNoticeTitle', 'Draft notice:')}</strong> ${t('v2dict.draftNoticeBody', 'Skandisk v2 sense choices are automated drafts (cross-checked by an independent blind audit at {errors}/{rows} = {pct}% against a 5% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.', { errors: num(s.audit.error_rows), rows: num(s.audit.rows), pct: auditPct })}</p>
       <div class="v2-controls-row">
         <div class="field">
-          <span>Letter set (both accepted)</span>
-          <div class="v2-ortho-toggle" role="group" aria-label="Skandisk orthography">
+          <span>${t('v2dict.letterSetLabel', 'Letter set (both accepted)')}</span>
+          <div class="v2-ortho-toggle" role="group" aria-label="${t('v2dict.letterSetLabel', 'Letter set (both accepted)')}">
             <button type="button" id="v2-ortho-ae" aria-pressed="${state.ortho === 'ae_oe'}">å æ ø</button>
             <button type="button" id="v2-ortho-ao" aria-pressed="${state.ortho === 'a_o'}">å ä ö</button>
           </div>
         </div>
         <label class="field">
-          Speaker language (conflict notes)
+          ${t('v2dict.speakerLabel', 'Speaker language (conflict notes)')}
           <select id="v2-speaker">
-            <option value="">All languages</option>
-            <option value="en"${state.speaker === 'en' ? ' selected' : ''}>English speaker</option>
-            <option value="da"${state.speaker === 'da' ? ' selected' : ''}>Danish speaker (Dansk)</option>
-            <option value="sv"${state.speaker === 'sv' ? ' selected' : ''}>Swedish speaker (Svenska)</option>
-            <option value="no"${state.speaker === 'no' ? ' selected' : ''}>Norwegian speaker (Norsk)</option>
+            <option value="">${t('v2dict.speakerAll', 'All languages')}</option>
+            <option value="en"${state.speaker === 'en' ? ' selected' : ''}>${t('v2dict.speakerEn', 'English speaker')}</option>
+            <option value="da"${state.speaker === 'da' ? ' selected' : ''}>${t('v2dict.speakerDa', 'Danish speaker (Dansk)')}</option>
+            <option value="sv"${state.speaker === 'sv' ? ' selected' : ''}>${t('v2dict.speakerSv', 'Swedish speaker (Svenska)')}</option>
+            <option value="no"${state.speaker === 'no' ? ' selected' : ''}>${t('v2dict.speakerNo', 'Norwegian speaker (Norsk)')}</option>
           </select>
         </label>
         <label class="v2-checkbox-field">
           <input type="checkbox" id="v2-conflicts-only"${state.conflictsOnly ? ' checked' : ''}>
-          False friends &amp; conflict notes only
+          ${t('v2dict.conflictsOnly', 'False friends & conflict notes only')}
         </label>
       </div>
       <div class="toolbar">
         <label class="field search-field" for="v2-search">
-          Search
-          <input id="v2-search" type="search" placeholder="Skandisk (å æ ø or å ä ö), English, Swedish, Danish, Norwegian, or ID…" value="${esc(state.query)}">
+          ${t('learner.words.find', 'Search')}
+          <input id="v2-search" type="search" placeholder="${t('v2dict.searchPlaceholder', 'Skandisk (å æ ø or å ä ö), English, Swedish, Danish, Norwegian, or ID…')}" value="${esc(state.query)}">
         </label>
         <label class="field">
-          Part of speech
+          ${t('learner.words.partOfSpeech', 'Part of speech')}
           <select id="v2-pos">
-            <option value="">All types</option>
-            ${posList.map(p => `<option value="${esc(p)}"${state.pos === p ? ' selected' : ''}>${esc(POS_NAMES[p] || p)}</option>`).join('')}
+            <option value="">${t('learner.words.allTypes', 'All types')}</option>
+            ${posList.map(p => `<option value="${esc(p)}"${state.pos === p ? ' selected' : ''}>${esc(posName(p))}</option>`).join('')}
           </select>
         </label>
         <label class="field">
-          Frequency band
+          ${t('v2dict.bandLabel', 'Frequency band')}
           <select id="v2-band">
-            <option value="">All bands</option>
-            <option value="1"${state.band === '1' ? ' selected' : ''}>Band 1 (top 250)</option>
-            <option value="2"${state.band === '2' ? ' selected' : ''}>Band 2 (251–750)</option>
-            <option value="3"${state.band === '3' ? ' selected' : ''}>Band 3 (751–1,500)</option>
-            <option value="4"${state.band === '4' ? ' selected' : ''}>Band 4 (1,501–3,225)</option>
+            <option value="">${t('v2dict.bandAll', 'All bands')}</option>
+            <option value="1"${state.band === '1' ? ' selected' : ''}>${t('v2dict.band1', 'Band 1 (top 250)')}</option>
+            <option value="2"${state.band === '2' ? ' selected' : ''}>${t('v2dict.band2', 'Band 2 (251–750)')}</option>
+            <option value="3"${state.band === '3' ? ' selected' : ''}>${t('v2dict.band3', 'Band 3 (751–1,500)')}</option>
+            <option value="4"${state.band === '4' ? ' selected' : ''}>${t('v2dict.band4', 'Band 4 (1,501–3,225)')}</option>
           </select>
         </label>
         <label class="field">
-          Status
+          ${t('learner.words.coverage', 'Status')}
           <select id="v2-label">
-            <option value="">All statuses</option>
-            ${labelList.map(l => `<option value="${esc(l)}"${state.label === l ? ' selected' : ''}>${esc(l)}</option>`).join('')}
+            <option value="">${t('v2dict.statusAll', 'All statuses')}</option>
+            ${labelList.map(l => `<option value="${esc(l)}"${state.label === l ? ' selected' : ''}>${esc(statusLabelText(l))}</option>`).join('')}
           </select>
         </label>
       </div>
       <div id="v2-results" aria-live="polite"></div>
-      <div class="v2-downloads-bar" aria-label="Download Skandisk v2 dictionary files">
-        <a class="button small" href="./downloads/v2/skandisk-v2.apkg" download>Download v2 Anki deck (.apkg + audio) ↓</a>
-        <a class="button small secondary" href="./downloads/v2/skandisk-v2-dictionary.tsv" download>Wordlist (.tsv) ↓</a>
-        <a class="button small secondary" href="./downloads/v2/skandisk-v2-dictionary.jsonl.gz" download>Full release (.jsonl.gz) ↓</a>
-        <a class="button small secondary" href="./downloads/v2/skandisk-v2-conflicts.json" download>Speaker conflicts (.json) ↓</a>
-        <a class="button small secondary" href="./downloads/v2/skandisk-v2-summary.json" download>Build &amp; audit summary (.json) ↓</a>
+      <div class="v2-downloads-bar" aria-label="${t('learner.downloads.heading', 'Study offline with Anki')}">
+        <a class="button small" href="./downloads/v2/skandisk-v2.apkg" download>${t('v2dict.dlAnki', 'Download v2 Anki deck (.apkg + audio) ↓')}</a>
+        <a class="button small secondary" href="./downloads/v2/skandisk-v2-dictionary.tsv" download>${t('v2dict.dlTsv', 'Wordlist (.tsv) ↓')}</a>
+        <a class="button small secondary" href="./downloads/v2/skandisk-v2-dictionary.jsonl.gz" download>${t('v2dict.dlFull', 'Full release (.jsonl.gz) ↓')}</a>
+        <a class="button small secondary" href="./downloads/v2/skandisk-v2-conflicts.json" download>${t('v2dict.dlConflicts', 'Speaker conflicts (.json) ↓')}</a>
+        <a class="button small secondary" href="./downloads/v2/skandisk-v2-summary.json" download>${t('v2dict.dlSummary', 'Build & audit summary (.json) ↓')}</a>
       </div>
     `;
 
@@ -422,12 +478,25 @@
     }
   });
 
-  fetch('./data/v2-dictionary.json')
-    .then(res => {
+  document.addEventListener('uscan:localechange', () => {
+    if (state.data) {
+      renderPage();
+      if (dialog.open && dialog.dataset.entryId) openEntry(dialog.dataset.entryId);
+    }
+  });
+
+  const localeReady = window.UscanLocalization?.ready()
+    .then(ctrl => { localeController = ctrl; })
+    .catch(() => null) || Promise.resolve();
+
+  Promise.all([
+    localeReady,
+    fetch('./data/v2-dictionary.json').then(res => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
-    })
-    .then(data => {
+    }),
+  ])
+    .then(([, data]) => {
       state.data = data;
       const params = new URLSearchParams(location.search);
       if (params.get('q')) state.query = params.get('q');
@@ -438,6 +507,6 @@
       if (params.get('id')) openEntry(params.get('id'));
     })
     .catch(() => {
-      main.innerHTML = '<p class="notice error">Could not load the Skandisk v2 dictionary data (<code>data/v2-dictionary.json</code>). Open this site over HTTP or download the <a href="./downloads/v2/skandisk-v2-dictionary.tsv">v2 wordlist (.tsv)</a> directly.</p>';
+      main.innerHTML = `<p class="notice error">${t('v2dict.loadError', 'Could not load the Skandisk v2 dictionary data. Open this site over HTTP or download the v2 wordlist (.tsv) directly.')}</p>`;
     });
 })();

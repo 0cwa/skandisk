@@ -1,0 +1,199 @@
+{
+  "schema": "skandisk_v2_pronunciation_locale_v1",
+  "locale": "da",
+  "source_sha256": "637287160c6b389ad43fe50c6b34e777fe41913f5525b2811f0d4657fd1f71f8",
+  "claim_boundary": "Norskforankret tydelig IPA-guide fra Skandisk v2-ordbogen (3.225 begreber). IPA-mål og syntetiske Piper TTS-klip er automatiske udkast og er endnu ikke valideret af modersmålstalere.",
+  "rules": {
+    "anchor": {
+      "title": "Norskforankret tydelig udtale",
+      "rule": "Hvert ord i Skandisk v2 har et tydeligt udtalt, norskforankret IPA-mål. Hverken svensk/norsk ordaccent eller dansk stød kræves."
+    },
+    "orthography": {
+      "title": "å æ ø og å ä ö udtales ens",
+      "rule": "Uanset om et ord skrives med norsk/dansk å æ ø eller svensk å ä ö (fx køre / köre, være / väre), er udtalen den samme."
+    },
+    "soft-k": {
+      "title": "Blødt k foran fortungevokaler: /kj/ (godkendt: [ç, ɕ, kʲ])",
+      "rule": "I hjemlige ord udtales k foran i, y, ø/ö eller ei/øy som /kj/. Norsk [ç], svensk [ɕ] og palataliseret [kʲ] er alle godkendte talervarianter."
+    },
+    "soft-g": {
+      "title": "Blødt g foran fortungevokaler: /j/ (godkendt: [ɡ])",
+      "rule": "I hjemlige ord udtales g foran i, y, ø/ö eller ei/øy som /j/. Hårdt [ɡ] er en godkendt talervariant."
+    },
+    "soft-sk": {
+      "title": "Hjemligt sk + fortungevokal: /ʃ/ (låneord beholder hårdt /sk/)",
+      "rule": "Hjemlige ord med sk foran e/æ/i/y/ø/øy bruger /ʃ/ (med [sk] godkendt i sk+e/æ). Internationale låneord beholder hårdt /sk/."
+    },
+    "length-stress": {
+      "title": "Tryk og vokallængde",
+      "rule": "ˈ markerer hovedtryk, ˌ markerer bitryk, og ː markerer lang vokal. Utrykt udlydende -e udtales som schwa /ə/."
+    }
+  },
+  "categories": {
+    "i": {
+      "plain_name": "lukket urundet fortungevokal",
+      "how_to_make": "Løft tungen højt og frem; hold læberne urundede, som i «tid» /tiː/.",
+      "common_confusion": "ɪ er kortere og lidt lavere."
+    },
+    "ɪ": {
+      "plain_name": "næsten lukket urundet fortungevokal",
+      "how_to_make": "Hold tungen højt og fremme, lidt mere afslappet end /i/, som i «min» /mɪn/.",
+      "common_confusion": "i er højere og oftest lang (/iː/)."
+    },
+    "e": {
+      "plain_name": "halvlukket urundet fortungevokal",
+      "how_to_make": "Placér tungen fremme i mellemhøj stilling med urundede læber, som i «del» /deːl/.",
+      "common_confusion": "ɛ er mere åben."
+    },
+    "ɛ": {
+      "plain_name": "halvåben urundet fortungevokal",
+      "how_to_make": "Sænk den forreste del af tungen til mellemlav stilling med urundede læber, som i «den» /dɛn/.",
+      "common_confusion": "e er højere; æ er mere åben."
+    },
+    "æ": {
+      "plain_name": "næsten åben urundet fortungevokal",
+      "how_to_make": "Åbn munden mere end ved /ɛ/ med tungen fremme, som i «være» /ˈvæː.rə/.",
+      "common_confusion": "ɛ er lidt højere; ɑ ligger længere tilbage."
+    },
+    "y": {
+      "plain_name": "lukket rundet fortungevokal",
+      "how_to_make": "Sig /i/ med tungen højt og fremme, og rund læberne tydeligt, som i «by» /byː/.",
+      "common_confusion": "i har urundede læber; ʉ er central."
+    },
+    "ʏ": {
+      "plain_name": "næsten lukket rundet fortungevokal",
+      "how_to_make": "Lidt mere afslappet og kortere end /y/ med rundede læber, som i «høj» /hœʏ/.",
+      "common_confusion": "y er højere og oftest lang."
+    },
+    "ø": {
+      "plain_name": "halvlukket rundet fortungevokal",
+      "how_to_make": "Sig /e/ med tungen fremme og rund læberne, som i «dø» /døː/.",
+      "common_confusion": "œ er lidt mere åben; o er bagtunge."
+    },
+    "œ": {
+      "plain_name": "halvåben rundet fortungevokal",
+      "how_to_make": "Sig /ɛ/ med rundede læber, som i «høj» /hœʏ/ eller «større» /ˈstœ.rə/.",
+      "common_confusion": "ø er højere; ɔ er bagtunge."
+    },
+    "ʉ": {
+      "plain_name": "lukket rundet midttungevokal",
+      "how_to_make": "Løft tungen højt nær midten af munden med rundede læber, som i «hus» /hʉːs/ eller «hun» /hʉn/.",
+      "common_confusion": "u ligger længere tilbage; y ligger længere fremme."
+    },
+    "u": {
+      "plain_name": "lukket rundet bagtungevokal",
+      "how_to_make": "Løft bagtungen højt og rund læberne tæt, som i «bo» /buː/.",
+      "common_confusion": "ʊ er lidt lavere; ʉ er central."
+    },
+    "ʊ": {
+      "plain_name": "næsten lukket rundet bagtungevokal",
+      "how_to_make": "Rundet bagtungevokal, lidt mere afslappet end /u/, som i «hos» /hʊs/.",
+      "common_confusion": "u er højere; ɔ er mere åben."
+    },
+    "o": {
+      "plain_name": "halvlukket rundet bagtungevokal",
+      "how_to_make": "Mellemhøj rundet bagtungevokal, som i «på» /poː/ eller «så» /soː/.",
+      "common_confusion": "ɔ er mere åben; u er højere."
+    },
+    "ɔ": {
+      "plain_name": "halvåben rundet bagtungevokal",
+      "how_to_make": "Mellemlav rundet bagtungevokal, som i «komme» /ˈkɔ.mə/.",
+      "common_confusion": "o er højere; ɑ er urundet."
+    },
+    "ɑ": {
+      "plain_name": "åben urundet bagtungevokal",
+      "how_to_make": "Åbn munden bredt med tungen lavt og let tilbage, som i «dag» /dɑːɡ/.",
+      "common_confusion": "ɔ er rundet og lidt højere."
+    },
+    "ə": {
+      "plain_name": "central tryksvag vokal (schwa)",
+      "how_to_make": "Slap af med tungen midt i munden i tryksvage endelser, som i «bare» /ˈbɑː.rə/.",
+      "common_confusion": "Bærer aldrig hovedtryk."
+    },
+    "p": {
+      "plain_name": "ustemt bilabial lukkelyd",
+      "how_to_make": "Luk begge læber og slip et tydeligt pust ud, som i «på» /poː/.",
+      "common_confusion": "b er stemt."
+    },
+    "b": {
+      "plain_name": "stemt bilabial lukkelyd",
+      "how_to_make": "Luk begge læber og slip med stemme, som i «bok» /buːk/.",
+      "common_confusion": "p er ustemt."
+    },
+    "t": {
+      "plain_name": "ustemt alveolar lukkelyd",
+      "how_to_make": "Sæt tungespidsen bag fortænderne og slip rent, som i «tid» /tiː/.",
+      "common_confusion": "d er stemt."
+    },
+    "d": {
+      "plain_name": "stemt alveolar lukkelyd",
+      "how_to_make": "Sæt tungespidsen bag fortænderne med stemme, som i «dag» /dɑːɡ/.",
+      "common_confusion": "Tydelig lukkelyd — dansk blødt d [ð] kræves ikke."
+    },
+    "k": {
+      "plain_name": "ustemt velar lukkelyd",
+      "how_to_make": "Løft bagtungen mod den bløde gane, som i «kan» /kɑn/. Foran fortungevokaler i hjemlige ord, se blødt k (/kj/).",
+      "common_confusion": "ɡ er stemt."
+    },
+    "ɡ": {
+      "plain_name": "stemt velar lukkelyd",
+      "how_to_make": "Løft bagtungen mod den bløde gane med stemme, som i «god» /ɡuː/. Foran fortungevokaler i hjemlige ord, se blødt g (/j/).",
+      "common_confusion": "k er ustemt."
+    },
+    "f": {
+      "plain_name": "ustemt labiodental frikativ",
+      "how_to_make": "Hvil overmundens tænder let på underlæben og blæs luft igennem, som i «få» /foː/.",
+      "common_confusion": "v er stemt."
+    },
+    "v": {
+      "plain_name": "stemt labiodental frikativ",
+      "how_to_make": "Samme læbestilling som /f/, men med stemme, som i «vann» /vɑn/.",
+      "common_confusion": "f er ustemt."
+    },
+    "s": {
+      "plain_name": "ustemt alveolar frikativ",
+      "how_to_make": "Lad luften hvisle forbi tungespidsen bag fortænderne, som i «se» /seː/.",
+      "common_confusion": "ʃ ligger længere tilbage med let læberunding."
+    },
+    "ʃ": {
+      "plain_name": "ustemt postalveolar frikativ",
+      "how_to_make": "Træk tungen lidt tilbage fra /s/ med let læberunding (sj-lyd), brugt for hjemligt sk foran fortungevokaler og sj/skj, som i «skje» /ʃeː/.",
+      "common_confusion": "Godkendt variant [sk] i ord med sk+e/æ; låneord beholder hårdt /sk/."
+    },
+    "h": {
+      "plain_name": "ustemt glottal frikativ",
+      "how_to_make": "Ånd let ud med åben hals foran en vokal, som i «hus» /hʉːs/.",
+      "common_confusion": "Stumt foran v/j i ord som «hvad» /vɑːd/ og «hjem» /jɛm/."
+    },
+    "m": {
+      "plain_name": "bilabial nasal",
+      "how_to_make": "Luk begge læber og lad lyden klinge gennem næsen, som i «min» /mɪn/.",
+      "common_confusion": "n bruger tungespidsen."
+    },
+    "n": {
+      "plain_name": "alveolar nasal",
+      "how_to_make": "Sæt tungespidsen bag fortænderne og lad lyden klinge gennem næsen, som i «ni» /niː/.",
+      "common_confusion": "ŋ bruger bagtungen."
+    },
+    "ŋ": {
+      "plain_name": "velar nasal",
+      "how_to_make": "Løft bagtungen som ved /ɡ/ og lad lyden klinge gennem næsen (ng-lyd), som i «lang» /lɑŋ/.",
+      "common_confusion": "Ingen hård /ɡ/-lyd til sidst."
+    },
+    "l": {
+      "plain_name": "alveolar lateral approksimant",
+      "how_to_make": "Sæt tungespidsen bag fortænderne og lad luften passere på siderne, som i «liv» /liːv/.",
+      "common_confusion": "Hold den lys og tydelig."
+    },
+    "r": {
+      "plain_name": "r-lyd (tungespids-r)",
+      "how_to_make": "Et let tungespids-r er den norskforankrede standard, som i «rett» /rɛt/.",
+      "common_confusion": "Bagtunge-r /ʁ/ (dansk/sydsvensk) forstås lige så godt."
+    },
+    "j": {
+      "plain_name": "palatal approksimant",
+      "how_to_make": "Løft midten af tungen op mod den hårde gane, som i «ja» /jɑː/ og blødt g i «ge» /jeː/.",
+      "common_confusion": "Danner også /kj/ ved blødt k (som i «køre» /ˈkjøː.rə/)."
+    }
+  }
+}

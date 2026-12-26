@@ -1,0 +1,638 @@
+{
+  "schema": "skandisk_v2_lesson_locale_v1",
+  "edition": "skandisk-v2",
+  "locale": "nb",
+  "source_sha256": "73c8c0f625613366552ca3cdb9b29294595018eb7fef5f2c96cd2da042be7f13",
+  "lessons": {
+    "first-words": {
+      "title": "Begynn med personer",
+      "summary": "Lær subjektspronomenene i Skandisk v2 og ett viktig skille: ni betyr «dere» (flertall), mens nio er tallet ni.",
+      "rules": [
+        "Subjektspronomenene er jeg, du, han, hun, vi, ni (dere) og de.",
+        "Bruk ni når du tiltaler mer enn én person som subjekt (svensk ni, dansk I, norsk dere).",
+        "Hold ni /ˈniː/ (flertall «dere») adskilt fra nio /ˈniː.ɔ/ (9) i både staving og uttale.",
+        "Verb i presens har samme form for alle personer: er brukes med jeg, du, han, hun, vi, ni og de."
+      ],
+      "examples": [
+        {
+          "translation": "Hei! Jeg er Anna.",
+          "note": "Jeg er subjektet; er er presens av være / väre.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Du er Anna.",
+          "note": "Du tiltaler én person. Er endrer seg ikke.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Dere er Anna og Lars.",
+          "note": "Ni tiltaler flere personer; verb bøyes ikke i flertall.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "dere (flertall subjekt) / ni (9)",
+          "note": "To forskjellige ord i Skandisk v2 — hold pronomenet og tallet adskilt.",
+          "evidence_label": "v2-kjerne"
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket ord tiltaler mer enn én person som subjekt?",
+        "options": [
+          "ni",
+          "nio",
+          "jer"
+        ],
+        "explanation": "Ni er flertall subjekt; jer er flertall objekt og nio betyr ni."
+      }
+    },
+    "spelling": {
+      "title": "Alfabet, staving og lyd",
+      "summary": "Skandisk v2 likestiller å æ ø og å ä ö overalt, forenkler æ/ä til e der kognater bruker e, og har norskforankret tydelig uttale.",
+      "rules": [
+        "Begge nordiske bokstavsett er like gyldige overalt: norsk/dansk å æ ø lagres som referanse, og svensk å ä ö er likestilt (køre = köre, være = väre).",
+        "Der et beslektet ord skriver e mot æ/ä, bruker Skandisk v2 e (tenke, egg). Der alle tre språk beholder æ/ä, blir det stående (nærhet / närhet).",
+        "Uttalen er norskforankret og tydelig artikulert, uten krav om tonelag eller dansk stød.",
+        "Myke konsonanter i hjemlige ord: k foran fremre vokaler er /kj/ (godkjent [ç, ɕ, kʲ]), g foran fremre vokaler er /j/ ([ɡ] godkjent), og hjemlig sk foran e/æ/i/y/ø er /ʃ/ ([sk] godkjent i sk+e/æ). Internasjonale lånord beholder hard /k, ɡ, sk/."
+      ],
+      "examples": [
+        {
+          "translation": "Begge bokstavsett er likestilt i Skandisk v2.",
+          "note": "Bruk tastaturet du foretrekker: køre / köre, være / väre, brød / bröd.",
+          "evidence_label": "v2-rettskriving"
+        },
+        {
+          "translation": "tenke / egg / nærhet",
+          "note": "e vinner over æ/ä når et beslektet ord skriver e (tenke, egg); æ/ä blir stående når alle tre beholder det (nærhet).",
+          "evidence_label": "v2-rettskriving"
+        },
+        {
+          "translation": "kjøre / gjøre / skip",
+          "note": "Hjemlig myk k (/kj/), myk g (/j/) og myk sk (/ʃ/). Talervarianter [ç, ɕ, kʲ] og [ɡ] forstås.",
+          "evidence_label": "v2-uttale"
+        },
+        {
+          "translation": "frokost · behøve (trenge)",
+          "note": "Der et vanlig ord er en falsk venn (som frokost som betyr lunsj på dansk), velger v2 trygge former og godkjenner alternativer.",
+          "evidence_label": "v2-ordvalg"
+        }
+      ],
+      "quiz": {
+        "question": "Hvordan behandler Skandisk v2 å æ ø sammenlignet med å ä ö?",
+        "options": [
+          "Bare å ä ø er tillatt",
+          "Både å æ ø og å ä ö er likestilt overalt",
+          "Bare å æ ø godkjennes som inndata"
+        ],
+        "explanation": "Skandisk v2 lagrer å æ ø som standard og godkjenner å ä ö likestilt i alle oppslag og ved skriving."
+      }
+    },
+    "simple-clauses": {
+      "title": "Bygg en enkel setning",
+      "summary": "Bygg hverdagslige subjekt–verb–objekt-setninger med v2s kjerneverb, preposisjoner og godkjente dobbeltformer.",
+      "rules": [
+        "Grunnordstillingen i hovedsetninger er subjekt–verb–objekt (SVO). Det finitte verbet bærer tid.",
+        "For «trenge/behøve» godkjenner Skandisk v2 både behøve (behøver) og trenge (trenger) rett foran substantiv eller infinitiv.",
+        "For «spise» godkjennes både ete (eter) og spise (spiser); for «arbeide» godkjennes både arbeide og jobbe.",
+        "For «før (i tid)» bruker v2 innen eller føre (unngå før, som kolliderer med svensk för)."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg bor i et hus.",
+          "note": "Jeg = subjekt; bor = presens av bo; i et hus = stedsledd. Hus er intetkjønn.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Jeg har en bok.",
+          "note": "Har er presens av ha. Bok er felleskjønn (en).",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Jeg spiser frokost og drikker kaffe.",
+          "note": "Både morgenmad og frukost godkjennes for frokost; både ete og spise for spise.",
+          "evidence_label": "v2-ordvalg"
+        },
+        {
+          "translation": "Jeg fikk en bok fra Anna.",
+          "note": "Fikk er preteritum av få (få / får / fikk / fått).",
+          "evidence_label": "Preteritum"
+        },
+        {
+          "translation": "Anna ga meg en bok.",
+          "note": "Gav er preteritum av ge (ge / ger / gav / gitt); mig er objektsform av jeg.",
+          "evidence_label": "Preteritum"
+        },
+        {
+          "translation": "Jeg trenger vann.",
+          "note": "Både behøve og trenge er godkjent i Skandisk v2.",
+          "evidence_label": "To godkjente former"
+        },
+        {
+          "translation": "Jeg kommer før frokost.",
+          "note": "Innen (eller føre) unngår kollisjonen mellom før og svensk för.",
+          "evidence_label": "v2-preposisjon"
+        }
+      ],
+      "quiz": {
+        "question": "I «Anna gav mig en bok», hvem mottar boken?",
+        "options": [
+          "Anna",
+          "mig (taleren)",
+          "en bok"
+        ],
+        "explanation": "Mig er mottakerobjektet; Anna er giveren og en bok er tingen."
+      }
+    },
+    "verb-second": {
+      "title": "Hold verbet på andre plass",
+      "summary": "En hovedsetning kan begynne med et tids- eller stedsledd i stedet for subjektet, så lenge det finitte verbet blir stående på andre plass.",
+      "rules": [
+        "Verb-andre (V2) betyr andre setningsledd, ikke nødvendigvis andre ord. Et flerordsuttrykk som i dag teller som én enhet.",
+        "Når du setter et adverb eller en frase først, plasserer du verbet rett etter og flytter subjektet bak verbet.",
+        "La aldri subjektet stå foran verbet etter et fremflyttet ledd i en hovedsetning."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg bor i et hus.",
+          "note": "Subjektet jeg står først; finitt verb bor står som nummer to.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "I et hus bor jeg.",
+          "note": "I et hus teller som ett åpningsledd, så bor blir på andre plass foran jeg.",
+          "evidence_label": "V2-ordstilling"
+        },
+        {
+          "translation": "Jeg kjørte bil i går.",
+          "note": "Vanlig SVO-ordstilling med tidsleddet til slutt.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "I går kjørte jeg bil.",
+          "note": "I går står først, så kørte står på andre plass foran jeg.",
+          "evidence_label": "V2-ordstilling"
+        }
+      ],
+      "quiz": {
+        "question": "Hvilken setning holder verbet på andre plass etter et tidsledd?",
+        "options": [
+          "I dag jeg fikk en bok.",
+          "I dag fikk jeg en bok.",
+          "I fikk dag jeg en bok."
+        ],
+        "explanation": "I dag er én frase, så fikk kommer rett etter den og foran jeg."
+      }
+    },
+    "questions-negation": {
+      "title": "Still spørsmål og si nei",
+      "summary": "Lag ja/nei-spørsmål og spørreordsspørsmål, og plasser ikke riktig i hovedsetninger og leddsetninger.",
+      "rules": [
+        "Start et ja/nei-spørsmål med det finitte verbet fulgt av subjektet (V1-ordstilling).",
+        "I en hovedsetning står ikke etter det finitte verbet. Et kort trykklett objektspronomen (mig, dig, ham, henne, os, jer, dem) går foran ikke.",
+        "I en leddsetning som starter med at eller som, står ikke foran det finitte verbet.",
+        "Kjerne-spørreord i Skandisk v2 er hvad /ˈvɑːd/, hvem /ˈvɛm/, hvor /ˈvʊr/, når /ˈnoːr/, hvordan og hvorfor."
+      ],
+      "examples": [
+        {
+          "translation": "Bor du i et hus? — Ja.",
+          "note": "Verbet bor står foran du. Ja svarer «ja».",
+          "evidence_label": "Ja/nei-spørsmål"
+        },
+        {
+          "translation": "Har du en bok? — Nei.",
+          "note": "Bruk nej til svaret «nei», og ikke for å nekte en setning.",
+          "evidence_label": "Ja/nei-spørsmål"
+        },
+        {
+          "translation": "Hvor bor du? — Jeg bor i et hus.",
+          "note": "Hvor spør om sted; bor kommer foran du.",
+          "evidence_label": "Spørreordsspørsmål"
+        },
+        {
+          "translation": "Hva gjør dere i dag?",
+          "note": "Hvad spør om en ting; gøre / gör har myk g /ˈjøː.rə/.",
+          "evidence_label": "Spørreordsspørsmål"
+        },
+        {
+          "translation": "Hvem har en bok? — Anna har en bok.",
+          "note": "Hvem er subjekt, så det står rett foran har.",
+          "evidence_label": "Spørreordsspørsmål"
+        },
+        {
+          "translation": "Jeg har ikke en bok.",
+          "note": "I en hovedsetning følger ikke etter har.",
+          "evidence_label": "Hovedsetningsnektelse"
+        },
+        {
+          "translation": "Jeg ser deg ikke.",
+          "note": "Det korte objektspronomenet dig står foran ikke.",
+          "evidence_label": "Objekt + nektelse"
+        },
+        {
+          "translation": "at jeg ikke har en bok",
+          "note": "Inni en leddsetning kommer ikke foran har.",
+          "evidence_label": "Leddsetning"
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket spørsmål spør hvor noen bor?",
+        "options": [
+          "Hvor bor du?",
+          "Hvem bor du?",
+          "Hvad bor du?"
+        ],
+        "explanation": "Hvor spør om sted, fulgt av det finitte verbet bor og subjektet du."
+      }
+    },
+    "object-pronouns": {
+      "title": "Bruk objektspronomen",
+      "summary": "Pronomen veksler mellom subjekts-, objekts- og refleksiv form etter rollen sin i setningen.",
+      "rules": [
+        "Objektspronomenene er mig, dig, ham, henne, oss / os, jer (dere) og dem.",
+        "Hold 2. person flertall samlet: ni (subjekt), jer (objekt) og jeres (eiendomsord).",
+        "Det refleksive objektspronomenet er sig (for 3. person tilbake på subjektet: han, hun, de).",
+        "Sjekk refleksive verb i v2-ordboken for å se om sig inngår i uttrykket."
+      ],
+      "examples": [
+        {
+          "translation": "Anna ga meg en bok.",
+          "note": "Anna er subjekt; mig er objekt.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Jeg ser deg. / Du ser meg.",
+          "note": "Pronomen bytter mellom subjekts- og objektsform mens ser er uendret.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "dere (subjekt) / dere (objekt) / deres (eiendomsord)",
+          "note": "Skandisk v2 skiller tydelig mellom ni, jer og jeres.",
+          "evidence_label": "v2 2. pers. flertall"
+        },
+        {
+          "translation": "Jeg ser dere i morgen.",
+          "note": "Jer er objektspronomenet i 2. person flertall.",
+          "evidence_label": "v2-kjerne"
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket objektspronomen tiltaler flere personer i Skandisk v2?",
+        "options": [
+          "ni",
+          "jer",
+          "jeres"
+        ],
+        "explanation": "Jer er flertall objektspronomen; ni er subjekt og jeres er eiendomsord."
+      }
+    },
+    "nouns": {
+      "title": "Felleskjønn og intetkjønn",
+      "summary": "Hvert substantiv i Skandisk v2 har et fullt 8-formers paradigme (ubestemt, bestemt, flertall og genitiv) med null tomme felter.",
+      "rules": [
+        "Felleskjønn i entall tar en; intetkjønn i entall tar et (også ett som tallord).",
+        "Bestemt entall legges til bak substantivet: -en (-n etter e) for felleskjønn, -et (-t etter e) for intetkjønn.",
+        "Regelrette felleskjønnsord får -er (-r etter e) i flertall og -erne i bestemt flertall. Regelrette enstavelses intetkjønnsord har nullendelse i ubestemt flertall og -ene i bestemt flertall (hus → husene, bord → bordene).",
+        "Hvert substantiv i v2-ordboken oppgir alle 8 former (inkludert genitiv -s, eller apostrof etter s som hus') uten tomme celler.",
+        "Masseord som vann, mat, melk, kaffe og brød står uten en/et; uregelrette flertall som bok → bøker står direkte i ordboken."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg har en bok. / Jeg bor i et hus.",
+          "note": "Bok er felleskjønn (en); hus er intetkjønn (et).",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "en bok → boken → to bøker → bøkene",
+          "note": "Uregelrett omlydsflertall bøker, med regelrett bestemt flertall.",
+          "evidence_label": "v2-bøyning"
+        },
+        {
+          "translation": "et hus → huset → to hus → husene",
+          "note": "Intetkjønnsord tar -ene i bestemt flertall i Skandisk v2 (husene, bordene, eggene, skipene).",
+          "evidence_label": "v2 intetkjønn -ene"
+        },
+        {
+          "translation": "en bil → bilen → to biler → bilene",
+          "note": "Regelrett felleskjønnsparadigme.",
+          "evidence_label": "v2-bøyning"
+        },
+        {
+          "translation": "Jeg drikker vann. / Jeg spiser frukt.",
+          "note": "Masseord tar ingen ubestemt artikkel i vanlige utsagn.",
+          "evidence_label": "v2-kjerne"
+        }
+      ],
+      "quiz": {
+        "question": "Hva er bestemt flertall av intetkjønnsordet hus i Skandisk v2?",
+        "options": [
+          "husen",
+          "husene",
+          "huserne"
+        ],
+        "explanation": "Skandisk v2 bruker -ene for bestemt flertall i intetkjønn: et hus, huset, hus, husene."
+      }
+    },
+    "adjectives": {
+      "title": "Bøy adjektiv etter substantiv",
+      "summary": "Adjektiv samsvarer med felleskjønn, intetkjønn, flertall og bestemt form, og hvert v2-adjektiv viser hele bøyningstabellen.",
+      "rules": [
+        "Bruk grunnformen med felleskjønn entall (en stor bok). Legg til -t for intetkjønn entall (et stort hus).",
+        "Legg til -e for flertall og bestemte substantiv (to store bøker, den store boken).",
+        "Demonstrativer er den (felleskjønn), det (intetkjønn) og de (flertall).",
+        "Uregelrette kjerneadjektiv står fullstendig oppført i v2: liten / lite / små / bestemt lille; god / godt / gode; stor / stort / store."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg har en stor bok.",
+          "note": "Felleskjønn entall bok tar grunnformen stor.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Jeg bor i et stort hus.",
+          "note": "Intetkjønn entall hus tar stort.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Jeg har to store bøker.",
+          "note": "Flertall bøker tar store.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "en god bok / et godt hus / to gode bøker",
+          "note": "Regelrett samsvar i felleskjønn, intetkjønn og flertall.",
+          "evidence_label": "Samsvar"
+        },
+        {
+          "translation": "en liten bok / et lite hus / to små bøker / den lille boken",
+          "note": "Liten → lite → små → lille er uregelrett; alle former står i v2.",
+          "evidence_label": "Uregelrette former"
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket uttrykk bruker riktig intetkjønnsform av liten?",
+        "options": [
+          "et litent hus",
+          "et lite hus",
+          "et små hus"
+        ],
+        "explanation": "Intetkjønn entall av liten er lite; små er flertall og lille er bestemt form."
+      }
+    },
+    "possession": {
+      "title": "Vis eierskap",
+      "summary": "Eiendomsord markerer eieren, bøyes i kjønn og tall der det kreves, og bruker jeres for 2. person flertall.",
+      "rules": [
+        "Eiendomsord med kjønns- og tallbøyning: min/mitt/mine, din/ditt/dine, vår/vårt/våre og refleksivt sin/sitt/sine.",
+        "Jeres /ˈjeː.rəs/ er Skandisk v2s ubøyelige 2. person flertall («deres» til flere personer; deres, er og era forstås som inndata). Deres betyr 3. person flertall.",
+        "Etter et eiendomsord får adjektiv -e og substantivet står i ubestemt form (min store bok, jeres hus).",
+        "Legg til -s for vanlig genitiv (Annas bok, bilens). Etter ord som ender på s, x eller z brukes apostrof (hus') eller til + eier (en bok til Lars)."
+      ],
+      "examples": [
+        {
+          "translation": "Det er min bok. / Det er mitt hus.",
+          "note": "Min samsvarer med felleskjønn bok; mitt med intetkjønn hus.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Det er mine bøker.",
+          "note": "Mine er flertall og samsvarer med bøker.",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "Det er deres (2. pl.) hus. / Det er deres (3. pl.) bil.",
+          "note": "Jeres er 2. person flertall i Skandisk v2; deres er 3. person flertall.",
+          "evidence_label": "v2 jeres mot deres"
+        },
+        {
+          "translation": "Det er Annas bok. / Det er en bok til Lars.",
+          "note": "Vanlig -s på Anna; til + Lars unngår dobbel -s etter Lars.",
+          "evidence_label": "Genitiv"
+        }
+      ],
+      "quiz": {
+        "question": "Hvilket ord betyr 2. person flertall eiendomsord («deres» om flere tiltalte) i Skandisk v2?",
+        "options": [
+          "jer",
+          "jeres",
+          "deres"
+        ],
+        "explanation": "Jeres er 2. person flertall eiendomsord i Skandisk v2; jer er objektspronomen og deres betyr 3. person flertall."
+      }
+    },
+    "verbs-time": {
+      "title": "Bruk verbformer",
+      "summary": "Hvert verb i v2 har et fullstendig paradigme (infinitiv, presens, preteritum, supinum, imperativ, partisipper og passiv) uten manglende celler.",
+      "rules": [
+        "Bruk at foran en frittstående infinitiv («å …»). Etter et modalverb (kan, vil, skal, må, bør) utelates at.",
+        "Regelrett presens legger til -r på infinitiv. Uregelrette presensformer som er (av være), gør (av gøre) og modalpresens (kan, vil, skal, må, bør) står oppført i v2.",
+        "Preteritum og supinum (etter har / hadde) er oppført for hvert eneste verb i v2-ordboken — både svake (-te/-t eller -et/-et) og sterke/uregelrette (få/fikk/fått, ge/gav/gitt, se/så/sett, sove/sov/sovet).",
+        "Presens partisipp ender på -ende (lesende, sovende, kørende). Imperativ sløyfer -e på regelrette stammer (les, kør, sov)."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg kan lese en bok.",
+          "note": "Modalverbet kan + ren infinitiv lese — ingen at mellom dem.",
+          "evidence_label": "Modalverb + infinitiv"
+        },
+        {
+          "translation": "å lese / leser / leste / har lest",
+          "note": "Fullstendig svakt verbparadigme i Skandisk v2.",
+          "evidence_label": "v2-bøyning"
+        },
+        {
+          "translation": "å sove / sover / sov / har sovet",
+          "note": "Sterkt verb med full preteritum og supinum i v2.",
+          "evidence_label": "v2-bøyning"
+        },
+        {
+          "translation": "å gi / gir / ga / har gitt",
+          "note": "Fullstendig paradigme for ge (myk g /ˈjeː/).",
+          "evidence_label": "v2-bøyning"
+        },
+        {
+          "translation": "å få / får / fikk / har fått",
+          "note": "Fullstendig paradigme for få.",
+          "evidence_label": "v2-bøyning"
+        },
+        {
+          "translation": "å behøve / behøver / behøvde / har behøvd",
+          "note": "Trenge (trenger / trengte / trengt) er også godkjent.",
+          "evidence_label": "v2-bøyning"
+        }
+      ],
+      "quiz": {
+        "question": "Hvordan danner du perfektum («har lest») i Skandisk v2?",
+        "options": [
+          "har + infinitiv (har lese)",
+          "har + supinum (har lest)",
+          "er + presens partisipp (er lesende)"
+        ],
+        "explanation": "Bruk har (eller preteritum hadde) pluss verbets supinumform (har lest, har sovet, har fått)."
+      }
+    },
+    "comparison": {
+      "title": "Sammenlign ting",
+      "summary": "Lag komparativ og superlativ med -ere/-est, uregelrette stammer eller mer/mest for lengre adjektiv.",
+      "rules": [
+        "De fleste korte gradbøyelige adjektiv tar -ere (komparativ) og -est (superlativ), oppført direkte i hvert v2-adjektiv.",
+        "Uregelrette kjerneformer er god → bedre → best, stor → større → størst, liten → mindre → minst og få → færre → færrest.",
+        "Lengre adjektiv og partisipp-adjektiv bruker mer og mest.",
+        "Sjekk v2-ordboken for å se nøyaktige komparativ- og superlativformer."
+      ],
+      "examples": [
+        {
+          "translation": "en god bok → en bedre bok → den beste boken",
+          "note": "God / bedre / best er uregelrett.",
+          "evidence_label": "Uregelrett gradbøyning"
+        },
+        {
+          "translation": "et stort hus → et større hus → det største huset",
+          "note": "Stor / større / størst.",
+          "evidence_label": "Uregelrett gradbøyning"
+        },
+        {
+          "translation": "et lite hus → et mindre hus → det minste huset",
+          "note": "Liten (intetkjønn lite) / mindre / minst.",
+          "evidence_label": "Uregelrett gradbøyning"
+        },
+        {
+          "translation": "kunstig / kunstigere / kunstigst",
+          "note": "Regelrett -ere / -est oppført i v2 (konstgjord er også godkjent).",
+          "evidence_label": "Regelrett gradbøyning"
+        }
+      ],
+      "quiz": {
+        "question": "Hva er komparativformen av god i Skandisk v2?",
+        "options": [
+          "godere",
+          "bedre",
+          "større"
+        ],
+        "explanation": "God har den uregelrette gradbøyningen god → bedre → best."
+      }
+    },
+    "passive-wordbuilding": {
+      "title": "Passiv, sammensetninger og falske venner",
+      "summary": "Bruk s-passiv eller bli + perfektum partisipp rent, og pass på de skandinaviske falske vennene som v2 sporer.",
+      "rules": [
+        "Hvert v2-verb viser s-passiv infinitiv og presens (leses, køres, gjøres) samt perfektum partisipp for bli + partisipp.",
+        "Når du snakker til blandede skandinaviske lyttere, velg aktive setninger eller tydelige passivformer fra ordboken.",
+        "Skandisk v2 sporer 528 oppslag med 724 strukturerte merknader om falske venner og homografer for engelske, danske, svenske og norske talere.",
+        "Viktige v2-løsninger mot falske venner: morgenmad/frukost (unngår dansk frokost = lunsj), innen/føre (unngår før), gutt/dreng (unngår svensk kille), damm (unngår svensk dam), gruve/mine, gå fra/forlade."
+      ],
+      "examples": [
+        {
+          "translation": "Boken leses av mange.",
+          "note": "s-passiv presens leses, rett fra v2-verbtabellen.",
+          "evidence_label": "v2 -s-passiv"
+        },
+        {
+          "translation": "bli + [perfektum partisipp]",
+          "note": "Bruk bli + perfektum partisipp ved hendelser eller endringer.",
+          "evidence_label": "Passivmønster"
+        },
+        {
+          "translation": "gutt · dam · gruve",
+          "note": "Valgt for å unngå kollisjoner mellom språkene; velg ditt eget språk i v2-ordboken for å markere fellene dine.",
+          "evidence_label": "v2 unngår falske venner"
+        }
+      ],
+      "quiz": {
+        "question": "Hvorfor bruker Skandisk v2 morgenmad (eller frukost) i stedet for frokost?",
+        "options": [
+          "Frokost betyr «lunsj» på dansk og skaper en alvorlig falsk venn",
+          "Frokost kan ikke uttales på norsk",
+          "Morgenmad er det eneste ordet på svensk"
+        ],
+        "explanation": "Frokost betyr frokost på norsk men lunsj på dansk; morgenmad og frukost unngår kollisjonen."
+      }
+    },
+    "numbers": {
+      "title": "Tall, datoer og penger",
+      "summary": "Sammensatte tall setter tiere foran enere, og datoer, klokkeslett og beløp følger tydelige nordiske formater.",
+      "rules": [
+        "Null til ti: null, en/ett (et), to, tre, fire, fem, seks, sju, åtte, nio, ti. «En/et» samsvarer med substantivets kjønn.",
+        "Sett tiere foran enere: tjue to (22). Unngå dansk omvendt rekkefølge (toogtyve).",
+        "Skriv ordenstall som sifre med punktum: 1., 2., 21. Bruk oppførte v2-ord som første, andre, tredje med bokstaver.",
+        "Skriv datoer som ÅÅÅÅ-MM-DD eller DD.MM.ÅÅÅÅ (unngå skråstreker). Bruk 24-timers klokke med tidssone ved behov.",
+        "Bruk desimalkomma, mellomrom mellom tusener og ISO-valutakode (NOK, SEK, DKK, EUR)."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg har to bøker og tre hus.",
+          "note": "Tallord står foran substantiv i flertall (bøker, hus).",
+          "evidence_label": "v2-kjerne"
+        },
+        {
+          "translation": "tjueto (22)",
+          "note": "Tiere foran enere.",
+          "evidence_label": "Tall"
+        },
+        {
+          "translation": "21.",
+          "note": "Standard nordisk format for ordenstall.",
+          "evidence_label": "Ordenstall"
+        },
+        {
+          "translation": "12 345,67 norske kroner",
+          "note": "Mellomrom for tusener, desimalkomma, ISO-valutakode.",
+          "evidence_label": "Valuta"
+        },
+        {
+          "translation": "26. desember 2026",
+          "note": "ISO 8601-datoformat.",
+          "evidence_label": "Datoer"
+        }
+      ],
+      "quiz": {
+        "question": "Hvordan skrives tjueto (22) i Skandisk v2?",
+        "options": [
+          "to tjue",
+          "tjue to",
+          "nio tjue"
+        ],
+        "explanation": "Tiere kommer alltid foran enere: tjue to."
+      }
+    },
+    "study-next": {
+      "title": "Slik lærer du videre",
+      "summary": "Sett sammen v2-ordboken, Piper-lyden, Anki-kortstokken og oversetteren i en enkel daglig rutine.",
+      "rules": [
+        "Åpne v2-ordboken (3 225 begreper) og velg morsmålet ditt (engelsk, dansk, svensk eller norsk) for å fremheve falske venner som gjelder deg.",
+        "Bytt fritt mellom å æ ø og å ä ö — begge skrivemåter er likestilt i ordboken, oversetteren og Anki-kortstokken.",
+        "Last ned Skandisk v2 Anki-kortstokken (.apkg) med innebygd Piper TTS-lyd for å øve ord i frekvensrekkefølge (bånd 1 først).",
+        "Husk at v2-betydninger, bøyninger og syntetisk Piper-lyd er automatiske utkast (3,0 % feil i uavhengig blindkontroll) og ennå ikke er validert av morsmålstalere."
+      ],
+      "examples": [
+        {
+          "translation": "Jeg bor i et lite hus.",
+          "note": "Kombinerer bo → bor, intetkjønn hus og uregelrett adjektiv lite.",
+          "evidence_label": "Øving"
+        },
+        {
+          "translation": "Hva drikker du? — Jeg drikker melk.",
+          "note": "Spørreord + presens + masseord.",
+          "evidence_label": "Øving"
+        },
+        {
+          "translation": "Jeg trenger vann.",
+          "note": "Begge godkjente v2-former fungerer rett foran et substantiv.",
+          "evidence_label": "Øving"
+        },
+        {
+          "translation": "Jeg fikk en bok i dag. → I dag fikk jeg en bok.",
+          "note": "Legg merke til at fikk blir på andre plass når i dag flyttes først.",
+          "evidence_label": "Øving"
+        }
+      ],
+      "quiz": {
+        "question": "Hva bør du sjekke i v2-ordboken når et ord ser kjent ut fra ditt eget språk?",
+        "options": [
+          "Betydning, bøyninger, IPA og advarsler om falske venner for ditt språk",
+          "Bare stavingen",
+          "Bare rangnummeret"
+        ],
+        "explanation": "Kjente ord kan være falske venner mellom engelsk, svensk, dansk og norsk — v2 merker 528 oppslag med talerspesifikke konfliktmerknader."
+      }
+    }
+  }
+}

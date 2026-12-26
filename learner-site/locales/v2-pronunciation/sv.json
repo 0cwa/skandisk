@@ -1,0 +1,199 @@
+{
+  "schema": "skandisk_v2_pronunciation_locale_v1",
+  "locale": "sv",
+  "source_sha256": "637287160c6b389ad43fe50c6b34e777fe41913f5525b2811f0d4657fd1f71f8",
+  "claim_boundary": "Norskförankrad tydlig IPA-guide från Skandisk v2-ordboken (3 225 begrepp). IPA-mål och syntetiska Piper TTS-klipp är automatiska utkast och har ännu inte granskats av modersmålstalare.",
+  "rules": {
+    "anchor": {
+      "title": "Norskförankrat tydligt uttal",
+      "rule": "Varje ord i Skandisk v2 har ett tydligt uttalat, norskförankrat IPA-mål. Varken svensk/norsk ordaccent (tonalitet) eller dansk stød krävs."
+    },
+    "orthography": {
+      "title": "å æ ø och å ä ö uttalas likadant",
+      "rule": "Oavsett om ett ord skrivs med norsk/dansk å æ ø eller svensk å ä ö (t.ex. køre / köre, være / väre) är uttalet exakt detsamma."
+    },
+    "soft-k": {
+      "title": "Mjukt k före främre vokaler: /kj/ (godkänt: [ç, ɕ, kʲ])",
+      "rule": "I inhemska ord uttalas k före i, y, ø/ö eller ei/øy som /kj/. Norskt [ç], svenskt [ɕ] och palataliserat [kʲ] är alla godkända talarvarianter."
+    },
+    "soft-g": {
+      "title": "Mjukt g före främre vokaler: /j/ (godkänt: [ɡ])",
+      "rule": "I inhemska ord uttalas g före i, y, ø/ö eller ei/øy som /j/. Hårt [ɡ] är en godkänd talarvariant."
+    },
+    "soft-sk": {
+      "title": "Inhemskt sk + främre vokal: /ʃ/ (lånord behåller hårt /sk/)",
+      "rule": "Inhemska ord med sk före e/æ/i/y/ø/øy använder /ʃ/ (med [sk] godkänt i sk+e/æ). Internationella lånord behåller hårt /sk/."
+    },
+    "length-stress": {
+      "title": "Betoning och vokallängd",
+      "rule": "ˈ markerar huvudbetoning, ˌ markerar bibetoning och ː markerar lång vokal. Obetonat slut-e uttalas som schwa /ə/."
+    }
+  },
+  "categories": {
+    "i": {
+      "plain_name": "sluten främre orundad vokal",
+      "how_to_make": "Lyft tungan högt och framåt; håll läpparna orundade, som i «tid» /tiː/.",
+      "common_confusion": "ɪ är kortare och något lägre."
+    },
+    "ɪ": {
+      "plain_name": "nästan sluten främre orundad vokal",
+      "how_to_make": "Håll tungan högt och framåt, något mer avslappnad än /i/, som i «min» /mɪn/.",
+      "common_confusion": "i är högre och oftast lång (/iː/)."
+    },
+    "e": {
+      "plain_name": "halvsluten främre orundad vokal",
+      "how_to_make": "Placera tungan framåt på medelhög nivå med orundade läppar, som i «del» /deːl/.",
+      "common_confusion": "ɛ är öppnare."
+    },
+    "ɛ": {
+      "plain_name": "halvöppen främre orundad vokal",
+      "how_to_make": "Sänk främre delen av tungan till medellåg nivå med orundade läppar, som i «den» /dɛn/.",
+      "common_confusion": "e är högre; æ är öppnare."
+    },
+    "æ": {
+      "plain_name": "nästan öppen främre orundad vokal",
+      "how_to_make": "Öppna munnen mer än för /ɛ/ med tungan framåt, som i «være» /ˈvæː.rə/.",
+      "common_confusion": "ɛ är något högre; ɑ ligger längre bak."
+    },
+    "y": {
+      "plain_name": "sluten främre rundad vokal",
+      "how_to_make": "Säg /i/ med tungan högt och framåt och runda läpparna tydligt, som i «by» /byː/.",
+      "common_confusion": "i har orundade läppar; ʉ är central."
+    },
+    "ʏ": {
+      "plain_name": "nästan sluten främre rundad vokal",
+      "how_to_make": "Något mer avslappnad och kortare än /y/ med rundade läppar, som i «høj» /hœʏ/.",
+      "common_confusion": "y är högre och oftast lång."
+    },
+    "ø": {
+      "plain_name": "halvsluten främre rundad vokal",
+      "how_to_make": "Säg /e/ med tungan framåt och runda läpparna, som i «dø» /døː/.",
+      "common_confusion": "œ är något öppnare; o är bakre."
+    },
+    "œ": {
+      "plain_name": "halvöppen främre rundad vokal",
+      "how_to_make": "Säg /ɛ/ med rundade läppar, som i «høj» /hœʏ/ eller «større» /ˈstœ.rə/.",
+      "common_confusion": "ø är högre; ɔ är bakre."
+    },
+    "ʉ": {
+      "plain_name": "sluten central rundad vokal",
+      "how_to_make": "Lyft tungan högt nära mitten av munnen med rundade läppar, som i «hus» /hʉːs/ eller «hun» /hʉn/.",
+      "common_confusion": "u ligger längre bak; y ligger längre fram."
+    },
+    "u": {
+      "plain_name": "sluten bakre rundad vokal",
+      "how_to_make": "Lyft bakre delen av tungan högt och runda läpparna tätt, som i «bo» /buː/.",
+      "common_confusion": "ʊ är något lägre; ʉ är central."
+    },
+    "ʊ": {
+      "plain_name": "nästan sluten bakre rundad vokal",
+      "how_to_make": "Bakre rundad vokal, något mer avslappnad än /u/, som i «hos» /hʊs/.",
+      "common_confusion": "u är högre; ɔ är öppnare."
+    },
+    "o": {
+      "plain_name": "halvsluten bakre rundad vokal",
+      "how_to_make": "Medelhög bakre vokal med rundade läppar, som i «på» /poː/ eller «så» /soː/.",
+      "common_confusion": "ɔ är öppnare; u är högre."
+    },
+    "ɔ": {
+      "plain_name": "halvöppen bakre rundad vokal",
+      "how_to_make": "Medellåg bakre vokal med rundade läppar, som i «komme» /ˈkɔ.mə/.",
+      "common_confusion": "o är högre; ɑ är orundad."
+    },
+    "ɑ": {
+      "plain_name": "öppen bakre orundad vokal",
+      "how_to_make": "Öppna munnen brett med tungan lågt och något bakåt, som i «dag» /dɑːɡ/.",
+      "common_confusion": "ɔ är rundad och något högre."
+    },
+    "ə": {
+      "plain_name": "central obetonad vokal (schwa)",
+      "how_to_make": "Slappna av med tungan mitt i munnen i obetonade ändelser, som i «bare» /ˈbɑː.rə/.",
+      "common_confusion": "Bär aldrig huvudbetoning."
+    },
+    "p": {
+      "plain_name": "tonlös bilabial klusil",
+      "how_to_make": "Slut båda läpparna och släpp ut en tydlig luftpust, som i «på» /poː/.",
+      "common_confusion": "b är tonande."
+    },
+    "b": {
+      "plain_name": "tonande bilabial klusil",
+      "how_to_make": "Slut båda läpparna och släpp med stämbandston, som i «bok» /buːk/.",
+      "common_confusion": "p är tonlös."
+    },
+    "t": {
+      "plain_name": "tonlös alveolar klusil",
+      "how_to_make": "Sätt tungspetsen bakom övertänderna och släpp rent, som i «tid» /tiː/.",
+      "common_confusion": "d är tonande."
+    },
+    "d": {
+      "plain_name": "tonande alveolar klusil",
+      "how_to_make": "Sätt tungspetsen bakom övertänderna med röst, som i «dag» /dɑːɡ/.",
+      "common_confusion": "Tydlig klusil — danskt mjukt d [ð] krävs inte."
+    },
+    "k": {
+      "plain_name": "tonlös velar klusil",
+      "how_to_make": "Lyft tungryggen mot mjuka gommen, som i «kan» /kɑn/. Före främre vokaler i inhemska ord, se mjukt k (/kj/).",
+      "common_confusion": "ɡ är tonande."
+    },
+    "ɡ": {
+      "plain_name": "tonande velar klusil",
+      "how_to_make": "Lyft tungryggen mot mjuka gommen med röst, som i «god» /ɡuː/. Före främre vokaler i inhemska ord, se mjukt g (/j/).",
+      "common_confusion": "k är tonlös."
+    },
+    "f": {
+      "plain_name": "tonlös labiodental frikativa",
+      "how_to_make": "Låt övertänderna vila lätt mot underläppen och blås luft igenom, som i «få» /foː/.",
+      "common_confusion": "v är tonande."
+    },
+    "v": {
+      "plain_name": "tonande labiodental frikativa",
+      "how_to_make": "Samma läppställning som /f/, men med röst, som i «vann» /vɑn/.",
+      "common_confusion": "f är tonlös."
+    },
+    "s": {
+      "plain_name": "tonlös alveolar frikativa",
+      "how_to_make": "Låt luften väsa förbi tungspetsen bakom övertänderna, som i «se» /seː/.",
+      "common_confusion": "ʃ ligger längre bak med lätt läpprundning."
+    },
+    "ʃ": {
+      "plain_name": "tonlös postalveolar frikativa",
+      "how_to_make": "Dra tungan något bakåt från /s/ med lätt läpprundning (sje-ljud), använt för inhemskt sk före främre vokaler och sj/skj, som i «skje» /ʃeː/.",
+      "common_confusion": "Godkänd variant [sk] i ord med sk+e/æ; lånord behåller hårt /sk/."
+    },
+    "h": {
+      "plain_name": "tonlös glottal frikativa",
+      "how_to_make": "Andas ut lätt med öppen hals före en vokal, som i «hus» /hʉːs/.",
+      "common_confusion": "Stum före v/j i ord som «hvad» /vɑːd/ och «hjem» /jɛm/."
+    },
+    "m": {
+      "plain_name": "bilabial nasal",
+      "how_to_make": "Slut båda läpparna och låt ljudet ljuda genom näsan, som i «min» /mɪn/.",
+      "common_confusion": "n använder tungspetsen."
+    },
+    "n": {
+      "plain_name": "alveolar nasal",
+      "how_to_make": "Sätt tungspetsen bakom övertänderna och låt ljudet ljuda genom näsan, som i «ni» /niː/.",
+      "common_confusion": "ŋ använder tungryggen."
+    },
+    "ŋ": {
+      "plain_name": "velar nasal",
+      "how_to_make": "Lyft tungryggen som vid /ɡ/ och låt ljudet ljuda genom näsan (ng-ljud), som i «lang» /lɑŋ/.",
+      "common_confusion": "Inget hårt /ɡ/ i slutet."
+    },
+    "l": {
+      "plain_name": "alveolar lateral approximant",
+      "how_to_make": "Sätt tungspetsen bakom övertänderna och låt luften passera på sidorna, som i «liv» /liːv/.",
+      "common_confusion": "Håll den ljus och tydlig."
+    },
+    "r": {
+      "plain_name": "r-ljud (tungspets-r)",
+      "how_to_make": "Ett lätt tungspets-r är den norskförankrade standarden, som i «rett» /rɛt/.",
+      "common_confusion": "Skorrande r /ʁ/ (danska/sydsvenska) förstås lika väl."
+    },
+    "j": {
+      "plain_name": "palatal approximant",
+      "how_to_make": "Lyft mitten av tungan upp mot hårda gommen, som i «ja» /jɑː/ och mjukt g i «ge» /jeː/.",
+      "common_confusion": "Bildar även /kj/ vid mjukt k (som i «køre» /ˈkjøː.rə/)."
+    }
+  }
+}

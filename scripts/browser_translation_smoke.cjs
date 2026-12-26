@@ -559,14 +559,16 @@ async function testMainViewport(viewport) {
       const baseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-v2.json'), 'utf8')).lessons[0];
       await page.evaluate(id => { location.hash = 'learn/' + id; }, baseLesson.id);
       for (const locale of ['sv', 'da', 'nb']) {
+        const localizedBundle = JSON.parse(await fs.readFile(path.join(siteDir, `locales/lessons/skandisk-v2/${locale}.json`), 'utf8'));
+        const localized = localizedBundle.lessons[baseLesson.id];
         await page.locator('[data-locale-selector]').selectOption(locale);
-        await waitForText('.lesson-main h1', baseLesson.title);
-        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), baseLesson.rules);
+        await waitForText('.lesson-main h1', localized.title);
+        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), localized.rules);
         assert.deepEqual(await page.locator('.lesson-main .example-form').allTextContents(), baseLesson.examples.map(example => example.form));
         const answer = page.locator('[data-answer="' + baseLesson.quiz.answer + '"]');
         if (locale === 'sv') await answer.click();
         assert.equal(await answer.evaluate(button => button.classList.contains('correct')), true);
-        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(baseLesson.quiz.explanation));
+        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(localized.quiz.explanation));
       }
       await page.evaluate(() => { location.hash = 'learn/questions-negation'; });
       await page.locator('.lesson-main h1').waitFor({state: 'visible'});
@@ -652,10 +654,11 @@ async function testMainViewport(viewport) {
       const ipaDescription = catalog.locales.sv.messages['learner.about.ipaDescription'].text;
       assert.equal(pronunciationText.split(ipaDescription).length - 1, 1);
       assert.ok(pronunciationText.includes(catalog.locales.sv.messages['learner.about.provisionalValidation'].text));
+      const svBaseLesson = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/skandisk-v2/sv.json'), 'utf8')).lessons[baseLesson.id];
       await page.evaluate(id => { location.hash = 'learn/' + id; }, baseLesson.id);
-      await waitForText('.lesson-main h1', baseLesson.title);
+      await waitForText('.lesson-main h1', svBaseLesson.title);
       const sourceIntro = page.locator('.lesson-source > span[lang="sv"]').first();
-      assert.equal(await sourceIntro.textContent(), catalog.locales.sv.messages['learner.lesson.successorSource'].text);
+      assert.equal(await sourceIntro.textContent(), catalog.locales.sv.messages['learner.lesson.v2Source'].text);
       assert.equal(await page.locator('.lesson-source-names').textContent(), baseLesson.source.join(', '));
       assert.equal(await page.locator('.lesson-source-names').getAttribute('lang'), 'en');
       assert.equal(await page.locator('.lesson-source').getAttribute('lang'), null);
@@ -706,34 +709,90 @@ async function testMainViewport(viewport) {
     await check(viewport.width, 'skandisk_reading_covers_public_routes_and_lessons', async () => {
       await page.goto(origin + '/index.html?lang=x-skandisk#start', {waitUntil: 'domcontentloaded'});
       const strings = catalog.locales.project.messages;
+      const projectLessons = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/skandisk-v2/project.json'), 'utf8')).lessons;
+      const projectPron = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/v2-pronunciation/project.json'), 'utf8'));
+      const bannedEnglishUi = [
+        'Browse v2 Dictionary', 'Translate (v2)', 'Skandisk v2 live across the site',
+        'Letter set', 'How Skandisk v2 sounds', 'Word audio (Skandisk v2)',
+        'Recommended · Spaced repetition', 'Download v2 .apkg', 'Legacy 0.4 preview',
+        'Browse the 33 Skandisk v2 IPA sounds', 'Open v2 Dictionary',
+        'New — Skandisk v2 Dictionary', 'Site file manifest', 'v2 entry details',
+        'Skandisk v2 build & Round 4 audit summary', 'This lesson is shown in English.',
+        'Experimental browser pilot (opt-in)', 'Skandisk spelling',
+        'Skandisk v2 Dictionary', 'Speaker notes for', 'False friends & conflict notes only',
+        'Frequency band', 'Forms, pronunciation & inflections', 'False friends & speaker notes',
+        'Source dictionaries', 'Download v2 Anki deck',
+      ];
+      const assertZeroEnglishLeaks = async contextLabel => {
+        assert.equal(await page.locator('html').getAttribute('lang'), 'x-skandisk', `${contextLabel}: html lang`);
+        assert.equal(await page.locator('[data-translation-fallback="true"]').count(), 0, `${contextLabel}: fallback elements`);
+        const bodyText = await page.locator('body').innerText();
+        for (const phrase of bannedEnglishUi) {
+          assert.ok(!bodyText.includes(phrase), `${contextLabel}: untranslated English phrase leaked: ${phrase}`);
+        }
+      };
       const waitForText = (selector, text) => page.waitForFunction(
         ({selector, text}) => document.querySelector(selector)?.textContent.trim() === text, {selector, text});
       for (const [route, key] of [['start', 'home'], ['words', 'words'], ['pronunciation', 'sounds'],
         ['downloads', 'downloads'], ['about', 'about']]) {
         await page.evaluate(route => { location.hash = route; }, route);
         await waitForText('main h1 [lang="x-skandisk"]', strings['learner.' + key + '.heading'].text);
+        if (route === 'pronunciation') {
+          await page.waitForFunction(expected => document.querySelector('.sound-guide')?.textContent.includes(expected),
+            projectPron.claim_boundary);
+          assert.ok((await page.locator('.sound-guide').textContent()).includes(projectPron.rules['soft-k'].title));
+        }
+        await assertZeroEnglishLeaks('index#' + route);
         await noOverflow(page);
       }
       const base = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-v2.json'), 'utf8')).lessons;
       for (const lesson of base) {
+        const expected = projectLessons[lesson.id];
         await page.evaluate(id => { location.hash = 'learn/' + id; }, lesson.id);
-        await waitForText('.lesson-main h1', lesson.title);
-        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), lesson.rules);
+        await waitForText('.lesson-main h1', expected.title);
+        assert.equal(await page.locator('.lesson-main').getAttribute('lang'), 'x-skandisk');
+        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), expected.rules);
         assert.deepEqual(await page.locator('.example-form').allTextContents(),
           lesson.examples.map(example => example.form));
-        assert.deepEqual(await page.locator('[data-answer]').allTextContents(), lesson.quiz.options);
+        assert.deepEqual(await page.locator('.example-translation').allTextContents(),
+          expected.examples.map(example => example.translation));
+        assert.deepEqual(await page.locator('[data-answer]').allTextContents(), expected.quiz.options);
         const answer = page.locator('[data-answer="' + lesson.quiz.answer + '"]');
         await answer.click();
-        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(lesson.quiz.explanation));
+        assert.ok((await page.locator('.quiz-feedback').textContent()).endsWith(expected.quiz.explanation));
+        await assertZeroEnglishLeaks('lesson/' + lesson.id);
       }
       await screenshot(page, 'skandisk-lesson-' + viewport.width);
+
+      await page.locator('nav [data-locale-href="./dictionary.html"]').click();
+      await page.locator('#v2-search').waitFor({state: 'visible'});
+      assert.equal(new URL(page.url()).pathname, '/dictionary.project.html');
+      assert.equal(new URL(page.url()).searchParams.get('lang'), 'project');
+      await waitForText('main h1[lang="x-skandisk"]', strings['v2dict.heading'].text);
+      await assertZeroEnglishLeaks('dictionary.project.html');
+      await page.locator('#v2-search').fill('köre');
+      await page.locator('[data-v2-word="c_f727516668"]').click();
+      await page.locator('#v2-dialog').waitFor({state: 'visible'});
+      const modalText = await page.locator('#v2-dialog-content').textContent();
+      assert.ok(modalText.includes(strings['v2dict.modalFormsHeading'].text));
+      assert.ok(modalText.includes(strings['v2dict.modalAudioHeading'].text));
+      assert.ok(modalText.includes(strings['v2dict.modalSourcesHeading'].text));
+      await assertZeroEnglishLeaks('dictionary.project.html#modal');
+      await page.locator('#v2-close').click();
+      await noOverflow(page);
+
       await page.locator('nav [data-locale-href="./translation.html"]').click();
       await ready(page);
+      assert.equal(new URL(page.url()).pathname, '/translation.project.html');
       assert.equal(new URL(page.url()).searchParams.get('lang'), 'project');
       await waitForText('main h1[lang="x-skandisk"]', strings['page.heading'].text);
+      assert.equal(await page.locator('#beta-title').textContent(), strings['beta.title'].text);
+      assert.equal(await page.locator('#beta-status').textContent(), strings['beta.statusOff'].text);
+      await assertZeroEnglishLeaks('translation.project.html');
+      await noOverflow(page);
     });
     await check(viewport.width, 'v2_dictionary_page_search_orthography_and_conflicts', async () => {
-      await page.goto(origin + '/dictionary.html', {waitUntil: 'domcontentloaded'});
+      await page.goto(origin + '/dictionary.html?lang=en', {waitUntil: 'domcontentloaded'});
       const search = page.locator('#v2-search');
       await search.waitFor({state: 'visible'});
       assert.ok((await page.locator('.v2-stats').textContent()).includes('3,225'));
@@ -783,8 +842,8 @@ async function testMainViewport(viewport) {
 
 async function testProgressMigration(viewport) {
   const historical = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons.json'), 'utf8')).lessons;
-  const active = JSON.parse(await fs.readFile(path.join(siteDir, 'lessons-v2.json'), 'utf8')).lessons;
-  const simpleClausesHeading = active.find(lesson => lesson.id === 'simple-clauses').title;
+  const svLessons = JSON.parse(await fs.readFile(path.join(siteDir, 'locales/lessons/skandisk-v2/sv.json'), 'utf8')).lessons;
+  const simpleClausesHeading = svLessons['simple-clauses'].title;
   const curriculum = JSON.parse(await fs.readFile(path.join(siteDir, 'data/curriculum.json'), 'utf8'));
   const legacyKey = curriculum.progress_migration_from[0];
   const currentKey = 'uscan-' + curriculum.edition_id + '-learning-v1';

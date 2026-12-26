@@ -208,7 +208,7 @@ def _share_variants(originals: dict[str, Path], curriculum: dict):
     if not all(locale in locales for locale in SHARE_LOCALES):
         return
     lesson_path = curriculum.get("lessons_path", "./lessons-0.2.json").removeprefix("./")
-    lesson_file = originals.get(lesson_path) or originals.get("lessons.json")
+    lesson_file = originals.get("lessons-v2.json") or originals.get(lesson_path) or originals.get("lessons.json")
     lesson_data = read_json(lesson_file.read_bytes()) if lesson_file else {}
     lessons = lesson_data if isinstance(lesson_data, list) else lesson_data.get("lessons", [])
     edition = lesson_data.get("edition") if isinstance(lesson_data, dict) else None
@@ -219,7 +219,11 @@ def _share_variants(originals: dict[str, Path], curriculum: dict):
     learner_routes = {**LEARNER_SHARE_COPY, **dict.fromkeys(lessons_by_route)}
     for locale in SHARE_LOCALES:
         messages = locales[locale]["messages"]
-        prefix = "machine-recommended-0.2/" if edition == "machine-recommended-0.2" else ""
+        prefix = (
+            "skandisk-v2/" if edition == "skandisk-v2"
+            else "machine-recommended-0.2/" if edition == "machine-recommended-0.2"
+            else ""
+        )
         lesson_locale_path = originals.get(f"locales/lessons/{prefix}{locale}.json")
         localized_lessons = read_json(lesson_locale_path.read_bytes()).get("lessons", {}) if lesson_locale_path else {}
         for route, keys in learner_routes.items():
@@ -235,6 +239,8 @@ def _share_variants(originals: dict[str, Path], curriculum: dict):
             yield "index", locale, route, title, description, learner_routes
         if "translation.html" in originals:
             yield "translation", locale, "", messages["page.heading"]["text"], messages["page.intro"]["text"], {}
+        if "dictionary.html" in originals and "v2dict.heading" in messages and "v2dict.metaDescription" in messages:
+            yield "dictionary", locale, "", messages["v2dict.heading"]["text"], messages["v2dict.metaDescription"]["text"], {}
 
 
 def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, main: bool,
@@ -671,7 +677,7 @@ def build(source_site: Path, output: Path, *, identity_path: Path | None = None,
     changed["index.html"] = learner_fallback(changed["index.html"].decode("utf-8")).encode("utf-8")
     page_sources = {
         page: originals[page + ".html"].read_text("utf-8")
-        for page in ("index", "translation") if page + ".html" in originals
+        for page in ("index", "translation", "dictionary") if page + ".html" in originals
     }
     for page, locale, route, title, description, routes in _share_variants(originals, curriculum):
         relative = _share_path(page, locale, route)
