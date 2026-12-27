@@ -783,7 +783,21 @@ async function testMainViewport(viewport) {
       assert.ok(modalText.includes(strings['v2dict.modalFormsHeading'].text));
       assert.ok(modalText.includes(strings['v2dict.modalAudioHeading'].text));
       assert.ok(modalText.includes(strings['v2dict.modalSourcesHeading'].text));
+      assert.ok(modalText.includes(strings['v2dict.englishReferenceBadge'].text));
       await assertZeroEnglishLeaks('dictionary.project.html#modal');
+      await page.locator('#v2-close').click();
+
+      await page.locator('#v2-search').fill('gift');
+      await page.locator('[data-v2-word="c_25d5d5bcac"]').click();
+      await page.locator('#v2-dialog').waitFor({state: 'visible'});
+      const giftMeta = await page.locator('#v2-dialog-content .v2-conflict-meta').allTextContents();
+      assert.ok(giftMeta.length >= 2);
+      assert.ok(giftMeta.some(txt => txt.includes(strings['v2dict.conflictKind.english_false_friend'].text)
+        && txt.includes(strings['v2dict.conflictSeverity.high'].text)));
+      assert.ok(giftMeta.some(txt => txt.includes(strings['v2dict.conflictKind.internal_homograph'].text)
+        && txt.includes(strings['v2dict.conflictSeverity.low'].text)));
+      assert.equal(await page.locator('#v2-dialog-content .v2-conflict-meta[lang="en"]').count(), 0);
+      assert.ok((await page.locator('#v2-dialog-content').textContent()).includes(strings['v2dict.englishReferenceNotesHint'].text));
       await page.locator('#v2-close').click();
       await noOverflow(page);
 

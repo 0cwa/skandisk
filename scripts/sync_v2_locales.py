@@ -1333,6 +1333,36 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
     # Status labels
     "v2dict.label.shared": {"en": "shared", "sv": "gemensamt", "da": "fælles", "nb": "felles", "project": "felles"},
     "v2dict.label.check": {"en": "check", "sv": "kontrollera", "da": "tjek", "nb": "sjekk", "project": "sjekk"},
+    "v2dict.label.learn_sv": {"en": "learn (SV)", "sv": "lär (SV)", "da": "lær (SV)", "nb": "lær (SV)", "project": "lær (SV)"},
+    "v2dict.label.learn_da": {"en": "learn (DA)", "sv": "lär (DA)", "da": "lær (DA)", "nb": "lær (DA)", "project": "lær (DA)"},
+    "v2dict.label.learn_no": {"en": "learn (NO)", "sv": "lär (NO)", "da": "lær (NO)", "nb": "lær (NO)", "project": "lær (NO)"},
+    # Conflict categories and severities
+    "v2dict.conflictKind.false_friend": {"en": "False friend", "sv": "Falsk vän", "da": "Falsk ven", "nb": "Falsk venn", "project": "Falsk venn"},
+    "v2dict.conflictKind.english_false_friend": {"en": "English false friend", "sv": "Engelsk falsk vän", "da": "Engelsk falsk ven", "nb": "Engelsk falsk venn", "project": "Engelsk falsk venn"},
+    "v2dict.conflictKind.homograph": {"en": "Homograph", "sv": "Homograf", "da": "Homograf", "nb": "Homograf", "project": "Homograf"},
+    "v2dict.conflictKind.internal_homograph": {"en": "Internal homograph", "sv": "Intern homograf", "da": "Intern homograf", "nb": "Intern homograf", "project": "Intern homograf"},
+    "v2dict.conflictKind.near_homograph": {"en": "Near homograph", "sv": "Nära homograf", "da": "Nær homograf", "nb": "Nær homograf", "project": "Nær homograf"},
+    "v2dict.conflictKind.lookalike": {"en": "Lookalike", "sv": "Förväxlingsord", "da": "Forvekslingsord", "nb": "Forvekslingsord", "project": "Forvekslingsord"},
+    "v2dict.conflictKind.register": {"en": "Register", "sv": "Stilnivå", "da": "Stilniveau", "nb": "Stilnivå", "project": "Stilnivå"},
+    "v2dict.conflictSeverity.high": {"en": "high", "sv": "hög", "da": "høj", "nb": "høy", "project": "høy"},
+    "v2dict.conflictSeverity.medium": {"en": "medium", "sv": "medel", "da": "middel", "nb": "middels", "project": "middels"},
+    "v2dict.conflictSeverity.low": {"en": "low", "sv": "låg", "da": "lav", "nb": "lav", "project": "lav"},
+    "v2dict.conflictSeverity.note": {"en": "note", "sv": "not", "da": "note", "nb": "merknad", "project": "merknad"},
+    # Explicit reference-language helper labels for non-English UI locales
+    "v2dict.englishReferenceBadge": {
+        "en": "English reference",
+        "sv": "engelsk referens",
+        "da": "engelsk reference",
+        "nb": "engelsk referanse",
+        "project": "engelsk referanse",
+    },
+    "v2dict.englishReferenceNotesHint": {
+        "en": "Speaker notes below are English reference text.",
+        "sv": "Talarnoterna nedan är referenstext på engelska.",
+        "da": "Talernoterne nedenfor er referencetekst på engelsk.",
+        "nb": "Talermerknadene nedenfor er referansetekst på engelsk.",
+        "project": "Talermerknadene nedenfor er referansetekst på engelsk.",
+    },
 }
 
 

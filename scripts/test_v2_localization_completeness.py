@@ -88,6 +88,52 @@ class V2LocalizationCompletenessTest(unittest.TestCase):
         self.assertEqual(mixed_alphabet, [], f"Stale mixed-alphabet ä in Skandisk project locale: {mixed_alphabet}")
         self.assertEqual(english_leaks, [], f"Untranslated English strings in Skandisk project locale: {english_leaks}")
 
+    def test_v2_dictionary_conflict_severity_and_status_label_coverage(self):
+        catalog = json.loads((SITE / "locales/catalog.json").read_text("utf-8"))
+        locales = catalog["locales"]
+        en_msgs = locales["en"]["messages"]
+        v2_dict = json.loads((SITE / "data/v2-dictionary.json").read_text("utf-8"))
+
+        canonical_kinds = {
+            "false_friend",
+            "english_false_friend",
+            "homograph",
+            "internal_homograph",
+            "near_homograph",
+            "lookalike",
+            "register",
+        }
+        canonical_severities = {"high", "medium", "low", "note"}
+        canonical_labels = {"shared", "check", "learn:sv", "learn:da", "learn:no"}
+
+        data_kinds = {cf["k"] for e in v2_dict["entries"] for cf in e.get("cf", []) if cf.get("k")}
+        data_severities = {cf.get("s") or "note" for e in v2_dict["entries"] for cf in e.get("cf", [])}
+        data_labels = {e["l"] for e in v2_dict["entries"] if e.get("l")}
+
+        self.assertEqual(data_kinds - canonical_kinds, set(), f"Unknown conflict kinds in v2-dictionary.json: {data_kinds - canonical_kinds}")
+        self.assertEqual(data_severities - canonical_severities, set(), f"Unknown severities in v2-dictionary.json: {data_severities - canonical_severities}")
+        self.assertEqual(data_labels - canonical_labels, set(), f"Unknown status labels in v2-dictionary.json: {data_labels - canonical_labels}")
+
+        required_keys = (
+            [f"v2dict.conflictKind.{k}" for k in sorted(canonical_kinds | data_kinds)]
+            + [f"v2dict.conflictSeverity.{s}" for s in sorted(canonical_severities | data_severities)]
+            + [f"v2dict.label.{lbl.replace(':', '_')}" for lbl in sorted(canonical_labels | data_labels)]
+            + ["v2dict.englishReferenceBadge", "v2dict.englishReferenceNotesHint"]
+        )
+
+        for key in required_keys:
+            self.assertIn(key, en_msgs, f"Missing English key {key}")
+            en_text = en_msgs[key]["text"]
+            for loc in TARGET_LOCALES:
+                self.assertIn(key, locales[loc]["messages"], f"Missing {loc}/{key}")
+                tr_text = locales[loc]["messages"][key]["text"]
+                self.assertTrue(tr_text.strip(), f"Empty {loc}/{key}")
+                if loc == "project":
+                    self.assertNotEqual(tr_text, en_text, f"Untranslated English leak in project/{key}: {tr_text}")
+                    cleaned = re.sub(r"å\s*ä\s*ö", "", tr_text)
+                    self.assertNotIn("ä", cleaned, f"Mixed-alphabet ä in project/{key}: {tr_text}")
+                    self.assertNotIn("Ä", cleaned, f"Mixed-alphabet Ä in project/{key}: {tr_text}")
+
     def test_v2_lesson_locales_cover_all_14_lessons_with_zero_nulls_or_english_leaks(self):
         lessons_doc = json.loads((SITE / "lessons-v2.json").read_text("utf-8"))
         lessons = lessons_doc["lessons"]

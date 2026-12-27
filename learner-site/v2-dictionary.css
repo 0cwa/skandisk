@@ -86,6 +86,11 @@
   background: #dae9d2;
   color: var(--green);
 }
+.tag.v2-ref-tag {
+  vertical-align: middle;
+  margin-left: 6px;
+  color: var(--muted);
+}
 .v2-conflict-card {
   border-left: 3px solid var(--orange);
   background: #fbf3ee;

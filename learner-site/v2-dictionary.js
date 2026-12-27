@@ -105,9 +105,29 @@
   }
 
   function statusLabelText(label) {
-    if (label === 'shared') return msg('v2dict.label.shared', 'shared').text;
-    if (label === 'check') return msg('v2dict.label.check', 'check').text;
+    if (!label) return '';
+    const key = 'v2dict.label.' + String(label).replace(/:/g, '_');
+    const fallbacks = {
+      shared: 'shared',
+      check: 'check',
+      'learn:sv': 'learn (SV)',
+      'learn:da': 'learn (DA)',
+      'learn:no': 'learn (NO)',
+    };
+    if (Object.hasOwn(fallbacks, label)) {
+      return msg(key, fallbacks[label]).text;
+    }
     return label;
+  }
+
+  function conflictKindName(kind) {
+    if (!kind) return '';
+    return msg('v2dict.conflictKind.' + kind, String(kind).replace(/_/g, ' ')).text;
+  }
+
+  function conflictSeverityName(sev) {
+    const key = sev || 'note';
+    return msg('v2dict.conflictSeverity.' + key, key).text;
   }
 
   function toOrtho(text) {
@@ -209,8 +229,16 @@
         ]
       : conflicts;
 
+    const isNonEn = Boolean(localeController?.locale && localeController.locale !== 'en');
+    const refBadgeHtml = isNonEn
+      ? ` <span class="tag v2-ref-tag">${t('v2dict.englishReferenceBadge', 'English reference')}</span>`
+      : '';
+    const refNotesHintHtml = isNonEn
+      ? `<p class="example-note">${t('v2dict.englishReferenceNotesHint', 'Speaker notes below are English reference text.')}</p>`
+      : '';
+
     const conflictHtml = orderedConflicts.length
-      ? `<h3>${t('v2dict.modalConflictsHeading', 'False friends & speaker notes')}</h3>${orderedConflicts.map(c => {
+      ? `<h3>${t('v2dict.modalConflictsHeading', 'False friends & speaker notes')}${refBadgeHtml}</h3>${refNotesHintHtml}${orderedConflicts.map(c => {
           const matchedSpeaker = state.speaker && c.a && Object.hasOwn(c.a, state.speaker);
           const audienceOrder = state.speaker
             ? [state.speaker, ...Object.keys(c.a || {}).filter(k => k !== state.speaker)]
@@ -219,8 +247,10 @@
             .filter(k => c.a && c.a[k])
             .map(k => `<p><strong>${t('v2dict.speakerNoteLabel', '{language} speakers:', { language: audienceName(k) })}</strong> <span lang="en">${esc(c.a[k])}</span></p>`)
             .join('');
-          const kindLabel = `${c.k.replace(/_/g, ' ')} · ${c.s || 'note'}${c.t ? ` · “${toOrtho(c.t)}”` : ''}`;
-          return `<div class="v2-conflict-card${matchedSpeaker ? ' v2-conflict-highlight' : ''}"><div class="v2-conflict-meta" lang="en">${esc(kindLabel)}</div>${notes}</div>`;
+          const kindText = esc(conflictKindName(c.k));
+          const sevText = esc(conflictSeverityName(c.s));
+          const triggerHtml = c.t ? ` · “<span lang="x-skandisk">${esc(toOrtho(c.t))}</span>”` : '';
+          return `<div class="v2-conflict-card${matchedSpeaker ? ' v2-conflict-highlight' : ''}"><div class="v2-conflict-meta">${kindText} · ${sevText}${triggerHtml}</div>${notes}</div>`;
         }).join('')}`
       : '';
 
@@ -241,7 +271,7 @@
       return `<div class="v2-form-card">
         <div class="v2-form-head">
           <strong lang="x-skandisk">${esc(formText)}</strong>
-          ${twin ? `<span class="example-note">${esc(twin)}</span>` : ''}
+          ${twin ? `<span class="example-note" lang="x-skandisk">${esc(twin)}</span>` : ''}
           <span class="tag">${idx === 0 ? t('v2dict.modalPrimary', 'Primary form') : t('v2dict.modalAlternative', 'Accepted alternative')}</span>
           ${morphBadge}
           <span class="v2-ipa-cell">/${esc(af.ipa)}/</span>
@@ -256,8 +286,8 @@
         const corMatch = item.match(/^(.*?) \((COR\.[^)]+)\)$/);
         if (corMatch) {
           const [, word, sid] = corMatch;
-          const corLabel = msg('v2dict.witnessCorRef', 'COR lemma reference').text;
-          return `${esc(word)} (<code>${esc(sid)}</code> · ${esc(corLabel)})`;
+          const corMsg = msg('v2dict.witnessCorRef', 'COR lemma reference');
+          return `${esc(word)} (<code>${esc(sid)}</code> · <span lang="${esc(corMsg.lang)}">${esc(corMsg.text)}</span>)`;
         }
         return esc(item);
       }
@@ -267,15 +297,17 @@
       const meta = [];
       if (sid) meta.push(`<code>${esc(sid)}</code>`);
       if (item.cor || sid.startsWith('COR.')) {
-        meta.push(esc(msg('v2dict.witnessCorRef', 'COR lemma reference').text));
+        const corMsg = msg('v2dict.witnessCorRef', 'COR lemma reference');
+        meta.push(`<span lang="${esc(corMsg.lang)}">${esc(corMsg.text)}</span>`);
       }
       if (item.pt) {
-        meta.push(esc(msg('v2dict.witnessPartial', 'partial').text));
+        const ptMsg = msg('v2dict.witnessPartial', 'partial');
+        meta.push(`<span lang="${esc(ptMsg.lang)}">${esc(ptMsg.text)}</span>`);
       }
       if (Array.isArray(item.ex) && item.ex.length) {
         const exText = item.ex.map(x => `<code>${esc(x)}</code>`).join(', ');
-        const exLabel = msg('v2dict.witnessUsageExamples', 'usage examples: {ids}', { ids: '__IDS__' }).text;
-        meta.push(esc(exLabel).replace('__IDS__', exText));
+        const exMsg = msg('v2dict.witnessUsageExamples', 'usage examples: {ids}', { ids: '__IDS__' });
+        meta.push(`<span lang="${esc(exMsg.lang)}">${esc(exMsg.text).replace('__IDS__', exText)}</span>`);
       }
       return meta.length ? `${word} (${meta.join(' · ')})` : word;
     }
@@ -285,7 +317,7 @@
       const fallbackName = { sv: 'Swedish', da: 'Danish', nb: 'Norwegian Bokmål' }[lang];
       const dictTag = { sv: 'SALDO', da: 'DanNet / COR', nb: 'UiB' }[lang];
       const vals = ((e.se && e.se[lang]) || (e.ne && e.ne[lang]) || []).map(formatWitness).filter(Boolean);
-      return `<dt>${t(nameKey, fallbackName)} (${dictTag})</dt><dd>${vals.join(', ') || '—'}</dd>`;
+      return `<dt>${t(nameKey, fallbackName)} (${dictTag})</dt><dd lang="${lang}">${vals.join(', ') || '—'}</dd>`;
     }).join('');
 
     const audioUrl = assetUrl(`./media/v2/skandisk-v2-${encodeURIComponent(e.id)}.mp3`, v2MediaVersion());
@@ -301,7 +333,7 @@
         <span class="tag">${t('v2dict.modalRankBand', 'Rank #{rank} · Band {band}', { rank: num(e.r), band: num(e.b) })}</span>
         ${altOrtho ? `<span class="tag">${esc(altOrtho)}</span>` : ''}
       </div>
-      <h3>${t('learner.words.meaningHeading', 'Meaning')}</h3>
+      <h3>${t('learner.words.meaningHeading', 'Meaning')}${refBadgeHtml}</h3>
       <p class="definition" lang="en">${esc(e.m)}</p>
       <h3>${t('v2dict.modalAudioHeading', 'Audio (Piper TTS from v2 IPA)')}</h3>
       <audio controls preload="none" aria-label="${esc(listenAria)}" src="${esc(audioUrl)}"></audio>
@@ -344,9 +376,9 @@
         <td lang="en">${esc(e.m)}</td>
         <td class="v2-ipa-cell v2-ipa-col">${esc(ipa)}</td>
         <td class="v2-natives-cell v2-natives-col">
-          <span><b>SV</b> ${esc(sv)}</span>
-          <span><b>DA</b> ${esc(da)}</span>
-          <span><b>NO</b> ${esc(nb)}</span>
+          <span lang="sv"><b>SV</b> ${esc(sv)}</span>
+          <span lang="da"><b>DA</b> ${esc(da)}</span>
+          <span lang="nb"><b>NO</b> ${esc(nb)}</span>
         </td>
         <td class="status-col">${labelMarkup(e.l)}</td>
       </tr>`;

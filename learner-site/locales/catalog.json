@@ -2614,6 +2614,72 @@
           "status": "draft",
           "text": "{language}-fælde ({count})"
         },
+        "v2dict.conflictKind.english_false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "46dded7a94845b89e2a5328cfe7ab69afb52062a7ad565af2932fa556b6c2975",
+          "status": "draft",
+          "text": "Engelsk falsk ven"
+        },
+        "v2dict.conflictKind.false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2ba796d5b7a99a8d7db00499d6044f33f81a08e612d6aeb5720260cf39e6fb39",
+          "status": "draft",
+          "text": "Falsk ven"
+        },
+        "v2dict.conflictKind.homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c8d3bfa534065568caccc8b4cb130d1d18e4d552c7f35ebb6a586aab2589b6b3",
+          "status": "draft",
+          "text": "Homograf"
+        },
+        "v2dict.conflictKind.internal_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf75e93fe2084aa4e829fad4e03409a6a5e53880ed34df740a24a5707bdf3c73",
+          "status": "draft",
+          "text": "Intern homograf"
+        },
+        "v2dict.conflictKind.lookalike": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a454858f74565f00813f923e37f8733e40bc0ab9186a0a3f089e85a60427c25a",
+          "status": "draft",
+          "text": "Forvekslingsord"
+        },
+        "v2dict.conflictKind.near_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "094101de414e5450098b44e5c02bba2e3c5a4b8e8d16cabc44a84e4f8f363250",
+          "status": "draft",
+          "text": "Nær homograf"
+        },
+        "v2dict.conflictKind.register": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bb7234ec12451361e6f35bcbe76de58e4350657fe60d1b96ace0947f59194083",
+          "status": "draft",
+          "text": "Stilniveau"
+        },
+        "v2dict.conflictSeverity.high": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef7c9b15ecdd69083724b84cfdc2100351963488b51b4ea2fcbddf493fbec94",
+          "status": "draft",
+          "text": "høj"
+        },
+        "v2dict.conflictSeverity.low": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6c1ff09db3a73dc4a854f695d20d174a848d55f2d743bab2ee1f8fc75be454f3",
+          "status": "draft",
+          "text": "lav"
+        },
+        "v2dict.conflictSeverity.medium": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c082456a7766e23a18db084cd34b6ff510baef506548b897cc80e9b7d3e121c8",
+          "status": "draft",
+          "text": "middel"
+        },
+        "v2dict.conflictSeverity.note": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "edb465624291e4053c6c5ea4b7eb320dec773e10a57d26b95dcf0564f8e310f8",
+          "status": "draft",
+          "text": "note"
+        },
         "v2dict.conflictsOnly": {
           "evidence_class": "model_proposed",
           "source_sha256": "aae1cb1483f709a62857a435b617fd6406096e31b654493eb0a8bfbdbb8b336f",
@@ -2698,6 +2764,18 @@
           "status": "draft",
           "text": "Ingen begreber matcher filtrene. Ryd et filter eller søg på skandisk, engelsk, svensk, dansk eller norsk."
         },
+        "v2dict.englishReferenceBadge": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b5be5a1243befca1cfbc384c86d291b3530b88a4a5f3601a318d766fd27f1fc4",
+          "status": "draft",
+          "text": "engelsk reference"
+        },
+        "v2dict.englishReferenceNotesHint": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ea1f388c36c03800360a80f8bb52f94397d38161960abe7036450df1a4c73c23",
+          "status": "draft",
+          "text": "Talernoterne nedenfor er referencetekst på engelsk."
+        },
         "v2dict.entryEyebrow": {
           "evidence_class": "model_proposed",
           "source_sha256": "691d3184bdf45e1da84981fc35308cda9881f2d9e5c58bc19134c31674eafc26",
@@ -2733,6 +2811,24 @@
           "source_sha256": "20f65c28671b40937c5bf23acc7c6f37e5a5ec0622e347b57685725df5ba9e50",
           "status": "draft",
           "text": "tjek"
+        },
+        "v2dict.label.learn_da": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e4d7c8ed419fafc980abf69b3e431dff2e1e3f9a3aaf3a22492a989059c1fd7c",
+          "status": "draft",
+          "text": "lær (DA)"
+        },
+        "v2dict.label.learn_no": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ecec22e043a3148a7b41be78c1d31695a5f812c24216ef9e4bf99e427f249d7f",
+          "status": "draft",
+          "text": "lær (NO)"
+        },
+        "v2dict.label.learn_sv": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad60c5b467f3643c9d6747c71a62b28265570e3b68240f56d27aaa248262872a",
+          "status": "draft",
+          "text": "lær (SV)"
         },
         "v2dict.label.shared": {
           "evidence_class": "model_proposed",
@@ -5854,6 +5950,72 @@
           "status": "source",
           "text": "{language} trap ({count})"
         },
+        "v2dict.conflictKind.english_false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "46dded7a94845b89e2a5328cfe7ab69afb52062a7ad565af2932fa556b6c2975",
+          "status": "source",
+          "text": "English false friend"
+        },
+        "v2dict.conflictKind.false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2ba796d5b7a99a8d7db00499d6044f33f81a08e612d6aeb5720260cf39e6fb39",
+          "status": "source",
+          "text": "False friend"
+        },
+        "v2dict.conflictKind.homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c8d3bfa534065568caccc8b4cb130d1d18e4d552c7f35ebb6a586aab2589b6b3",
+          "status": "source",
+          "text": "Homograph"
+        },
+        "v2dict.conflictKind.internal_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf75e93fe2084aa4e829fad4e03409a6a5e53880ed34df740a24a5707bdf3c73",
+          "status": "source",
+          "text": "Internal homograph"
+        },
+        "v2dict.conflictKind.lookalike": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a454858f74565f00813f923e37f8733e40bc0ab9186a0a3f089e85a60427c25a",
+          "status": "source",
+          "text": "Lookalike"
+        },
+        "v2dict.conflictKind.near_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "094101de414e5450098b44e5c02bba2e3c5a4b8e8d16cabc44a84e4f8f363250",
+          "status": "source",
+          "text": "Near homograph"
+        },
+        "v2dict.conflictKind.register": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bb7234ec12451361e6f35bcbe76de58e4350657fe60d1b96ace0947f59194083",
+          "status": "source",
+          "text": "Register"
+        },
+        "v2dict.conflictSeverity.high": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef7c9b15ecdd69083724b84cfdc2100351963488b51b4ea2fcbddf493fbec94",
+          "status": "source",
+          "text": "high"
+        },
+        "v2dict.conflictSeverity.low": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6c1ff09db3a73dc4a854f695d20d174a848d55f2d743bab2ee1f8fc75be454f3",
+          "status": "source",
+          "text": "low"
+        },
+        "v2dict.conflictSeverity.medium": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c082456a7766e23a18db084cd34b6ff510baef506548b897cc80e9b7d3e121c8",
+          "status": "source",
+          "text": "medium"
+        },
+        "v2dict.conflictSeverity.note": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "edb465624291e4053c6c5ea4b7eb320dec773e10a57d26b95dcf0564f8e310f8",
+          "status": "source",
+          "text": "note"
+        },
         "v2dict.conflictsOnly": {
           "evidence_class": "model_proposed",
           "source_sha256": "aae1cb1483f709a62857a435b617fd6406096e31b654493eb0a8bfbdbb8b336f",
@@ -5938,6 +6100,18 @@
           "status": "source",
           "text": "No concepts match these filters. Try clearing a filter or searching in Skandisk, English, Swedish, Danish, or Norwegian."
         },
+        "v2dict.englishReferenceBadge": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b5be5a1243befca1cfbc384c86d291b3530b88a4a5f3601a318d766fd27f1fc4",
+          "status": "source",
+          "text": "English reference"
+        },
+        "v2dict.englishReferenceNotesHint": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ea1f388c36c03800360a80f8bb52f94397d38161960abe7036450df1a4c73c23",
+          "status": "source",
+          "text": "Speaker notes below are English reference text."
+        },
         "v2dict.entryEyebrow": {
           "evidence_class": "model_proposed",
           "source_sha256": "691d3184bdf45e1da84981fc35308cda9881f2d9e5c58bc19134c31674eafc26",
@@ -5973,6 +6147,24 @@
           "source_sha256": "20f65c28671b40937c5bf23acc7c6f37e5a5ec0622e347b57685725df5ba9e50",
           "status": "source",
           "text": "check"
+        },
+        "v2dict.label.learn_da": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e4d7c8ed419fafc980abf69b3e431dff2e1e3f9a3aaf3a22492a989059c1fd7c",
+          "status": "source",
+          "text": "learn (DA)"
+        },
+        "v2dict.label.learn_no": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ecec22e043a3148a7b41be78c1d31695a5f812c24216ef9e4bf99e427f249d7f",
+          "status": "source",
+          "text": "learn (NO)"
+        },
+        "v2dict.label.learn_sv": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad60c5b467f3643c9d6747c71a62b28265570e3b68240f56d27aaa248262872a",
+          "status": "source",
+          "text": "learn (SV)"
         },
         "v2dict.label.shared": {
           "evidence_class": "model_proposed",
@@ -9094,6 +9286,72 @@
           "status": "draft",
           "text": "{language}-felle ({count})"
         },
+        "v2dict.conflictKind.english_false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "46dded7a94845b89e2a5328cfe7ab69afb52062a7ad565af2932fa556b6c2975",
+          "status": "draft",
+          "text": "Engelsk falsk venn"
+        },
+        "v2dict.conflictKind.false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2ba796d5b7a99a8d7db00499d6044f33f81a08e612d6aeb5720260cf39e6fb39",
+          "status": "draft",
+          "text": "Falsk venn"
+        },
+        "v2dict.conflictKind.homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c8d3bfa534065568caccc8b4cb130d1d18e4d552c7f35ebb6a586aab2589b6b3",
+          "status": "draft",
+          "text": "Homograf"
+        },
+        "v2dict.conflictKind.internal_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf75e93fe2084aa4e829fad4e03409a6a5e53880ed34df740a24a5707bdf3c73",
+          "status": "draft",
+          "text": "Intern homograf"
+        },
+        "v2dict.conflictKind.lookalike": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a454858f74565f00813f923e37f8733e40bc0ab9186a0a3f089e85a60427c25a",
+          "status": "draft",
+          "text": "Forvekslingsord"
+        },
+        "v2dict.conflictKind.near_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "094101de414e5450098b44e5c02bba2e3c5a4b8e8d16cabc44a84e4f8f363250",
+          "status": "draft",
+          "text": "Nær homograf"
+        },
+        "v2dict.conflictKind.register": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bb7234ec12451361e6f35bcbe76de58e4350657fe60d1b96ace0947f59194083",
+          "status": "draft",
+          "text": "Stilnivå"
+        },
+        "v2dict.conflictSeverity.high": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef7c9b15ecdd69083724b84cfdc2100351963488b51b4ea2fcbddf493fbec94",
+          "status": "draft",
+          "text": "høy"
+        },
+        "v2dict.conflictSeverity.low": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6c1ff09db3a73dc4a854f695d20d174a848d55f2d743bab2ee1f8fc75be454f3",
+          "status": "draft",
+          "text": "lav"
+        },
+        "v2dict.conflictSeverity.medium": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c082456a7766e23a18db084cd34b6ff510baef506548b897cc80e9b7d3e121c8",
+          "status": "draft",
+          "text": "middels"
+        },
+        "v2dict.conflictSeverity.note": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "edb465624291e4053c6c5ea4b7eb320dec773e10a57d26b95dcf0564f8e310f8",
+          "status": "draft",
+          "text": "merknad"
+        },
         "v2dict.conflictsOnly": {
           "evidence_class": "model_proposed",
           "source_sha256": "aae1cb1483f709a62857a435b617fd6406096e31b654493eb0a8bfbdbb8b336f",
@@ -9178,6 +9436,18 @@
           "status": "draft",
           "text": "Ingen begreper passer filtrene. Fjern et filter eller søk på skandisk, engelsk, svensk, dansk eller norsk."
         },
+        "v2dict.englishReferenceBadge": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b5be5a1243befca1cfbc384c86d291b3530b88a4a5f3601a318d766fd27f1fc4",
+          "status": "draft",
+          "text": "engelsk referanse"
+        },
+        "v2dict.englishReferenceNotesHint": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ea1f388c36c03800360a80f8bb52f94397d38161960abe7036450df1a4c73c23",
+          "status": "draft",
+          "text": "Talermerknadene nedenfor er referansetekst på engelsk."
+        },
         "v2dict.entryEyebrow": {
           "evidence_class": "model_proposed",
           "source_sha256": "691d3184bdf45e1da84981fc35308cda9881f2d9e5c58bc19134c31674eafc26",
@@ -9213,6 +9483,24 @@
           "source_sha256": "20f65c28671b40937c5bf23acc7c6f37e5a5ec0622e347b57685725df5ba9e50",
           "status": "draft",
           "text": "sjekk"
+        },
+        "v2dict.label.learn_da": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e4d7c8ed419fafc980abf69b3e431dff2e1e3f9a3aaf3a22492a989059c1fd7c",
+          "status": "draft",
+          "text": "lær (DA)"
+        },
+        "v2dict.label.learn_no": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ecec22e043a3148a7b41be78c1d31695a5f812c24216ef9e4bf99e427f249d7f",
+          "status": "draft",
+          "text": "lær (NO)"
+        },
+        "v2dict.label.learn_sv": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad60c5b467f3643c9d6747c71a62b28265570e3b68240f56d27aaa248262872a",
+          "status": "draft",
+          "text": "lær (SV)"
         },
         "v2dict.label.shared": {
           "evidence_class": "model_proposed",
@@ -12334,6 +12622,72 @@
           "status": "draft",
           "text": "{language}-felle ({count})"
         },
+        "v2dict.conflictKind.english_false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "46dded7a94845b89e2a5328cfe7ab69afb52062a7ad565af2932fa556b6c2975",
+          "status": "draft",
+          "text": "Engelsk falsk venn"
+        },
+        "v2dict.conflictKind.false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2ba796d5b7a99a8d7db00499d6044f33f81a08e612d6aeb5720260cf39e6fb39",
+          "status": "draft",
+          "text": "Falsk venn"
+        },
+        "v2dict.conflictKind.homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c8d3bfa534065568caccc8b4cb130d1d18e4d552c7f35ebb6a586aab2589b6b3",
+          "status": "draft",
+          "text": "Homograf"
+        },
+        "v2dict.conflictKind.internal_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf75e93fe2084aa4e829fad4e03409a6a5e53880ed34df740a24a5707bdf3c73",
+          "status": "draft",
+          "text": "Intern homograf"
+        },
+        "v2dict.conflictKind.lookalike": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a454858f74565f00813f923e37f8733e40bc0ab9186a0a3f089e85a60427c25a",
+          "status": "draft",
+          "text": "Forvekslingsord"
+        },
+        "v2dict.conflictKind.near_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "094101de414e5450098b44e5c02bba2e3c5a4b8e8d16cabc44a84e4f8f363250",
+          "status": "draft",
+          "text": "Nær homograf"
+        },
+        "v2dict.conflictKind.register": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bb7234ec12451361e6f35bcbe76de58e4350657fe60d1b96ace0947f59194083",
+          "status": "draft",
+          "text": "Stilnivå"
+        },
+        "v2dict.conflictSeverity.high": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef7c9b15ecdd69083724b84cfdc2100351963488b51b4ea2fcbddf493fbec94",
+          "status": "draft",
+          "text": "høy"
+        },
+        "v2dict.conflictSeverity.low": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6c1ff09db3a73dc4a854f695d20d174a848d55f2d743bab2ee1f8fc75be454f3",
+          "status": "draft",
+          "text": "lav"
+        },
+        "v2dict.conflictSeverity.medium": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c082456a7766e23a18db084cd34b6ff510baef506548b897cc80e9b7d3e121c8",
+          "status": "draft",
+          "text": "middels"
+        },
+        "v2dict.conflictSeverity.note": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "edb465624291e4053c6c5ea4b7eb320dec773e10a57d26b95dcf0564f8e310f8",
+          "status": "draft",
+          "text": "merknad"
+        },
         "v2dict.conflictsOnly": {
           "evidence_class": "model_proposed",
           "source_sha256": "aae1cb1483f709a62857a435b617fd6406096e31b654493eb0a8bfbdbb8b336f",
@@ -12418,6 +12772,18 @@
           "status": "draft",
           "text": "Ingen begreper passer filtrene. Fjern et filter eller søk på skandisk, engelsk, svensk, dansk eller norsk."
         },
+        "v2dict.englishReferenceBadge": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b5be5a1243befca1cfbc384c86d291b3530b88a4a5f3601a318d766fd27f1fc4",
+          "status": "draft",
+          "text": "engelsk referanse"
+        },
+        "v2dict.englishReferenceNotesHint": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ea1f388c36c03800360a80f8bb52f94397d38161960abe7036450df1a4c73c23",
+          "status": "draft",
+          "text": "Talermerknadene nedenfor er referansetekst på engelsk."
+        },
         "v2dict.entryEyebrow": {
           "evidence_class": "model_proposed",
           "source_sha256": "691d3184bdf45e1da84981fc35308cda9881f2d9e5c58bc19134c31674eafc26",
@@ -12453,6 +12819,24 @@
           "source_sha256": "20f65c28671b40937c5bf23acc7c6f37e5a5ec0622e347b57685725df5ba9e50",
           "status": "draft",
           "text": "sjekk"
+        },
+        "v2dict.label.learn_da": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e4d7c8ed419fafc980abf69b3e431dff2e1e3f9a3aaf3a22492a989059c1fd7c",
+          "status": "draft",
+          "text": "lær (DA)"
+        },
+        "v2dict.label.learn_no": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ecec22e043a3148a7b41be78c1d31695a5f812c24216ef9e4bf99e427f249d7f",
+          "status": "draft",
+          "text": "lær (NO)"
+        },
+        "v2dict.label.learn_sv": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad60c5b467f3643c9d6747c71a62b28265570e3b68240f56d27aaa248262872a",
+          "status": "draft",
+          "text": "lær (SV)"
         },
         "v2dict.label.shared": {
           "evidence_class": "model_proposed",
@@ -15574,6 +15958,72 @@
           "status": "draft",
           "text": "{language}-fälla ({count})"
         },
+        "v2dict.conflictKind.english_false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "46dded7a94845b89e2a5328cfe7ab69afb52062a7ad565af2932fa556b6c2975",
+          "status": "draft",
+          "text": "Engelsk falsk vän"
+        },
+        "v2dict.conflictKind.false_friend": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "2ba796d5b7a99a8d7db00499d6044f33f81a08e612d6aeb5720260cf39e6fb39",
+          "status": "draft",
+          "text": "Falsk vän"
+        },
+        "v2dict.conflictKind.homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c8d3bfa534065568caccc8b4cb130d1d18e4d552c7f35ebb6a586aab2589b6b3",
+          "status": "draft",
+          "text": "Homograf"
+        },
+        "v2dict.conflictKind.internal_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bf75e93fe2084aa4e829fad4e03409a6a5e53880ed34df740a24a5707bdf3c73",
+          "status": "draft",
+          "text": "Intern homograf"
+        },
+        "v2dict.conflictKind.lookalike": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a454858f74565f00813f923e37f8733e40bc0ab9186a0a3f089e85a60427c25a",
+          "status": "draft",
+          "text": "Förväxlingsord"
+        },
+        "v2dict.conflictKind.near_homograph": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "094101de414e5450098b44e5c02bba2e3c5a4b8e8d16cabc44a84e4f8f363250",
+          "status": "draft",
+          "text": "Nära homograf"
+        },
+        "v2dict.conflictKind.register": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "bb7234ec12451361e6f35bcbe76de58e4350657fe60d1b96ace0947f59194083",
+          "status": "draft",
+          "text": "Stilnivå"
+        },
+        "v2dict.conflictSeverity.high": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6ef7c9b15ecdd69083724b84cfdc2100351963488b51b4ea2fcbddf493fbec94",
+          "status": "draft",
+          "text": "hög"
+        },
+        "v2dict.conflictSeverity.low": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "6c1ff09db3a73dc4a854f695d20d174a848d55f2d743bab2ee1f8fc75be454f3",
+          "status": "draft",
+          "text": "låg"
+        },
+        "v2dict.conflictSeverity.medium": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c082456a7766e23a18db084cd34b6ff510baef506548b897cc80e9b7d3e121c8",
+          "status": "draft",
+          "text": "medel"
+        },
+        "v2dict.conflictSeverity.note": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "edb465624291e4053c6c5ea4b7eb320dec773e10a57d26b95dcf0564f8e310f8",
+          "status": "draft",
+          "text": "not"
+        },
         "v2dict.conflictsOnly": {
           "evidence_class": "model_proposed",
           "source_sha256": "aae1cb1483f709a62857a435b617fd6406096e31b654493eb0a8bfbdbb8b336f",
@@ -15658,6 +16108,18 @@
           "status": "draft",
           "text": "Inga begrepp matchar filtren. Rensa ett filter eller sök på skandisk, engelska, svenska, danska eller norska."
         },
+        "v2dict.englishReferenceBadge": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "b5be5a1243befca1cfbc384c86d291b3530b88a4a5f3601a318d766fd27f1fc4",
+          "status": "draft",
+          "text": "engelsk referens"
+        },
+        "v2dict.englishReferenceNotesHint": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ea1f388c36c03800360a80f8bb52f94397d38161960abe7036450df1a4c73c23",
+          "status": "draft",
+          "text": "Talarnoterna nedan är referenstext på engelska."
+        },
         "v2dict.entryEyebrow": {
           "evidence_class": "model_proposed",
           "source_sha256": "691d3184bdf45e1da84981fc35308cda9881f2d9e5c58bc19134c31674eafc26",
@@ -15693,6 +16155,24 @@
           "source_sha256": "20f65c28671b40937c5bf23acc7c6f37e5a5ec0622e347b57685725df5ba9e50",
           "status": "draft",
           "text": "kontrollera"
+        },
+        "v2dict.label.learn_da": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "e4d7c8ed419fafc980abf69b3e431dff2e1e3f9a3aaf3a22492a989059c1fd7c",
+          "status": "draft",
+          "text": "lär (DA)"
+        },
+        "v2dict.label.learn_no": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ecec22e043a3148a7b41be78c1d31695a5f812c24216ef9e4bf99e427f249d7f",
+          "status": "draft",
+          "text": "lär (NO)"
+        },
+        "v2dict.label.learn_sv": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "ad60c5b467f3643c9d6747c71a62b28265570e3b68240f56d27aaa248262872a",
+          "status": "draft",
+          "text": "lär (SV)"
         },
         "v2dict.label.shared": {
           "evidence_class": "model_proposed",

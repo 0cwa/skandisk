@@ -1144,6 +1144,167 @@ async function checkVariant(audit, expectedSeq, forbidden) {
         result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+    def test_project_locale_modal_localizes_conflicts_status_labels_and_language_tags(self):
+        self.assertIsNotNone(shutil.which("node"))
+        script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const catalog = JSON.parse(fs.readFileSync('./learner-site/locales/catalog.json', 'utf8'));
+const loc = require('./learner-site/localization.js');
+const v2DictCode = fs.readFileSync('./learner-site/v2-dictionary.js', 'utf8');
+
+const payload = {
+  schema: 'skandisk_v2_site_dictionary_v1',
+  source_dictionary_sha256: 'deadbeef12345678',
+  audit_details: { recheck: false, borderline_count: 0, method: 'Hash draw' },
+  summary: {
+    concepts: 3,
+    accepted_forms: 3,
+    labels: { 'learn:sv': 1, 'learn:da': 1, 'learn:no': 1 },
+    morphology: { cells: 3, null_cells: 0 },
+    ipa: { forms: 3, null: 0 },
+    coverage: { top_100: { concepts: { found: 3, of: 3, rate: 1.0 } } },
+    conflicts: { entries_with_conflicts: 1 },
+    audit: { auditor: 'Claude Opus 5.6 (independent blind review, Round 11)', round: 11, rows: 200, error_rows: 4, error_rate: 0.02, limit: 0.05 },
+  },
+  entries: [
+    {
+      id: 'c_cf_test', r: 1, b: 1, p: 'A', m: 'married', f: 'gift', l: 'learn:sv',
+      af: [{ f: 'gift', ipa: 'ˈjɪft', cl: 'regular', sl: { common: 'gift' } }],
+      ne: { sv: ['gift'], da: ['gift'], nb: ['gift'] },
+      se: {
+        sv: ['gift (gift..1)'],
+        da: [{ w: 'gift', id: 'COR.12345', pt: true, ex: ['sense-99'], cor: true }],
+        nb: ['gift (19587:2)'],
+      },
+      cf: [
+        { k: 'false_friend', s: 'high', t: 'gift', a: { sv: 'False friend note in English.' } },
+        { k: 'internal_homograph', s: 'medium', t: 'gift', a: { da: 'Internal homograph note in English.' } },
+        { k: 'english_false_friend', s: 'low', t: 'gift', a: { en: 'English false friend note in English.' } },
+        { k: 'register', s: 'high', t: 'tøs', a: { no: 'Register note in English.' } },
+      ],
+    },
+    {
+      id: 'c_da_test', r: 2, b: 1, p: 'ADV', m: 'maybe', f: 'kanske', l: 'learn:da',
+      af: [{ f: 'kanske', ipa: 'ˈkɑn.skə', cl: 'invariable', sl: { base: 'kanske' } }],
+      ne: { sv: ['kanske'], da: ['måske'], nb: ['kanskje'] },
+      se: { sv: ['kanske (kanske..1)'], da: ['måske (sense-1)'], nb: ['kanskje (1:1)'] },
+    },
+    {
+      id: 'c_no_test', r: 3, b: 1, p: 'ADV', m: 'now', f: 'nu', l: 'learn:no',
+      af: [{ f: 'nu', ipa: 'ˈnʉː', cl: 'invariable', sl: { base: 'nu' } }],
+      ne: { sv: ['nu'], da: ['nu'], nb: ['nå'] },
+      se: { sv: ['nu (nu..1)'], da: ['nu (sense-2)'], nb: ['nå (2:1)'] },
+    },
+  ],
+};
+
+function makeEl(id = '') {
+  return {
+    id, innerHTML: '', textContent: '', value: '', checked: false, open: false, hidden: false,
+    dataset: {}, attrs: {}, classList: { add() {}, remove() {}, toggle() {} },
+    listeners: {},
+    addEventListener(k, fn) { (this.listeners[k] ??= []).push(fn); },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    replaceChildren() {},
+    append() {},
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+    focus() {},
+    getBoundingClientRect() { return { left: 0, right: 100, top: 0, bottom: 100 }; },
+  };
+}
+
+(async () => {
+  const byElId = {
+    'v2-main': makeEl('v2-main'), 'v2-dialog': makeEl('v2-dialog'), 'v2-dialog-content': makeEl('v2-dialog-content'),
+    'v2-results': makeEl('v2-results'), 'v2-close': makeEl('v2-close'), 'v2-ortho-ae': makeEl('v2-ortho-ae'),
+    'v2-ortho-ao': makeEl('v2-ortho-ao'), 'v2-speaker': makeEl('v2-speaker'), 'v2-conflicts-only': makeEl('v2-conflicts-only'),
+    'v2-search': makeEl('v2-search'), 'v2-pos': makeEl('v2-pos'), 'v2-band': makeEl('v2-band'), 'v2-label': makeEl('v2-label'),
+  };
+  const doc = {
+    baseURI: 'https://example.invalid/dictionary.html?lang=project',
+    documentElement: { dataset: { assetVersion: 'v2' }, lang: 'x-skandisk' },
+    getElementById: id => byElId[id] || makeEl(id),
+    querySelector: () => null, querySelectorAll: () => [], createElement: tag => makeEl(tag),
+    addEventListener() {}, dispatchEvent() {},
+  };
+  const env = {
+    document: doc,
+    location: { href: 'https://example.invalid/dictionary.html?lang=project&id=c_cf_test', search: '?lang=project&id=c_cf_test', hash: '' },
+    history: { state: null, replaceState() {} }, navigator: { languages: ['en'] },
+    CustomEvent: function(t, i) { this.type = t; this.detail = i?.detail; },
+  };
+  const ctrl = loc.createController(catalog, env);
+  const ctx = {
+    window: { UscanLocalization: { ...loc, ready: async () => ctrl }, addEventListener() {} },
+    document: doc, location: env.location,
+    fetch: async () => ({ ok: true, json: async () => payload }),
+    Audio: function() { return { play: async () => {}, pause: () => {} }; },
+    addEventListener() {}, URLSearchParams, Promise, Map, Set, Number, String, Object, Array, Math, encodeURIComponent,
+  };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(v2DictCode, ctx);
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+
+  const mainHtml = byElId['v2-main'].innerHTML;
+  const resultsHtml = byElId['v2-results'].innerHTML;
+  const modalHtml = byElId['v2-dialog-content'].innerHTML;
+
+  // Verify learn:sv, learn:da, learn:no are localized in project locale (both filter dropdown and table/modal tags)
+  const prMsgs = catalog.locales.project.messages;
+  for (const labelKey of ['v2dict.label.learn_sv', 'v2dict.label.learn_da', 'v2dict.label.learn_no']) {
+    const expected = prMsgs[labelKey].text;
+    assert.ok(mainHtml.includes(`>${expected}</option>`), `v2-label filter missing localized ${labelKey}: ${expected}`);
+    assert.ok(resultsHtml.includes(`>${expected}</span>`), `table missing localized ${labelKey}: ${expected}`);
+  }
+  assert.ok(!resultsHtml.includes('>learn:sv<'), 'raw learn:sv leaked in table');
+  assert.ok(!resultsHtml.includes('>learn:da<'), 'raw learn:da leaked in table');
+  assert.ok(!resultsHtml.includes('>learn:no<'), 'raw learn:no leaked in table');
+
+  // Verify table SV/DA/NO spans carry explicit source lang tags
+  assert.ok(resultsHtml.includes('<span lang="sv"><b>SV</b> gift</span>'), 'table missing lang="sv"');
+  assert.ok(resultsHtml.includes('<span lang="da"><b>DA</b> gift</span>'), 'table missing lang="da"');
+  assert.ok(resultsHtml.includes('<span lang="nb"><b>NO</b> gift</span>'), 'table missing lang="nb"');
+
+  // Verify .v2-conflict-meta uses localized Skandisk labels, does NOT carry lang="en", and wraps c.t in lang="x-skandisk"
+  const metaMatches = [...modalHtml.matchAll(/<div class="v2-conflict-meta"([^>]*)>([\s\S]*?)<\/div>/g)];
+  assert.equal(metaMatches.length, 4, 'expected 4 conflict cards');
+  for (const [full, attrs, inner] of metaMatches) {
+    assert.ok(!attrs.includes('lang="en"'), `conflict meta must not carry lang="en": ${full}`);
+    assert.ok(inner.includes('<span lang="x-skandisk">'), `conflict meta must wrap trigger form in lang="x-skandisk": ${full}`);
+    for (const rawEn of ['false friend', 'internal homograph', 'english false friend', '· high', '· medium', '· low', '· note']) {
+      assert.ok(!inner.toLowerCase().includes(rawEn), `raw English "${rawEn}" leaked into conflict meta: ${full}`);
+    }
+  }
+  assert.ok(metaMatches[0][2].includes(`${prMsgs['v2dict.conflictKind.false_friend'].text} · ${prMsgs['v2dict.conflictSeverity.high'].text}`));
+  assert.ok(metaMatches[1][2].includes(`${prMsgs['v2dict.conflictKind.internal_homograph'].text} · ${prMsgs['v2dict.conflictSeverity.medium'].text}`));
+  assert.ok(metaMatches[2][2].includes(`${prMsgs['v2dict.conflictKind.english_false_friend'].text} · ${prMsgs['v2dict.conflictSeverity.low'].text}`));
+  assert.ok(metaMatches[3][2].includes(`${prMsgs['v2dict.conflictKind.register'].text} · ${prMsgs['v2dict.conflictSeverity.high'].text}`));
+  assert.ok(metaMatches[3][2].includes('<span lang="x-skandisk">tøs</span>'));
+
+  // Verify English meaning & notes keep lang="en" and localized English-reference badge/hint are present
+  assert.ok(modalHtml.includes('<p class="definition" lang="en">married</p>'), 'meaning must carry lang="en"');
+  assert.ok(modalHtml.includes('<span lang="en">False friend note in English.</span>'), 'speaker note must carry lang="en"');
+  assert.ok(modalHtml.includes(prMsgs['v2dict.englishReferenceBadge'].text), 'missing localized English reference badge');
+  assert.ok(modalHtml.includes(prMsgs['v2dict.englishReferenceNotesHint'].text), 'missing localized English reference notes hint');
+
+  // Verify source dictionary witness <dd> carry explicit source langs while provenance tags keep x-skandisk
+  assert.ok(modalHtml.includes('<dd lang="sv">gift (gift..1)</dd>'), 'sourcesHtml missing lang="sv"');
+  assert.ok(modalHtml.includes('<dd lang="da">gift (<code>COR.12345</code> · <span lang="x-skandisk">COR-lemmahenvisning</span> · <span lang="x-skandisk">delvis</span> · <span lang="x-skandisk">brukseksempler: <code>sense-99</code></span>)</dd>'), 'sourcesHtml missing lang="da" with x-skandisk provenance tags');
+  assert.ok(modalHtml.includes('<dd lang="nb">gift (19587:2)</dd>'), 'sourcesHtml missing lang="nb"');
+})();
+"""
+        result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
