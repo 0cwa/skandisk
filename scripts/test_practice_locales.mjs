@@ -90,6 +90,7 @@ for (const lang of selected) {
   });
   test(lang + ' generates supported word practice directly from the screened feed', t => {
     const counts = {read: 0, write: 0, listen: 0, form: 0};
+    const prompts = {read: new Set(), write: new Set()};
     for (const entry of data.entries.values()) {
       for (const role of notices(entry, lang)) assert.ok(locale.ui.localNames[role.where], role.where);
       for (const skill of keys(counts)) {
@@ -99,6 +100,15 @@ for (const lang of selected) {
         assert.ok(task.answers.length && task.question && !task.question.includes('undefined'));
         if (skill === 'listen') assert.equal(task.audio.id, entry.id);
         else if (skill === 'write') assert.deepEqual(task.answers, entry.af.map(af => af.f));
+        if (Object.hasOwn(prompts, skill)) {
+          const possible = lang === 'project' ? 1 : entry.screen[skill][lang].length;
+          for (let turn = 0; turn < possible; turn++) {
+            const generated = wordTask(data, locale, entry, skill, turn);
+            assert.ok(generated.answers.every(answer => judge(generated, answer).correct));
+            const text = generated.nativePrompt || generated.passage.join(' ');
+            prompts[skill].add(generated.question + '\n' + normalized(text, skill === 'read' || lang === 'project'));
+          }
+        }
         if (skill === 'read' && lang === 'project') {
           const item = route.vocabulary[entry.id];
           assert.ok(item.meaning && item.gap.split('___').length === 2, entry.id);
@@ -119,7 +129,7 @@ for (const lang of selected) {
       assert.equal(counts.read, keys(route.vocabulary).length);
       assert.equal(counts.write, counts.read);
     } else assert.ok(counts.read > 1000 && counts.write > 1000);
-    t.diagnostic(JSON.stringify(counts));
+    t.diagnostic(JSON.stringify({concepts: counts, readingPrompts: prompts.read.size, writingPrompts: prompts.write.size}));
   });
 
   test(lang + ' contrasts distinct primary clips and uses each phrase’s own transcript', () => {

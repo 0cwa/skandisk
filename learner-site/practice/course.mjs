@@ -2,7 +2,7 @@ import {scenes, probes} from './scenes.mjs';
 import {stages, placements} from './progress.mjs';
 import {rounds, skills, strong} from './schedule.mjs';
 
-export const languages = {en: 'English'};
+export const languages = {en: 'English', sv: 'Svenska', da: 'Dansk'};
 export const htmlLang = lang => lang === 'project' ? 'x-skandisk' : lang;
 export const audience = lang => lang === 'nb' ? 'no' : lang;
 export const spelling = (text, set) => set === 'a_o'

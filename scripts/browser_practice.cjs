@@ -25,6 +25,9 @@ const server = http.createServer(async (req, res) => {
     assert.ok(file.startsWith(site + path.sep));
     requests.push(req.url);
     let bytes = await fs.readFile(file);
+    if (relative === '/practice/index.html' && revision === 'old') {
+      bytes = bytes.toString().replace('<body>', '<body data-package="prior">');
+    }
     if (relative === '/practice/precache.js' && revision !== 'current') {
       bytes = bytes.toString().replace(/self.courseRevision = ".+?";/, 'self.courseRevision = "' + revision + '";')
         + (revision === 'broken' ? '\nself.courseFiles.push("./not-yet-published.json");' : '');
@@ -69,7 +72,10 @@ const fits = async () => {
   const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   assert.ok(size[0] <= size[1] + 1, 'Viewport overflow ' + size);
   const clipped = await page.locator('a,button,input:not([type=checkbox],[type=file]),select,summary').evaluateAll(nodes =>
-    nodes.filter(e => e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 43)
+    nodes.filter(e => {
+      const {height, width} = e.getBoundingClientRect();
+      return height > 0 && Math.min(height, width) < 43;
+    })
       .map(e => e.textContent.trim().slice(0, 40)));
   assert.deepEqual(clipped, []);
 };
@@ -238,6 +244,7 @@ async function advanced() {
     await context.setOffline(true);
     await page.reload();
     await wait('Who will arrive today?');
+    assert.equal(await page.locator('body').getAttribute('data-package'), 'prior');
     await wait('Ready offline');
     await context.setOffline(false);
     revision = 'current';
@@ -258,6 +265,7 @@ async function advanced() {
     page = await context.newPage();
     monitor(page);
     await go('word/c_d56f9ad94d');
+    assert.equal(await page.locator('body').getAttribute('data-package'), null);
     assert.match(await text(), /omtale/);
     assert.match(await text(), /nevne/);
     await go('word/c_125a7a241f');
@@ -404,6 +412,7 @@ async function advanced() {
     await go('settings');
     assert.equal(count(await exportFile()), before + 1);
   });
+  await languageJourneys();
 }
 
 async function spellingLinks() {
@@ -661,4 +670,203 @@ async function listeningLab() {
     assert.equal(Object.values(after.days).at(-1).guided, Object.values(before.days).at(-1).guided + 4);
   });
   await context.setOffline(false);
+}
+
+// Exercise the compiled language modules at real entry points. The English
+// journeys above use independently specified answers. Here we also verify
+// every registered route against the questions and keys its author supplied.
+async function languageJourneys() {
+  const {pathToFileURL} = require('node:url');
+  const courseModule = file => import(pathToFileURL(path.join(site, 'practice', file + '.mjs')));
+  const {languages, makeCatalog, routeSteps, sceneTask, spelling, htmlLang} = await courseModule('course');
+  const {newProgress, probeGoals} = await courseModule('schedule');
+  const read = async file => JSON.parse(await fs.readFile(path.join(site, file)));
+  const data = makeCatalog(await read('data/v2-dictionary.json'), await read('practice/data/evidence.json'),
+    (await read('lessons-v2.json')).lessons);
+
+  async function visit(name) {
+    await page.evaluate(hash => { location.hash = hash; }, name);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  }
+  async function fresh(options) {
+    await context.close();
+    context = await browser.newContext({reducedMotion: 'reduce', acceptDownloads: true, ...options});
+    page = await context.newPage();
+    monitor(page);
+  }
+
+  if (languages.sv) await check('the historical guide retains Swedish, completed lessons, learned words and quiz history', async () => {
+    await fresh({});
+    const records = {
+      'uscan-ui-locale-v1': 'sv',
+      'uscan-historical-v1-learning-v1': JSON.stringify({
+        completed: ['first-words', 'spelling'],
+        learned: ['pronoun.1sg.subject:jeg', 'pronoun.2sg.subject:du'],
+        quizAnswers: {'first-words': 0, spelling: 1},
+      }),
+    };
+    await page.addInitScript(records => {
+      if (!sessionStorage.getItem('seeded')) {
+        for (const [k,v] of Object.entries(records)) localStorage.setItem(k, v);
+        sessionStorage.setItem('seeded', '1');
+      }
+    }, records);
+    await page.goto(origin + '/practice/#settings');
+    const {ui} = await courseModule('locales/ui.sv');
+    await wait(ui.settingsTitle);
+    const saved = await exportFile();
+    assert.deepEqual(saved.history, ['first-words', 'spelling']);
+    assert.deepEqual(saved.cards, {});
+    await page.locator('#lang').selectOption('en');
+    await wait('Saved in this browser');
+    await page.goto(origin + '/practice/#go/hello');
+    await wait('Who speaks first?');
+    assert.match(await text(), /already seen/);
+    await click('Liv');
+    await action('next');
+    await action('pass');
+    await enter('jeg');
+    await wait('Saved in this browser');
+    assert.deepEqual(await page.evaluate(records =>
+      Object.fromEntries(Object.keys(records).map(k => [k, localStorage.getItem(k)])), records), records);
+  });
+
+  for (const lang of Object.keys(languages)) {
+    const {ui} = await courseModule('locales/ui.' + lang);
+    const locale = {lang, ui, ...await courseModule('locales/route.' + lang)};
+    for (const width of [375, 1200]) {
+      const mode = width === 375 ? 'a_o' : 'ae_oe';
+      const sk = value => spelling(value, mode);
+      const phone = width === 375;
+      await check(lang + ' · three goals, language-specific correction, perception and offline recovery at ' + width + 'px', async () => {
+        await fresh({viewport: {width, height: 850}, hasTouch: phone});
+        await page.goto(origin + '/?lang=' + lang + '&ortho=' + mode);
+        const entry = page.locator('nav [data-locale-href="./practice/"][href*="ortho=' + mode + '"]');
+        await page.waitForFunction(lang => document.documentElement.lang === lang, htmlLang(lang));
+        await entry.click();
+        await wait(ui.offlineReady);
+        const title = () => page.locator('main h1').innerText();
+        assert.equal(await title(), locale.course[locale.order[0]].title);
+        assert.equal(await page.locator('html').getAttribute('lang'), htmlLang(lang));
+        assert.ok((await page.locator('meta[name=description]').getAttribute('content')).startsWith(ui.title));
+        assert.equal(await page.locator('nav').getAttribute('aria-label'), ui.navigation);
+        assert.equal(await page.locator('#skip').textContent(), ui.skip);
+        assert.equal(new URL(page.url()).searchParams.get('ortho'), mode);
+        await fits();
+        if (phone) {
+          const wrapped = await page.locator('nav a').evaluateAll(nodes => nodes.filter(node => {
+            const range = document.createRange();
+            range.selectNodeContents(node.lastChild);
+            return range.getClientRects().length > 1;
+          }).map(node => node.textContent));
+          assert.deepEqual(wrapped, []);
+        }
+        await screenshot(lang + '-welcome-' + width);
+        const start = by('link', ui.start);
+        if (phone) await start.tap(); else await start.press('Enter');
+        await page.locator('#answer').waitFor();
+        const p = newProgress();
+        for (const id of [...probeGoals, 'ask']) {
+          if (!page.url().endsWith('#go/' + id)) await visit('go/' + id);
+          const steps = routeSteps(p, id, locale);
+          if (id === 'ask') assert.ok(steps.includes('extra'));
+          for (const step of steps) {
+            const task = sceneTask(data, locale, id, step);
+            assert.equal(await title(), task.question, lang + ' ' + id + ' ' + step);
+            if (task.kind === 'choice') {
+              await click(task.answers[0]);
+            } else if (task.kind === 'build') {
+              for (const word of task.tokens) await page.locator('.tokens').getByRole('button', {name: sk(word), exact: true}).first().click();
+              await click(ui.check);
+            } else if (task.kind === 'self') {
+              await enter('Private-' + lang);
+            } else if (step === 'extra' && id === 'ask') {
+              const [wrong, feedback] = Object.entries(task.errors)[0];
+              await enter(sk(wrong));
+              await wait(feedback);
+              assert.equal(await title(), ui.again);
+              await fits();
+              await screenshot(lang + '-correction-' + width);
+            } else {
+              if (task.audio) {
+                assert.equal(await page.locator('.player').getAttribute('data-audio'), task.audio.id);
+                await action('play');
+                await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+              }
+              await enter(sk(task.answers[0]));
+            }
+            if (step === 'self') {
+              await wait(ui.model);
+              assert.ok((await text()).includes(ui.selfNote));
+            } else if (step !== 'extra' || id !== 'ask') await wait(ui.correct);
+            assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H1');
+            await action('next');
+          }
+          await wait(ui.stepDone);
+        }
+        await visit('course');
+        await fits();
+        await by('link', ui.pronunciation).click();
+        await wait(locale.soundPairs[0].prompt);
+        const clip = await page.locator('.player').getAttribute('data-audio');
+        assert.ok(locale.soundPairs[0].ids.includes(clip));
+        await action('play');
+        await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+        await click(sk(data.entries.get(clip).f));
+        await wait(locale.soundPairs[0].tip);
+        await fits();
+        await visit('settings');
+        assert.equal(await title(), ui.settingsTitle);
+        assert.equal(await page.locator('#lang').inputValue(), lang);
+        await fits();
+        const prior = await exportFile();
+        assert.ok(prior.cards['write/ask/extra/' + lang]);
+        assert.ok(!JSON.stringify(prior).includes('Private-'));
+        const other = Object.keys(languages).find(code => code !== lang);
+        if (other) {
+          await page.locator('#lang').selectOption(other);
+          await wait((await courseModule('locales/ui.' + other)).ui.settingsTitle);
+          await page.locator('#lang').selectOption(lang);
+          await wait(ui.settingsTitle);
+          assert.equal(await page.locator('#spelling').inputValue(), mode);
+          assert.deepEqual((await exportFile()).cards, prior.cards);
+        }
+        await wait(ui.saved);
+        await context.setOffline(true);
+        await page.reload();
+        await wait(ui.settingsTitle);
+        await wait(ui.offlineReady);
+        await visit('hear/cafe');
+        await action('hint');
+        await wait(locale.course.cafe.lines[1]);
+        await click(locale.course.cafe.read[1]);
+        await wait(ui.rightHelp);
+        await visit('progress');
+        await fits();
+        await visit('words');
+        await page.locator('#search').fill('qzxqzzx');
+        assert.equal(await page.locator('#search-status').textContent(), ui.none);
+        await fits();
+        for (const name of ['course', 'today', 'settings']) {
+          await visit(name);
+          assert.doesNotMatch(await text(), /undefined|\[object Object\]/);
+          if (phone && name === 'course') await page.addStyleTag({content: ':root {font-size:200%}'});
+          await fits();
+        }
+      });
+    }
+    await check(lang + ' · localized data-load failure and storage warning', async () => {
+      await fresh({serviceWorkers: 'block'});
+      const path = origin + '/practice/?lang=' + lang;
+      await page.route('**/practice/data/evidence.json', route => route.abort());
+      await page.goto(path);
+      await wait(ui.failure);
+      assert.equal(await page.locator('html').getAttribute('lang'), htmlLang(lang));
+      await page.unroute('**/practice/data/evidence.json');
+      await page.addInitScript(() => { indexedDB.open = () => { throw new Error('test'); }; });
+      await by('link', ui.reload).click();
+      await wait(ui.transient);
+      await page.locator('#storage [data-do=export]').waitFor();
+    });
+  }
 }
