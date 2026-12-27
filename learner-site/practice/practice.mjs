@@ -1,7 +1,7 @@
 import {sceneTask, placementTask, probeTask, place, routeSteps, wordTask,
-  wordPlan, reviewTask, judge, phraseTasks, soundTasks} from './course.mjs';
+  wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants} from './course.mjs';
 import {playPhrases, silence} from './offline.mjs';
-import {observe, record, probeSkills} from './schedule.mjs';
+import {cardKey, observe, record, probeSkills} from './schedule.mjs';
 import {placements} from './progress.mjs';
 import {scenes} from './scenes.mjs';
 import {button, esc, fill, icon, link, stats} from './views.mjs';
@@ -32,6 +32,8 @@ function stopwatch() {
 function contents(data, locale, p, view, kind, id, skill) {
   const {u, review, pending} = view;
   switch (kind) {
+    case 'extend': return Object.hasOwn(scenes, id)
+      && {title: locale.course[id].title, tasks: variants(p, id, Date.now()).map(step => sceneTask(data, locale, id, step))};
     case 'sounds': return {title: u.pronunciation, tasks: soundTasks(data, locale)};
     case 'hear': return Object.hasOwn(scenes, id)
       && {title: locale.course[id].title, tasks: phraseTasks(data.phrases, locale, id)};
@@ -70,7 +72,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   const assessment = kind === 'check', diagnostic = kind === 'placement';
   if (!deck?.tasks.length) {
     root.innerHTML = '<section class="panel"><h1>' + (kind === 'new' ? u.noNew : assessment ? u.completeChecks
-      : ['review', 'repair'].includes(kind) ? u.noReview : u.notFound) + '</h1>' + link('today', u.today) + '</section>';
+      : ['review', 'repair', 'extend'].includes(kind) ? u.noReview : u.notFound) + '</h1>' + link('today', u.today) + '</section>';
     return null;
   }
   const {title, tasks} = deck;
@@ -225,7 +227,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     const self = task.kind === 'self';
     const outcome = reveal || skipped || self ? {correct: false} : judge(task, input);
     const helped = !!(hint || reveal || wordIntro || root.querySelector('#helped')?.checked || outcome.other);
-    const result = {...outcome, helped, skipped, guided: self || task.skill === 'guided'};
+    const repeat = !!p.cards[cardKey(p, task)];
+    const result = {...outcome, helped, skipped, repeat, guided: self || task.skill === 'guided'};
     if (!progress(result)) return;
     if (assessment || skipped) return next();
     const label = self ? u.model : outcome.other ? u.other : outcome.correct ? helped ? u.rightHelp : u.correct : u.again;
@@ -239,7 +242,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         + '<p>' + esc(outcome.error || task.reason || (audioStep() ? task.memory : task.cue)) + '</p>'
         + models()
         + (!result.guided && (helped || !outcome.correct) ? '<small>' + u.retryNote + '</small>' : '');
-    panel('<section class="panel feedback"><p class="eyebrow">' + u.feedback + '</p><h1'
+    const context = repeat ? u.review : ['transfer', 'challenge'].includes(task.step) ? u.transfer : '';
+    panel('<section class="panel feedback"><p class="eyebrow">' + u.feedback + (context ? ' · ' + context : '') + '</p><h1'
       + (self ? '' : ' aria-describedby="expected"') + '>' + label + '</h1>'
       + comparison + '<div class="actions">' + button('next', (self ? u.selfDone : u.continue) + icon('arrow'), 'primary') + '</div></section>'
       + (scenes[task.id] ? view.grammar(task.id) : ''));
@@ -268,9 +272,10 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       ? tasks.map(t => '<div class="result"><p>' + esc(t.question) + '</p><strong>' + solutions(t) + '</strong></div>').join('')
       : stats([[u.independent, correct + ' / ' + scored.length], [u.sessionHelp, helped], [u.missed, scored.length - correct - helped]])
         + '<p>' + (diagnostic ? fill(u.placeResultBody, {count: placed}) : u.summary) + '</p>';
-    const upcoming = locale.order.find(k => !p.goals[k]?.completed && !p.goals[k]?.advanced);
-    const onward = upcoming ? link('go/' + upcoming, locale.course[upcoming].title + icon('arrow'), 'primary')
-      : link('words', u.dictionary, 'primary');
+    const {upcoming, extension, review} = view.recommendations(Date.now());
+    const onward = extension ? view.extend(extension)
+      : upcoming ? link('go/' + upcoming, locale.course[upcoming].title + icon('arrow'), 'primary')
+      : review.fresh ? link('words', u.dictionary, 'primary') : link('course', u.allTopics, 'primary');
     const more = kind === 'go' && p.prefs.sound ? link('hear/' + id, icon('play') + (id === 'cafe' ? u.hearCafe : u.hearLine))
       + (id === 'sound' ? link('sounds', u.pronunciation) : '') : '';
     const topic = kind === 'hear' ? id : 'sound';

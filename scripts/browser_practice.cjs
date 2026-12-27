@@ -427,6 +427,49 @@ async function exactRepair() {
     assert.equal(saved.cards['write/time'].reps, 1);
     assert.equal(saved.cards['write/time/transfer'].reps, 1);
   });
+  await check('a zero new-topic limit keeps manual study and offers fresh examples after spaced recall', async () => {
+    await page.locator('#fresh').selectOption('0');
+    await go('today');
+    assert.match(await text(), /reached today’s new-topic goal/);
+    assert.equal(await page.locator('main [href^="#go/"]').count(), 0);
+    await by('link', 'All topics').click();
+    await page.locator('[href="#go/hello"]').waitFor();
+    await context.clock.setFixedTime(new Date(start + 7 * 86400000));
+    await go('today');
+    await by('link', 'Review now').click();
+    await wait('Step 1 of 4');
+    const prompts = new Set();
+    for (let i = 0; i < 4; i++) {
+      const question = await page.locator('main h1').innerText();
+      prompts.add(question);
+      if (question.includes('friend free')) await click('One hour');
+      else if (question.includes('general word')) await enter('tid');
+      else if (question.includes('hours')) await enter('timer');
+      else await enter('Jeg venter en time.');
+      await wait('That fits.');
+      assert.match(await page.locator('.feedback .eyebrow').innerText(), /review/i);
+      await action('next');
+    }
+    assert.equal(prompts.size, 4);
+    await page.locator('main [href="#extend/time"]').waitFor();
+    await go('today');
+    await by('link', 'Try it with less help').click();
+    await wait('Say “We have time”. Leave the length open.');
+    await enter('Vi har tid.');
+    await wait('That fits.');
+    assert.match(await page.locator('.feedback .eyebrow').innerText(), /new situation/i);
+    await action('next');
+    await click('Two hours');
+    await wait('That fits.');
+    await action('next');
+    await wait('Session complete');
+    await go('settings');
+    const saved = await exportFile();
+    assert.equal(saved.cards['write/time/challenge'].reps, 1);
+    assert.equal(saved.cards['write/time/transfer'].reps, 2);
+    assert.equal(saved.cards['read/time/review'].reps, 1);
+    assert.equal(Object.values(saved.days).at(-1).fresh, 0);
+  });
 }
 
 async function delayed() {

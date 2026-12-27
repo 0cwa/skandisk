@@ -1,6 +1,6 @@
 import {scenes, probes} from './scenes.mjs';
 import {stages, placements} from './progress.mjs';
-import {rounds, skills} from './schedule.mjs';
+import {rounds, skills, strong} from './schedule.mjs';
 
 export const languages = {en: 'English'};
 export const htmlLang = lang => lang === 'project' ? 'x-skandisk' : lang;
@@ -140,10 +140,23 @@ export function routeSteps(p, id, locale) {
   });
 }
 
-export function nextGoal(p, order) {
-  return order.find(id => p.goals[id]?.resume)
-    || order.find(id => !p.goals[id]?.completed && !p.goals[id]?.advanced)
+export function nextGoal(p, order, fresh = 1) {
+  const resume = order.find(id => p.goals[id]?.resume);
+  if (resume || !fresh) return resume || null;
+  return order.find(id => !p.goals[id]?.completed && !p.goals[id]?.advanced)
     || order.find(id => !p.goals[id]?.completed) || null;
+}
+
+// Offer a second example only when the corresponding skill is steady.
+// The variant has its own schedule and never replaces an unresolved task.
+export function variants(p, id, now) {
+  const steps = [];
+  if (!p.goals[id]?.completed) return steps;
+  for (const [skill, prior, next] of [['write', '/transfer', 'challenge'], ['read', '', 'review']]) {
+    const key = skill + '/' + id;
+    if (strong(p.cards[key + prior], now) && !p.cards[key + '/' + next]) steps.push(next);
+  }
+  return steps;
 }
 
 export function placementTask(catalog, locale, index) {

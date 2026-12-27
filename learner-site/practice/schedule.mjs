@@ -32,7 +32,7 @@ export const activeSeconds = p => Object.values(p.days).reduce((sum, d) => sum +
 // The original two-part keys remain the primary reading, dictation and gap.
 // Distinct writing and reading targets need their own schedules. A success
 // with tid must not clear a missed timer, even after the timer card is due.
-function cardKey(p, event) {
+export function cardKey(p, event) {
   const {skill, id, step} = event;
   const base = skill + '/' + id;
   if (step === 'extra') return base + '/extra/' + p.prefs.lang;

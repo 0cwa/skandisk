@@ -1,4 +1,4 @@
-import {languages, meaning, nextGoal, normalized, notices, spelling, wordTask} from './course.mjs';
+import {languages, meaning, nextGoal, normalized, notices, spelling, variants, wordTask} from './course.mjs';
 import {DAY, activeSeconds, milestone, nextProbe, plan, probeGoals, probeSkills, probeWindow,
   rounds, skills, strong, studySummary} from './schedule.mjs';
 import {scenes} from './scenes.mjs';
@@ -46,16 +46,22 @@ export function views(data, locale, p, now = Date.now()) {
   const sk = value => '<span lang="x-skandisk">' + esc(spelling(value, p.prefs.spelling)) + '</span>';
   const topic = id => locale.topics.get(scenes[id].lesson);
   const title = (kicker, headline, text = '') => overline(kicker) + '<h1>' + headline + '</h1>' + (text ? note(text) : '');
-  const review = plan(p, now, ({skill, id, step}) => data.entries.has(id)
-    ? wordTask(data, locale, data.entries.get(id), skill) : step !== 'extra' || course[id].extra);
+  function recommendations(at) {
+    const review = plan(p, at, ({skill, id, step}) => data.entries.has(id)
+      ? wordTask(data, locale, data.entries.get(id), skill) : step !== 'extra' || course[id].extra);
+    const upcoming = nextGoal(p, order, review.fresh);
+    const extension = order.find(id => variants(p, id, at).length);
+    return {review, upcoming, extension};
+  }
+  const {review, upcoming, extension} = recommendations(now);
   const pending = nextProbe(p, now);
-  const upcoming = nextGoal(p, order);
+  const extend = id => link('extend/' + id, u.hard + ' · ' + course[id].title + icon('arrow'), 'primary');
   const go = id => link('go/' + id, (p.goals[id]?.resume ? u.resume : u.start) + icon('arrow'), 'primary');
   const select = (name, label, values, active) =>
     '<label>' + label + '<select id="' + name + '" name="' + name + '">' + options(values, active) + '</select></label>';
 
   function header(view) {
-    const current = ({go: 'course', hear: 'course', sounds: 'course', word: 'words', check: 'progress', placement: 'course'})[view] || view;
+    const current = ({go: 'course', extend: 'course', hear: 'course', sounds: 'course', word: 'words', check: 'progress', placement: 'course'})[view] || view;
     return '<div class="bar"><a href="#today" class="brand"><img src="../media/skandisk-emblem.svg" width="38" height="38" alt="">Skandisk</a>'
       + '<nav aria-label="' + u.navigation + '">' + ['today', 'course', 'words', 'progress', 'settings'].map(tab =>
         '<a href="#' + tab + '"' + (tab === current ? ' aria-current="page"' : '') + '>' + icon(tab) + u[tab] + '</a>').join('')
@@ -93,24 +99,29 @@ export function views(data, locale, p, now = Date.now()) {
   }
 
   function today() {
-    const introduction = !Object.keys(p.days).length;
+    const introduction = !Object.keys(p.days).length && review.fresh > 0;
     const session = review.queue.length > 0;
-    const mainTitle = session ? fill(u.dueCount, {count: review.due}) : upcoming ? course[upcoming].title : u.dictionary;
-    const intro = session ? u.summary : upcoming ? course[upcoming].hook : u.noReview;
+    const resting = !session && !upcoming && !extension && !review.fresh;
+    const mainTitle = session ? fill(u.dueCount, {count: review.due}) : resting ? u.today
+      : extension ? course[extension].title : upcoming ? course[upcoming].title : u.dictionary;
+    const intro = session ? u.summary : resting ? (review.due ? u.limit : u.rest)
+      : extension ? u.challenge : upcoming ? course[upcoming].hook : u.noReview;
     const action = session ? link('review', u.reviewDue + icon('arrow'), 'primary')
+      : resting ? link('progress', u.progress, 'primary') : extension ? link('extend/' + extension, u.hard, 'primary')
       : upcoming ? go(upcoming) : link('words', u.dictionary, 'primary');
     const history = p.history.length ? note(fill(u.oldCount, {count: p.history.length})) : '';
     return reminder() + '<section class="hero"><div>'
-      + title(introduction ? u.welcome : session ? u.review : u.next, mainTitle, intro)
+      + title(introduction ? u.welcome : session ? u.review : resting ? u.schedule : u.next, mainTitle, intro)
       + '<div class="actions">' + action + (introduction ? link('placement', u.placeCta)
         : session && review.weak ? link('repair', u.repair) : '') + '</div>'
       + '</div><img src="./harbour.svg" alt="" width="540" height="372"></section>'
       + (!introduction ? '<section class="pace">' + stats([[u.todayNew, review.day.fresh], [u.due, review.due],
         [u.nextReview, review.next ? date(review.next) : '—']])
-        + (review.due && !session ? note(u.limit) : review.fresh === 0 && !review.due ? note(u.rest) : '') + '</section>' : '')
+        + (session && extension ? extend(extension) : '') + '</section>' : '')
       + '<section class="section"><div class="row"><h2>' + (introduction ? u.firstGoals : u.pathTitle) + '</h2>'
       + link('course', u.viewPath + icon('arrow')) + '</div>' + history
-      + goals(introduction ? probeGoals : order.slice(Math.max(0, order.indexOf(upcoming)), Math.max(0, order.indexOf(upcoming)) + 3))
+      + (review.fresh ? goals(introduction ? probeGoals : order.slice(Math.max(0, order.indexOf(upcoming)),
+        Math.max(0, order.indexOf(upcoming)) + 3)) : '')
       + '</section>' + (introduction ? '' : '<aside class="row minor"><strong>' + u.place + '</strong>' + link('placement', u.placeCta) + '</aside>');
   }
 
@@ -188,12 +199,13 @@ export function views(data, locale, p, now = Date.now()) {
 
   function planned() {
     if (review.queue.length) return link('review', u.reviewDue, 'primary');
+    if (extension) return extend(extension);
     if (upcoming) return link('go/' + upcoming, u.startNext, 'primary');
-    return link('words', u.dictionary, 'primary');
+    return link('course', u.allTopics, 'primary');
   }
 
   return {u, lang, sk, date, number, title, player, phrases, listed, warning, header, footer,
-    grammar, today, path, words, list, word, planned, select, reminder, review, pending, upcoming};
+    grammar, today, path, words, list, word, planned, select, reminder, review, pending, upcoming, recommendations, extend};
 }
 
 export function progressPage(v, p, locale, now) {
