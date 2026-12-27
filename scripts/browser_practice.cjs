@@ -678,9 +678,11 @@ async function listeningLab() {
 async function languageJourneys() {
   const {pathToFileURL} = require('node:url');
   const courseModule = file => import(pathToFileURL(path.join(site, 'practice', file + '.mjs')));
-  const {languages, makeCatalog, routeSteps, sceneTask, spelling, htmlLang} = await courseModule('course');
+  const {languages, makeCatalog, routeSteps, sceneTask, spelling, htmlLang, wordTask} = await courseModule('course');
   const {newProgress, probeGoals} = await courseModule('schedule');
   const read = async file => JSON.parse(await fs.readFile(path.join(site, file)));
+  const {combine} = await courseModule('locale');
+  const labels = await read('locales/catalog.json');
   const data = makeCatalog(await read('data/v2-dictionary.json'), await read('practice/data/evidence.json'),
     (await read('lessons-v2.json')).lessons);
 
@@ -733,7 +735,8 @@ async function languageJourneys() {
 
   for (const lang of Object.keys(languages)) {
     const {ui} = await courseModule('locales/ui.' + lang);
-    const locale = {lang, ui, ...await courseModule('locales/route.' + lang)};
+    const locale = combine(lang, await courseModule('locales/route.' + lang), ui, labels, data.lessons,
+      lang === 'en' ? null : await read('locales/lessons/skandisk-v2/' + lang + '.json'));
     for (const width of [375, 1200]) {
       const mode = width === 375 ? 'a_o' : 'ae_oe';
       const sk = value => spelling(value, mode);
@@ -824,12 +827,46 @@ async function languageJourneys() {
         await click(sk(data.entries.get(clip).f));
         await wait(locale.soundPairs[0].tip);
         await fits();
+        const directions = ['read', 'listen', 'write', 'form'];
+        const word = [...data.entries.values()].find(e => directions.every(s => wordTask(data, locale, e, s)));
+        assert.ok(word);
+        for (const skill of directions) {
+          await visit('word/' + word.id);
+          const href = '#train/' + word.id + '/' + skill;
+          await page.locator('a[href="' + href + '"]').click();
+          await page.locator('form#answer').waitFor();
+          const prompt = await title();
+          const candidates = Array.from({length: 20}, (_, turn) => wordTask(data, locale, word, skill, turn));
+          const task = candidates.find(item => item.question === prompt);
+          assert.ok(task, prompt);
+          assert.doesNotMatch(await text(), /undefined|\[object Object\]/);
+          if (task.audio) {
+            assert.equal(await page.locator('.player').getAttribute('data-audio'), word.id);
+            await action('play');
+            await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+          }
+          if (task.kind === 'choice') await click(sk(task.answers[0]));
+          else {
+            const head = skill === 'form' && await page.locator('.passage').innerText();
+            const match = head ? candidates.find(item => item.question === prompt && sk(item.passage[0]) === head) : task;
+            assert.ok(match, head);
+            await enter(match.native ? match.answers[0] : sk(match.answers[0]));
+          }
+          await wait(ui.rightHelp);
+          await fits();
+        }
         await visit('settings');
         assert.equal(await title(), ui.settingsTitle);
         assert.equal(await page.locator('#lang').inputValue(), lang);
         await fits();
         const prior = await exportFile();
         assert.ok(prior.cards['write/ask/extra/' + lang]);
+        for (const skill of ['read', 'listen', 'write']) {
+          const result = prior.cards[skill + '/' + word.id];
+          assert.equal(result.streak, 0);
+          assert.equal(result.helped, 1);
+        }
+        assert.equal(prior.cards['form/' + word.id], undefined);
         assert.ok(!JSON.stringify(prior).includes('Private-'));
         const other = Object.keys(languages).find(code => code !== lang);
         if (other) {

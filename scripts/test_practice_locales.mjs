@@ -7,7 +7,7 @@ import {combine} from '../learner-site/practice/locale.mjs';
 import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
   judge, spelling, notices, normalized, soundTasks, phraseTasks} from '../learner-site/practice/course.mjs';
 import {probes} from '../learner-site/practice/scenes.mjs';
-import {newProgress, probeGoals, rounds} from '../learner-site/practice/schedule.mjs';
+import {newProgress, probeGoals, rounds, record} from '../learner-site/practice/schedule.mjs';
 import {stages} from '../learner-site/practice/progress.mjs';
 import {ui as englishUI} from '../learner-site/practice/locales/ui.en.mjs';
 import * as english from '../learner-site/practice/locales/route.en.mjs';
@@ -17,6 +17,7 @@ const json = path => JSON.parse(readFileSync(new URL(path, site)));
 const labels = json('locales/catalog.json');
 const {lessons} = json('lessons-v2.json');
 const data = makeCatalog(json('data/v2-dictionary.json'), json('practice/data/evidence.json'), lessons);
+const audio = new Map(json('downloads/v2/skandisk-v2-audio-manifest.json').entries.map(clip => [clip.id, clip]));
 const selected = process.env.PRACTICE_LANG ? [process.env.PRACTICE_LANG] : Object.keys(languages);
 const keys = object => Object.keys(object).sort();
 const slots = text => [...text.matchAll(/\{[a-zA-Z]+\}/g)].map(m => m[0]).sort();
@@ -107,25 +108,57 @@ for (const lang of selected) {
   });
   test(lang + ' generates supported word practice directly from the screened feed', t => {
     const counts = {read: 0, write: 0, listen: 0, form: 0};
-    const prompts = {read: new Set(), write: new Set()};
+    const prompts = Object.fromEntries(keys(counts).map(skill => [skill, new Set()]));
+    const practice = Object.fromEntries(keys(counts).map(skill => [skill, new Set()]));
+    const heads = new Set(), signals = new Set();
+    const now = Date.UTC(2026, 6, 1);
     for (const entry of data.entries.values()) {
+      const p = newProgress();
+      p.prefs.lang = lang;
       for (const role of notices(entry, lang)) assert.ok(locale.ui.localNames[role.where], role.where);
       for (const skill of keys(counts)) {
         const task = wordTask(data, locale, entry, skill);
+        if (skill === 'read' || skill === 'write') {
+          const eligible = lang === 'project' ? !!route.vocabulary[entry.id] : !!entry.screen[skill][lang].length;
+          assert.equal(!!task, eligible, entry.id);
+        }
         if (!task) continue;
         counts[skill]++;
         assert.ok(task.answers.length && task.question && !task.question.includes('undefined'));
-        if (skill === 'listen') assert.equal(task.audio.id, entry.id);
-        else if (skill === 'write') assert.deepEqual(task.answers, entry.af.map(af => af.f));
-        if (Object.hasOwn(prompts, skill)) {
-          const possible = lang === 'project' ? 1 : entry.screen[skill][lang].length;
-          for (let turn = 0; turn < possible; turn++) {
-            const generated = wordTask(data, locale, entry, skill, turn);
-            assert.ok(generated.answers.every(answer => judge(generated, answer).correct));
+        if (skill === 'listen') {
+          const clip = audio.get(entry.id);
+          assert.equal(task.audio.id, entry.id);
+          assert.equal(clip.form, entry.f);
+          assert.equal(clip.ipa, entry.af[0].ipa);
+          heads.add(normalized(clip.form));
+          signals.add(clip.ipa.replaceAll('.', ''));
+        } else if (skill === 'write') assert.deepEqual(task.answers, entry.af.map(af => af.f));
+        const possible = skill === 'form' ? 20
+          : skill === 'listen' || lang === 'project' ? 1 : entry.screen[skill][lang].length;
+        for (let turn = 0; turn < possible; turn++) {
+          const generated = wordTask(data, locale, entry, skill, turn);
+          assert.ok(generated.answers.every(answer => judge(generated, answer).correct));
+          assert.ok(generated.native || generated.answers.every(answer => judge(generated, spelling(answer, 'a_o')).correct));
+          if (skill === 'listen') prompts.listen.add(audio.get(entry.id).sha256);
+          else {
             const text = generated.nativePrompt || generated.passage.join(' ');
-            prompts[skill].add(generated.question + '\n' + normalized(text, skill === 'read' || lang === 'project'));
+            prompts[skill].add(generated.question + '\n' + normalized(text, !generated.nativePrompt));
           }
         }
+        // Exercise one real transition per eligible concept and direction.
+        // Direct word practice counts as supported. Forms are never scheduled.
+        const first = judge(task, task.answers[0]);
+        record(p, {...task, ...first, helped: true, seconds: 1}, now);
+        if (skill === 'form') {
+          assert.equal(task.skill, 'guided');
+          assert.equal(Object.values(p.days)[0].guided, 1);
+          assert.equal(p.cards['form/' + entry.id], undefined);
+        } else {
+          const card = p.cards[skill + '/' + entry.id];
+          assert.equal(card.streak, 0);
+          assert.equal(card.helped, 1);
+        }
+        practice[skill].add(entry.id);
         if (skill === 'read' && lang === 'project') {
           const item = route.vocabulary[entry.id];
           assert.ok(item.meaning && item.gap.split('___').length === 2, entry.id);
@@ -146,7 +179,10 @@ for (const lang of selected) {
       assert.equal(counts.read, keys(route.vocabulary).length);
       assert.equal(counts.write, counts.read);
     } else assert.ok(counts.read > 1000 && counts.write > 1000);
-    t.diagnostic(JSON.stringify({concepts: counts, readingPrompts: prompts.read.size, writingPrompts: prompts.write.size}));
+    const sizes = fields => Object.fromEntries(keys(fields).map(skill => [skill, fields[skill].size]));
+    assert.deepEqual(sizes(practice), counts);
+    t.diagnostic(JSON.stringify({lang, eligible: counts, practiced: sizes(practice),
+      prompts: sizes(prompts), recordingHeads: heads.size, ipaInputs: signals.size}));
   });
 
   test(lang + ' contrasts distinct primary clips and uses each phrase’s own transcript', () => {
