@@ -54,7 +54,7 @@ export function views(data, locale, p, now = Date.now()) {
     '<label>' + label + '<select id="' + name + '" name="' + name + '">' + options(values, active) + '</select></label>';
 
   function header(view) {
-    const current = ({go: 'course', word: 'words', check: 'progress', placement: 'course'})[view] || view;
+    const current = ({go: 'course', hear: 'course', sounds: 'course', word: 'words', check: 'progress', placement: 'course'})[view] || view;
     return '<div class="bar"><a href="#today" class="brand"><img src="../media/skandisk-emblem.svg" width="38" height="38" alt="">Skandisk</a>'
       + '<nav aria-label="' + u.navigation + '">' + ['today', 'course', 'words', 'progress', 'settings'].map(tab =>
         '<a href="#' + tab + '"' + (tab === current ? ' aria-current="page"' : '') + '>' + icon(tab) + u[tab] + '</a>').join('')
@@ -115,7 +115,8 @@ export function views(data, locale, p, now = Date.now()) {
 
   function path() {
     const groups = [0, 3, 7, 11, 16, order.length];
-    return title(u.course, u.pathTitle, u.pathLead) + link('placement', u.placeCta + icon('arrow'))
+    return title(u.course, u.pathTitle, u.pathLead) + '<div class="actions">' + link('placement', u.placeCta + icon('arrow'))
+      + link('sounds', icon('play') + u.pronunciation) + link('hear/cafe', icon('play') + u.hearCafe) + '</div>'
       + (p.history.length ? note(fill(u.oldCount, {count: p.history.length})) : '')
       + u.stages.map((label, index) => '<section class="section"><h2>' + label + '</h2>'
         + goals(order.slice(groups[index], groups[index + 1])) + '</section>').join('');
@@ -143,7 +144,7 @@ export function views(data, locale, p, now = Date.now()) {
 
   function words(filter) {
     return title(u.words, u.dictionary, u.dictionaryLead)
-      + (review.fresh ? link('new', u.wordSession + icon('arrow'), 'primary') : note(u.rest))
+      + (review.fresh ? link('new', u.wordSession + icon('arrow'), 'primary') : note(review.due ? u.backlog : u.rest))
       + '<form id="filters"><label>' + u.search + '<input type="search" id="search" maxlength="80" autocomplete="off" placeholder="'
       + u.searchTip + '" value="' + esc(filter.term) + '"></label>'
       + select('band', u.band, {'': u.all, '1': '1', '2': '2', '3': '3', '4': '4'}, filter.band)
@@ -156,6 +157,13 @@ export function views(data, locale, p, now = Date.now()) {
     return '<div class="player" data-audio="' + entry.id + '"><div class="actions">'
       + button('play', icon('play') + text) + button('slow', u.slow, 'text') + '</div>'
       + '<small>' + u.synthetic + '</small><p class="audio-error" role="status"></p></div>';
+  }
+
+  function phrases() {
+    return '<div class="player"><div class="actions">' + button('play', icon('play') + u.playLines)
+      + button('slow', u.slow, 'text') + '<button type="button" class="text" data-do="stop" hidden>' + u.stop + '</button>'
+      + '</div><small>' + u.phraseLabel + '</small><small class="line-status" role="status"></small>'
+      + '<p class="audio-error" role="alert"></p></div>';
   }
 
   function warning(entry) {
@@ -183,7 +191,7 @@ export function views(data, locale, p, now = Date.now()) {
     return link('words', u.dictionary, 'primary');
   }
 
-  return {u, lang, sk, date, number, title, player, listed, warning, header, footer,
+  return {u, lang, sk, date, number, title, player, phrases, listed, warning, header, footer,
     grammar, today, path, words, list, word, planned, select, reminder, review, pending, upcoming};
 }
 
@@ -195,7 +203,7 @@ export function progressPage(v, p, locale, now) {
   const totals = (key, stat) => days.reduce((sum, [, d]) => sum + d[key][stat], 0);
   const summary = v.title(u.progress, u.learning) + v.reminder()
     + stats([[u.days, days.length], [u.minutes, number(minutes)], [u.cards, cards.length], [u.stable, cards.filter(c => strong(c, now)).length]])
-    + (days.length ? note(u.stableNote) + table([u.results, u.attempts, u.independent, u.assisted], skills.map(key =>
+    + (days.length ? note(u.timeHelp) + note(u.stableNote) + table([u.results, u.attempts, u.independent, u.assisted], skills.map(key =>
       [u[key], totals(key, 'attempts'), totals(key, 'correct'), totals(key, 'helped')])) : note(u.noProgress))
     + note(fill(u.oldCount, {count: p.history.length})) + v.planned();
   const recent = days.length ? '<section class="section"><h2>' + u.lastDays + '</h2>'
@@ -224,7 +232,7 @@ export function progressPage(v, p, locale, now) {
           + ' · ' + done.length + ' / 4 · ' + u.elapsed + ' ' + actual);
       }).join('') + '</details>';
   }).join('');
-  return summary + recent + intro + (v.pending ? v.reminder() : note(u.completeChecks))
+  return summary + recent + intro + (v.pending ? '' : note(u.completeChecks))
     + note(u.measureNote) + study.map(({round, counts}) => '<h3>' + labels[round] + '</h3>'
       + table([u.results, u.eligible, u.answered, u.independent, u.assisted, u.late, u.skipped],
         counts.map((c, i) => [u[probeSkills[i]], c.eligible, c.answered, c.correct, c.helped, c.late, c.skipped]))).join('')

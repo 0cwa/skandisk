@@ -1,5 +1,6 @@
 import {sceneTask, placementTask, probeTask, place, routeSteps, wordTask,
-  wordPlan, reviewTask, judge, spelling} from './course.mjs';
+  wordPlan, reviewTask, judge, phraseTasks, soundTasks} from './course.mjs';
+import {playPhrases, silence} from './offline.mjs';
 import {observe, record, probeSkills} from './schedule.mjs';
 import {placements} from './progress.mjs';
 import {scenes} from './scenes.mjs';
@@ -31,6 +32,9 @@ function stopwatch() {
 function contents(data, locale, p, view, kind, id, skill) {
   const {u, review, pending} = view;
   switch (kind) {
+    case 'sounds': return {title: u.pronunciation, tasks: soundTasks(data, locale)};
+    case 'hear': return Object.hasOwn(scenes, id)
+      && {title: locale.course[id].title, tasks: phraseTasks(data.phrases, locale, id)};
     case 'go': {
       if (!Object.hasOwn(scenes, id)) return null;
       const steps = routeSteps(p, id, locale);
@@ -74,11 +78,12 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   let task, played, settled = false, hint = false, tokens = [], choiceOrder = [], touch = null;
   const results = [];
   const wordIntro = kind === 'new' || kind === 'train';
-  const pause = link(kind === 'train' ? 'word/' + id : 'today', u.exit);
+  const practiceAudio = kind === 'hear' || kind === 'sounds';
+  const pause = link(kind === 'train' ? 'word/' + id : practiceAudio ? 'course' : 'today', u.exit);
   const key = () => task.step || task.skill;
   const taskName = () => key() === 'review' ? u.read : u[key()];
-  const audioStep = () => task?.skill === 'listen';
-  const panel = html => { root.innerHTML = '<article class="exercise">' + html + '</article>'; focus(); };
+  const audioStep = () => !!(task?.audio || task?.phrases);
+  const panel = html => { silence(); root.innerHTML = '<article class="exercise">' + html + '</article>'; focus(); };
   const error = message => { root.querySelector('#answer-error').textContent = message; };
 
   function showStart() {
@@ -97,15 +102,28 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   }
 
   function passage(translate = false) {
-    if (!task.passage) return '';
-    return '<div class="passage">' + task.passage.map((line, i) =>
+    const lines = task.phrases && translate ? task.phrases.map(line => line.text) : task.passage;
+    if (!lines) return '';
+    return '<div class="passage">' + lines.map((line, i) =>
       '<p>' + sk(line) + (translate && task.lines ? '<small>' + esc(task.lines[i]) + '</small>' : '') + '</p>').join('') + '</div>';
+  }
+
+  function models() {
+    if (task.phrases) {
+      const links = task.kind === 'type' ? '<div class="actions">' + task.phrases[0].words.map(word =>
+        link('word/' + word.id, sk(word.form))).join('') + '</div>' : '';
+      return view.phrases() + links;
+    }
+    if (task.pair) return task.pair.map(entry => view.player(entry)).join('');
+    if (task.audio) return view.player(task.audio);
+    return '<p class="memory">' + esc(task.reason ? task.cue : task.memory) + '</p>';
   }
 
   function controls() {
     if (task.kind === 'choice') {
       choiceOrder = shuffle(task.options);
-      return '<div class="choices">' + choiceOrder.map((option, i) => button('choose-' + i, esc(option))).join('') + '</div>';
+      return '<div class="choices">' + choiceOrder.map((option, i) =>
+        button('choose-' + i, task.pair ? sk(option) : esc(option))).join('') + '</div>';
     }
     const label = task.native ? u.yourAnswer : u.writeHere;
     const inputLang = task.native ? locale.lang : 'x-skandisk';
@@ -151,13 +169,14 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       + '<form id="answer" class="panel"><p class="eyebrow">' + taskName() + '</p><h1>' + esc(task.question) + '</h1>'
       + (old ? '<p class="muted">' + u.oldNote + '</p>' : '')
       + passage() + (task.nativePrompt ? '<p class="passage">' + esc(task.nativePrompt) + '</p>' : '')
-      + (audioStep() ? view.player(task.audio, true) : '')
+      + (task.intro ? '<p>' + esc(task.intro) + '</p>' : '')
+      + (task.phrases ? view.phrases() : task.audio ? view.player(task.audio, true) : '')
       + (assessment ? '<label class="check"><input type="checkbox" id="helped">' + u.assistedPass + '</label>' : '')
       + controls() + '<p id="answer-error" role="alert"></p>'
       + '<div class="actions">' + (needsSubmit ? '<button class="primary" type="submit">'
         + (task.kind === 'self' ? u.compare : u.check) + icon('arrow') + '</button>' : '')
       + (assessment ? button('pass', u.pass) : task.kind === 'self' ? ''
-        : button('hint', u.showCue, 'text') + button('reveal', u.showAnswer, 'text'))
+        : button('hint', task.phrases ? u.transcript : u.showCue, 'text') + button('reveal', u.showAnswer, 'text'))
       + (audioStep() && !assessment ? button('pass', u.listenSkip, 'text') : '') + '</div>'
       + '<div id="hint" role="status"></div></form>');
     if (task.kind === 'build') renderTiles();
@@ -195,7 +214,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
 
   function answer(value, reveal = false, skipped = false) {
     if (settled || !task) return;
-    if (audioStep() && !played && !skipped && !reveal) return error(u.listenFirst);
+    if (audioStep() && !played && !skipped && !reveal && !(task.phrases && hint))
+      return error(task.phrases ? u.phraseHelp : u.listenFirst);
     const input = value ?? (task.kind === 'build' ? tokens.map(i => choiceOrder[i]).join(' ')
       : root.querySelector('#response')?.value.trim() || '');
     if (task.kind === 'build' && !reveal && tokens.length < choiceOrder.length) return error(u.emptyTiles);
@@ -216,7 +236,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         + '</small><p class="example">' + solutions(task) + '</p></div>'
         + (!outcome.correct ? response : '') + (outcome.other ? '<p>' + u.unbounded + '</p>' : '')
         + '<p>' + esc(outcome.error || task.reason || (audioStep() ? task.memory : task.cue)) + '</p>'
-        + (audioStep() ? view.player(task.audio) : '<p class="memory">' + esc(task.reason ? task.cue : task.memory) + '</p>')
+        + models()
         + (!result.guided && (helped || !outcome.correct) ? '<small>' + u.retryNote + '</small>' : '');
     panel('<section class="panel feedback"><p class="eyebrow">' + u.feedback + '</p><h1'
       + (self ? '' : ' aria-describedby="expected"') + '>' + label + '</h1>'
@@ -225,7 +245,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   }
 
   function solutions(item) {
-    const source = item.native || item.kind === 'choice';
+    const source = item.native || (item.kind === 'choice' && !item.pair);
     return item.answers.map(a => source ? esc(a) : sk(a)).join(' · ');
   }
 
@@ -243,26 +263,41 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     const helped = scored.filter(r => r.helped).length;
     const status = assessment ? u.checkDone : diagnostic ? u.placeResult : u.stepDone;
     const placed = Object.values(p.goals).filter(g => g.advanced).length;
-    const summary = assessment
+    const summary = practiceAudio ? '<p>' + u.guidedDone + '</p>' : assessment
       ? tasks.map(t => '<div class="result"><p>' + esc(t.question) + '</p><strong>' + solutions(t) + '</strong></div>').join('')
       : stats([[u.independent, correct + ' / ' + scored.length], [u.sessionHelp, helped], [u.missed, scored.length - correct - helped]])
         + '<p>' + (diagnostic ? fill(u.placeResultBody, {count: placed}) : u.summary) + '</p>';
     const upcoming = locale.order.find(k => !p.goals[k]?.completed && !p.goals[k]?.advanced);
     const onward = upcoming ? link('go/' + upcoming, locale.course[upcoming].title + icon('arrow'), 'primary')
       : link('words', u.dictionary, 'primary');
+    const more = kind === 'go' && p.prefs.sound ? link('hear/' + id, icon('play') + (id === 'cafe' ? u.hearCafe : u.hearLine))
+      + (id === 'sound' ? link('sounds', u.pronunciation) : '') : '';
+    const topic = kind === 'hear' ? id : 'sound';
     panel(view.title(title, status) + '<section class="panel">' + summary + '</section><h2>' + u.nextAction
       + '</h2><div class="actions">' + (assessment ? link('progress', u.progress, 'primary')
-        : onward + link('today', u.today) + link('progress', u.progress)) + '</div>');
+        : practiceAudio ? link('go/' + topic, locale.course[topic].title, 'primary')
+          + button('repeat', u.repeat) + link('course', u.course)
+        : onward + more + link('today', u.today) + link('progress', u.progress)) + '</div>');
   }
 
   async function action(name, target) {
     touch?.();
     const [key, raw] = name.split('-');
     const n = Number(raw);
-    if (key === 'play' || key === 'slow') {
+    if (key === 'repeat' && !task && practiceAudio) {
+      index = results.length = 0;
+      if (kind === 'sounds') tasks.splice(0, tasks.length, ...soundTasks(data, locale));
+      show();
+    } else if (key === 'stop') {
+      silence();
+      target.hidden = true;
+      target.closest('.player').querySelector('.line-status').textContent = '';
+    } else if (key === 'play' || key === 'slow') {
       const player = target.closest('.player');
       const currentTask = task;
-      if (await play(data.entries.get(player.dataset.audio), key === 'slow', player) && currentTask === task && !settled && task) {
+      const complete = task?.phrases ? await playPhrases(task.phrases, key === 'slow', player, u)
+        : await play(data.entries.get(player.dataset.audio), key === 'slow', player);
+      if (complete && currentTask === task && !settled && task) {
         played = true;
         error('');
       }
@@ -273,7 +308,12 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     else if (!settled && task) {
       if (key === 'hint') {
         hint = true;
-        root.querySelector('#hint').innerHTML = '<p class="notice">' + esc(task.cue) + '<small>' + u.supportNote + '</small></p>';
+        const output = root.querySelector('#hint');
+        error('');
+        if (task.phrases) {
+          target.textContent = output.hasChildNodes() ? u.transcript : u.hideTranscript;
+          output.innerHTML = output.hasChildNodes() ? '' : passage(true);
+        } else output.innerHTML = '<p class="notice">' + esc(task.cue) + '<small>' + u.supportNote + '</small></p>';
       } else if (key === 'choose') answer(choiceOrder[n]);
       else if (key === 'reveal') answer('', true);
       else if (key === 'pass') answer('', false, true);

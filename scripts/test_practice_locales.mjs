@@ -5,7 +5,8 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {combine} from '../learner-site/practice/locale.mjs';
 import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
-  judge, spelling, notices} from '../learner-site/practice/course.mjs';
+  judge, spelling, notices, soundTasks, phraseTasks} from '../learner-site/practice/course.mjs';
+import {probes} from '../learner-site/practice/scenes.mjs';
 import {newProgress, probeGoals, rounds} from '../learner-site/practice/schedule.mjs';
 import {stages} from '../learner-site/practice/progress.mjs';
 import {ui as englishUI} from '../learner-site/practice/locales/ui.en.mjs';
@@ -105,5 +106,37 @@ for (const lang of selected) {
     assert.ok(counts.form > 2000);
     if (lang !== 'project') assert.ok(counts.read > 1000 && counts.write > 1000);
     t.diagnostic(JSON.stringify(counts));
+  });
+
+  test(lang + ' contrasts distinct primary clips and uses each phrase’s own transcript', () => {
+    const reserved = new Set(Object.values(probes).map(probe => probe.audio));
+    assert.ok(route.soundPairs.length);
+    for (const [index, random] of [[0, 0], [1, 0.99]]) {
+      for (const task of soundTasks(data, locale, () => random)) {
+        assert.ok(task.question && task.memory);
+        assert.equal(task.skill, 'guided');
+        assert.equal(task.pair.length, 2);
+        const [first, second] = task.pair;
+        assert.notEqual(first.af[0].ipa, second.af[0].ipa);
+        assert.ok(!reserved.has(first.id) && !reserved.has(second.id));
+        assert.equal(task.audio.id, task.pair[index].id);
+        assert.ok(judge(task, spelling(task.audio.f, 'a_o')).correct);
+        assert.ok(!judge(task, task.pair[1 - index].f).correct);
+      }
+    }
+    const manifest = json('practice/audio/manifest.json');
+    for (const id of route.order) {
+      const tasks = phraseTasks(manifest, locale, id);
+      assert.equal(tasks.length, id === 'cafe' ? 2 : 1);
+      assert.ok(tasks.every(t => t.skill === 'guided' && !t.passage && !t.audio));
+      const line = tasks.at(-1);
+      assert.deepEqual(line.answers, [manifest.clips[id].text]);
+      assert.ok(judge(line, spelling(line.answers[0], 'a_o')).correct);
+      if (id === 'cafe') {
+        assert.deepEqual(tasks[0].phrases.map(t => t.text), data.scenes.cafe.dialogue);
+        assert.equal(tasks[0].answers[0], route.course.cafe.read[1]);
+        assert.equal(tasks[0].reason, route.course.cafe.why[0]);
+      }
+    }
   });
 }

@@ -3,6 +3,7 @@ import {clip} from './course.mjs';
 const AUDIO = 'skandisk-heads-fa73cad';
 let playing = 0;
 let objectURL;
+let cancelLine;
 let download;
 
 export async function register(status) {
@@ -32,11 +33,60 @@ async function recording(entry, cache, signal) {
 
 export function silence() {
   playing++;
+  cancelLine?.();
   const audio = document.querySelector('#audio');
   audio.pause();
   audio.removeAttribute('src');
   if (objectURL) URL.revokeObjectURL(objectURL);
   objectURL = null;
+}
+
+// A single user action starts the dialogue. Revoking a line on navigation,
+// stop or replay must also unblock the promise waiting for its end.
+function playLine(audio, blob, slow) {
+  if (objectURL) URL.revokeObjectURL(objectURL);
+  objectURL = URL.createObjectURL(blob);
+  audio.src = objectURL;
+  audio.playbackRate = slow ? 0.75 : 1;
+  return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      audio.onended = audio.onerror = cancelLine = null;
+    };
+    audio.onended = () => { cleanup(); resolve(true); };
+    audio.onerror = () => { cleanup(); reject(new Error('Audio playback failed')); };
+    cancelLine = () => { cleanup(); resolve(false); };
+    const cancel = cancelLine;
+    audio.play().catch(error => {
+      if (cancelLine === cancel) { cleanup(); reject(error); }
+    });
+  });
+}
+
+export async function playPhrases(lines, slow, player, ui) {
+  silence();
+  const ticket = playing;
+  const audio = document.querySelector('#audio');
+  const message = player.querySelector('.audio-error');
+  const status = player.querySelector('.line-status');
+  const stop = player.querySelector('[data-do="stop"]');
+  message.textContent = '';
+  stop.hidden = false;
+  try {
+    for (const [index, line] of lines.entries()) {
+      const response = await fetch('./audio/' + line.file);
+      if (!response.ok) throw new Error('Missing recording');
+      const blob = await response.blob();
+      if (playing !== ticket || !player.isConnected) return false;
+      status.textContent = ui.heard.replace('{now}', index + 1).replace('{total}', lines.length);
+      if (!await playLine(audio, blob, slow) || ticket !== playing) return false;
+    }
+    return true;
+  } catch {
+    if (playing === ticket) message.textContent = ui.listenError;
+    return false;
+  } finally {
+    if (playing === ticket) stop.hidden = true;
+  }
 }
 
 export async function play(entry, slow, player, ui) {

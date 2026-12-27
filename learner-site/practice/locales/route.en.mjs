@@ -5,6 +5,12 @@ export const order = [
   'vis', 'pass', 'row', 'news', 'again',
 ];
 
+export const soundPairs = [{
+  ids: ['c_516cafb4bf', 'c_9b333fe90f'],
+  prompt: 'Which of these words did you hear? Listen for one beat or two.',
+  tip: 'Hold /iː/ as in “tea” in both words. Tid means time in general. For one hour, add a quiet /mə/ to make time. Try saying “Jeg har tid” and “Jeg har en time”.',
+}];
+
 export const course = {
   hello: {
     why: ['Liv speaks first. Bo then greets Liv by name and introduces himself.', 'Per calls himself jeg. Du names the person he is talking to, Lea.'],

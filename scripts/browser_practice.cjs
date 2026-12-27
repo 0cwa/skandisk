@@ -383,6 +383,7 @@ async function advanced() {
   });
   await delayed();
   await extraExercises();
+  await listeningLab();
 }
 
 async function delayed() {
@@ -459,4 +460,75 @@ async function extraExercises() {
     await enter('time');
     assert.match(await text(), /Add r for more than one/);
   });
+}
+
+async function listeningLab() {
+  const snapshot = async () => { await go('settings'); return exportFile(); };
+  const playing = () => page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+  const completed = () => page.waitForFunction(() =>
+    document.querySelector('#audio').ended && document.querySelector('[data-do="stop"]').hidden, null, {timeout: 20000});
+  const before = await snapshot();
+  await context.setOffline(true);
+  await page.setViewportSize({width: 350, height: 800});
+  await check('a listening choice compares both real clips without awarding a scheduled word', async () => {
+    await go('course');
+    await by('link', 'Pronunciation').click();
+    await wait('tid');
+    await wait('time');
+    const id = await page.locator('.player').getAttribute('data-audio');
+    const correct = id === 'c_516cafb4bf' ? 'tid' : 'time';
+    await click(correct);
+    await wait('Play the word before checking.');
+    await action('play');
+    await playing();
+    await click(correct);
+    await wait('That fits.');
+    assert.match(await text(), /Hold .*tea/);
+    for (const word of ['tid', 'time']) {
+      await click('Hear ' + word);
+      await playing();
+    }
+    await fits();
+    await screenshot('compare-audio');
+    await action('next');
+    await action('repeat');
+    await wait('tid');
+  });
+  await check('the four café turns play offline and the transcript stays hidden until requested or answered', async () => {
+    await go('course');
+    await by('link', 'Hear a café order').click();
+    await wait('Which drink needs milk?');
+    assert.doesNotMatch(await text(), /Te med melk/);
+    await action('play');
+    await playing();
+    await action('stop');
+    assert.ok(await page.locator('#audio').evaluate(audio => audio.paused));
+    await action('play');
+    await wait('Line 4 of 4');
+    await completed();
+    assert.doesNotMatch(await text(), /Te med melk/);
+    await click('The tea');
+    await wait('That fits.');
+    await wait('Te med melk, takk.');
+    await wait('And you?');
+    await action('next');
+    await action('slow');
+    await completed();
+    await enter('te med melk takk');
+    await wait('That fits.');
+    await action('next');
+    assert.doesNotMatch(await text(), /0 \/ 0/);
+    await go('hear/hello');
+    await action('hint');
+    await wait('Hej og velkommen!');
+    await action('hint');
+    assert.doesNotMatch(await text(), /Hej og velkommen!/);
+    await enter('Hej og velkommen.');
+    await wait('You got there with help.');
+    const after = await snapshot();
+    assert.deepEqual(after.cards, before.cards);
+    assert.deepEqual(after.study, before.study);
+    assert.equal(Object.values(after.days).at(-1).guided, Object.values(before.days).at(-1).guided + 4);
+  });
+  await context.setOffline(false);
 }

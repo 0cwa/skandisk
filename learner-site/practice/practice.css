@@ -8,6 +8,7 @@
   -webkit-text-size-adjust:100%;
 }
 * {box-sizing:border-box}
+[hidden] {display:none!important}
 body,h1,h2,h3,p,ul,ol,dl,dd {margin:0}
 body {overflow-wrap:anywhere}
 :where(main,section,article,.panel,.exercise,.fields)>*+* {margin-top:1rem}

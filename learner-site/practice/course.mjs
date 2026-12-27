@@ -74,6 +74,34 @@ function choice(copy, passage) {
   return {kind: 'choice', question, options, answers: [options[0]], passage};
 }
 
+// Restrict the comparison to these two recordings. An isolated word can
+// have unrelated homophones (e.g. tid and ti), so do not award recall.
+export function soundTasks(catalog, locale, random = Math.random) {
+  return locale.soundPairs.map(({ids, prompt, tip}) => {
+    const pair = ids.map(id => catalog.entries.get(id));
+    const audio = pair[Math.floor(random() * pair.length)];
+    return {kind: 'choice', step: 'listen', skill: 'guided', pair, audio, question: prompt,
+      options: pair.map(entry => entry.f), answers: [audio.f], cue: tip, memory: tip};
+  });
+}
+
+export function phraseTasks(manifest, locale, id) {
+  if (!Object.hasOwn(manifest.clips, id)) return [];
+  const {ui, course} = locale;
+  const clip = manifest.clips[id];
+  // Most scene recordings use a fresh example. Only a recording's own
+  // transcript is a supported answer to its dictation.
+  const tasks = [{kind: 'type', step: 'listen', skill: 'guided', id, phrases: [clip],
+    question: ui.phrasePrompt, answers: [clip.text], cue: ui.phraseHelp,
+    memory: '/' + clip.words.map(word => word.ipa).join(' ') + '/'}];
+  if (id === 'cafe') {
+    tasks.unshift({...choice(course.cafe.read), step: 'listen', skill: 'guided', id,
+      intro: ui.phraseIntro, phrases: manifest.cafeTurns, cue: course.cafe.cue,
+      lines: course.cafe.lines, reason: course.cafe.why[0]});
+  }
+  return tasks;
+}
+
 export function sceneTask(catalog, locale, id, step) {
   const s = scenes[id], c = locale.course[id];
   const base = {id, step, cue: c.cue, memory: c.memory, errors: c.errors, skill: 'write', kind: 'type'};

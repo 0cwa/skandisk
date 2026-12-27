@@ -35,7 +35,7 @@ export const ui = {
   hearCafe: 'Hear a café order', hearLine: 'Try a spoken sentence', playLines: 'Play recording', stop: 'Stop',
   heard: 'Line {now} of {total}', transcript: 'Read the transcript', hideTranscript: 'Hide the transcript',
   phraseIntro: 'Listen to two guests ordering drinks. One synthetic voice reads all four turns.',
-  phrasePrompt: 'Write the sentence as you hear it.', phraseHelp: 'Replay slowly or open the transcript. This is guided practice.',
+  phrasePrompt: 'Write the sentence as you hear it.', phraseHelp: 'Play the whole recording or open the transcript. This is guided practice.',
   phraseLabel: 'Synthetic Norwegian voice using draft Skandisk pronunciations. The sounds and rhythm are unverified.',
   guidedDone: 'You practised with a model. Try the conversation next to check what you can recall without it.',
   backlog: 'Today’s reviews take priority. You can still open any word or conversation yourself.',
