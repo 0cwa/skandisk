@@ -11,7 +11,8 @@ const root = document.querySelector('#main');
 const query = new URLSearchParams(location.search);
 const filter = {term: '', page: 1, focus: 'any', band: ''};
 let data, labels, locale, p, db, current, view, candidate, previous;
-let offline = 'offlineWait', saved = 'saved', saveTicket = 0, restoring = false;
+let offline = 'offlineWait', saved = 'saved', restoring = false;
+let saveTicket = 0, languageTicket = 0, previewTicket = 0;
 const route = () => (location.hash.slice(1) || 'today').split('/');
 const focus = () => {
   const heading = root.querySelector('h1') || root;
@@ -22,12 +23,9 @@ const focus = () => {
 };
 
 function status() {
+  if (restoring) return;
   const u = locale.ui;
   const warning = document.querySelector('#storage');
-  if (restoring) {
-    warning.textContent = u.saving;
-    return;
-  }
   const state = document.querySelector('#save-state');
   if (state && state.textContent !== u[saved]) state.textContent = u[saved];
   warning.innerHTML = saved === 'unsaved' || saved === 'transient'
@@ -48,18 +46,22 @@ async function save() {
   status();
 }
 
+function refreshLinks() {
+  view = views(data, locale, p);
+  syncAddress();
+  document.querySelector('#footer').innerHTML = view.footer(offline, saved);
+}
+
 function show() {
   if (restoring) return;
   silence();
   current = candidate = null;
   const [kind, id, skill] = route();
   const u = locale.ui;
-  view = views(data, locale, p);
-  syncAddress();
+  refreshLinks();
   document.documentElement.lang = htmlLang(locale.lang);
   document.querySelector('#skip').textContent = u.skip;
   document.querySelector('#header').innerHTML = view.header(kind);
-  document.querySelector('#footer').innerHTML = view.footer(offline, saved);
   status();
   const pages = {today: view.today, course: view.path, words: () => view.words(filter),
     progress: () => progressPage(view, p, locale, Date.now()), settings: () => settingsPage(view, p, !!db)};
@@ -96,21 +98,21 @@ function acceptLocale(next) {
 async function preference(input) {
   const key = input.name;
   if (key === 'lang') {
+    const ticket = ++languageTicket;
     let next;
     try { next = await loadLocale(input.value, labels, data.lessons); }
     catch {
-      if (restoring || !input.isConnected) return;
-      input.value = locale.lang;
-      return failure(locale.ui);
+      if (ticket === languageTicket) failure(locale.ui);
+      return;
     }
-    if (restoring || !input.isConnected) return;
+    if (ticket !== languageTicket) return;
     acceptLocale(next);
     show();
     document.querySelector('#lang')?.focus();
   } else if (key === 'spelling') {
     p.prefs.spelling = input.value;
-    show();
-    document.querySelector('#spelling')?.focus();
+    // Keep an in-flight language selection visible and editable.
+    refreshLinks();
   } else if (key === 'sound') p.prefs.sound = input.checked;
   else if (['retention', 'reviews', 'fresh'].includes(key)) p.prefs[key] = Number(input.value);
   save();
@@ -134,29 +136,36 @@ function download(value) {
 }
 
 async function inspect(file) {
+  const ticket = ++previewTicket;
   const result = root.querySelector('#restore');
   candidate = null;
+  root.querySelector('#preview')?.remove();
+  result.replaceChildren();
   if (!file) return;
   try {
     if (file.size > limitBytes) throw new RangeError();
-    const backup = validated(JSON.parse(await file.text()), data);
-    if (!result.isConnected) return;
-    candidate = backup;
-    result.innerHTML = preview(view, candidate);
+    const text = await file.text();
+    if (!result.isConnected || ticket !== previewTicket) return;
+    candidate = validated(JSON.parse(text), data);
+    result.insertAdjacentHTML('beforebegin', preview(view, candidate));
     root.querySelector('#preview').focus();
-  } catch { result.textContent = locale.ui.badFile; }
+  } catch {
+    if (ticket === previewTicket) result.textContent = locale.ui.badFile;
+  }
 }
 
 async function restore() {
   if (!candidate || !db || restoring) return;
   const value = candidate;
   candidate = null;
+  languageTicket++;
   // Freeze edits while loading the replacement language as well as during
   // the transaction. Rebuild the requested route even after a Back gesture.
   restoring = true;
-  const controls = document.querySelectorAll('#skip, #header, #main, #footer');
+  const controls = document.querySelectorAll('#skip, #header, #storage, #preferences, #main button, #backup, #footer');
   for (const control of controls) control.inert = true;
-  status();
+  const result = root.querySelector('#restore');
+  result.textContent = locale.ui.saving;
   let next;
   try {
     next = await loadLocale(value.prefs.lang, labels, data.lessons);
@@ -168,10 +177,18 @@ async function restore() {
     p = db.progress;
     acceptLocale(next);
     saved = 'saved';
+  } else if (route()[0] === 'settings') {
+    // Keep the preview, live region and keyboard position for a retry.
+    candidate = value;
+    root.querySelector('#lang').value = locale.lang;
+    status();
+    result.textContent = locale.ui.restoreFailed;
+    root.querySelector('[data-do="restore"]').focus({preventScroll: true});
+    result.scrollIntoView({block: 'nearest'});
+    return;
   }
   show();
-  const result = root.querySelector('#restore');
-  if (result) result.textContent = next ? locale.ui.restored : locale.ui.restoreFailed;
+  if (route()[0] === 'settings') root.querySelector('#restore').textContent = locale.ui.restored;
 }
 
 async function action(key, target) {
@@ -191,7 +208,7 @@ async function action(key, target) {
     case 'import': root.querySelector('#backup').click(); break;
     case 'backup': download(previous); break;
     case 'restore': await restore(); break;
-    case 'cancel': candidate = null; root.querySelector('#restore').replaceChildren(); break;
+    case 'cancel': await inspect(null); break;
     case 'play':
     case 'slow': {
       const player = target.closest('.player');
@@ -239,7 +256,7 @@ function bind() {
     if (input.form?.id === 'preferences') preference(input);
     if (input.id === 'backup') { inspect(input.files[0]); input.value = ''; }
   });
-  window.addEventListener('hashchange', show);
+  window.addEventListener('hashchange', () => { languageTicket++; show(); });
   window.addEventListener('pageshow', event => { if (event.persisted) show(); });
 }
 

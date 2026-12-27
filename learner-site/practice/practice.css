@@ -187,4 +187,5 @@ footer .bar {flex-wrap:wrap}
 h1[tabindex="-1"]:focus {outline:0}
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #preferences .panel+.panel {margin-top:1rem}
+#restore:not(:empty) {font-weight:600;scroll-margin-block:1rem}
 .feedback p+p,.feedback .passage+p,.section .topics {margin-top:.95rem}

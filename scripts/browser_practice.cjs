@@ -718,6 +718,7 @@ async function backupJourneys(fresh) {
   });
   await check('failed replacement and retry preserve the unsaved live version and freeze controls until commit', async () => {
     await load();
+    await page.setViewportSize({width: 375, height: 700});
     const backup = await exportFile();
     backup.prefs.fresh = 3;
     backup.prefs.lang = 'sv';
@@ -743,11 +744,20 @@ async function backupJourneys(fresh) {
     await by('button', 'Try saving again').waitFor();
     await prepare();
     await failWrite();
-    await action('restore');
+    const result = await page.locator('#restore').elementHandle();
+    const restore = page.locator('#preview [data-do=restore]');
+    await restore.focus();
+    assert.ok(await page.evaluate(() => scrollY > 0));
+    await restore.press('Enter');
     await wait('Could not restore the backup. Your current progress is unchanged.');
+    assert.ok(await result.evaluate(node => {
+      const {top, bottom} = node.getBoundingClientRect();
+      return node.isConnected && node.getAttribute('role') === 'status' &&
+        top >= 0 && bottom <= innerHeight && document.activeElement.dataset.do === 'restore';
+    }));
+    if (output) await page.screenshot({path: path.join(output, 'restore-failure.png')});
     assert.equal(await page.locator('#fresh').inputValue(), '10');
     assert.ok(await page.locator('#previous').isHidden());
-    await prepare();
     const requests = '**/locales/lessons/skandisk-v2/sv.json';
     const release = Promise.withResolvers();
     await page.route(requests, async route => { await release.promise; await route.continue(); }, {times: 1});
@@ -782,6 +792,30 @@ async function backupJourneys(fresh) {
 }
 
 async function pausedTopic(fresh) {
+  await check('switching languages on a Danish-only extra keeps all the English core tasks', async () => {
+    await fresh({serviceWorkers: 'block'});
+    await page.goto(origin + '/practice/?lang=da#go/morning');
+    await click('Morgenmaden');
+    await action('next');
+    await wait('Klokken er tolv. Dine danske kolleger går til frokost. Skriv navnet på det måltid I skal spise.');
+    await page.locator('.exercise a[href="#today"]').click();
+    await page.locator('nav a[href="#settings"]').click();
+    await page.locator('#lang').selectOption('en');
+    await wait('Saved in this browser');
+    assert.equal((await exportFile()).goals.morning.resume, 'extra');
+    await page.locator('nav a[href="#today"]').click();
+    await page.locator('.hero a[href="#go/morning"]').click();
+    await page.locator('#answer').waitFor();
+    assert.equal(await page.locator('main h1').innerText(), 'How many meals do the first two speakers refer to?');
+    await click('One. Both mean breakfast.');
+    await action('next');
+    await tiles('vi spiser morgenmad');
+    await action('next');
+    await listen('morgenmad');
+    await action('next');
+    await enter('frukost');
+    await wait('That fits.');
+  });
   await check('a Swedish writing success keeps the paused tiles, then respects disabled sound', async () => {
     await fresh({serviceWorkers: 'block'});
     await page.goto(origin + '/practice/?lang=sv#go/note');
@@ -817,6 +851,56 @@ async function pausedTopic(fresh) {
     await page.locator('nav a[href="#today"]').click();
     await page.locator('.hero a[href="#go/note"]').click();
     await page.locator('textarea#response').waitFor();
+  });
+}
+
+async function delayedLanguage(fresh) {
+  const hold = async lang => {
+    const url = '**/locales/lessons/skandisk-v2/' + lang + '.json';
+    const release = Promise.withResolvers();
+    await page.route(url, async route => { await release.promise; await route.continue(); }, {times: 1});
+    await Promise.all([page.waitForRequest(url), page.locator('#lang').selectOption(lang)]);
+    return async () => {
+      const response = page.waitForResponse(url);
+      release.resolve();
+      await (await response).finished();
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    };
+  };
+  await check('a slow instruction language and spelling persist together, and later choices win', async () => {
+    await fresh({serviceWorkers: 'block'});
+    await go('settings');
+    const swedish = await hold('sv');
+    await page.locator('#spelling').selectOption('a_o');
+    await swedish();
+    await wait('Sparat i den här webbläsaren');
+    await page.goto(origin + '/practice/#settings');
+    assert.equal(await page.locator('#lang').inputValue(), 'sv');
+    assert.equal(await page.locator('#spelling').inputValue(), 'a_o');
+    const danish = await hold('da');
+    await page.locator('#lang').selectOption('en');
+    await wait('Saved in this browser');
+    await danish();
+    assert.equal((await exportFile()).prefs.lang, 'en');
+    const norwegian = await hold('nb');
+    await page.locator('nav a[href="#words"]').click();
+    await page.locator('#filters').waitFor();
+    await norwegian();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  });
+  await check('pending language data cannot overwrite the language in a restored backup', async () => {
+    await fresh({serviceWorkers: 'block'});
+    await go('settings');
+    const backup = await exportFile();
+    backup.prefs.fresh = 3;
+    const swedish = await hold('sv');
+    await page.locator('#backup').setInputFiles({
+      name: 'practice.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)),
+    });
+    await action('restore');
+    await wait('Backup restored.');
+    await swedish();
+    assert.deepEqual(await exportFile(), backup);
   });
 }
 
@@ -912,6 +996,7 @@ async function languageJourneys() {
 
   await backupJourneys(fresh);
   await pausedTopic(fresh);
+  await delayedLanguage(fresh);
   if (languages.sv) await check('the historical guide retains Swedish, completed lessons, learned words and quiz history', async () => {
     await fresh({});
     const records = {

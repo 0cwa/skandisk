@@ -43,13 +43,11 @@ function contents(data, locale, p, view, kind, id, skill) {
       const steps = routeSteps(p, id, locale);
       const resume = p.goals[id]?.resume;
       let index = steps.findIndex(step => canonicalStep(step) === resume);
-      if (resume && index < 0) {
-        // Sound was disabled or the new language has no matching extra.
-        // Continue after listening, or at the first closing activity.
+      if (resume === 'listen' && !p.prefs.sound) {
+        // Skip disabled sound. A language-specific extra can appear before
+        // any core skill, so start over if the new route lacks that step.
         const order = locale.course[id].steps || stages;
-        index = steps.findIndex(step => resume === 'listen'
-          ? order.indexOf(canonicalStep(step)) > order.indexOf(resume)
-          : ['self', 'transfer'].includes(canonicalStep(step)));
+        index = steps.findIndex(step => order.indexOf(canonicalStep(step)) > order.indexOf(resume));
       }
       return {title: locale.course[id].title, tasks: steps.map(step => sceneTask(data, locale, id, step)),
         index: Math.max(0, index)};
