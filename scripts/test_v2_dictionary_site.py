@@ -1515,6 +1515,35 @@ async function runLocale(locale, aliases) {
         result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+    def test_export_v2_translation_when_concept_and_derived_time_phrases(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import export_v2_translation
+
+        by_src = {(lang, src, slot): (target, cid) for lang, src, target, _pos, slot, cid, _m in export_v2_translation.CLOSED_MAPPINGS}
+        for lang, src in (("sv", "när"), ("da", "hvornår"), ("nb", "når")):
+            self.assertEqual(by_src[(lang, src, "wh_adverb")], ("når", "c_02e66faa31"), (lang, src))
+        for lang, src in (("sv", "var"), ("da", "hvor"), ("nb", "hvor")):
+            self.assertEqual(by_src[(lang, src, "wh_adverb")], ("hvor", "c_0048fe22ab"), (lang, src))
+        for lang, src in (("sv", "ett"), ("da", "et"), ("nb", "et")):
+            self.assertEqual(by_src[(lang, src, "article_n")][0], "et", (lang, src))
+
+        entries = [{"id": "c_f7bcd6dce3", "primary_form": "af og til"}]
+        cid_to_idx = {"c_f7bcd6dce3": 0}
+        phrases = export_v2_translation.build_time_phrases(entries, cid_to_idx)
+        self.assertEqual(phrases["sv"]["ibland"], "af og til")
+        self.assertEqual(phrases["sv"]["då och då"], "af og til")
+        self.assertEqual(phrases["da"]["nogle gange"], "af og til")
+        self.assertEqual(phrases["da"]["af og til"], "af og til")
+        self.assertEqual(phrases["nb"]["av og til"], "af og til")
+        self.assertEqual(phrases["nb"]["noen ganger"], "af og til")
+
+        # Also verify derivation works if c_f7bcd6dce3 resolves through an alias mapping.
+        aliased_entries = [{"id": "c_canon_sometimes", "primary_form": "af og til", "aliases": ["c_f7bcd6dce3"]}]
+        aliased_idx = {"c_canon_sometimes": 0, "c_f7bcd6dce3": 0}
+        aliased_phrases = export_v2_translation.build_time_phrases(aliased_entries, aliased_idx)
+        self.assertEqual(aliased_phrases["sv"]["ibland"], "af og til")
+        self.assertEqual(aliased_phrases["nb"]["noen ganger"], "af og til")
+
 
 if __name__ == "__main__":
     unittest.main()
