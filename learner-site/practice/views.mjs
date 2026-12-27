@@ -184,8 +184,14 @@ export function views(data, locale, p, now = Date.now()) {
   }
 
   function warning(entry) {
-    return notices(entry, lang).map(n => '<p class="notice">' + fill(u[n.type],
-      {trigger: n.trigger, where: u.localNames[n.where], word: n.word}) + '</p>').join('');
+    const messages = notices(entry, lang).map(n => {
+      const trigger = spelling(n.trigger, p.prefs.spelling);
+      const same = normalized(trigger) === normalized(n.word);
+      const specific = locale.contrasts?.[entry.id + '.' + n.type];
+      const generic = same && locale.contrasts?.[n.type];
+      return fill(specific || generic || u[n.type], {trigger, where: u.localNames[n.where], word: n.word});
+    });
+    return [...new Set(messages)].map(text => '<p class="notice">' + text + '</p>').join('');
   }
 
   function word(entry) {

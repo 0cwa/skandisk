@@ -19,7 +19,7 @@ export const ui = {
   place: 'Already know some Skandisk?', placeCta: 'Check my starting point', placeTitle: 'Find your starting point',
   placeIntro: 'Try three situations without a lesson first. Read, listen and write in each. You can go ahead when all three answers are correct without help.',
   placeResult: 'Starting point checked', placeResultBody: '{count} of 3 topics passed in all three skills. Other topics stay in your path.',
-  placeRetry: 'Try the check again', noAudioPlace: 'Listening is off. You can try the other questions, but a full check needs listening.',
+  placeRetry: 'Try the check again', noAudioPlace: 'Listening is off. You can finish the check, but passing a topic also requires listening.',
   hard: 'Try it with less help', exit: 'Pause', step: 'Step {now} of {total}', stepDone: 'Session complete',
   sessionHelp: 'With help', independent: 'Correct without help', missed: 'To revisit',
   summary: 'You can come back to this pattern in review. Guided steps and self-checks are separate.',

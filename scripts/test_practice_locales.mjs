@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
+import {views} from '../learner-site/practice/views.mjs';
 import {combine} from '../learner-site/practice/locale.mjs';
 import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
   judge, spelling, notices, normalized, soundTasks, phraseTasks} from '../learner-site/practice/course.mjs';
@@ -127,6 +128,41 @@ for (const lang of selected) {
         assert.equal(result.correct, false, value);
         assert.ok(result.error, value);
       }
+    }
+  });
+
+  test(lang + ' describes distinct listener and speaker risks once, including identical spellings', () => {
+    const p = newProgress();
+    p.prefs.lang = lang;
+    const {warning} = views(data, locale, p, Date.UTC(2026, 6, 1));
+    for (const [key, text] of Object.entries(locale.contrasts || {})) {
+      if (!key.includes('.')) continue;
+      const [id, type] = key.split('.');
+      const entry = data.entries.get(id);
+      assert.ok(notices(entry, lang).some(role => role.type === type), key);
+      assert.ok(warning(entry).includes(text), key);
+    }
+    for (const entry of data.entries.values()) {
+      const roles = notices(entry, lang);
+      for (const mode of ['ae_oe', 'a_o']) {
+        p.prefs.spelling = mode;
+        const html = warning(entry);
+        const messages = html.split('<p class="notice">').slice(1);
+        assert.equal(!!messages.length, !!roles.length, entry.id);
+        assert.equal(messages.length, new Set(messages).size, entry.id);
+        assert.doesNotMatch(html, /undefined|[{].+[}]/);
+        for (const n of roles) {
+          if (!['speaker', 'listener'].includes(n.type) || normalized(n.trigger) !== normalized(n.word)) continue;
+          const redundant = locale.ui[n.type].replace('{trigger}', spelling(n.trigger, mode))
+            .replace('{word}', n.word).replace('{where}', locale.ui.localNames[n.where]);
+          assert.ok(!html.includes(redundant), entry.id);
+        }
+      }
+    }
+    if (lang === 'nb') {
+      assert.match(warning(data.entries.get('c_d5ff0da277')), /dansk lytter.*tallet 9/);
+      assert.match(warning(data.entries.get('c_417e17843b')), /svensk lytter.*landsby/);
+      assert.equal(warning(data.entries.get('c_7c17e00d2e')).match(/class="notice"/g).length, 2);
     }
   });
 

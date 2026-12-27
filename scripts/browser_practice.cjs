@@ -828,6 +828,15 @@ async function languageJourneys() {
         await click(sk(data.entries.get(clip).f));
         await wait(locale.soundPairs[0].tip);
         await fits();
+        if (lang === 'nb') {
+          for (const [id, expected] of [['c_417e17843b', /svensk lytter.*landsby/],
+            ['c_d5ff0da277', /dansk lytter.*tallet 9/], ['c_7c17e00d2e', /På bokmål sier du «å lese»/]]) {
+            await visit('word/' + id);
+            const messages = await page.locator('.notice').allInnerTexts();
+            assert.match(messages.join(' '), expected);
+            assert.equal(messages.length, new Set(messages).size);
+          }
+        }
         const directions = ['read', 'listen', 'write', 'form'];
         const word = [...data.entries.values()].find(e => directions.every(s => wordTask(data, locale, e, s)));
         assert.ok(word);
@@ -899,6 +908,24 @@ async function languageJourneys() {
           assert.doesNotMatch(await text(), /undefined|\[object Object\]/);
           if (phone && name === 'course') await page.addStyleTag({content: ':root {font-size:200%}'});
           await fits();
+        }
+        if (phone) {
+          await page.locator('[name=sound]').uncheck();
+          await visit('placement');
+          await wait(ui.noAudioPlace);
+          await action('begin');
+          for (const goal of probeGoals) {
+            await click(sceneTask(data, locale, goal, 'review').answers[0]);
+            await action('next');
+            await enter(sk(sceneTask(data, locale, goal, 'challenge').answers[0]));
+            await action('next');
+          }
+          await wait(ui.placeResult);
+          await visit('settings');
+          const silent = await exportFile();
+          assert.deepEqual(silent.placement, probeGoals.flatMap(() => ['correct', 'skipped', 'correct']));
+          assert.ok(probeGoals.every(goal => !silent.goals[goal].advanced));
+          await page.locator('[name=sound]').check();
         }
         await visit('go/news');
         await action('reveal');

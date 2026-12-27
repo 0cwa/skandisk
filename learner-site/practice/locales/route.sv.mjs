@@ -12,6 +12,27 @@ export const order = [
   'past', 'dare', 'pass', 'row', 'again',
 ];
 
+// Match the concept and the role from the audited dictionary.
+export const contrasts = {
+  'listener': 'På {where} kan «{trigger}» ha en annan betydelse. Läs hela meningen innan du väljer.',
+  'speaker': 'Den som talar {where} kan tolka «{trigger}» på ett annat sätt. Ge gärna ett exempel.',
+  'c_417e17843b.listener': 'Svenska «by» heter landsby på Skandisk. Här betyder by «stad».',
+  'c_d550cb30c2.avoid': 'Säg landsby om en svensk by. En dansk lyssnare kan uppfatta by som en stad.',
+  'c_d5ff0da277.speaker': 'En dansk lyssnare kan tro att du menar talet 9. Här tilltalar du flera personer.',
+  'c_73f54c4ce3.avoid': 'Talet 9 heter nio. Med ni tilltalar du flera personer.',
+  'c_61bb5c5552.speaker': 'En dansk lyssnare kan höra frukost som «frokost», alltså lunch. Säg gärna morgenmad.',
+  'c_61bb5c5552.avoid': 'Undvik frokost när du beställer frukost. Behåll u i frukost eller välj morgenmad.',
+  'c_02e66faa31.listener': 'På svenska är «når» även presens av «nå». Här frågar du efter tiden.',
+  'c_7c17e00d2e.context': 'I at lese står at framför en infinitiv. Efter kan säger du kan lese.',
+  'c_345e3b188c.context': 'I Jeg vet at Liv kommer binder at ihop två satser, precis som svenska «att».',
+  'c_aac73fcfa7.context': 'På samme vis betyder «på samma sätt». Här är vis ett substantiv.',
+  'c_9944b29ddf.context': 'Han er vis beskriver någon som är klok. Jämför med viss i en viss bok.',
+  'c_370e164d84.context': 'Rakte mig saltet berättar vem som fick saltet. Du kan också säga langet.',
+  'c_e3ad7b4fd5.context': 'Rakk til alle betyder att det räckte åt alla. Här gäller det mängden.',
+  'c_438f443443.context': 'För stolar som står bredvid varandra passar rad eller rekke.',
+  'c_a07562ce66.context': 'För händelser som följer på varandra passar serie eller rekke.',
+};
+
 export const soundPairs = [
   {
     ids: ['c_417e17843b', 'c_d550cb30c2'],

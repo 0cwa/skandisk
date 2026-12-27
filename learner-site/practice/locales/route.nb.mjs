@@ -7,6 +7,27 @@ export const order = [
   'past', 'dare', 'vis', 'news', 'again',
 ];
 
+// Match the concept and the role from the audited dictionary.
+export const contrasts = {
+  'listener': 'På {where} kan «{trigger}» ha en annen betydning. Les hele setningen før du velger.',
+  'speaker': 'En som snakker {where}, kan tolke «{trigger}» på en annen måte. Gi gjerne et eksempel.',
+  'c_417e17843b.speaker': 'En svensk lytter kan tro at du mener en landsby. Her er det snakk om en by.',
+  'c_d550cb30c2.avoid': 'Bruk landsby om en liten bosetning på landet. By har samme betydning som på bokmål.',
+  'c_d5ff0da277.speaker': 'En dansk lytter kan tro at du mener tallet 9. Her snakker du til flere.',
+  'c_73f54c4ce3.avoid': 'På bokmål er ni et tall. Skriv nio når du teller til 9 på Skandisk.',
+  'c_61bb5c5552.speaker': 'En dansk lytter kan oppfatte frukost som «frokost», altså lunsj. Si gjerne morgenmad.',
+  'c_61bb5c5552.avoid': 'Unngå bokmålsformen frokost når du bestiller morgenmat. Velg morgenmad eller frukost.',
+  'c_7c17e00d2e.listener': 'På bokmål sier du «å lese». På Skandisk heter det at lese.',
+  'c_7c17e00d2e.context': 'At viser at verbet står i infinitiv. Etter kan setter du verbet rett etterpå, som i kan lese.',
+  'c_345e3b188c.context': 'I Jeg vet at Liv kommer binder at sammen to setninger, akkurat som på bokmål.',
+  'c_aac73fcfa7.context': 'På samme vis betyr «på samme måte». Her er vis et substantiv.',
+  'c_9944b29ddf.context': 'Han er vis beskriver en som er klok. Sammenlign med viss i en viss bok.',
+  'c_370e164d84.context': 'Rakte mig saltet forteller hvem som fikk saltet. Du kan også velge langet.',
+  'c_e3ad7b4fd5.context': 'Rakk til alle betyr at det var nok til alle. Her er det mengden som teller.',
+  'c_438f443443.context': 'Når stolene står ved siden av hverandre, kan du bruke rad eller rekke.',
+  'c_a07562ce66.context': 'Når hendelser følger etter hverandre, kan du bruke serie eller rekke.',
+};
+
 export const soundPairs = [
   {
     ids: ['c_d5ff0da277', 'c_73f54c4ce3'],
@@ -190,7 +211,7 @@ export const course = {
     criteria: ['Jeg brukte hvor for sted og når for tid.', 'I begge spørsmålene satte jeg verbet foran du.'],
     sound: 'I forslaget til uttale begynner hvor /vʊr/ med v-lyd. Husk h når du skriver, uansett hvordan du sier spørreordet selv.',
     errors: {
-      nå: 'Nå gir et tidspunkt. For å spørre etter tidspunktet trenger du når med r.',
+      nå: 'På bokmål sier du «nå» om dette øyeblikket. Her spør du etter tidspunktet, så skriv når med r.',
     },
     transferErrors: {
       'hvor bor dere': 'Du har spurt om sted. Bytt ut subjektet dere med ni.',
@@ -221,7 +242,7 @@ export const course = {
     review: ['Hvem kan ikke kjøre bil?', 'Bo', 'Liv', 'Begge kan kjøre'],
     challenge: 'Si at dere kan kjøre bil. Begynn med vi og bruk kan. Skriv fire ord.',
     open: 'Si hva du kan kjøre, og nevn så noe du kan se. Prøv gjerne å si køre og skip langsomt først.',
-    criteria: ['Jeg brukte infinitiv uten «å» etter «kan».', 'Jeg skrev køre eller köre uten j og fortalte hva jeg så.'],
+    criteria: ['Jeg satte infinitiven rett etter «kan», uten «at» imellom.', 'Jeg skrev køre eller köre uten j og fortalte hva jeg så.'],
     sound: 'Lytt til overgangen fra /kj/ til en lang ø-lyd i køre /ˈkjøː.rə/. Også [ç], [ɕ] og [kʲ] er mulige i starten.',
     errors: {
       kjøre: 'Du har med j som på bokmål. Skriv køre eller köre, selv om du hører en j-lyd.',

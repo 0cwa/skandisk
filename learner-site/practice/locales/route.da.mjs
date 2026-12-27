@@ -6,6 +6,27 @@ export const order = [
   'past', 'dare', 'pass', 'news', 'again',
 ];
 
+// Match the concept and the role from the audited dictionary.
+export const contrasts = {
+  'listener': 'På {where} kan «{trigger}» betyde noget andet. Læs hele sætningen før du vælger.',
+  'speaker': 'En der taler {where}, kan forstå «{trigger}» anderledes. Giv gerne et eksempel.',
+  'c_417e17843b.speaker': 'En svensk lytter kan tro at du mener en landsby. Her taler du om en by.',
+  'c_d550cb30c2.avoid': 'Brug landsby om en lille bebyggelse på landet. By har samme betydning som på dansk.',
+  'c_d5ff0da277.listener': 'På dansk er ni et tal. Her taler du til flere og bruger ni ligesom dansk «I».',
+  'c_73f54c4ce3.avoid': 'Skriv nio når du tæller til 9. Med ni taler du til flere personer.',
+  'c_61bb5c5552.listener': 'Frukost med u er morgenmad. På dansk spiser du frokost midt på dagen.',
+  'c_61bb5c5552.avoid': 'Undgå frokost om morgenmåltidet. Vælg morgenmad eller frukost.',
+  'c_7c17e00d2e.speaker': 'En der taler norsk, kan vente en hel sætning efter at. På bokmål er infinitivmærket «å».',
+  'c_7c17e00d2e.context': 'I at lese står at foran en infinitiv. Efter kan hedder det kan lese.',
+  'c_345e3b188c.context': 'I Jeg vet at Liv kommer binder at to sætninger sammen, ligesom på dansk.',
+  'c_aac73fcfa7.context': 'På samme vis betyder «på samme måde». Vis er et navneord her.',
+  'c_9944b29ddf.context': 'Han er vis beskriver en der er klog. Sammenlign med viss i en viss bok.',
+  'c_370e164d84.context': 'Rakte mig saltet fortæller hvem der fik saltet. Du kan også vælge langet.',
+  'c_e3ad7b4fd5.context': 'Rakk til alle betyder at der var nok til alle. Her er det mængden der tæller.',
+  'c_438f443443.context': 'Når stolene står ved siden af hinanden, kan du bruge rad eller rekke.',
+  'c_a07562ce66.context': 'Når begivenheder følger efter hinanden, kan du bruge serie eller rekke.',
+};
+
 export const soundPairs = [
   {
     ids: ['c_d5ff0da277', 'c_73f54c4ce3'],

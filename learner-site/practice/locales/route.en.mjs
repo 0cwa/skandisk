@@ -5,6 +5,25 @@ export const order = [
   'vis', 'pass', 'row', 'news', 'again',
 ];
 
+// Match the concept and the role from the audited dictionary.
+export const contrasts = {
+  'listener': '{trigger} has another meaning in {where}. Check the meaning here in context.',
+  'speaker': 'A listener who speaks {where} may understand {trigger} differently. Give an example when using it.',
+  'c_9b333fe90f.listener': 'English time is usually tid. En time counts one hour.',
+  'c_516cafb4bf.context': 'Har du tid? asks whether you have time. En time specifies one hour.',
+  'c_417e17843b.speaker': 'By means a town or city. A Swedish listener might expect a village, landsby.',
+  'c_73f54c4ce3.avoid': 'Use nio for the number 9. Ni addresses several people.',
+  'c_61bb5c5552.avoid': 'Danish frokost means lunch. Ask for morgenmad or frukost for breakfast.',
+  'c_7c17e00d2e.context': 'At marks an infinitive here, as in at lese, “to read”. After kan, say kan lese.',
+  'c_345e3b188c.context': 'In Jeg vet at Liv kommer, at links two clauses. It means “that”.',
+  'c_aac73fcfa7.context': 'På samme vis means “in the same way”. Vis is a noun here.',
+  'c_9944b29ddf.context': 'Han er vis describes a wise person. Compare viss with two s letters, “certain”.',
+  'c_370e164d84.context': 'Pass something to a person with rakte or langet. Look for a recipient, as in rakte mig saltet.',
+  'c_e3ad7b4fd5.context': 'Rakk til alle means there was enough for everyone. Nobody had to hand it over.',
+  'c_438f443443.context': 'For a row of chairs, use rad or rekke. The chairs are next to one another.',
+  'c_a07562ce66.context': 'For a sequence of events, use serie or rekke. The events follow each other in time.',
+};
+
 export const soundPairs = [{
   ids: ['c_516cafb4bf', 'c_9b333fe90f'],
   prompt: 'Which of these words did you hear? Listen for one beat or two.',

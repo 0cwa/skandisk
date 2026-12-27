@@ -19,7 +19,7 @@ export const ui = {
   place: 'Kan du litt Skandisk allerede?', placeCta: 'Ta nivåtesten', placeTitle: 'Finn ut hvor du kan begynne',
   placeIntro: 'Prøv tre situasjoner uten å se leksjonene først. I hver situasjon skal du lese, lytte og skrive. Svarer du riktig på alle tre oppgavene uten hjelp, kan du gå videre til neste tema.',
   placeResult: 'Nivåtesten er ferdig', placeResultBody: 'Du klarte alle tre oppgavene i {count} av 3 temaer. Du får øve videre på resten i kurset.',
-  placeRetry: 'Ta nivåtesten på nytt', noAudioPlace: 'Lytteoppgaver er slått av. Du kan prøve de andre oppgavene, men du må også lytte for å fullføre nivåtesten.',
+  placeRetry: 'Ta nivåtesten på nytt', noAudioPlace: 'Lytteoppgaver er slått av. Du kan prøve de andre oppgavene, men for å bestå et helt tema må du også lytte.',
   hard: 'Prøv med mindre hjelp', exit: 'Ta en pause', step: 'Trinn {now} av {total}', stepDone: 'Økten er ferdig',
   sessionHelp: 'Med hjelp', independent: 'Riktig uten hjelp', missed: 'Øv mer',
   summary: 'Du får øve på mønsteret igjen når du repeterer. Oppgaver med veiledning og egenvurdering teller for seg.',
