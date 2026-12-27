@@ -373,6 +373,87 @@ const packageUrl = './downloads/universal-skandinavian-learner.apkg';
             with self.subTest(value=value), self.assertRaises(ValueError):
                 presentation.canonical_url(value)
 
+    def test_asset_version_rewrites_local_scripts_and_styles_only_when_declared(self):
+        # Pages without data-asset-version remain unversioned (preserving legacy templates/evidence).
+        legacy_html = (
+            '<!doctype html><html lang="en"><head>'
+            '<link rel="stylesheet" href="./styles.css">'
+            '<script src="./app.js" defer></script>'
+            '<title>Skandisk</title></head><body><a class="brand" href="#start"><span>Old</span></a></body></html>'
+        )
+        legacy_out = presentation._html(legacy_html, self.identity, self.identity["canonical_url"], {}, main=True)
+        self.assertIn('href="./styles.css"', legacy_out)
+        self.assertIn('src="./app.js"', legacy_out)
+        self.assertNotIn("?v=", legacy_out)
+
+        # Build a presentation with data-asset-version on index/dictionary/translation + share locales + provenance/.
+        self.fixtures["index.html"] = (
+            b'<!doctype html><html lang="en" data-asset-version="v2-fa73cad"><head>'
+            b'<link rel="stylesheet" href="./styles.css">'
+            b'<script src="./localization.js" defer></script>'
+            b'<script src="./app.js" defer></script>'
+            b'<title>Universal Skandinavian</title></head>'
+            b'<body><header><a class="brand" href="#start" aria-label="Universal Skandinavian home"><span>Old</span></a></header>'
+            b'<main></main><noscript><a href="./downloads/universal-skandinavian-preview.tsv">TSV</a></noscript></body></html>'
+        )
+        self.fixtures["dictionary.html"] = (
+            b'<!doctype html><html lang="en" data-asset-version="v2-fa73cad"><head>'
+            b'<link rel="stylesheet" href="./styles.css">'
+            b'<link rel="stylesheet" href="./v2-dictionary.css">'
+            b'<script src="./localization.js" defer></script>'
+            b'<script src="./v2-dictionary.js" defer></script>'
+            b'<title>v2 Dictionary</title></head><body><main></main></body></html>'
+        )
+        self.fixtures["translation.html"] = (
+            b'<!doctype html><html lang="en" data-asset-version="v2-fa73cad"><head>'
+            b'<link rel="stylesheet" href="./styles.css">'
+            b'<script src="./localization.js" defer></script>'
+            b'<script type="module" src="./translation-beta.js"></script>'
+            b'<title>Translate</title></head><body><main></main></body></html>'
+        )
+        self.fixtures["v2-dictionary.css"] = b"body{color:#111}"
+        self.fixtures["v2-dictionary.js"] = b"console.log('v2');"
+        self.fixtures["localization.js"] = b"console.log('loc');"
+        self.fixtures["translation-beta.js"] = b"export const beta = true;"
+        self.fixtures["provenance/archived.html"] = (
+            b'<!doctype html><html lang="en" data-asset-version="v2-fa73cad"><head>'
+            b'<link rel="stylesheet" href="./styles.css"><script src="./app.js"></script></head><body></body></html>'
+        )
+        share_keys = {k for pair in presentation.LEARNER_SHARE_COPY.values() for k in pair} | {
+            "page.heading", "page.intro", "v2dict.heading", "v2dict.metaDescription", "learner.home.grammarIntro",
+        }
+        catalog_locales = {
+            loc: {"messages": {k: {"text": f"{k} {loc}"} for k in share_keys}}
+            for loc in ("en", "project", "sv", "da", "nb")
+        }
+        self.fixtures["locales/catalog.json"] = presentation.json_bytes({"locales": catalog_locales})
+        for name, data in self.fixtures.items():
+            presentation._write(self.source, name, data)
+        self.write_manifest()
+
+        output, _ = self.build(name="output-versioned")
+        self.assertTrue(presentation.audit(output, source_site=self.source, anki_transform=self.fake_anki)["passed"])
+
+        for page in ("index.html", "index.project.html", "index.sv.html", "index.da.html", "index.nb.html"):
+            text = (output / page).read_text("utf-8")
+            self.assertIn('href="./styles.css?v=v2-fa73cad"', text, page)
+            self.assertIn('src="./localization.js?v=v2-fa73cad"', text, page)
+            self.assertIn('src="./app.js?v=v2-fa73cad"', text, page)
+        for page in ("dictionary.html", "dictionary.project.html", "dictionary.sv.html", "dictionary.da.html", "dictionary.nb.html"):
+            text = (output / page).read_text("utf-8")
+            self.assertIn('href="./styles.css?v=v2-fa73cad"', text, page)
+            self.assertIn('href="./v2-dictionary.css?v=v2-fa73cad"', text, page)
+            self.assertIn('src="./localization.js?v=v2-fa73cad"', text, page)
+            self.assertIn('src="./v2-dictionary.js?v=v2-fa73cad"', text, page)
+        for page in ("translation.html", "translation.project.html", "translation.sv.html", "translation.da.html", "translation.nb.html"):
+            text = (output / page).read_text("utf-8")
+            self.assertIn('href="./styles.css?v=v2-fa73cad"', text, page)
+            self.assertIn('src="./localization.js?v=v2-fa73cad"', text, page)
+            self.assertIn('src="./translation-beta.js?v=v2-fa73cad"', text, page)
+
+        # Archived evidence under provenance/ stays verbatim and unrewritten.
+        self.assertEqual((output / "provenance/archived.html").read_bytes(), self.fixtures["provenance/archived.html"])
+
 
 if __name__ == "__main__":
     unittest.main()

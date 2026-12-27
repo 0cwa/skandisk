@@ -116,6 +116,19 @@
     return url.href;
   }
 
+  function assetUrl(path, version) {
+    if (typeof path !== 'string' || !path) return path;
+    if (/^(?:https?:|data:|blob:|mailto:|#)/i.test(path)) return path;
+    const v = version || (typeof document !== 'undefined' ? document.documentElement?.dataset?.assetVersion : '') || '';
+    if (!v) return path;
+    const hashIdx = path.indexOf('#');
+    const hash = hashIdx >= 0 ? path.slice(hashIdx) : '';
+    const base = hashIdx >= 0 ? path.slice(0, hashIdx) : path;
+    if (/[?&]v=/.test(base)) return path;
+    const sep = base.includes('?') ? '&' : '?';
+    return `${base}${sep}v=${encodeURIComponent(v)}${hash}`;
+  }
+
   function readShareRoute(value, routes = '') {
     const [page] = new URL(value).pathname.split('/').pop().split('.');
     return routes.split(' ').find(route => route.replace('/', '-') === page) || '';
@@ -234,7 +247,8 @@
   async function init({catalogPath = './locales/catalog.json', environment = root} = {}) {
     if (startup) return startup;
     startup = (async () => {
-      const response = await environment.fetch(catalogPath);
+      const docVersion = environment?.document?.documentElement?.dataset?.assetVersion;
+      const response = await environment.fetch(assetUrl(catalogPath, docVersion));
       if (!response.ok) throw new Error('Localization catalog could not be loaded');
       const catalog = await response.json();
       return createController(catalog, environment);
@@ -243,7 +257,7 @@
   }
 
   const api = Object.freeze({SCHEMA, STORAGE_KEY, definitions: DEFINITIONS, locales: LOCALES,
-    normalizeLocale, resolveLocale, placeholders, validateCatalog, coverage, message, withLocale, readShareRoute,
+    assetUrl, normalizeLocale, resolveLocale, placeholders, validateCatalog, coverage, message, withLocale, readShareRoute,
     setText, createController, init, ready: init});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {

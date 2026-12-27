@@ -2,7 +2,7 @@
   "schema": "skandisk_v2_lesson_locale_v1",
   "edition": "skandisk-v2",
   "locale": "sv",
-  "source_sha256": "39e329970ae8fda9e6c3c5fdbd917cb403f43910688cb6a97f00abd6c0a4f8ec",
+  "source_sha256": "d0b15077437b1e1f355fc770e5cbbd0898397d72931c50237af9d0d0155f0b06",
   "lessons": {
     "first-words": {
       "title": "Börja med personer",
@@ -189,7 +189,7 @@
         "Inled en ja/nej-fråga med det finita verbet följt av subjektet (V1-ordföljd).",
         "I en huvudsats står ikke efter det finita verbet. Ett kort obetonat objektspronomen (mig, dig, ham, henne, os, jer, dem) går före ikke.",
         "I en bisats som börjar med at eller som står ikke före det finita verbet.",
-        "Grundläggande frågeord i Skandisk v2 är hvad /ˈvɑːd/ (vad), hvem /ˈvɛm/ (vem), hvor /ˈvʊr/ (var), når /ˈnoːr/ (när), hvordan (hur) och hvorfor (varför)."
+        "Grundläggande frågeord i Skandisk v2 är hvad /ˈvɑːd/ (vad), hvem /ˈvɛm/ (vem), hvor /ˈvʊr/ (var), når /ˈnɔr/ (när), hvordan (hur) och hvorfor (varför)."
       ],
       "examples": [
         {
@@ -286,12 +286,12 @@
     },
     "nouns": {
       "title": "Utrum- och neutrumsubstantiv",
-      "summary": "Varje substantiv i Skandisk v2 har ett fullständigt 8-formers paradigm (obestämd, bestämd, plural och genitiv) med noll tomma fält.",
+      "summary": "Vanliga räknebara substantiv i Skandisk v2 har ett fullständigt 8-formers paradigm (obestämd, bestämd, plural och genitiv), medan 3 väderstrecksord bara har de 4 singularformerna.",
       "rules": [
-        "Utrum (en-ord) i singular tar en; neutrum (ett-ord) i singular tar et (även ett som räkneord).",
+        "Utrum (en-ord) i singular tar en; neutrum (ett-ord) i singular tar den obestämda artikeln et (en bok, et hus). Skilj räkneordet ett från artikeln et.",
         "Bestämd singular sätts sist på substantivet: -en (-n efter e) för utrum, -et (-t efter e) för neutrum.",
         "Regelbundna utrumord får -er (-r efter e) i plural och -erne i bestämd plural. Regelbundna enstaviga neutrumord har nolländelse i obestämd plural och -ene i bestämd plural (hus → husene, bord → bordene).",
-        "Varje substantiv i v2-ordboken anger alla 8 former (inklusive genitiv -s, eller apostrof efter s som hus') utan tomma celler.",
+        "Vanliga räknebara substantiv i v2-ordboken anger alla 8 former (inklusive genitiv -s, eller apostrof efter s som hus') utan tomma celler. Tre väderstrecksord i singular (nord, syd, øst) har bara de 4 singularformerna (nord / norden / nords / nordens) och saknar plural.",
         "Ämnesord som vann, mat, melk, kaffe och brød står utan en/et; oregelbundna pluraler som bok → bøker står direkt i ordboken."
       ],
       "examples": [
@@ -333,7 +333,7 @@
     },
     "adjectives": {
       "title": "Anpassa adjektiv efter substantiv",
-      "summary": "Adjektiv böjs efter utrum, neutrum, plural och bestämd form, och varje v2-adjektiv visar hela böjningstabellen.",
+      "summary": "Adjektiv böjs efter utrum, neutrum, plural och bestämd form, och varje v2-adjektiv visar formerna som gäller för dess klass.",
       "rules": [
         "Använd grundformen med utrum singular (en stor bok). Lägg till -t för neutrum singular (et stort hus).",
         "Lägg till -e för plural och bestämd form (to store bøker, den store boken).",
@@ -420,7 +420,7 @@
     },
     "verbs-time": {
       "title": "Använd verbformer",
-      "summary": "Varje verb i v2 har ett komplett paradigm (infinitiv, presens, preteritum, supinum, imperativ, particip och passiv) utan tomma celler.",
+      "summary": "Enkla verb i v2 har ett 9-formers paradigm (infinitiv, presens, preteritum, supinum, imperativ, particip och passiv), medan flerordsverb (som gå fra) har 7 aktiva former.",
       "rules": [
         "Använd at före en fristående infinitiv («att …»). Efter ett modalverb (kan, vil, skal, må, bør) utelämnas at.",
         "Regelbundet presens lägger till -r på infinitiven. Oregelbundna presensformer som er (av være), gør (av gøre) och modalpresens (kan, vil, skal, må, bør) listas i v2.",
@@ -473,10 +473,10 @@
       "title": "Jämför saker",
       "summary": "Bilda komparativ och superlativ med -ere/-est, oregelbundna stammar eller mer/mest för längre adjektiv.",
       "rules": [
-        "De flesta korta komparerbara adjektiv tar -ere (komparativ) och -est (superlativ), listade direkt i varje v2-adjektiv.",
+        "De flesta korta komparerbara adjektiv tar -ere (komparativ) och -est eller -st (superlativ, med -st på -ig och -som som kunstig → kunstigere → kunstigst). Fjorton icke-komparerbara adjektivformer (som ordningstalen første, andre, tredje samt neste, nuværende, aktuell, obestämt viss och fel) visar bara de 4 positivformerna utan komparation.",
         "Oregelbundna kärnformer är god → bedre → best, stor → større → størst, liten → mindre → minst och få → færre → færrest.",
-        "Längre adjektiv och participadjektiv använder mer och mest.",
-        "Kontrollera i v2-ordboken för att se exakta komparativ- och superlativformer."
+        "Längre adjektiv och participadjektiv använder mer och mest. Före ett bestämt substantiv lägger regelbundna syntetiska superlativ till -e (den beste boken, det største huset, den kunstigste …), medan analytiska använder mest + bestämd form.",
+        "Kontrollera i v2-ordboken vilka komparativ- och superlativformer som anges — och undvik komparation på icke-komparerbara poster."
       ],
       "examples": [
         {
@@ -496,7 +496,7 @@
         },
         {
           "translation": "konstgjord / mer konstgjord / mest konstgjord",
-          "note": "Regelbunden -ere / -est listad i v2 (konstgjord godkänns också).",
+          "note": "Regelbunden -ig-komparation (-ere / -st) listad i v2; före bestämt substantiv läggs -e till (den kunstigste). Konstgjord godkänns också.",
           "evidence_label": "Regelbunden komparation"
         }
       ],
@@ -514,9 +514,9 @@
       "title": "Passiv, sammansättningar och falska vänner",
       "summary": "Använd s-passiv eller bli + perfekt particip rent, och håll koll på de skandinaviska falska vänner som v2 spårar.",
       "rules": [
-        "Varje v2-verb listar s-passiv i infinitiv och presens (leses, køres, gjøres) samt perfekt particip för bli + particip.",
+        "Enkla v2-verb listar s-passiv i infinitiv och presens (leses, køres, gjøres) samt perfekt particip för bli + particip; flerordsverb som gå fra saknar automatisk s-passiv.",
         "När du talar till blandade skandinaviska lyssnare, välj aktiva meningar eller tydliga passivformer från ordboken.",
-        "Skandisk v2 spårar 528 poster med 724 strukturerade varningar om falska vänner och homografer för engelska, danska, svenska och norska talare.",
+        "Skandisk v2 spårar 604 poster med 763 strukturerade varningar om falska vänner och homografer för engelska, danska, svenska och norska talare.",
         "Viktiga v2-val mot falska vänner: morgenmad/frukost (undviker danskt frokost = lunch), innen/føre (undviker før), gutt/dreng (undviker kille), damm (undviker dam), gruve/mine, gå fra/forlade."
       ],
       "examples": [
@@ -550,8 +550,8 @@
       "title": "Tal, datum och pengar",
       "summary": "Sammansatta tal sätter tiotal före ental, och datum, tider och belopp följer tydliga nordiska format.",
       "rules": [
-        "Noll till tio: null, en/ett (et), to, tre, fire, fem, seks, sju, åtte, nio, ti. «En/et» böjs efter substantivets genus.",
-        "Sätt tiotal före ental: tjue to (22). Undvik dansk omvänd ordning (toogtyve).",
+        "Noll till tio: nul, en/ett, to, tre, fire, fem, seks, sju, åtte, nio, ti. Skilj räkneordet ett från den obestämda artikeln et (som i et hus).",
+        "Sätt tiotal före ental: tjugo to (tjugotvå). Undvik dansk omvänd ordning (toogtyve).",
         "Skriv ordningstal som siffror med punkt: 1., 2., 21. Skriv ut ordningstal med listade v2-ord som første, andre, tredje.",
         "Skriv datum som ÅÅÅÅ-MM-DD eller DD.MM.ÅÅÅÅ (undvik snedstreck). Använd 24-timmarsklocka med tidszon vid behov.",
         "Använd decimalkomma, mellanslag som tusentalsavgränsare och ISO-valutakod (NOK, SEK, DKK, EUR)."
@@ -564,7 +564,7 @@
         },
         {
           "translation": "tjugotvå (22)",
-          "note": "Tiotal före ental.",
+          "note": "Tiotal före ental (tjugo + to).",
           "evidence_label": "Tal"
         },
         {
@@ -586,18 +586,18 @@
       "quiz": {
         "question": "Hur skrivs tjugotvå (22) i Skandisk v2?",
         "options": [
-          "to tjue",
-          "tjue to",
-          "nio tjue"
+          "to tjugo",
+          "tjugo to",
+          "nio tjugo"
         ],
-        "explanation": "Tiotal står alltid före ental: tjue to."
+        "explanation": "Tiotal står alltid före ental: tjugo to (av tjugo + to)."
       }
     },
     "study-next": {
       "title": "Så lär du dig vidare",
       "summary": "Kombinera v2-ordboken, Piper-ljudet, Anki-kortleken och översättaren i en enkel daglig studierutin.",
       "rules": [
-        "Öppna v2-ordboken (3 226 begrepp) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
+        "Öppna v2-ordboken (3 201 begrepp som täcker 3 226 käll-ID) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
         "Växla fritt mellan å æ ø och å ä ö — båda stavningarna är likställda i ordboken, översättaren och Anki-kortleken.",
         "Ladda ner Skandisk v2 Anki-kortleken (.apkg) med inbäddat Piper TTS-ljud för att öva ord i frekvensordning (band 1 först).",
         "Kom ihåg att v2-betydelser, böjningar och syntetiskt Piper-ljud är automatiska utkast och ännu inte har granskats av modersmålstalare."
@@ -631,7 +631,7 @@
           "Bara stavningen",
           "Bara rangnumret"
         ],
-        "explanation": "Bekanta ord kan vara falska vänner mellan engelska, svenska, danska och norska — v2 flaggar 528 poster med talarspecifika konfliktnoter."
+        "explanation": "Bekanta ord kan vara falska vänner mellan engelska, svenska, danska och norska — v2 flaggar 604 poster med talarspecifika konfliktnoter."
       }
     }
   }

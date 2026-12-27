@@ -416,7 +416,7 @@ LESSONS: dict[str, dict[str, dict]] = {
                 "Start et ja/nej-spørsmål med det finitte verbet fulgt av subjektet (V1-ordstilling).",
                 "I en hovedsetning står ikke etter det finitte verbet. Et kort utrykt objektspronomen (mig, dig, ham, henne, os, jer, dem) står foran ikke.",
                 "I en leddsetning som begynner med at eller som, står ikke foran det finitte verbet.",
-                "Kjerne-spørreord i Skandisk v2 er hvad /ˈvɑːd/, hvem /ˈvɛm/, hvor /ˈvʊr/, når /ˈnoːr/, hvordan og hvorfor.",
+                "Kjerne-spørreord i Skandisk v2 er hvad /ˈvɑːd/, hvem /ˈvɛm/, hvor /ˈvʊr/, når /ˈnɔr/, hvordan og hvorfor.",
             ],
             "examples": [
                 {"translation": "Bor du i et hus? — Ja.", "note": "Verbet bor står foran du. Ja svarer bekreftende."},
@@ -441,7 +441,7 @@ LESSONS: dict[str, dict[str, dict]] = {
                 "Inled en ja/nej-fråga med det finita verbet följt av subjektet (V1-ordföljd).",
                 "I en huvudsats står ikke efter det finita verbet. Ett kort obetonat objektspronomen (mig, dig, ham, henne, os, jer, dem) går före ikke.",
                 "I en bisats som börjar med at eller som står ikke före det finita verbet.",
-                "Grundläggande frågeord i Skandisk v2 är hvad /ˈvɑːd/ (vad), hvem /ˈvɛm/ (vem), hvor /ˈvʊr/ (var), når /ˈnoːr/ (när), hvordan (hur) och hvorfor (varför).",
+                "Grundläggande frågeord i Skandisk v2 är hvad /ˈvɑːd/ (vad), hvem /ˈvɛm/ (vem), hvor /ˈvʊr/ (var), når /ˈnɔr/ (när), hvordan (hur) och hvorfor (varför).",
             ],
             "examples": [
                 {"translation": "Bor du i ett hus? — Ja.", "note": "Verbet bor står före du. Ja svarar «ja»."},
@@ -466,7 +466,7 @@ LESSONS: dict[str, dict[str, dict]] = {
                 "Start et ja/nej-spørgsmål med det finitte verbum efterfulgt af grundleddet (V1-ordstilling).",
                 "I en hovedsætning står ikke efter det finitte verbum. Et kort tryksvagt genstandsledsstedord (mig, dig, ham, henne, os, jer, dem) går foran ikke.",
                 "I en ledsætning der begynder med at eller som, står ikke foran det finitte verbum.",
-                "Kerne-spørgeord i Skandisk v2 er hvad /ˈvɑːd/, hvem /ˈvɛm/, hvor /ˈvʊr/, når /ˈnoːr/, hvordan og hvorfor.",
+                "Kerne-spørgeord i Skandisk v2 er hvad /ˈvɑːd/, hvem /ˈvɛm/, hvor /ˈvʊr/, når /ˈnɔr/, hvordan og hvorfor.",
             ],
             "examples": [
                 {"translation": "Bor du i et hus? — Ja.", "note": "Udsagnsordet bor står foran du. Ja svarer «ja»."},
@@ -491,7 +491,7 @@ LESSONS: dict[str, dict[str, dict]] = {
                 "Start et ja/nei-spørsmål med det finitte verbet fulgt av subjektet (V1-ordstilling).",
                 "I en hovedsetning står ikke etter det finitte verbet. Et kort trykklett objektspronomen (mig, dig, ham, henne, os, jer, dem) går foran ikke.",
                 "I en leddsetning som starter med at eller som, står ikke foran det finitte verbet.",
-                "Kjerne-spørreord i Skandisk v2 er hvad /ˈvɑːd/, hvem /ˈvɛm/, hvor /ˈvʊr/, når /ˈnoːr/, hvordan og hvorfor.",
+                "Kjerne-spørreord i Skandisk v2 er hvad /ˈvɑːd/, hvem /ˈvɛm/, hvor /ˈvʊr/, når /ˈnɔr/, hvordan og hvorfor.",
             ],
             "examples": [
                 {"translation": "Bor du i et hus? — Ja.", "note": "Verbet bor står foran du. Ja svarer «ja»."},
@@ -599,12 +599,12 @@ LESSONS: dict[str, dict[str, dict]] = {
     "nouns": {
         "project": {
             "title": "Felleskjønn og intetkjønn",
-            "summary": "Hvert substantiv i Skandisk v2 har et fullt 8-formers mønster (ubestemt, bestemt, flertall og genitiv) med null tomme felter.",
+            "summary": "Vanlige tellelige substantiv i Skandisk v2 har et fullt 8-formers mønster (ubestemt, bestemt, flertall og genitiv), mens 3 retningsord i entall bare viser de 4 entallsformene.",
             "rules": [
-                "Felleskjønn i entall tar en; intetkjønn i entall tar et (også ett som tallord).",
+                "Felleskjønn i entall tar en; intetkjønn i entall tar den ubestemte artikkelen et (en bok, et hus). Hold tallordet ett adskilt fra artikkelen et.",
                 "Bestemt entall legges til bak substantivet: -en (-n etter e) for felleskjønn, -et (-t etter e) for intetkjønn.",
                 "Regelrette felleskjønnsord tar -er (-r etter e) i flertall og -erne i bestemt flertall. Regelrette enstavelses intetkjønnsord har ingen endelse i ubestemt flertall og -ene i bestemt flertall (hus → husene, bord → bordene).",
-                "Hvert substantiv i v2-ordboken viser alle 8 former (inkludert genitiv -s, eller apostrof etter s som hus') uten tomme celler.",
+                "Vanlige tellelige substantiv i v2-ordboken viser alle 8 former (inkludert genitiv -s, eller apostrof etter s som hus') uten tomme celler. Tre retningsord som bare har entall (nord, syd, øst) viser bare de 4 entallsformene (nord / norden / nords / nordens) og utelater flertall.",
                 "Utellelige ord som vann, mat, melk, kaffe og brød brukes uten en/et; uregelrette flertall som bok → bøker står direkte i ordboken.",
             ],
             "examples": [
@@ -622,12 +622,12 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "sv": {
             "title": "Utrum- och neutrumsubstantiv",
-            "summary": "Varje substantiv i Skandisk v2 har ett fullständigt 8-formers paradigm (obestämd, bestämd, plural och genitiv) med noll tomma fält.",
+            "summary": "Vanliga räknebara substantiv i Skandisk v2 har ett fullständigt 8-formers paradigm (obestämd, bestämd, plural och genitiv), medan 3 väderstrecksord bara har de 4 singularformerna.",
             "rules": [
-                "Utrum (en-ord) i singular tar en; neutrum (ett-ord) i singular tar et (även ett som räkneord).",
+                "Utrum (en-ord) i singular tar en; neutrum (ett-ord) i singular tar den obestämda artikeln et (en bok, et hus). Skilj räkneordet ett från artikeln et.",
                 "Bestämd singular sätts sist på substantivet: -en (-n efter e) för utrum, -et (-t efter e) för neutrum.",
                 "Regelbundna utrumord får -er (-r efter e) i plural och -erne i bestämd plural. Regelbundna enstaviga neutrumord har nolländelse i obestämd plural och -ene i bestämd plural (hus → husene, bord → bordene).",
-                "Varje substantiv i v2-ordboken anger alla 8 former (inklusive genitiv -s, eller apostrof efter s som hus') utan tomma celler.",
+                "Vanliga räknebara substantiv i v2-ordboken anger alla 8 former (inklusive genitiv -s, eller apostrof efter s som hus') utan tomma celler. Tre väderstrecksord i singular (nord, syd, øst) har bara de 4 singularformerna (nord / norden / nords / nordens) och saknar plural.",
                 "Ämnesord som vann, mat, melk, kaffe och brød står utan en/et; oregelbundna pluraler som bok → bøker står direkt i ordboken.",
             ],
             "examples": [
@@ -645,12 +645,12 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "da": {
             "title": "Fælleskøn og intetkøn",
-            "summary": "Hvert navneord i Skandisk v2 har et fuldt 8-formers paradigme (ubestemt, bestemt, flertal og genitiv) med nul tomme felter.",
+            "summary": "Almindelige tællelige navneord i Skandisk v2 har et fuldt 8-formers paradigme (ubestemt, bestemt, flertal og genitiv), mens 3 verdenshjørner kun har de 4 entalsformer.",
             "rules": [
-                "Fælleskøn i ental tager en; intetkøn i ental tager et (også ett som talord).",
+                "Fælleskøn i ental tager en; intetkøn i ental tager den ubestemte artikel et (en bok, et hus). Adskil talordet ett fra artiklen et.",
                 "Bestemt ental hæftes på slutningen af navneordet: -en (-n efter e) for fælleskøn, -et (-t efter e) for intetkøn.",
                 "Regelmæssige fælleskønsord får -er (-r efter e) i flertal og -erne i bestemt flertal. Regelmæssige enstavelses intetkønsord har nulendelse i ubestemt flertal og -ene i bestemt flertal (hus → husene, bord → bordene).",
-                "Hvert navneord i v2-ordbogen viser alle 8 former (inklusive genitiv -s, eller apostrof efter s som hus') uden tomme celler.",
+                "Almindelige tællelige navneord i v2-ordbogen viser alle 8 former (inklusive genitiv -s, eller apostrof efter s som hus') uden tomme celler. Tre retningsord i ental (nord, syd, øst) har kun de 4 entalsformer (nord / norden / nords / nordens) og ingen flertalsformer.",
                 "Stofnavne som vann, mat, melk, kaffe og brød står uden en/et; uregelmæssige flertalsformer som bok → bøker står direkte i ordbogen.",
             ],
             "examples": [
@@ -668,12 +668,12 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "nb": {
             "title": "Felleskjønn og intetkjønn",
-            "summary": "Hvert substantiv i Skandisk v2 har et fullt 8-formers paradigme (ubestemt, bestemt, flertall og genitiv) med null tomme felter.",
+            "summary": "Vanlige tellelige substantiv i Skandisk v2 har et fullt 8-formers paradigme (ubestemt, bestemt, flertall og genitiv), mens 3 himmelretninger bare har de 4 entallsformene.",
             "rules": [
-                "Felleskjønn i entall tar en; intetkjønn i entall tar et (også ett som tallord).",
+                "Felleskjønn i entall tar en; intetkjønn i entall tar den ubestemte artikkelen et (en bok, et hus). Skill tallordet ett fra artikkelen et.",
                 "Bestemt entall legges til bak substantivet: -en (-n etter e) for felleskjønn, -et (-t etter e) for intetkjønn.",
                 "Regelrette felleskjønnsord får -er (-r etter e) i flertall og -erne i bestemt flertall. Regelrette enstavelses intetkjønnsord har nullendelse i ubestemt flertall og -ene i bestemt flertall (hus → husene, bord → bordene).",
-                "Hvert substantiv i v2-ordboken oppgir alle 8 former (inkludert genitiv -s, eller apostrof etter s som hus') uten tomme celler.",
+                "Vanlige tellelige substantiv i v2-ordboken oppgir alle 8 former (inkludert genitiv -s, eller apostrof etter s som hus') uten tomme celler. Tre retningsord som bare står i entall (nord, syd, øst) har bare de 4 entallsformene (nord / norden / nords / nordens) og utelater flertall.",
                 "Masseord som vann, mat, melk, kaffe og brød står uten en/et; uregelrette flertall som bok → bøker står direkte i ordboken.",
             ],
             "examples": [
@@ -693,7 +693,7 @@ LESSONS: dict[str, dict[str, dict]] = {
     "adjectives": {
         "project": {
             "title": "Bøy adjektiv etter substantiv",
-            "summary": "Adjektiv samsvarer med felleskjønn, intetkjønn, flertall og bestemt form, og hvert v2-adjektiv viser hele bøyningstabellen.",
+            "summary": "Adjektiv samsvarer med felleskjønn, intetkjønn, flertall og bestemt form, og hvert v2-adjektiv viser formene som hører til klassen sin.",
             "rules": [
                 "Bruk grunnformen med felleskjønn entall (en stor bok). Legg til -t for intetkjønn entall (et stort hus).",
                 "Legg til -e for flertall og bestemte substantiv (to store bøker, den store boken).",
@@ -715,7 +715,7 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "sv": {
             "title": "Anpassa adjektiv efter substantiv",
-            "summary": "Adjektiv böjs efter utrum, neutrum, plural och bestämd form, och varje v2-adjektiv visar hela böjningstabellen.",
+            "summary": "Adjektiv böjs efter utrum, neutrum, plural och bestämd form, och varje v2-adjektiv visar formerna som gäller för dess klass.",
             "rules": [
                 "Använd grundformen med utrum singular (en stor bok). Lägg till -t för neutrum singular (et stort hus).",
                 "Lägg till -e för plural och bestämd form (to store bøker, den store boken).",
@@ -737,7 +737,7 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "da": {
             "title": "Bøj tillægsord efter navneord",
-            "summary": "Tillægsord retter sig efter fælleskøn, intetkøn, flertal og bestemt form, og hvert v2-tillægsord viser hele bøjningstabellen.",
+            "summary": "Tillægsord retter sig efter fælleskøn, intetkøn, flertal og bestemt form, og hvert v2-tillægsord viser de former der hører til dets klasse.",
             "rules": [
                 "Brug grundformen med fælleskøn ental (en stor bok). Tilføj -t for intetkøn ental (et stort hus).",
                 "Tilføj -e for flertal og bestemte navneord (to store bøker, den store boken).",
@@ -759,7 +759,7 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "nb": {
             "title": "Bøy adjektiv etter substantiv",
-            "summary": "Adjektiv samsvarer med felleskjønn, intetkjønn, flertall og bestemt form, og hvert v2-adjektiv viser hele bøyningstabellen.",
+            "summary": "Adjektiv samsvarer med felleskjønn, intetkjønn, flertall og bestemt form, og hvert v2-adjektiv viser formene som hører til klassen sin.",
             "rules": [
                 "Bruk grunnformen med felleskjønn entall (en stor bok). Legg til -t for intetkjønn entall (et stort hus).",
                 "Legg til -e for flertall og bestemte substantiv (to store bøker, den store boken).",
@@ -869,7 +869,7 @@ LESSONS: dict[str, dict[str, dict]] = {
     "verbs-time": {
         "project": {
             "title": "Bruk verbumformer",
-            "summary": "Hvert verbum i v2 har et fullstendig mønster (infinitiv, presens, preteritum, supinum, imperativ, partisipp og passiv) uten manglende celler.",
+            "summary": "Enkeltordsverbum i v2 har et 9-formers mønster (infinitiv, presens, preteritum, supinum, imperativ, partisipp og passiv), mens flerordsuttrykk (som gå fra) har 7 aktive former.",
             "rules": [
                 "Bruk at foran en frittstående infinitiv. Etter et modalverb (kan, vil, skal, må, bør) utelates at.",
                 "Regelrett presens legger til -r på infinitiv. Uregelrette presensformer som er (av være), gør (av gøre) og modalpresens (kan, vil, skal, må, bør) står oppført i v2.",
@@ -892,7 +892,7 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "sv": {
             "title": "Använd verbformer",
-            "summary": "Varje verb i v2 har ett komplett paradigm (infinitiv, presens, preteritum, supinum, imperativ, particip och passiv) utan tomma celler.",
+            "summary": "Enkla verb i v2 har ett 9-formers paradigm (infinitiv, presens, preteritum, supinum, imperativ, particip och passiv), medan flerordsverb (som gå fra) har 7 aktiva former.",
             "rules": [
                 "Använd at före en fristående infinitiv («att …»). Efter ett modalverb (kan, vil, skal, må, bør) utelämnas at.",
                 "Regelbundet presens lägger till -r på infinitiven. Oregelbundna presensformer som er (av være), gør (av gøre) och modalpresens (kan, vil, skal, må, bør) listas i v2.",
@@ -915,7 +915,7 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "da": {
             "title": "Brug udsagnsordsformer",
-            "summary": "Hvert udsagnsord i v2 har et fuldt paradigme (infinitiv, nutid, datid, kort tillægsform, bydemåde, tillægsformer og passiv) uden tomme felter.",
+            "summary": "Enkeltordsverber i v2 har et 9-formers paradigme (infinitiv, nutid, datid, kort tillægsform, bydemåde, tillægsformer og passiv), mens flerordsudtryk (som gå fra) har 7 aktive former.",
             "rules": [
                 "Brug at foran en selvstændig infinitiv. Efter et modalverbum (kan, vil, skal, må, bør) udelades at.",
                 "Regelmæssig nutid tilføjer -r til infinitiven. Uregelmæssige nutidsformer som er (af være), gør (af gøre) og modalnutid (kan, vil, skal, må, bør) står opført i v2.",
@@ -938,7 +938,7 @@ LESSONS: dict[str, dict[str, dict]] = {
         },
         "nb": {
             "title": "Bruk verbformer",
-            "summary": "Hvert verb i v2 har et fullstendig paradigme (infinitiv, presens, preteritum, supinum, imperativ, partisipper og passiv) uten manglende celler.",
+            "summary": "Enkeltordsverb i v2 har et 9-formers paradigme (infinitiv, presens, preteritum, supinum, imperativ, partisipper og passiv), mens flerordsverb (som gå fra) har 7 aktive former.",
             "rules": [
                 "Bruk at foran en frittstående infinitiv («å …»). Etter et modalverb (kan, vil, skal, må, bør) utelates at.",
                 "Regelrett presens legger til -r på infinitiv. Uregelrette presensformer som er (av være), gør (av gøre) og modalpresens (kan, vil, skal, må, bør) står oppført i v2.",
@@ -965,16 +965,16 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Sammenlign ting",
             "summary": "Lag komparativ og superlativ med -ere/-est, uregelrette stammer eller mer/mest for lengre adjektiv.",
             "rules": [
-                "De fleste korte gradbøyelige adjektiv tar -ere (komparativ) og -est (superlativ), oppført direkte i hvert v2-adjektiv.",
+                "De fleste korte gradbøyelige adjektiv tar -ere (komparativ) og -est eller -st (superlativ, med -st på -ig og -som som kunstig → kunstigere → kunstigst). Fjorten ikke-gradbøyelige adjektivformer (som ordenstallene første, andre, tredje, samt neste, nuværende, aktuell, ubestemt viss og fel) viser bare de 4 positivformene uten gradbøyning.",
                 "Uregelrette kjerneformer er god → bedre → best, stor → større → størst, liten → mindre → minst og få → færre → færrest.",
-                "Lengre adjektiv og partisipp-adjektiv bruker mer og mest.",
-                "Sjekk v2-ordboken for at se eksakte komparativ- og superlativformer.",
+                "Lengre adjektiv og partisipp-adjektiv bruker mer og mest. Foran et bestemt substantiv legger regelrette syntetiske superlativ til -e (den beste boken, det største huset, den kunstigste løsningen), mens analytiske bruker mest + bestemt form.",
+                "Sjekk v2-ordboken for at se oppgitte komparativ- og superlativformer — og utelat gradbøyning på ikke-gradbøyelige oppslag.",
             ],
             "examples": [
                 {"translation": "en god bok → en bedre bok → den beste boken", "note": "God / bedre / best er uregelrett."},
                 {"translation": "et stort hus → et større hus → det største huset", "note": "Stor / større / størst."},
                 {"translation": "et lite hus → et mindre hus → det minste huset", "note": "Liten (intetkjønn lite) / mindre / minst."},
-                {"translation": "kunstig / kunstigere / kunstigst", "note": "Regelrett -ere / -est oppført i v2 (konstgjord er også godkjent)."},
+                {"translation": "kunstig / kunstigere / kunstigst", "note": "Regelrett -ig-gradbøyning (-ere / -st) oppført i v2; foran et bestemt substantiv legges -e til (den kunstigste). Konstgjord er også godkjent."},
             ],
             "quiz": {
                 "question": "Hvad er komparativformen av god i Skandisk v2?",
@@ -986,16 +986,16 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Jämför saker",
             "summary": "Bilda komparativ och superlativ med -ere/-est, oregelbundna stammar eller mer/mest för längre adjektiv.",
             "rules": [
-                "De flesta korta komparerbara adjektiv tar -ere (komparativ) och -est (superlativ), listade direkt i varje v2-adjektiv.",
+                "De flesta korta komparerbara adjektiv tar -ere (komparativ) och -est eller -st (superlativ, med -st på -ig och -som som kunstig → kunstigere → kunstigst). Fjorton icke-komparerbara adjektivformer (som ordningstalen første, andre, tredje samt neste, nuværende, aktuell, obestämt viss och fel) visar bara de 4 positivformerna utan komparation.",
                 "Oregelbundna kärnformer är god → bedre → best, stor → større → størst, liten → mindre → minst och få → færre → færrest.",
-                "Längre adjektiv och participadjektiv använder mer och mest.",
-                "Kontrollera i v2-ordboken för att se exakta komparativ- och superlativformer.",
+                "Längre adjektiv och participadjektiv använder mer och mest. Före ett bestämt substantiv lägger regelbundna syntetiska superlativ till -e (den beste boken, det største huset, den kunstigste …), medan analytiska använder mest + bestämd form.",
+                "Kontrollera i v2-ordboken vilka komparativ- och superlativformer som anges — och undvik komparation på icke-komparerbara poster.",
             ],
             "examples": [
                 {"translation": "en bra bok → en bättre bok → den bästa boken", "note": "God / bedre / best är oregelbundet."},
                 {"translation": "ett stort hus → ett större hus → det största huset", "note": "Stor / større / størst."},
                 {"translation": "ett litet hus → ett mindre hus → det minsta huset", "note": "Liten (neutrum lite) / mindre / minst."},
-                {"translation": "konstgjord / mer konstgjord / mest konstgjord", "note": "Regelbunden -ere / -est listad i v2 (konstgjord godkänns också)."},
+                {"translation": "konstgjord / mer konstgjord / mest konstgjord", "note": "Regelbunden -ig-komparation (-ere / -st) listad i v2; före bestämt substantiv läggs -e till (den kunstigste). Konstgjord godkänns också."},
             ],
             "quiz": {
                 "question": "Vad är komparativformen av god i Skandisk v2?",
@@ -1007,16 +1007,16 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Sammenlign ting",
             "summary": "Dan komparativ og superlativ med -ere/-est, uregelmæssige stammer eller mer/mest ved længere tillægsord.",
             "rules": [
-                "De fleste korte gradbøjelige tillægsord tager -ere (komparativ) og -est (superlativ), opført direkte i hvert v2-tillægsord.",
+                "De fleste korte gradbøjelige tillægsord tager -ere (komparativ) og -est eller -st (superlativ, med -st på -ig og -som som kunstig → kunstigere → kunstigst). Fjorten ikke-gradbøjelige tillægsordsformer (som ordenstallene første, andre, tredje samt neste, nuværende, aktuell, ubestemt viss og fel) viser kun de 4 grundformer uden gradbøjning.",
                 "Uregelmæssige kerneformer er god → bedre → best, stor → større → størst, liten → mindre → minst og få → færre → færrest.",
-                "Længere tillægsord og tillægsformer bruger mer og mest.",
-                "Slå op i v2-ordbogen for at se de nøjagtige komparativ- og superlativformer.",
+                "Længere tillægsord og tillægsformer bruger mer og mest. Foran et bestemt navneord tilføjer regelmæssige syntetiske superlativer -e (den beste boken, det største huset, den kunstigste …), mens analytiske bruger mest + bestemt form.",
+                "Slå op i v2-ordbogen for at se de angivne komparativ- og superlativformer — og udelad gradbøjning ved ikke-gradbøjelige opslag.",
             ],
             "examples": [
                 {"translation": "en god bog → en bedre bog → den bedste bog", "note": "God / bedre / best er uregelmæssigt."},
                 {"translation": "et stort hus → et større hus → det største hus", "note": "Stor / større / størst."},
                 {"translation": "et lille hus → et mindre hus → det mindste hus", "note": "Liten (intetkøn lite) / mindre / minst."},
-                {"translation": "kunstig / kunstigere / kunstigst", "note": "Regelmæssig -ere / -est opført i v2 (konstgjord er også godkendt)."},
+                {"translation": "kunstig / kunstigere / kunstigst", "note": "Regelmæssig -ig-gradbøjning (-ere / -st) opført i v2; foran et bestemt navneord tilføjes -e (den kunstigste). Konstgjord er også godkendt."},
             ],
             "quiz": {
                 "question": "Hvad er komparativformen af god i Skandisk v2?",
@@ -1028,16 +1028,16 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Sammenlign ting",
             "summary": "Lag komparativ og superlativ med -ere/-est, uregelrette stammer eller mer/mest for lengre adjektiv.",
             "rules": [
-                "De fleste korte gradbøyelige adjektiv tar -ere (komparativ) og -est (superlativ), oppført direkte i hvert v2-adjektiv.",
+                "De fleste korte gradbøyelige adjektiv tar -ere (komparativ) og -est eller -st (superlativ, med -st på -ig og -som som kunstig → kunstigere → kunstigst). Fjorten ikke-gradbøyelige adjektivformer (som ordenstallene første, andre, tredje samt neste, nuværende, aktuell, ubestemt viss og fel) viser bare de 4 positivformene uten gradbøyning.",
                 "Uregelrette kjerneformer er god → bedre → best, stor → større → størst, liten → mindre → minst og få → færre → færrest.",
-                "Lengre adjektiv og partisipp-adjektiv bruker mer og mest.",
-                "Sjekk v2-ordboken for å se nøyaktige komparativ- og superlativformer.",
+                "Lengre adjektiv og partisipp-adjektiv bruker mer og mest. Foran et bestemt substantiv legger regelrette syntetiske superlativer til -e (den beste boken, det største huset, den kunstigste …), mens analytiske bruker mest + bestemt form.",
+                "Sjekk v2-ordboken for å se oppgitte komparativ- og superlativformer — og utelat gradbøyning på ikke-gradbøyelige oppslag.",
             ],
             "examples": [
                 {"translation": "en god bok → en bedre bok → den beste boken", "note": "God / bedre / best er uregelrett."},
                 {"translation": "et stort hus → et større hus → det største huset", "note": "Stor / større / størst."},
                 {"translation": "et lite hus → et mindre hus → det minste huset", "note": "Liten (intetkjønn lite) / mindre / minst."},
-                {"translation": "kunstig / kunstigere / kunstigst", "note": "Regelrett -ere / -est oppført i v2 (konstgjord er også godkjent)."},
+                {"translation": "kunstig / kunstigere / kunstigst", "note": "Regelrett -ig-gradbøyning (-ere / -st) oppført i v2; foran et bestemt substantiv legges -e til (den kunstigste). Konstgjord er også godkjent."},
             ],
             "quiz": {
                 "question": "Hva er komparativformen av god i Skandisk v2?",
@@ -1051,9 +1051,9 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Passiv, sammensetninger og falske venner",
             "summary": "Bruk -s-passiv eller bli + perfektum partisipp rent, og pass på de skandinaviske falske vennene som v2 sporer.",
             "rules": [
-                "Hvert v2-verbum viser -s-passiv infinitiv og presens (leses, køres, gjøres) samt perfektum partisipp for bli + partisipp.",
+                "Enkeltordsverbum i v2 viser -s-passiv infinitiv og presens (leses, køres, gjøres) samt perfektum partisipp for bli + partisipp; flerordsuttrykk som gå fra har ikke automatisk -s-passiv.",
                 "Når du taler til blandede skandinaviske lyttere, velg aktive setninger eller tydelige passivformer fra ordboken.",
-                "Skandisk v2 sporer 528 oppslag med 724 strukturerte merknader om falske venner og homografer for engelske, danske, svenske og norske talere.",
+                "Skandisk v2 sporer 604 oppslag med 763 strukturerte merknader om falske venner og homografer for engelske, danske, svenske og norske talere.",
                 "Viktige v2-løsninger mot falske venner: morgenmad/frukost (unngår dansk frokost = lunsj), innen/føre (unngår før), gutt/dreng (unngår svensk kille), damm (unngår svensk dam), gruve/mine, gå fra/forlade.",
             ],
             "examples": [
@@ -1075,9 +1075,9 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Passiv, sammansättningar och falska vänner",
             "summary": "Använd s-passiv eller bli + perfekt particip rent, och håll koll på de skandinaviska falska vänner som v2 spårar.",
             "rules": [
-                "Varje v2-verb listar s-passiv i infinitiv och presens (leses, køres, gjøres) samt perfekt particip för bli + particip.",
+                "Enkla v2-verb listar s-passiv i infinitiv och presens (leses, køres, gjøres) samt perfekt particip för bli + particip; flerordsverb som gå fra saknar automatisk s-passiv.",
                 "När du talar till blandade skandinaviska lyssnare, välj aktiva meningar eller tydliga passivformer från ordboken.",
-                "Skandisk v2 spårar 528 poster med 724 strukturerade varningar om falska vänner och homografer för engelska, danska, svenska och norska talare.",
+                "Skandisk v2 spårar 604 poster med 763 strukturerade varningar om falska vänner och homografer för engelska, danska, svenska och norska talare.",
                 "Viktiga v2-val mot falska vänner: morgenmad/frukost (undviker danskt frokost = lunch), innen/føre (undviker før), gutt/dreng (undviker kille), damm (undviker dam), gruve/mine, gå fra/forlade.",
             ],
             "examples": [
@@ -1099,9 +1099,9 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Passiv, sammensætninger og falske venner",
             "summary": "Brug s-passiv eller bli + kort tillægsform rent, og hold øje med de skandinaviske falske venner som v2 registrerer.",
             "rules": [
-                "Hvert v2-verbum viser s-passiv i infinitiv og nutid (leses, køres, gjøres) samt kort tillægsform til bli + tillægsform.",
+                "Enkeltordsverber i v2 viser s-passiv i infinitiv og nutid (leses, køres, gjøres) samt kort tillægsform til bli + tillægsform; flerordsudtryk som gå fra har ikke automatisk s-passiv.",
                 "Når du taler til blandede skandinaviske lyttere, foretræk aktive sætninger eller tydelige passivformer fra ordbogen.",
-                "Skandisk v2 sporer 528 opslag med 724 strukturerede noter om falske venner og homografer for engelske, danske, svenske og norske talere.",
+                "Skandisk v2 sporer 604 opslag med 763 strukturerede noter om falske venner og homografer for engelske, danske, svenske og norske talere.",
                 "Vigtige v2-løsninger mod falske venner: morgenmad/frukost (undgår frokost-forveksling), innen/føre (undgår før), gutt/dreng (undgår svensk kille), damm (undgår svensk dam), gruve/mine, gå fra/forlade.",
             ],
             "examples": [
@@ -1123,9 +1123,9 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Passiv, sammensetninger og falske venner",
             "summary": "Bruk s-passiv eller bli + perfektum partisipp rent, og pass på de skandinaviske falske vennene som v2 sporer.",
             "rules": [
-                "Hvert v2-verb viser s-passiv infinitiv og presens (leses, køres, gjøres) samt perfektum partisipp for bli + partisipp.",
+                "Enkeltordsverb i v2 viser s-passiv infinitiv og presens (leses, køres, gjøres) samt perfektum partisipp for bli + partisipp; flerordsverb som gå fra mangler automatisk s-passiv.",
                 "Når du snakker til blandede skandinaviske lyttere, velg aktive setninger eller tydelige passivformer fra ordboken.",
-                "Skandisk v2 sporer 528 oppslag med 724 strukturerte merknader om falske venner og homografer for engelske, danske, svenske og norske talere.",
+                "Skandisk v2 sporer 604 oppslag med 763 strukturerte merknader om falske venner og homografer for engelske, danske, svenske og norske talere.",
                 "Viktige v2-løsninger mot falske venner: morgenmad/frukost (unngår dansk frokost = lunsj), innen/føre (unngår før), gutt/dreng (unngår svensk kille), damm (unngår svensk dam), gruve/mine, gå fra/forlade.",
             ],
             "examples": [
@@ -1149,92 +1149,92 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Tall, datoer og penger",
             "summary": "Sammensatte tall setter tiere foran enere, og datoer, klokkeslett og beløp følger tydelige nordiske formater.",
             "rules": [
-                "Null til ti: null, en/ett (et), to, tre, fire, fem, seks, sju, åtte, nio, ti. «En/et» samsvarer med substantivets kjønn.",
-                "Sett tiere foran enere: tjue to (22). Unngå dansk omvendt rekkefølge (toogtyve).",
+                "Nul til ti: nul, en/ett, to, tre, fire, fem, seks, sju, åtte, nio, ti. Hold tallordet ett (intetkjønn «1») adskilt fra den ubestemte artikkelen et (som i et hus).",
+                "Sett tiere foran enere: tjugo to (22). Unngå dansk omvendt rekkefølge (toogtyve).",
                 "Skriv ordenstall som sifre med punktum: 1., 2., 21. Bruk oppførte v2-ord som første, andre, tredje når du skriver dem med bokstaver.",
                 "Skriv datoer som ÅÅÅÅ-MM-DD eller DD.MM.ÅÅÅÅ (unngå skråstreker). Bruk 24-timers klokke med tidssone ved behov.",
                 "Bruk desimalkomma, mellomrom mellom tusener og ISO-valutakode (NOK, SEK, DKK, EUR).",
             ],
             "examples": [
                 {"translation": "Jeg har to bøker og tre hus.", "note": "Tallord står foran flertallssubstantiv (bøker, hus)."},
-                {"translation": "tjue to (22)", "note": "Tiere foran enere."},
-                {"translation": "21. (tjueførste)", "note": "Standard nordisk skriftformat for ordenstall."},
+                {"translation": "tjugo to (22)", "note": "Tiere foran enere (tjugo + to)."},
+                {"translation": "21.", "note": "Standard nordisk skriftformat for ordenstall."},
                 {"translation": "12 345,67 norske kroner", "note": "Mellomrom for tusener, desimalkomma, ISO-valutakode."},
                 {"translation": "26. desember 2026", "note": "ISO 8601-datoformat."},
             ],
             "quiz": {
-                "question": "Hvordan skrives tjue to (22) i Skandisk v2?",
-                "options": ["to tjue", "tjue to", "nio tjue"],
-                "explanation": "Tiere står alltid foran enere: tjue to.",
+                "question": "Hvordan skrives tallet 22 i Skandisk v2?",
+                "options": ["to tjugo", "tjugo to", "nio tjugo"],
+                "explanation": "Tiere står alltid foran enere: tjugo to (av tjugo + to).",
             },
         },
         "sv": {
             "title": "Tal, datum och pengar",
             "summary": "Sammansatta tal sätter tiotal före ental, och datum, tider och belopp följer tydliga nordiska format.",
             "rules": [
-                "Noll till tio: null, en/ett (et), to, tre, fire, fem, seks, sju, åtte, nio, ti. «En/et» böjs efter substantivets genus.",
-                "Sätt tiotal före ental: tjue to (22). Undvik dansk omvänd ordning (toogtyve).",
+                "Noll till tio: nul, en/ett, to, tre, fire, fem, seks, sju, åtte, nio, ti. Skilj räkneordet ett från den obestämda artikeln et (som i et hus).",
+                "Sätt tiotal före ental: tjugo to (tjugotvå). Undvik dansk omvänd ordning (toogtyve).",
                 "Skriv ordningstal som siffror med punkt: 1., 2., 21. Skriv ut ordningstal med listade v2-ord som første, andre, tredje.",
                 "Skriv datum som ÅÅÅÅ-MM-DD eller DD.MM.ÅÅÅÅ (undvik snedstreck). Använd 24-timmarsklocka med tidszon vid behov.",
                 "Använd decimalkomma, mellanslag som tusentalsavgränsare och ISO-valutakod (NOK, SEK, DKK, EUR).",
             ],
             "examples": [
                 {"translation": "Jag har två böcker och tre hus.", "note": "Räkneord står före substantiv i plural (bøker, hus)."},
-                {"translation": "tjugotvå (22)", "note": "Tiotal före ental."},
+                {"translation": "tjugotvå (22)", "note": "Tiotal före ental (tjugo + to)."},
                 {"translation": "21:a", "note": "Nordiskt skriftformat för ordningstal."},
                 {"translation": "12 345,67 norska kronor", "note": "Mellanslag för tusental, decimalkomma, ISO-valutakod."},
                 {"translation": "26 december 2026", "note": "ISO 8601-datumformat."},
             ],
             "quiz": {
                 "question": "Hur skrivs tjugotvå (22) i Skandisk v2?",
-                "options": ["to tjue", "tjue to", "nio tjue"],
-                "explanation": "Tiotal står alltid före ental: tjue to.",
+                "options": ["to tjugo", "tjugo to", "nio tjugo"],
+                "explanation": "Tiotal står alltid före ental: tjugo to (av tjugo + to).",
             },
         },
         "da": {
             "title": "Tal, datoer og penge",
             "summary": "Sammensatte tal sætter tiere foran enere, og datoer, klokkeslæt og beløb følger tydelige nordiske formater.",
             "rules": [
-                "Nul til ti: null, en/ett (et), to, tre, fire, fem, seks, sju, åtte, nio, ti. «En/et» følger navneordets køn.",
-                "Sæt tiere foran enere: tjue to (22). Undgå dansk omvendt rækkefølge (toogtyve).",
+                "Nul til ti: nul, en/ett, to, tre, fire, fem, seks, sju, åtte, nio, ti. Adskil talordet ett fra den ubestemte artikel et (som i et hus).",
+                "Sæt tiere foran enere: tjugo to (toogtyve, 22). Undgå dansk omvendt rækkefølge (toogtyve).",
                 "Skriv ordenstal som cifre med punktum: 1., 2., 21. Skriv ordenstal med bogstaver ved hjælp af opførte v2-ord som første, andre, tredje.",
                 "Skriv datoer som ÅÅÅÅ-MM-DD eller DD.MM.ÅÅÅÅ (undgå skråstreger). Brug 24-timers ur med tidszone ved behov.",
                 "Brug decimalkomma, mellemrum ved tusinder og ISO-valutakode (NOK, SEK, DKK, EUR).",
             ],
             "examples": [
                 {"translation": "Jeg har to bøger og tre huse.", "note": "Talord står foran navneord i flertal (bøker, hus)."},
-                {"translation": "toogtyve (22)", "note": "Tiere foran enere."},
+                {"translation": "toogtyve (22)", "note": "Tiere foran enere (tjugo + to)."},
                 {"translation": "21.", "note": "Nordisk skriftformat for ordenstal."},
                 {"translation": "12 345,67 norske kroner", "note": "Mellemrum ved tusinder, decimalkomma, ISO-valutakode."},
                 {"translation": "26. december 2026", "note": "ISO 8601-datoformat."},
             ],
             "quiz": {
                 "question": "Hvordan skrives toogtyve (22) i Skandisk v2?",
-                "options": ["to tjue", "tjue to", "nio tjue"],
-                "explanation": "Tiere kommer altid foran enere: tjue to.",
+                "options": ["to tjugo", "tjugo to", "nio tjugo"],
+                "explanation": "Tiere kommer altid foran enere: tjugo to (af tjugo + to).",
             },
         },
         "nb": {
             "title": "Tall, datoer og penger",
             "summary": "Sammensatte tall setter tiere foran enere, og datoer, klokkeslett og beløp følger tydelige nordiske formater.",
             "rules": [
-                "Null til ti: null, en/ett (et), to, tre, fire, fem, seks, sju, åtte, nio, ti. «En/et» samsvarer med substantivets kjønn.",
-                "Sett tiere foran enere: tjue to (22). Unngå dansk omvendt rekkefølge (toogtyve).",
+                "Null til ti: nul, en/ett, to, tre, fire, fem, seks, sju, åtte, nio, ti. Skill tallordet ett fra den ubestemte artikkelen et (som i et hus).",
+                "Sett tiere foran enere: tjugo to (tjueto, 22). Unngå dansk omvendt rekkefølge (toogtyve).",
                 "Skriv ordenstall som sifre med punktum: 1., 2., 21. Bruk oppførte v2-ord som første, andre, tredje med bokstaver.",
                 "Skriv datoer som ÅÅÅÅ-MM-DD eller DD.MM.ÅÅÅÅ (unngå skråstreker). Bruk 24-timers klokke med tidssone ved behov.",
                 "Bruk desimalkomma, mellomrom mellom tusener og ISO-valutakode (NOK, SEK, DKK, EUR).",
             ],
             "examples": [
                 {"translation": "Jeg har to bøker og tre hus.", "note": "Tallord står foran substantiv i flertall (bøker, hus)."},
-                {"translation": "tjueto (22)", "note": "Tiere foran enere."},
+                {"translation": "tjueto (22)", "note": "Tiere foran enere (tjugo + to)."},
                 {"translation": "21.", "note": "Standard nordisk format for ordenstall."},
                 {"translation": "12 345,67 norske kroner", "note": "Mellomrom for tusener, desimalkomma, ISO-valutakode."},
                 {"translation": "26. desember 2026", "note": "ISO 8601-datoformat."},
             ],
             "quiz": {
                 "question": "Hvordan skrives tjueto (22) i Skandisk v2?",
-                "options": ["to tjue", "tjue to", "nio tjue"],
-                "explanation": "Tiere kommer alltid foran enere: tjue to.",
+                "options": ["to tjugo", "tjugo to", "nio tjugo"],
+                "explanation": "Tiere kommer alltid foran enere: tjugo to (av tjugo + to).",
             },
         },
     },
@@ -1243,7 +1243,7 @@ LESSONS: dict[str, dict[str, dict]] = {
             "title": "Slik lærer du videre",
             "summary": "Sett sammen v2-ordboken, Piper-lyden, Anki-kortene og oversetteren i en enkel daglig rutine.",
             "rules": [
-                "Åpne v2-ordboken (3 226 begreper) og velg ditt eget språk (engelsk, dansk, svensk eller norsk) for at markere falske venner som gjelder dig.",
+                "Åpne v2-ordboken (3 201 begreper som dekker 3 226 kilde-ID-er) og velg ditt eget språk (engelsk, dansk, svensk eller norsk) for at markere falske venner som gjelder dig.",
                 "Bytt fritt mellom å æ ø og å ä ö — begge stavemåter er likestilt i ordboken, oversetteren og Anki-kortene.",
                 "Last ned Skandisk v2 Anki-kortene (.apkg) med innebygd Piper TTS-lyd for at øve ord i frekvensrekkefølge (bånd 1 først).",
                 "Husk at v2-betydninger, bøyninger og syntetisk Piper-lyd er automatiske utkast og ennå ikke er validert av morsmålstalere.",
@@ -1261,14 +1261,14 @@ LESSONS: dict[str, dict[str, dict]] = {
                     "Bare stavingen",
                     "Bare rangnummeret",
                 ],
-                "explanation": "Kjente ord kan være falske venner mellom engelsk, svensk, dansk og norsk — v2 merker 528 oppslag med talerspesifikke konfliktmerknader.",
+                "explanation": "Kjente ord kan være falske venner mellom engelsk, svensk, dansk og norsk — v2 merker 604 oppslag med talerspesifikke konfliktmerknader.",
             },
         },
         "sv": {
             "title": "Så lär du dig vidare",
             "summary": "Kombinera v2-ordboken, Piper-ljudet, Anki-kortleken och översättaren i en enkel daglig studierutin.",
             "rules": [
-                "Öppna v2-ordboken (3 226 begrepp) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
+                "Öppna v2-ordboken (3 201 begrepp som täcker 3 226 käll-ID) och välj ditt modersmål (engelska, danska, svenska eller norska) för att markera falska vänner som berör dig.",
                 "Växla fritt mellan å æ ø och å ä ö — båda stavningarna är likställda i ordboken, översättaren och Anki-kortleken.",
                 "Ladda ner Skandisk v2 Anki-kortleken (.apkg) med inbäddat Piper TTS-ljud för att öva ord i frekvensordning (band 1 först).",
                 "Kom ihåg att v2-betydelser, böjningar och syntetiskt Piper-ljud är automatiska utkast och ännu inte har granskats av modersmålstalare.",
@@ -1286,14 +1286,14 @@ LESSONS: dict[str, dict[str, dict]] = {
                     "Bara stavningen",
                     "Bara rangnumret",
                 ],
-                "explanation": "Bekanta ord kan vara falska vänner mellan engelska, svenska, danska och norska — v2 flaggar 528 poster med talarspecifika konfliktnoter.",
+                "explanation": "Bekanta ord kan vara falska vänner mellan engelska, svenska, danska och norska — v2 flaggar 604 poster med talarspecifika konfliktnoter.",
             },
         },
         "da": {
             "title": "Sådan lærer du videre",
             "summary": "Saml v2-ordbogen, Piper-lyden, Anki-sættet og oversætteren i en enkel daglig studierutine.",
             "rules": [
-                "Åbn v2-ordbogen (3.226 begreber) og vælg dit modersmål (engelsk, dansk, svensk eller norsk) for at fremhæve falske venner for netop dig.",
+                "Åbn v2-ordbogen (3.201 begreber som dækker 3.226 kilde-ID'er) og vælg dit modersmål (engelsk, dansk, svensk eller norsk) for at fremhæve falske venner for netop dig.",
                 "Skift frit mellem å æ ø og å ä ö — begge stavemåder er ligestillede i ordbogen, oversætteren og Anki-sættet.",
                 "Download Skandisk v2 Anki-sættet (.apkg) med indlejret Piper TTS-lyd for at øve ord i frekvensorden (bånd 1 først).",
                 "Husk at v2-betydninger, bøjninger og syntetisk Piper-lyd er automatiske udkast og endnu ikke er valideret af modersmålstalere.",
@@ -1311,14 +1311,14 @@ LESSONS: dict[str, dict[str, dict]] = {
                     "Kun stavningen",
                     "Kun rangnummeret",
                 ],
-                "explanation": "Bekendte ord kan være falske venner mellem engelsk, svensk, dansk og norsk — v2 markerer 528 opslag med talerspecifikke konfliktnoter.",
+                "explanation": "Bekendte ord kan være falske venner mellem engelsk, svensk, dansk og norsk — v2 markerer 604 opslag med talerspecifikke konfliktnoter.",
             },
         },
         "nb": {
             "title": "Slik lærer du videre",
             "summary": "Sett sammen v2-ordboken, Piper-lyden, Anki-kortstokken og oversetteren i en enkel daglig rutine.",
             "rules": [
-                "Åpne v2-ordboken (3 226 begreper) og velg morsmålet ditt (engelsk, dansk, svensk eller norsk) for å fremheve falske venner som gjelder deg.",
+                "Åpne v2-ordboken (3 201 begreper som dekker 3 226 kilde-ID-er) og velg morsmålet ditt (engelsk, dansk, svensk eller norsk) for å fremheve falske venner som gjelder deg.",
                 "Bytt fritt mellom å æ ø og å ä ö — begge skrivemåter er likestilt i ordboken, oversetteren og Anki-kortstokken.",
                 "Last ned Skandisk v2 Anki-kortstokken (.apkg) med innebygd Piper TTS-lyd for å øve ord i frekvensrekkefølge (bånd 1 først).",
                 "Husk at v2-betydninger, bøyninger og syntetisk Piper-lyd er automatiske utkast og ennå ikke er validert av morsmålstalere.",
@@ -1336,7 +1336,7 @@ LESSONS: dict[str, dict[str, dict]] = {
                     "Bare stavingen",
                     "Bare rangnummeret",
                 ],
-                "explanation": "Kjente ord kan være falske venner mellom engelsk, svensk, dansk og norsk — v2 merker 528 oppslag med talerspesifikke konfliktmerknader.",
+                "explanation": "Kjente ord kan være falske venner mellom engelsk, svensk, dansk og norsk — v2 merker 604 oppslag med talerspesifikke konfliktmerknader.",
             },
         },
     },

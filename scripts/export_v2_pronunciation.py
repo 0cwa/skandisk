@@ -101,8 +101,18 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def pick_examples(entries: list[dict], symbol: str, limit: int = 3) -> list[dict]:
+def resolve_concept_id(cid: str, aliases: dict[str, str]) -> str:
+    return aliases.get(cid, cid)
+
+
+def pick_examples(
+    entries: list[dict],
+    symbol: str,
+    limit: int = 3,
+    aliases: dict[str, str] | None = None,
+) -> list[dict]:
     found = []
+    alias_map = aliases or {}
     for entry in entries:
         ipa = entry["af"][0]["ipa"]
         if symbol not in ipa:
@@ -111,7 +121,7 @@ def pick_examples(entries: list[dict], symbol: str, limit: int = 3) -> list[dict
         if " " in entry["f"] or len(entry["f"]) > 12:
             continue
         found.append({
-            "id": entry["id"],
+            "id": resolve_concept_id(entry["id"], alias_map),
             "form": entry["f"],
             "a_o": entry.get("o") or entry["f"],
             "meaning": entry["m"],
@@ -126,6 +136,7 @@ def pick_examples(entries: list[dict], symbol: str, limit: int = 3) -> list[dict
 def export() -> dict:
     payload = json.loads(V2_DICT.read_text("utf-8"))
     entries = payload["entries"]
+    aliases = payload.get("aliases") or {}
 
     used_symbols = {
         ch
@@ -152,7 +163,7 @@ def export() -> dict:
             "how_to_make": how_to_make,
             "common_confusion": compare,
             "word_count": count,
-            "examples": pick_examples(entries, ipa, limit=3),
+            "examples": pick_examples(entries, ipa, limit=3, aliases=aliases),
         })
 
     out_payload = {

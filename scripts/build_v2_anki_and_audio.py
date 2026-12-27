@@ -15,6 +15,7 @@ from html import escape
 import io
 import json
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
@@ -33,7 +34,7 @@ CONFIG_SHA256 = "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b0586
 MODEL_CARD_SHA256 = "d728ecea4943d315ee7e4cd5de00f425a40b79c691e01f72062f4c9ebaaa8bb6"
 
 ANKI_EPOCH = 1798243200  # 2026-12-26T00:00:00Z
-NOTE_UPDATED = 1798308000  # v2.1 content revision for imports into an existing collection
+NOTE_UPDATED = 1798336800  # 2026-12-27T02:00:00Z (v2.2 content revision for imports into an existing collection)
 MODEL_ID = 1798243201
 DECK_ID = 1798243202
 FIXED_ZIP_TIME = (2026, 12, 26, 0, 0, 0)
@@ -95,6 +96,8 @@ CARD_CSS = """
 .grid { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
 .grid dt { font-weight: 600; color: #4c635f; }
 .grid dd { margin: 0; }
+.morph-note { font-size: 12px; color: #4c635f; margin-bottom: 4px; }
+.nightMode .morph-note { color: #9cb5b0; }
 .conflict { background: #fff6e5; border-left: 3px solid #b86e00; padding: 6px 10px; margin: 6px 0; border-radius: 4px; font-size: 13px; }
 .nightMode .conflict { background: #2d2415; border-left-color: #e29b29; }
 .caveat { margin-top: 14px; font-size: 11px; color: #5f726e; }
@@ -159,13 +162,21 @@ def format_inflections(entry: dict) -> str:
         slots = af.get("sl") or {}
         if not slots:
             continue
+        cl = af.get("cl")
+        morph_note = ""
+        if cl == "singular_only":
+            morph_note = "<div class=\"morph-note\">Singular only</div>"
+        elif cl == "non_gradable":
+            morph_note = "<div class=\"morph-note\">Positive forms only (non-gradable)</div>"
         rows = "".join(
             f"<dt>{escape(SLOT_LABELS.get(k, k.replace('_', ' ')))}</dt>"
             f"<dd lang=\"x-skandisk\">{escape(str(v))}</dd>"
             for k, v in slots.items()
         )
-        prefix = f"<div><strong>{escape(af['f'])}</strong></div>" if len(entry["af"]) > 1 else ""
-        blocks.append(f"{prefix}<dl class=\"grid\">{rows}</dl>")
+        ipa = af.get("ipa")
+        ipa_html = f" <span class=\"ipa\">/{escape(str(ipa))}/</span>" if ipa else ""
+        prefix = f"<div><strong>{escape(af['f'])}</strong>{ipa_html}</div>" if len(entry["af"]) > 1 else ""
+        blocks.append(f"{prefix}{morph_note}<dl class=\"grid\">{rows}</dl>")
     return "".join(blocks)
 
 
@@ -178,12 +189,31 @@ def format_natives(entry: dict) -> str:
     return f"<dl class=\"grid\">{''.join(parts)}</dl>"
 
 
+def format_witness(item: str | dict) -> str:
+    if isinstance(item, str):
+        match = re.match(r"^(.*?) \((COR\.[^)]+)\)$", item)
+        if match:
+            return f"{escape(match.group(1))} ({escape(match.group(2))} · COR lemma reference)"
+        return escape(item)
+    word = escape(str(item.get("w") or ""))
+    sense_id = str(item.get("id") or "")
+    notes = []
+    if item.get("cor") or sense_id.startswith("COR."):
+        notes.append("COR lemma reference")
+    if item.get("pt"):
+        notes.append("partial")
+    if item.get("ex"):
+        notes.append("usage examples: " + ", ".join(str(x) for x in item["ex"]))
+    meta_parts = ([escape(sense_id)] if sense_id else []) + [escape(n) for n in notes]
+    return f"{word} ({' · '.join(meta_parts)})" if meta_parts else word
+
+
 def format_senses(entry: dict) -> str:
     se = entry.get("se") or {}
     parts = []
     for code, label in (("sv", "SV"), ("da", "DA"), ("nb", "NO")):
-        vals = se.get(code) or []
-        parts.append(f"<span><strong>{label}:</strong> {escape(', '.join(vals) or '—')}</span>")
+        vals = [format_witness(item) for item in (se.get(code) or [])]
+        parts.append(f"<span><strong>{label}:</strong> {', '.join(vals) or '—'}</span>")
     return " · ".join(parts)
 
 
@@ -398,22 +428,177 @@ def build_apkg(entries: list[dict], audio_map: dict[str, tuple[str, bytes]], des
     }
 
 
-def write_readme(path: Path, summary: dict, apkg_info: dict, audio_bytes_total: int) -> None:
+def _ordinal(n: int) -> str:
+    if 10 <= (n % 100) <= 20:
+        return f"{n}th"
+    return f"{n}{({1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))}"
+
+
+def _step_rate(step: dict) -> float:
+    rate = step.get("error_rate")
+    if rate is not None:
+        return float(rate)
+    rows = step.get("rows") or 0
+    return (step["error_rows"] / rows) if rows else 0.0
+
+
+def normalize_previous_rechecks(audit: dict) -> list[dict]:
+    """Return prior same-sample recheck steps earliest-to-latest, honoring legacy first_recheck_error_rows."""
+    raw_prev = audit.get("previous_rechecks")
+    if raw_prev is not None:
+        return [
+            {
+                "rows": item["rows"],
+                "error_rows": item["error_rows"],
+                "error_rate": _step_rate(item),
+                "passed": item.get("passed"),
+            }
+            for item in raw_prev
+            if isinstance(item, dict) and "error_rows" in item and "rows" in item
+        ]
+    init = audit.get("initial_review") or {}
+    if "first_recheck_error_rows" in init and "rows" in init:
+        rows = init["rows"]
+        err = init["first_recheck_error_rows"]
+        return [{
+            "rows": rows,
+            "error_rows": err,
+            "error_rate": (err / rows) if rows else 0.0,
+            "passed": False,
+        }]
+    return []
+
+
+def write_readme(
+    path: Path,
+    summary: dict,
+    apkg_info: dict,
+    audio_bytes_total: int,
+    *,
+    aliases: dict[str, str] | None = None,
+    canonical_forms: dict[str, str] | None = None,
+    audit_details: dict | None = None,
+) -> None:
+    audit = summary["audit"]
+    round_num = audit["round"]
+    auditor = audit.get("auditor", "independent reviewer")
+    if audit_details is not None and "recheck" in audit_details:
+        is_recheck = bool(audit_details["recheck"])
+    else:
+        is_recheck = (
+            ("recheck" in str(auditor).lower())
+            or bool(audit.get("initial_review"))
+            or bool(audit.get("previous_rechecks"))
+        )
+
+    audit_kind = "independent blind recheck" if is_recheck else "independent blind review"
+    alias_count = len(aliases or {})
+    source_concepts = summary["concepts"] + alias_count
+    alias_note = (
+        f" (covering {source_concepts:,} source concept IDs via {alias_count:,} merged aliases)"
+        if alias_count
+        else ""
+    )
+
+    if is_recheck:
+        init = audit.get("initial_review") or {}
+        prev_rechecks = normalize_previous_rechecks(audit)
+        parts = []
+        seq_steps = []
+        if init and "error_rows" in init and "rows" in init:
+            init_rate = _step_rate(init)
+            parts.append(
+                f"The initial Round {round_num} review flagged {init['error_rows']} of {init['rows']} rows "
+                f"({init_rate:.1%})."
+            )
+            seq_steps.append(f"{init['error_rows']}/{init['rows']} = {init_rate:.1%}")
+        for idx, rec in enumerate(prev_rechecks, start=1):
+            rec_rate = _step_rate(rec)
+            parts.append(
+                f"The {_ordinal(idx)} recheck found {rec['error_rows']} of {rec['rows']} rows ({rec_rate:.1%})."
+            )
+            seq_steps.append(f"{rec['error_rows']}/{rec['rows']} = {rec_rate:.1%}")
+        criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
+        final_rate = _step_rate(audit)
+        seq_steps.append(f"{audit['error_rows']}/{audit['rows']} = {final_rate:.1%}")
+        borderline = (audit_details or {}).get("borderline_count")
+        borderline_note = (
+            f" {borderline} borderline observations were logged separately without counting as errors."
+            if borderline
+            else ""
+        )
+        parts.append(
+            f"The final Round {round_num} independent blind recheck ({auditor}) found "
+            f"{audit['error_rows']} of {audit['rows']} rows ({final_rate:.1%}) "
+            f"against a {audit.get('limit', 0.05):.0%} limit."
+            + (f" Errors by criterion: {criteria}." if criteria else "")
+            + borderline_note
+        )
+        if len(seq_steps) > 1:
+            parts.append(f"Same-sample sequence: {' -> '.join(seq_steps)}.")
+        parts.append(
+            "All checks in this sequence used the same sample after corrections (each recheck by a separate "
+            "model reviewer who had not seen the previous findings) and measure residual issues in that sample only, "
+            "not fresh validation."
+        )
+        audit_para = " ".join(parts)
+    else:
+        criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
+        borderline = (audit_details or {}).get("borderline_count")
+        borderline_note = (
+            f" {borderline} borderline notes were logged separately without counting as errors."
+            if borderline
+            else ""
+        )
+        audit_para = (
+            f"Round {round_num} fresh independent blind review ({auditor}) found "
+            f"{audit['error_rows']} of {audit['rows']} rows ({audit['error_rate']:.1%}) "
+            f"against a {audit.get('limit', 0.05):.0%} limit."
+            + (f" Errors by criterion: {criteria}." if criteria else "")
+            + borderline_note
+        )
+
+    upgrade_section = ""
+    if aliases:
+        sorted_aliases = sorted(aliases.items())
+        browse_query = f"-is:suspended ({' OR '.join(f'ConceptId:{aid}' for aid, _ in sorted_aliases)})"
+        mapping_lines = "\n".join(
+            f"  {old_id} -> {canon_id} ({canonical_forms[canon_id]})"
+            if canonical_forms and canon_id in canonical_forms
+            else f"  {old_id} -> {canon_id}"
+            for old_id, canon_id in sorted_aliases
+        )
+        upgrade_section = f"""
+Upgrading from an earlier v2 deck (optional alias note suspension):
+- Before upgrading, back up your Anki collection or export any personal edits that predate
+  this deck revision so nothing you customized earlier is overwritten unexpectedly.
+- Importing skandisk-v2.apkg with Anki's default "Update notes: if newer" setting updates
+  canonical notes whose deck revision is newer while keeping your review history and preserving
+  any private edits you made more recently in your collection.
+- The {alias_count:,} retired duplicate alias notes remain in your collection so no learner
+  history is deleted.
+- To find and optionally suspend (rather than delete) unsuspended retired alias notes in Anki:
+  1. Open Browse in Anki.
+  2. Paste the search query below into the search box and press Enter (the -is:suspended filter
+     excludes already-suspended notes so repeating this step cannot unsuspend them):
+     {browse_query}
+  3. Select all matching notes and press Ctrl+J (Toggle Suspend).
+- Retired alias -> canonical concept map:
+{mapping_lines}
+"""
+
     text = f"""Skandisk v2 — Dictionary, Anki Deck & Synthetic Audio Package
 ==============================================================
 
 Contents of learner-site/downloads/v2/:
 - skandisk-v2.apkg                 Anki 2.1 deck ({apkg_info['notes']} concepts, {apkg_info['media_files']} embedded Piper MP3 clips)
-- skandisk-v2-dictionary.tsv       UTF-8 tab-separated wordlist ({summary['concepts']} concepts)
+- skandisk-v2-dictionary.tsv       UTF-8 tab-separated wordlist ({summary['concepts']} concepts){alias_note}
 - skandisk-v2-dictionary.jsonl.gz  Full structured v2 release (inflections, IPA, sense IDs, conflicts)
 - skandisk-v2-conflicts.json       Per-language false-friend & homograph index (en, da, sv, no)
-- skandisk-v2-summary.json         Build metrics and passing Round {summary['audit']['round']} independent blind recheck ({summary['audit']['error_rows']}/{summary['audit']['rows']} = {summary['audit']['error_rate']:.1%})
+- skandisk-v2-summary.json         Build metrics and passing Round {round_num} {audit_kind} ({audit['error_rows']}/{audit['rows']} = {audit['error_rate']:.1%})
 - skandisk-v2-audio-manifest.json  SHA-256 manifest for all {apkg_info['media_files']} Piper TTS MP3 clips ({audio_bytes_total:,} bytes total)
 
-The initial Round 8 review flagged 16 of 200 rows (8%). The first recheck
-found 15 of 200 (7.5%). Each recheck used the same sample after corrections and
-a separate model reviewer who had not seen the previous findings.
-The recheck measures residual issues in that sample only.
+{audit_para}
 
 How to import into Anki:
 1. Install Anki (https://apps.ankiweb.net/).
@@ -422,13 +607,13 @@ How to import into Anki:
    Each note uses a stable concept GUID (`skandisk-v2-<concept_id>`) so future v2.x updates
    can refresh card content without losing your review history.
 4. The deck keeps its original name, Skandisk v2 (3,225 concepts), so updates add cards
-   to the same deck. This package contains {apkg_info['notes']:,} notes.
-
+   to the same deck. This package contains {apkg_info['notes']:,} notes{alias_note}.
+{upgrade_section}
 What each Anki card includes:
 - Primary Skandisk form (å æ ø), automatic å ä ö equivalent when different, and accepted alternatives
 - Synthetic citation-word audio rendered from the exact v2 IPA (no spelling-to-sound guessing)
 - Norwegian-anchored clear IPA plus accepted Swedish/Danish/Norwegian speaker variants
-- Full inflection paradigm (0 empty cells)
+- Class-appropriate inflection paradigm (0 empty cells; singular-only nouns and non-gradable adjectives omit inapplicable slots)
 - Swedish (SALDO), Danish (DanNet/COR), and Norwegian Bokmål (UiB) equivalents and sense IDs
 - False-friend and homograph warnings tailored to English, Danish, Swedish, and Norwegian speakers
 
@@ -565,7 +750,15 @@ def main(argv=None) -> int:
     manifest_path.write_bytes(manifest_bytes)
 
     readme_path = out_dir / "README.txt"
-    write_readme(readme_path, summary, apkg_info, total_audio_bytes)
+    write_readme(
+        readme_path,
+        summary,
+        apkg_info,
+        total_audio_bytes,
+        aliases=payload.get("aliases"),
+        canonical_forms={e["id"]: e["f"] for e in entries},
+        audit_details=payload.get("audit_details"),
+    )
 
     print(json.dumps({
         "apkg": apkg_info,

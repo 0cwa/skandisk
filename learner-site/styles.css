@@ -197,3 +197,41 @@ main:focus{outline:none}
   height: 10px;
   border-inline: 2px solid currentColor;
 }
+
+.v2-alias-upgrade {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.v2-alias-upgrade summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.v2-alias-query-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+.v2-alias-query {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+}
+.v2-alias-copy-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+.v2-alias-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px 16px;
+  padding-left: 18px;
+  margin: 8px 0 0;
+  font-size: 12px;
+}
