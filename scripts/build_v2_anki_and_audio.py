@@ -173,7 +173,9 @@ def format_inflections(entry: dict) -> str:
             f"<dd lang=\"x-skandisk\">{escape(str(v))}</dd>"
             for k, v in slots.items()
         )
-        prefix = f"<div><strong>{escape(af['f'])}</strong></div>" if len(entry["af"]) > 1 else ""
+        ipa = af.get("ipa")
+        ipa_html = f" <span class=\"ipa\">/{escape(str(ipa))}/</span>" if ipa else ""
+        prefix = f"<div><strong>{escape(af['f'])}</strong>{ipa_html}</div>" if len(entry["af"]) > 1 else ""
         blocks.append(f"{prefix}{morph_note}<dl class=\"grid\">{rows}</dl>")
     return "".join(blocks)
 
@@ -519,11 +521,18 @@ def write_readme(
         criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
         final_rate = _step_rate(audit)
         seq_steps.append(f"{audit['error_rows']}/{audit['rows']} = {final_rate:.1%}")
+        borderline = (audit_details or {}).get("borderline_count")
+        borderline_note = (
+            f" {borderline} borderline observations were logged separately without counting as errors."
+            if borderline
+            else ""
+        )
         parts.append(
             f"The final Round {round_num} independent blind recheck ({auditor}) found "
             f"{audit['error_rows']} of {audit['rows']} rows ({final_rate:.1%}) "
             f"against a {audit.get('limit', 0.05):.0%} limit."
             + (f" Errors by criterion: {criteria}." if criteria else "")
+            + borderline_note
         )
         if len(seq_steps) > 1:
             parts.append(f"Same-sample sequence: {' -> '.join(seq_steps)}.")
@@ -561,6 +570,8 @@ def write_readme(
         )
         upgrade_section = f"""
 Upgrading from an earlier v2 deck (optional alias note suspension):
+- Before upgrading, back up your Anki collection or export any personal edits that predate
+  this deck revision so nothing you customized earlier is overwritten unexpectedly.
 - Importing skandisk-v2.apkg with Anki's default "Update notes: if newer" setting updates
   canonical notes whose deck revision is newer while keeping your review history and preserving
   any private edits you made more recently in your collection.
@@ -602,7 +613,7 @@ What each Anki card includes:
 - Primary Skandisk form (å æ ø), automatic å ä ö equivalent when different, and accepted alternatives
 - Synthetic citation-word audio rendered from the exact v2 IPA (no spelling-to-sound guessing)
 - Norwegian-anchored clear IPA plus accepted Swedish/Danish/Norwegian speaker variants
-- Full inflection paradigm (0 empty cells)
+- Class-appropriate inflection paradigm (0 empty cells; singular-only nouns and non-gradable adjectives omit inapplicable slots)
 - Swedish (SALDO), Danish (DanNet/COR), and Norwegian Bokmål (UiB) equivalents and sense IDs
 - False-friend and homograph warnings tailored to English, Danish, Swedish, and Norwegian speakers
 

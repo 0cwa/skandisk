@@ -14,7 +14,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import tempfile
-from urllib.parse import unquote, urlsplit, urlunsplit
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 import zipfile
 
 
@@ -243,9 +243,49 @@ def _share_variants(originals: dict[str, Path], curriculum: dict):
             yield "dictionary", locale, "", messages["v2dict.heading"]["text"], messages["v2dict.metaDescription"]["text"], {}
 
 
+def _version_local_assets(source: str) -> str:
+    """Append ?v=<data-asset-version> to local ./ script and stylesheet URLs when declared."""
+    match = re.search(
+        r'<html\b[^>]*\bdata-asset-version=["\']([^"\']+)["\']',
+        source,
+        re.IGNORECASE,
+    )
+    if not match:
+        return source
+    token = quote(match.group(1).strip(), safe="._-")
+    if not token:
+        return source
+
+    def version_script(tag_match: re.Match[str]) -> str:
+        tag = tag_match.group(0)
+        return re.sub(
+            r'(\bsrc=["\'])(\./[^"\'?#]+\.js)(["\'])',
+            lambda m: f"{m.group(1)}{m.group(2)}?v={token}{m.group(3)}",
+            tag,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+
+    def version_stylesheet(tag_match: re.Match[str]) -> str:
+        tag = tag_match.group(0)
+        if not re.search(r'\brel=["\']stylesheet["\']', tag, re.IGNORECASE):
+            return tag
+        return re.sub(
+            r'(\bhref=["\'])(\./[^"\'?#]+\.css)(["\'])',
+            lambda m: f"{m.group(1)}{m.group(2)}?v={token}{m.group(3)}",
+            tag,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+
+    result = re.sub(r"<script\b[^>]*>", version_script, source, flags=re.IGNORECASE)
+    result = re.sub(r"<link\b[^>]*>", version_stylesheet, result, flags=re.IGNORECASE)
+    return result
+
+
 def _html(source: str, identity: dict, url: str, mapping: dict[str, str], *, main: bool,
           icon_href: str = "./skandisk-icon.svg", share: dict | None = None) -> str:
-    result = _rewrite_links(_display(source, identity), mapping)
+    result = _version_local_assets(_rewrite_links(_display(source, identity), mapping))
     name = html.escape(identity["name"], quote=True)
     title_match = re.search(r"<title>(.*?)</title>", result, re.DOTALL | re.IGNORECASE)
     title = html.unescape(title_match[1].strip()) if title_match else identity["name"]

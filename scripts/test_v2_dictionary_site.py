@@ -1544,6 +1544,234 @@ async function runLocale(locale, aliases) {
         self.assertEqual(aliased_phrases["sv"]["ibland"], "af og til")
         self.assertEqual(aliased_phrases["nb"]["noen ganger"], "af og til")
 
+    def test_v2_dictionary_js_inflection_search_and_nfc_normalization(self):
+        self.assertIsNotNone(shutil.which("node"))
+        script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const catalog = JSON.parse(fs.readFileSync('./learner-site/locales/catalog.json', 'utf8'));
+const payload = JSON.parse(fs.readFileSync('./learner-site/data/v2-dictionary.json', 'utf8'));
+const loc = require('./learner-site/localization.js');
+const v2DictCode = fs.readFileSync('./learner-site/v2-dictionary.js', 'utf8').replace(
+  '  function filteredEntries()',
+  '  globalThis.__search = (q, opts = {}) => { state.query = q; state.speaker = opts.speaker || ""; state.conflictsOnly = Boolean(opts.conflictsOnly); return filteredEntries(); }; globalThis.__rank = (id, q) => rankEntry(resolveEntry(id), norm(q)); function filteredEntries()'
+);
+
+function makeEl(id = '') {
+  return {
+    id, innerHTML: '', textContent: '', value: '', checked: false, open: false, hidden: false,
+    dataset: {}, attrs: {}, classList: { add() {}, remove() {}, toggle() {} },
+    listeners: {},
+    addEventListener(k, fn) { (this.listeners[k] ??= []).push(fn); },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    replaceChildren() {},
+    append() {},
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+    focus() {},
+    getBoundingClientRect() { return { left: 0, right: 100, top: 0, bottom: 100 }; },
+  };
+}
+
+(async () => {
+  const byElId = {
+    'v2-main': makeEl('v2-main'), 'v2-dialog': makeEl('v2-dialog'), 'v2-dialog-content': makeEl('v2-dialog-content'),
+    'v2-results': makeEl('v2-results'), 'v2-close': makeEl('v2-close'), 'v2-ortho-ae': makeEl('v2-ortho-ae'),
+    'v2-ortho-ao': makeEl('v2-ortho-ao'), 'v2-speaker': makeEl('v2-speaker'), 'v2-conflicts-only': makeEl('v2-conflicts-only'),
+    'v2-search': makeEl('v2-search'), 'v2-pos': makeEl('v2-pos'), 'v2-band': makeEl('v2-band'), 'v2-label': makeEl('v2-label'),
+  };
+  const doc = {
+    baseURI: 'https://example.invalid/dictionary.html',
+    documentElement: { dataset: { assetVersion: 'v2' }, lang: 'en' },
+    getElementById: id => byElId[id] || makeEl(id),
+    querySelector: () => null, querySelectorAll: () => [], createElement: tag => makeEl(tag),
+    addEventListener() {}, dispatchEvent() {},
+  };
+  const env = {
+    document: doc,
+    location: { href: 'https://example.invalid/dictionary.html', search: '', hash: '' },
+    history: { state: null, replaceState() {} }, navigator: { languages: ['en'] },
+    CustomEvent: function(t, i) { this.type = t; this.detail = i?.detail; },
+  };
+  const ctrl = loc.createController(catalog, env);
+  const ctx = {
+    window: { UscanLocalization: { ...loc, ready: async () => ctrl }, addEventListener() {} },
+    document: doc, location: env.location,
+    fetch: async () => ({ ok: true, json: async () => payload }),
+    Audio: function() { return { play: async () => {}, pause: () => {} }; },
+    addEventListener() {}, URLSearchParams, Promise, Map, Set, WeakMap, Number, String, Object, Array, Math, encodeURIComponent,
+  };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(v2DictCode, ctx);
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+
+  // Every inflection cell (and its ä/ö NFD form) must reach its containing entry.
+  let checked = 0;
+  for (const e of payload.entries) {
+    for (const af of e.af) {
+      for (const form of Object.values(af.sl || {})) {
+        checked++;
+        assert.ok(Number.isFinite(ctx.__rank(e.id, form)), `missed inflection ${form} on ${e.id}`);
+        const nfd = form.replace(/æ/g, 'ä').replace(/ø/g, 'ö').normalize('NFD');
+        assert.ok(Number.isFinite(ctx.__rank(e.id, nfd)), `missed NFD inflection ${nfd} on ${e.id}`);
+      }
+    }
+  }
+  assert.ok(checked >= 27000, `expected >= 27000 inflection cells, got ${checked}`);
+
+  // Specific regression queries (exact inflections, alternatives, NFD, article, exact headword ranking).
+  const expectedTop = [
+    ['torde', 'c_50bd3f54b2'],
+    ['tort', 'c_50bd3f54b2'],
+    ['tør', 'c_50bd3f54b2'],
+    ['tør'.replace('ø', 'ö').normalize('NFD'), 'c_50bd3f54b2'],
+    ['kostbar', 'c_b7126f2256'],
+    ['kostbart', 'c_b7126f2256'],
+    ['ydre', 'c_2c42911fbd'],
+    ['bøkerne', 'c_c0d386cfa2'],
+    ['bökerne', 'c_c0d386cfa2'],
+    ['bökerne'.normalize('NFD'), 'c_c0d386cfa2'],
+    ['husene', 'c_40fd751a2c'],
+    ['sovet', 'c_a0884800f9'],
+    ['et', 'c_03968a1de5'],
+    ['gør', 'c_8066de0a9a'],
+  ];
+  for (const [q, cid] of expectedTop) {
+    const hits = ctx.__search(q);
+    assert.ok(hits.length > 0, `no hits for ${q}`);
+    assert.equal(hits[0].id, cid, `expected ${cid} first for ${q}, got ${hits[0].id} (${hits[0].f})`);
+  }
+
+  // Exact headword ranks ahead of inflected form (rank 1 vs rank 2).
+  assert.equal(ctx.__rank('c_40fd751a2c', 'hus'), 1);
+  assert.equal(ctx.__rank('c_40fd751a2c', 'husene'), 2);
+
+  // Alias ID lookup still returns rank 0 and resolves the canonical entry.
+  const firstAlias = Object.entries(payload.aliases || {})[0];
+  assert.ok(firstAlias, 'expected aliases in v2-dictionary.json');
+  const [aliasId, canonId] = firstAlias;
+  assert.equal(ctx.__rank(aliasId, aliasId), 0);
+  const aliasHits = ctx.__search(aliasId);
+  assert.equal(aliasHits[0].id, canonId);
+
+  // Speaker filter still restricts conflictsOnly results.
+  const enConflicts = ctx.__search('gift', { speaker: 'en', conflictsOnly: true });
+  assert.ok(enConflicts.length > 0 && enConflicts.every(e => (e.cf || []).some(c => c.a && Object.hasOwn(c.a, 'en'))));
+})();
+"""
+        result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_anki_alternative_ipa_and_backup_reminder_and_borderline(self):
+        import sqlite3
+        import zipfile
+
+        # Verify format_inflections includes IPA for every alternative form.
+        sample = {
+            "af": [
+                {"f": "dyr", "ipa": "ˈdyːr", "sl": {"common": "dyr", "neuter": "dyrt"}},
+                {"f": "kostbar", "ipa": "ˈkɔstˌbɑːr", "sl": {"common": "kostbar", "neuter": "kostbart"}},
+            ]
+        }
+        rendered = build_v2_anki_and_audio.format_inflections(sample)
+        self.assertIn('<strong>dyr</strong> <span class="ipa">/ˈdyːr/</span>', rendered)
+        self.assertIn('<strong>kostbar</strong> <span class="ipa">/ˈkɔstˌbɑːr/</span>', rendered)
+
+        # Verify the built .apkg displays kostbar /ˈkɔstˌbɑːr/ and ydre /ˈʏd.rə/ in Inflections.
+        apkg = ROOT / "learner-site" / "downloads" / "v2" / "skandisk-v2.apkg"
+        with zipfile.ZipFile(apkg, "r") as zf, tempfile.NamedTemporaryFile(suffix=".anki2") as tf:
+            tf.write(zf.read("collection.anki2"))
+            tf.flush()
+            con = sqlite3.connect(tf.name)
+            dyr_flds = con.execute("SELECT flds FROM notes WHERE guid = 'skandisk-v2-c_b7126f2256'").fetchone()[0].split("\x1f")
+            uts_flds = con.execute("SELECT flds FROM notes WHERE guid = 'skandisk-v2-c_2c42911fbd'").fetchone()[0].split("\x1f")
+            con.close()
+        self.assertIn('<strong>kostbar</strong> <span class="ipa">/ˈkɔstˌbɑːr/</span>', dyr_flds[12])
+        self.assertIn('<strong>ydre</strong> <span class="ipa">/ˈʏd.rə/</span>', uts_flds[12])
+
+        # Verify backup reminder and 12 borderline observations in built README.txt and backup reminder across 5 locales.
+        readme = (ROOT / "learner-site" / "downloads" / "v2" / "README.txt").read_text("utf-8")
+        self.assertIn("Before upgrading, back up your Anki collection", readme)
+        self.assertIn("12 borderline observations", readme)
+        catalog = json.loads((ROOT / "learner-site" / "locales" / "catalog.json").read_text("utf-8"))
+        for loc, token in (("en", "back up"), ("sv", "Säkerhetskopiera"), ("da", "sikkerhedskopi"), ("nb", "sikkerhetskopi"), ("project", "sikkerhetskopi")):
+            body = catalog["locales"][loc]["messages"]["learner.downloads.v2AliasUpgradeBody"]["text"]
+            self.assertIn(token, body, loc)
+
+    def test_v2_lessons_and_locales_aligned_with_dictionary(self):
+        lessons_en = json.loads((ROOT / "learner-site" / "lessons-v2.json").read_text("utf-8"))
+        by_id = {lesson["id"]: lesson for lesson in lessons_en["lessons"]}
+
+        # Numbers: nul (not null), tjugo to (not tjue to), numeral ett vs article et.
+        nums = by_id["numbers"]
+        nums_blob = json.dumps(nums, ensure_ascii=False)
+        self.assertIn("nul, en/ett", nums_blob)
+        self.assertNotIn("null,", nums_blob)
+        self.assertIn("tjugo to", nums_blob)
+        self.assertNotIn("tjue", nums_blob)
+        self.assertEqual(nums["quiz"]["options"][nums["quiz"]["answer"]], "tjugo to")
+        self.assertIn("indefinite article et", nums["rules"][0])
+
+        # Questions-negation IPA for når matches dictionary /ˈnɔr/.
+        self.assertIn("når /ˈnɔr/", by_id["questions-negation"]["rules"][3])
+        self.assertNotIn("ˈnoːr", by_id["questions-negation"]["rules"][3])
+
+        # Nouns: 3 singular-only direction nouns (4 slots) and ett vs article et.
+        nouns_blob = json.dumps(by_id["nouns"], ensure_ascii=False)
+        self.assertNotIn("Every Skandisk v2 noun has a complete 8-slot", nouns_blob)
+        self.assertNotIn("Every noun in the v2 dictionary lists all 8", nouns_blob)
+        self.assertIn("nord, syd, øst", nouns_blob)
+        self.assertIn("4 singular slots", nouns_blob)
+
+        # Comparison: 14 non-gradable adjectives, -st on -ig/-som, definite superlative -e qualification.
+        comp_blob = json.dumps(by_id["comparison"], ensure_ascii=False)
+        self.assertNotIn("listed directly in every v2 adjective", comp_blob)
+        self.assertIn("Fourteen non-gradable", comp_blob)
+        self.assertIn("den kunstigste", comp_blob)
+
+        # Verify all 4 localized lesson bundles stay synchronized and free of stale contradictions.
+        for loc in ("project", "sv", "da", "nb"):
+            loc_data = json.loads((ROOT / "learner-site" / "locales" / "lessons" / "skandisk-v2" / f"{loc}.json").read_text("utf-8"))
+            l_nums = json.dumps(loc_data["lessons"]["numbers"], ensure_ascii=False)
+            self.assertIn("nul, en/ett", l_nums, loc)
+            self.assertIn("tjugo to", l_nums, loc)
+            self.assertNotIn("tjue to", l_nums, loc)
+            self.assertNotIn("tjueførste", l_nums, loc)
+            self.assertEqual(loc_data["lessons"]["numbers"]["quiz"]["options"][1], "tjugo to", loc)
+            self.assertIn("når /ˈnɔr/", loc_data["lessons"]["questions-negation"]["rules"][3], loc)
+            l_nouns = json.dumps(loc_data["lessons"]["nouns"], ensure_ascii=False)
+            self.assertIn("nord, syd, øst", l_nouns, loc)
+            l_comp = json.dumps(loc_data["lessons"]["comparison"], ensure_ascii=False)
+            self.assertIn("den kunstigste", l_comp, loc)
+
+    def test_v2_translator_emits_af_og_til_and_et_hus(self):
+        self.assertIsNotNone(shutil.which("node"))
+        script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const bundle = JSON.parse(fs.readFileSync('./learner-site/data/v2-translation.json', 'utf8'));
+const v2t = require('./learner-site/v2-translator.js');
+const tr = v2t.createTranslator(bundle);
+
+const r1 = tr.translate({ sourceLanguage: 'sv', text: 'Ibland sover jag.', mode: 'controlled' });
+assert.equal(r1.text, 'Af og til sover jeg.', JSON.stringify(r1));
+const r2 = tr.translate({ sourceLanguage: 'sv', text: 'Jag bor i ett hus.', mode: 'controlled' });
+assert.equal(r2.text, 'Jeg bor i et hus.', JSON.stringify(r2));
+const r3 = tr.translate({ sourceLanguage: 'nb', text: 'Av og til sover jeg.', mode: 'controlled' });
+assert.equal(r3.text, 'Af og til sover jeg.', JSON.stringify(r3));
+const r4 = tr.translate({ sourceLanguage: 'da', text: 'Dette er en helt uunderstøttet sætning med tre ekstra bisætninger.', mode: 'controlled' });
+assert.equal(r4.text, 'Dette er en helt uunderstøttet sætning med tre ekstra bisætninger.', JSON.stringify(r4));
+"""
+        result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

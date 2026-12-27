@@ -137,10 +137,29 @@
 
   function norm(text) {
     return String(text ?? '')
+      .normalize('NFC')
       .toLowerCase()
       .replace(/ä/g, 'æ')
       .replace(/ö/g, 'ø')
       .trim();
+  }
+
+  const inflectionCache = new WeakMap();
+
+  function getInflections(entry) {
+    let set = inflectionCache.get(entry);
+    if (set) return set;
+    set = new Set();
+    for (const af of entry.af || []) {
+      const sl = af.sl;
+      if (!sl) continue;
+      for (const val of Object.values(sl)) {
+        const n = norm(val);
+        if (n) set.add(n);
+      }
+    }
+    inflectionCache.set(entry, set);
+    return set;
   }
 
   function displayForm(entry) {
@@ -163,11 +182,12 @@
     const forms = entry.af.map(af => norm(af.f));
     const meaning = norm(entry.m);
     if (forms.includes(q) || meaning === q) return 1;
+    if (getInflections(entry).has(q)) return 2;
     const natives = [...(entry.ne.sv || []), ...(entry.ne.da || []), ...(entry.ne.nb || [])].map(norm);
-    if (natives.includes(q)) return 2;
-    if (forms.some(f => f.startsWith(q)) || meaning.startsWith(q) || natives.some(n => n.startsWith(q))) return 3;
-    if (forms.some(f => f.includes(q)) || meaning.includes(q) || natives.some(n => n.includes(q))) return 4;
-    if ((entry.cf || []).some(c => norm(c.t).includes(q) || norm(c.nw).includes(q))) return 5;
+    if (natives.includes(q)) return 3;
+    if (forms.some(f => f.startsWith(q)) || meaning.startsWith(q) || natives.some(n => n.startsWith(q))) return 4;
+    if (forms.some(f => f.includes(q)) || meaning.includes(q) || natives.some(n => n.includes(q))) return 5;
+    if ((entry.cf || []).some(c => norm(c.t).includes(q) || norm(c.nw).includes(q))) return 6;
     return Infinity;
   }
 

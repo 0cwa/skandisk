@@ -314,7 +314,8 @@ async function testMainViewport(viewport) {
     });
     await check(viewport.width, 'controlled_contrastive_inputs_abstain_whole_sentence', async () => {
       // A source-bound finite lexical form is not itself a licensed clause frame.
-      await submit(page, 'nb', 'Jeg gjør.', 'Jeg gør.', 'draft');
+      await submit(page, 'nb', 'Han kjører.', 'Han kører.', 'draft');
+      await submit(page, 'nb', 'Jeg gjør.', 'Jeg gjør.', 'ambiguous');
       const cases = [
         ['sv', 'Jag sova.'], ['da', 'Jeg sove.'], ['nb', 'Jeg sove.'],
         ['sv', 'Jag inte sover.'], ['da', 'Jeg ikke sover.'], ['nb', 'Jeg ikke sover.'],
@@ -346,7 +347,7 @@ async function testMainViewport(viewport) {
       assert.equal(await page.locator('#translation-output .translation-span-unknown').textContent(), 'Jag sova.');
       assert.equal(await page.locator('#translation-output .translation-span-unknown').getAttribute('lang'), 'sv');
       assert.equal(await page.locator('#lexical-suggestions').getAttribute('hidden'), null);
-      assert.ok((await page.locator('#lexical-suggestions-output').textContent()).includes('Jeg sove.'));
+      assert.ok((await page.locator('#lexical-suggestions-output').textContent()).includes('Jag sove.'));
       await page.locator('#translation-mode').selectOption('lexical');
       assert.equal(await page.locator('#source-text').inputValue(), input);
       await page.locator('#translation-output[data-mode="lexical_draft"]').waitFor();
@@ -882,8 +883,9 @@ async function testProgressMigration(viewport) {
     if (lessonRequests === 1) await route.fulfill({status: 503, contentType: 'application/json', body: '{}'});
     else await route.continue();
   });
-  await context.addInitScript(({key, value}) => localStorage.setItem(key, value),
-    {key: legacyKey, value: legacyValue});
+  await context.addInitScript(({key, value, expectedOrigin}) => {
+    if (window.location.origin === expectedOrigin) localStorage.setItem(key, value);
+  }, {key: legacyKey, value: legacyValue, expectedOrigin: origin});
   const page = await context.newPage();
   currentPage = page;
   try {
@@ -949,8 +951,9 @@ async function testProgressMigrationConcurrentWrite(viewport) {
     }
     await route.continue();
   });
-  await context.addInitScript(({key, value}) => localStorage.setItem(key, value),
-    {key: legacyKey, value: legacyValue});
+  await context.addInitScript(({key, value, expectedOrigin}) => {
+    if (window.location.origin === expectedOrigin) localStorage.setItem(key, value);
+  }, {key: legacyKey, value: legacyValue, expectedOrigin: origin});
   const migratingPage = await context.newPage();
   currentPage = migratingPage;
   try {
@@ -996,8 +999,9 @@ async function testProgressMigrationConcurrentReset(viewport) {
     await releaseRequest.promise;
     await route.continue();
   });
-  await context.addInitScript(({key, value}) => localStorage.setItem(key, value),
-    {key: legacyKey, value: legacyValue});
+  await context.addInitScript(({key, value, expectedOrigin}) => {
+    if (window.location.origin === expectedOrigin) localStorage.setItem(key, value);
+  }, {key: legacyKey, value: legacyValue, expectedOrigin: origin});
   const migratingPage = await context.newPage();
   currentPage = migratingPage;
   try {
