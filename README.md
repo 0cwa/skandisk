@@ -22,6 +22,7 @@ Skandisk is an experimental, automated draft of a shared Scandinavian language b
 
 ## Try it
 
+- **[Practice](https://skandisk.org/practice/)** — start a conversation, listen and write a reply. See the [learner app guide](docs/learner-app.md) for course choices, offline use and backups.
 - **[v2 Dictionary](https://skandisk.org/dictionary.html)** — 3,201 concepts (covering 3,226 source IDs via 25 aliases; 89.3% shared, 27,673 nonblank inflections / 0% empty cells, Round 12 same-sample recheck sequence 22/200 → 13/200 → 4/200 → 9/200 with 12 borderline observations — residual issues in that sample only, not a dictionary-wide error rate) with `å æ ø` / `å ä ö` toggle and tailored false-friend warnings for English, Danish, Swedish, and Norwegian speakers.
 - **[First lesson](https://skandisk.org/#learn/first-words)** — pronouns, examples, audio, and a short quiz.
 - **[Wordlist (0.4)](https://skandisk.org/#words)** — legacy 2,008-entry preview linked to Anki decks and Piper TTS audio.

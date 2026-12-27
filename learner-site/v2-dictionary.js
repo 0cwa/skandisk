@@ -633,6 +633,7 @@
 
     document.getElementById('v2-ortho-ae').addEventListener('click', () => {
       state.ortho = 'ae_oe';
+      localeController?.setPracticeSpelling?.(state.ortho);
       document.getElementById('v2-ortho-ae').setAttribute('aria-pressed', 'true');
       document.getElementById('v2-ortho-ao').setAttribute('aria-pressed', 'false');
       renderResults();
@@ -640,6 +641,7 @@
     });
     document.getElementById('v2-ortho-ao').addEventListener('click', () => {
       state.ortho = 'a_o';
+      localeController?.setPracticeSpelling?.(state.ortho);
       document.getElementById('v2-ortho-ae').setAttribute('aria-pressed', 'false');
       document.getElementById('v2-ortho-ao').setAttribute('aria-pressed', 'true');
       renderResults();

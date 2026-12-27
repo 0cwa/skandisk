@@ -432,6 +432,7 @@
   }
   mode.addEventListener('change', () => onInputChanged());
   orthoSelect?.addEventListener('change', () => {
+    controller?.setPracticeSpelling?.(orthoSelect.value);
     if (input.value.trim() && translator) translateCurrent();
   });
   source.addEventListener('change', () => {

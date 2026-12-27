@@ -35,7 +35,14 @@
       : [];
   }
 
-  const api = Object.freeze({isSuccessorEdition, successorDownloads, progressMigrationKeys});
+  // The pinned v2 lesson and its translations give the Bokmål spelling
+  // for this example. Display the passive of gøre from v2 c_8066de0a9a.
+  function lessonRule(edition, id, value) {
+    return edition === 'skandisk-v2' && id === 'passive-wordbuilding'
+      ? value.replace('gjøres', 'gøres') : value;
+  }
+
+  const api = Object.freeze({isSuccessorEdition, successorDownloads, progressMigrationKeys, lessonRule});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.UscanEditionContract = api;
 })(globalThis);

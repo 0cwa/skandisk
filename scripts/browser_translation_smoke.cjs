@@ -758,7 +758,14 @@ async function testMainViewport(viewport) {
         await page.evaluate(id => { location.hash = 'learn/' + id; }, lesson.id);
         await waitForText('.lesson-main h1', expected.title);
         assert.equal(await page.locator('.lesson-main').getAttribute('lang'), 'x-skandisk');
-        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), expected.rules);
+        const rules = [...expected.rules];
+        if (lesson.id === 'passive-wordbuilding') {
+          // The pinned project lesson uses the Bokmål spelling in its first rule.
+          // Independently expect v2 c_8066de0a9a's passive in this one example.
+          assert.ok(rules[0].includes('(leses, køres, gjøres)'));
+          rules[0] = rules[0].replace('(leses, køres, gjøres)', '(leses, køres, gøres)');
+        }
+        assert.deepEqual(await page.locator('.rule-list li').allTextContents(), rules);
         assert.deepEqual(await page.locator('.example-form').allTextContents(),
           lesson.examples.map(example => example.form));
         assert.deepEqual(await page.locator('.example-translation').allTextContents(),
