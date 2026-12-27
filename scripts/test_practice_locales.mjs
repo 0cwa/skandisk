@@ -32,7 +32,7 @@ function copy(reference, target, key, lang) {
   }
   assert.ok(target && typeof target === 'object', key);
   for (const [k, item] of Object.entries(reference)) {
-    if (['extra', 'steps', 'errors'].includes(k) && key.startsWith('course.')) continue;
+    if (['extra', 'steps', 'errors', 'transferErrors', 'challengeErrors'].includes(k) && key.startsWith('course.')) continue;
     copy(item, target[k], key + '.' + k, lang);
   }
 }
@@ -49,6 +49,9 @@ for (const lang of selected) {
     assert.deepEqual(keys(route.course), keys(data.scenes));
     assert.deepEqual([...route.order].sort(), keys(data.scenes));
     for (const lesson of lessons) assert.ok(locale.topics.get(lesson.id)?.title);
+    const passive = locale.topics.get('passive-wordbuilding').rules.join(' ');
+    assert.ok(passive.includes(data.entries.get('c_8066de0a9a').af[0].sl.passive_present));
+    assert.ok(!passive.includes('gjøres'));
     if (lang !== 'en') assert.notDeepEqual(route.order, english.order);
   });
   test(lang + ' supplies route-specific teaching and accepts either orthography', () => {
@@ -69,20 +72,34 @@ for (const lang of selected) {
         assert.ok(task.answers.length);
         for (const answer of task.answers) {
           assert.ok(judge(task, answer).correct, id + ' ' + answer);
+          assert.equal(judge(task, answer).error, undefined, id + ' ' + answer);
           assert.ok(judge(task, spelling(answer, 'a_o')).correct, id + ' ' + answer);
         }
+        const corrections = {write: c.errors, extra: c.extra?.errors, transfer: c.transferErrors, challenge: c.challengeErrors};
+        assert.deepEqual(task.errors, corrections[step]);
         if (step === 'extra') {
           extra++;
           assert.ok(task.passage[0] && Object.keys(task.errors || {}).length > 0);
-          for (const [wrong, feedback] of Object.entries(task.errors)) {
-            const result = judge(task, wrong);
-            assert.equal(result.correct, false);
-            assert.equal(result.error, feedback);
-          }
+        }
+        for (const [wrong, feedback] of Object.entries(task.errors || {})) {
+          const result = judge(task, wrong);
+          assert.equal(result.correct, false, id + ' ' + step + ' ' + wrong);
+          assert.equal(result.error, feedback, id + ' ' + step + ' ' + wrong);
         }
       }
     }
     assert.ok(extra > 0, 'Include at least one contextual exercise addressing a speaker-specific difficulty.');
+    if (lang === 'sv') {
+      const object = sceneTask(data, locale, 'people', 'extra');
+      assert.deepEqual(object.answers.sort(), ['os', 'oss']);
+      assert.equal(judge(object, 'vi').correct, false);
+      assert.match(judge(sceneTask(data, locale, 'ask', 'transfer'), 'När kommer ni?').error, /hvor och sätt bor före ni/);
+      assert.match(judge(sceneTask(data, locale, 'ask', 'challenge'), 'När kommer ni?').error, /Spara kommer ni/);
+    } else if (lang === 'da') {
+      assert.match(judge(sceneTask(data, locale, 'morning', 'transfer'), 'Jeg spiser frokost').error, /Behold jeg spiser/);
+      assert.match(judge(sceneTask(data, locale, 'morning', 'challenge'), 'Jeg spiser frokost').error, /sæt spiser foran jeg/);
+      assert.match(judge(sceneTask(data, locale, 'compare', 'challenge'), 'En bedre bog').error, /et hus/);
+    }
     for (const goal of probeGoals) for (const round of rounds) for (let i = 0; i < 4; i++) {
       const task = probeTask(data, locale, goal, round, i);
       assert.ok(task.question && task.answers.length);

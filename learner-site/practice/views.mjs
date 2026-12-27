@@ -70,9 +70,9 @@ export function views(data, locale, p, now = Date.now()) {
       + '</nav><span class="locale">' + link('settings', languages[lang]) + '</span></div>';
   }
 
-  function footer(offline) {
+  function footer(offline, saved) {
     return '<div class="bar"><a href="../' + guideQuery + '">' + u.guide + ' ↗</a>'
-      + '<span id="save-state"></span><span id="offline">' + u[offline] + '</span>'
+      + '<span role="status" id="save-state">' + u[saved] + '</span><span role="status" id="offline">' + u[offline] + '</span>'
       + '<a href="../' + guideQuery + '#about">' + u.sources + ' ↗</a></div>';
   }
 

@@ -56,7 +56,8 @@ export function judge(task, input) {
   const normalize = value => normalized(value, !task.native);
   const answer = normalize(input);
   const correct = task.answers.some(value => normalize(value) === answer);
-  return {correct, other: !correct && !!task.open, error: task.errors?.[answer]};
+  const error = !correct && task.errors && Object.hasOwn(task.errors, answer) ? task.errors[answer] : undefined;
+  return {correct, other: !correct && !!task.open, error};
 }
 
 function listening(catalog, concept, ui, scene = null) {
@@ -104,21 +105,21 @@ export function phraseTasks(manifest, locale, id) {
 
 export function sceneTask(catalog, locale, id, step) {
   const s = scenes[id], c = locale.course[id];
-  const base = {id, step, cue: c.cue, memory: c.memory, errors: c.errors, skill: 'write', kind: 'type'};
+  const base = {id, step, cue: c.cue, memory: c.memory, skill: 'write', kind: 'type'};
   switch (step) {
-    case 'read': return {...base, reason: c.why[0], skill: 'read', ...choice(c.read, s.dialogue), lines: c.lines};
+    case 'read': return {...base, reason: c.why[0], skill: 'read', targetOptions: c.targetOptions, ...choice(c.read, s.dialogue), lines: c.lines};
     case 'review': return {...base, reason: c.why[1], skill: 'read', ...choice(c.review, [s.reading])};
     case 'listen': return {...base, ...listening(catalog, s.audio, locale.ui, c)};
     case 'build': return {...base, kind: 'build', skill: 'guided', question: c.build,
       answers: [s.build], tokens: s.build.replace(/[,.!?]/gu, '').toLowerCase().split(' ')};
-    case 'write': return {...base, question: c.gap, passage: [s.gap], answers: expand(catalog, s.answer)};
+    case 'write': return {...base, question: c.gap, passage: [s.gap], answers: expand(catalog, s.answer), errors: c.errors};
     case 'extra': {
       const {question, passage, answers, cue, memory, errors} = c.extra;
       return {...base, question, passage: [passage], answers: expand(catalog, answers), cue, memory, errors};
     }
     case 'self': return {...base, kind: 'self', skill: 'self', question: c.open, criteria: c.criteria, model: s.model};
     case 'transfer':
-    case 'challenge': return {...base, question: c[step], answers: expand(catalog, s[step])};
+    case 'challenge': return {...base, question: c[step], answers: expand(catalog, s[step]), errors: c[step + 'Errors']};
     default: throw new Error('Unknown scene step');
   }
 }

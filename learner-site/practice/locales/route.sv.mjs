@@ -47,8 +47,12 @@ export const course = {
     sound: 'Hej stavas som på svenska. Låt vokalen glida från ä mot i i /hæɪ/. Säg sedan jeg /jæɪ/ så att orden rimmar.',
     errors: feedback({
       jag: 'Byt a i svenska «jag» mot e. På Skandisk skriver du jeg.',
+    }),
+    transferErrors: feedback({
       'jag heter mia': 'Heter är redan rätt. Byt bara jag mot jeg.',
       'jag är mia': 'Behåll ordföljden och namnet. «Jag är» blir jeg er.',
+    }),
+    challengeErrors: feedback({
       'vi är liv och bo': 'Vi och namnen kan stå kvar. Skriv er för «är» och og för «och».',
     }),
   },
@@ -79,8 +83,12 @@ export const course = {
     errors: feedback({
       mjölk: 'I melk går du direkt från m till e. Skriv sedan lk som i «mjölk».',
       mjölken: 'Här räcker grundformen melk. Du anger vad du vill ha i teet.',
+    }),
+    transferErrors: feedback({
       'vatten tack': 'Vatten heter vann. Avsluta med takk med två k.',
       'vann tack': 'Drycken är rätt. I takk blir svenskans ck till kk.',
+    }),
+    challengeErrors: feedback({
       'kaffe och te tack': 'Dryckerna står i rätt ordning. Byt och mot og och tack mot takk.',
     }),
   },
@@ -99,14 +107,16 @@ export const course = {
     open: 'Skriv två meningar till din vän. Berätta att du är hemma i dag och kommer i morgon.',
     criteria: ['Jag skilde på i dag och i morgen.', 'När jag började med dagen satte jag verbet direkt efter tidsuttrycket.'],
     sound: 'Lyssna efter ett kort i före den betonade stavelsen i morgen. Skriv två ord och lägg märke till e i slutet av morgen.',
-    errors: {
-      'i morgon': 'Byt sista o i «morgon» mot e. På Skandisk skriver du i morgen.',
-      imorgon: 'Skriv i för sig och byt sista o mot e i morgen.',
-      imorgen: 'Du har rätt vokaler. Lämna ett mellanrum efter i.',
+    transferErrors: {
       'idag kommer jeg': 'Skriv tidsuttrycket i två ord, i dag. Verbet står redan rätt.',
       'i dag kommer jag': 'Behåll den svenska ordföljden men skriv jag med e på Skandisk, jeg.',
-      'i morgon kommer vi': 'Ordföljden stämmer. På Skandisk slutar morgen på -en.',
       'i dag jeg kommer': 'När i dag står först följer verbet direkt. Sätt jeg sist.',
+    },
+    challengeErrors: {
+      'i morgon': 'Byt sista o i «morgon» mot e. På Skandisk skriver du i morgen. Lägg sedan till verb och subjekt.',
+      'imorgon kommer vi': 'Skriv i för sig och byt sista o mot e i morgen.',
+      'imorgen kommer vi': 'Du har rätt vokaler. Lämna ett mellanrum efter i.',
+      'i morgon kommer vi': 'Ordföljden stämmer. På Skandisk slutar morgen på -en.',
     },
   },
   ask: {
@@ -140,8 +150,13 @@ export const course = {
     errors: feedback({
       när: 'När och nær är två stavningar av ordet för «nära» på Skandisk. Tidsfrågan börjar med når med å.',
       var: 'I morgen säger när någon kommer. Fråga efter tiden med når.',
+    }),
+    transferErrors: feedback({
       'var bor ni': 'Bor ni står redan rätt. Byt bara var mot hvor.',
       'hvor ni bor': 'Behåll ordföljden i svenska «Var bor ni?» Verbet står mellan frågeordet och ni.',
+      'när kommer ni': 'Du frågar var de bor. Börja med hvor och sätt bor före ni.',
+    }),
+    challengeErrors: feedback({
       'när kommer ni': 'Spara kommer ni. Byt ä mot å i frågeordet når.',
       'når kommer du': 'Med du frågar du en person. Gruppen tilltalar du med ni.',
     }),
@@ -175,6 +190,8 @@ export const course = {
     errors: {
       stad: 'På Skandisk heter en stad en by. En liten by på landet heter en landsby.',
       landsbygd: 'Landsbygden är området runt byn. Själva byn heter landsby.',
+    },
+    transferErrors: {
       'vi bor i en stad': 'Den svenska meningen behöver bara ett nytt ord. Byt stad mot by.',
       'vi bor i en landsby': 'Det betyder att ni bor i en by på landet. En stad heter en by.',
     },
@@ -191,7 +208,7 @@ export const course = {
         bökerna: 'Stammen böker stämmer. På Skandisk slutar den bestämda formen på -ne.',
         böckerne: 'Ändelsen är rätt. Ett enda k räcker i bökerne.',
         böker: 'Det betyder «böcker». Lägg till -ne för att peka ut just de här böckerna.',
-        boken: 'Boken är bara en. Liv frågar efter båda böckerna.',
+        boken: 'Boken är bara en. Du ber Liv visa båda böckerna.',
       }),
     },
     why: ['Den som svarar har to bøker. To betyder «två» och bøker / böker är plural av bok.', 'Liv har to hus. Bo har et hus, alltså ett enda hus.'],
@@ -210,8 +227,12 @@ export const course = {
     errors: feedback({
       ett: 'På svenska fungerar «ett» både som artikel och som räkneord. Här ska du skriva artikeln et med ett t.',
       en: 'En passar till bok. Hus är ett neutrumord och får artikeln et.',
+    }),
+    transferErrors: feedback({
       'to böcker og et hus': 'På Skandisk står ett enda k i både bok och böker.',
       'to böker og ett hus': 'Böckerna är rätt. Framför hus ska artikeln et bara ha ett t.',
+    }),
+    challengeErrors: feedback({
       'en bok og to huser': 'Precis som på svenska har hus samma form efter två. Skriv to hus.',
     }),
   },
@@ -243,10 +264,14 @@ export const course = {
     sound: 'I køre / köre är grunduttalet /ˈkjøː.rə/. Du kan också börja med tj-ljudet i svenska «köra». Låt sista e höras svagt.',
     errors: feedback({
       köra: 'Ö är en av de två godkända vokalerna. Infinitiven slutar på e, alltså köre.',
-      kör: 'Det här är grundformen. Skriv køre eller köre med e på slutet.',
+      kör: 'Efter kan behövs grundformen køre eller köre med e på slutet.',
       göre: 'Göre betyder «göra». Med bilen behöver du köre. Lyssna särskilt på första ljudet.',
+    }),
+    transferErrors: feedback({
       'jeg kör bil': 'I presens lägger du r till hela grundformen köre. Det ger körer.',
       'jag kör bil': 'Skriv jeg för «jag» och lägg presensändelsen -r till köre.',
+    }),
+    challengeErrors: feedback({
       'vi kan köra bil': 'Du kan behålla ö. Byt a mot e i slutet av verbet.',
     }),
   },
@@ -254,12 +279,11 @@ export const course = {
     steps: ['read', 'write', 'build', 'listen', 'extra', 'self', 'transfer'],
     extra: {
       question: 'Du och Liv vinkar till Bo. Fråga «Ser du oss?» Skriv ordet som syftar på er båda.',
-      passage: 'Ser du ___?', answers: ['{c_37695f611e.object}'],
-      cue: 'Utgå från svenska «oss» och ta bort ett s.',
-      memory: 'När vi tittar heter det vi ser. När någon ser oss blir det ser os. Skriv os med ett enda s.',
-      errors: {oss: 'På Skandisk räcker ett s i ordet för «oss». Skriv os.',
-        vi: 'Vi använder du när ni själva ser något. Här ska Bo se er, så du säger os.',
-        mig: 'Mig syftar bara på dig. Ta med Liv genom att säga os.'},
+      passage: 'Ser du ___?', answers: ['{c_fb0c99fdd8}', '{c_37695f611e.object}'],
+      cue: 'Både den svenska formen oss och den kortare formen os fungerar här.',
+      memory: 'När vi tittar heter det vi ser. När någon ser oss kan du säga ser oss eller ser os.',
+      errors: {vi: 'Vi använder du när ni själva ser något. Här ska Bo se er, så du säger oss eller os.',
+        mig: 'Mig syftar bara på dig. Ta med Liv genom att säga oss eller os.'},
     },
     why: ['Talaren vänder sig till Liv och Bo. Båda ingår i jer, svenska «er».', 'Liv får höra «jeg ser dig». När talaren vänder sig till Bo och Ada står det ikke på slutet.'],
     title: 'Hitta vänner i vimlet', hook: 'Liv och Bo ser dig. Ser du dem? Växla mellan att tilltala en person och flera.',
@@ -277,8 +301,12 @@ export const course = {
     errors: {
       er: 'Svenskans «er» får ett j i början. Jeg ser jer betyder «jag ser er». Er har du mött i jeg er, «jag är».',
       dig: 'Dig gäller bara en person. Här ser jag både Liv och Bo, alltså jer.',
+    },
+    transferErrors: {
       'jeg ser dig inte': 'Pronomenet står rätt. Svenska «inte» heter ikke.',
       'jeg ser ikke dig': 'Här är dig obetonat. Sätt det före ikke som i svenska «ser dig inte».',
+    },
+    challengeErrors: {
       'vi ser er ikke': 'Lägg till ett j framför er när du vänder dig till flera på Skandisk.',
     },
   },
@@ -298,10 +326,14 @@ export const course = {
     sound: 'Säg ni /niː/ och lägg till en kort andra vokal för nio /ˈniː.ɔ/. Jämför Er ni her? med Vi er nio.',
     errors: feedback({
       ni: 'Med ni tilltalar du gruppen. Lägg till o för att tala om hur många ni är.',
+    }),
+    transferErrors: feedback({
       'tjugotvå böcker': 'Dela upp talet i tjugo och to. I böker räcker ett k.',
       'tjugoto böker': 'Alla bokstäver finns med. Sätt ett mellanrum mellan tiotalet och entalet.',
       'tjugo två böker': 'Två heter to på Skandisk. Mellanrummet efter tjugo står rätt.',
       'tjugo to böcker': 'Talet stämmer. Ta bort c i svenska «böcker».',
+    }),
+    challengeErrors: feedback({
       'vi har ni hus': 'Här räknar du hus. Lägg till o så att ni blir nio.',
     }),
   },
@@ -316,15 +348,19 @@ export const course = {
     build: 'Säg «Jag har en timme».', gap: 'Du har tid för kaffe. Fyll i substantivet utan att säga hur länge.',
     transfer: 'Skriv «Jag väntar en timme» med fyra ord. Använd vente i presens.',
     review: ['Hur länge väntar de?', 'Två timmar', 'Två dagar', 'De väntar inte alls'],
-    challenge: 'En vän undrar om ni hinner. Svara som grupp med har och det allmänna ordet för tid, utan antal timmar.',
+    challenge: 'En vän undrar om ni hinner. Svara med tre ord. Börja med vi, använd har och ange inte hur länge.',
     open: 'Säg att du har tid. Erbjud dig sedan att vänta en timme.',
     criteria: ['Jag sa tid när jag berättade att jag hade tid över.', 'Jag angav väntetiden med en time.'],
     sound: 'Lyssna efter två stavelser i time /ˈtiː.mə/. Första vokalen är lång. Ordet tid /tiː/ slutar redan efter den vokalen.',
     errors: feedback({
       timme: 'Svenska «timme» heter time med ett m. Tid är ordet när du lämnar längden öppen.',
       'en time': 'Det anger precis en timme. Här ska du bara säga att du har tid över.',
+    }),
+    transferErrors: feedback({
       'jeg venter en timme': 'Du behöver bara ett m i time.',
       'jeg väntar en time': 'Utgå från vente. Lägg till r i presens så får du venter.',
+    }),
+    challengeErrors: feedback({
       'vi har time': 'Här säger du bara att ni har tid. Liksom på svenska räcker tid utan artikel.',
     }),
   },
@@ -345,8 +381,12 @@ export const course = {
     errors: feedback({
       frokost: 'Danska frokost betyder «lunch». Behåll u i svenska «frukost» eller använd morgenmad.',
       lunch: 'Lunch är måltiden mitt på dagen. Här gäller det frukost eller morgenmad.',
+    }),
+    transferErrors: feedback({
       'jeg äter lunch': 'I eter skriver du e där svenskan har ä. Spiser går också bra.',
-      'vi spiser frokost': 'För frukost behövs u. Du kan också välja morgenmad för att undvika missförstånd.',
+    }),
+    challengeErrors: feedback({
+      'i dag spiser jeg frokost': 'För frukost behövs u. Du kan också välja morgenmad för att undvika missförstånd.',
     }),
   },
   owner: {
@@ -366,8 +406,12 @@ export const course = {
     errors: feedback({
       mina: 'I plural byter du a mot e. Skriv mine framför flera böcker.',
       mitt: 'Mitt passar till ett hus. Framför ett ord i plural använder du mine.',
+    }),
+    transferErrors: feedback({
       'det är ditt hus': 'Behåll ditt hus. «Är» skrivs er på Skandisk.',
       'det er dine hus': 'Dine gäller flera saker. Framför ett enda hus passar ditt.',
+    }),
+    challengeErrors: feedback({
       'det er mina böker': 'Böker är rätt. Byt sista vokalen i mina till e.',
     }),
   },
@@ -397,10 +441,14 @@ export const course = {
     sound: 'Stor /stuːr/ har långt o-ljud som i svenska «stor». Säg stor, stort och store efter varandra.',
     errors: feedback({
       store: 'Store passar i plural. Här har du bara ett hus. Välj stort.',
+    }),
+    transferErrors: feedback({
       'to stora böker': 'På Skandisk får stor ändelsen -e i plural. Spara to och böker.',
       'to store böcker': 'Adjektivet står rätt. Skriv bara k i böker.',
-      'et litet hus': 'Ta bort sista t i litet. Neutrumformen av liten är lite.',
-      'ett lite hus': 'Lite passar till hus. Artikeln et behöver bara ett t.',
+    }),
+    challengeErrors: feedback({
+      'en stor bok og et litet hus': 'Ta bort sista t i litet. Neutrumformen av liten är lite.',
+      'en stor bok og ett lite hus': 'Lite passar till hus. Artikeln et behöver bara ett t.',
     }),
   },
   compare: {
@@ -419,9 +467,13 @@ export const course = {
     sound: 'Ordet god /ɡuː/ slutar med en lång vokal i det föreslagna uttalet. Prova att säga ordet utan att uttala d.',
     errors: feedback({
       störst: 'Störst pekar ut den som är allra störst. För att jämföra två hus använder du större.',
+    }),
+    transferErrors: feedback({
       'det största huset': 'Du kan behålla ö i största. Byt sista a mot e före huset.',
       'det störst huset': 'Lägg ett e till störst före det bestämda substantivet.',
-      'en bättre bok': 'Svenskans «bättre» har ä och två t. På Skandisk skriver du bedre med e och d.',
+    }),
+    challengeErrors: feedback({
+      'et bättre hus': 'Svenskans «bättre» har ä och två t. På Skandisk skriver du bedre med e och d.',
     }),
   },
   vis: {
@@ -451,9 +503,13 @@ export const course = {
     errors: feedback({
       sätt: 'På Skandisk kan du använda vis eller måte för «sätt» i det här uttrycket.',
       viss: 'Viss med två s hör till uttryck som en viss bok. För «på samma sätt» kan du skriva vis med ett s eller måte.',
+    }),
+    transferErrors: feedback({
       'hon er vis': 'På Skandisk har hon ett u. Skriv hun och behåll resten.',
       'hun er viss': 'Med två s kan viss betyda «säker». När du menar «klok» skriver du vis med ett s.',
-      'visa mig huset': 'Svenska «visa» blir vis i en uppmaning. Ta bort a.',
+    }),
+    challengeErrors: feedback({
+      'visa mig huset': 'Byt visa mot vis och skriv et hus i obestämd form.',
     }),
   },
   news: {
@@ -473,8 +529,12 @@ export const course = {
     errors: feedback({
       läses: 'S-formen passar. Byt ä mot e i första stavelsen. Lese blir leses.',
       leser: 'Leser säger vad läsaren gör. Här står boken först och blir läst, så välj leses.',
+    }),
+    transferErrors: feedback({
       'huset bygges': 'Du har valt s-passiv. I just den här uppgiften ska du i stället använda blir och formen bygget.',
       'huset blir byggt': 'På Skandisk får participet en extra vokal. Skriv bygget med -et.',
+    }),
+    challengeErrors: feedback({
       'boken läses i dag': 'Ordföljden är rätt. Skriv e i början av leses.',
     }),
   },
@@ -495,8 +555,12 @@ export const course = {
     errors: feedback({
       sovit: 'Byt i mot e i svenskans «sovit». Efter har skriver du sovet.',
       sov: 'Sov passar när du berättar vad som hände i går. Har behöver formen sovet.',
+    }),
+    transferErrors: feedback({
       'jeg läste en bok': 'Skriv e i första stavelsen i leste. Ordföljden kan du behålla.',
       'jeg lest en bok': 'Lest hör ihop med har. Utan hjälpverb behöver du leste för «läste».',
+    }),
+    challengeErrors: feedback({
       'vi har läst en bok': 'I svenskans «läst» har du ä. Efter har skriver du lest med e på Skandisk.',
     }),
   },
@@ -531,8 +595,12 @@ export const course = {
       törs: 'På Skandisk faller s i svenska «törs» bort. Skriv tör eller tør.',
       våger: 'Våger är presens av våge. Här övar du på tore, som har presensformen tør eller tör.',
       torde: 'Torde gäller dåtid. I presens räcker tør eller tör.',
+    }),
+    transferErrors: feedback({
       'jeg tordes ikke': 'Lämna bort s i svenska «tordes». Då får du torde.',
-      'jeg har ikke torde': 'Torde är preteritum. Efter har och ikke behöver du supinum, tort.',
+    }),
+    challengeErrors: feedback({
+      'vi har ikke torde': 'Torde är preteritum. Efter har och ikke behöver du supinum, tort.',
     }),
   },
   pass: {
@@ -566,8 +634,12 @@ export const course = {
       räckte: 'Här byter saltet hand. Du kan använda rakte eller langet för svenska «räckte».',
       rakk: 'Rakk passar när vattnet räckte till. Den som räckte dig saltet gjorde något med handen. Välj rakte eller langet.',
       rakt: 'Rakt hör ihop med har. Här behöver du preteritum, rakte.',
+    }),
+    transferErrors: feedback({
       'kaffen rakte til alle': 'Här räckte mängden kaffe. Använd rakk. Rakte behöver någon som räcker över något.',
       'kaffet rakk til alle': 'Du har valt rätt verb. På Skandisk heter «kaffet» kaffen.',
+    }),
+    challengeErrors: feedback({
       'hun har rukket mig saltet': 'Nu finns en mottagare, mig. Efter har väljer du rakt eller langet för att lämna över saltet.',
     }),
   },
@@ -587,9 +659,13 @@ export const course = {
     sound: 'Inspelningen säger rad /rɑːd/. Lyssna efter det långa a-ljudet. Det andra ordet för en rad, rekke, har två stavelser.',
     errors: feedback({
       räcka: 'Det svenska substantivet «räcka» liknar rekke. Skriv e i båda stavelserna och kk i mitten.',
+    }),
+    transferErrors: feedback({
       'en rad stolar': 'En rad fungerar. Böj stol med -er där svenskan har -ar.',
       'en serie stoler': 'Serie gäller en följd. För stolar bredvid varandra passar rad eller rekke.',
-      'en serie händelser': 'Skriv e i början av hendelser. Du kan också välja begivenheder.',
+    }),
+    challengeErrors: feedback({
+      'vi leser om en serie händelser': 'Skriv e i början av hendelser. Du kan också välja begivenheder.',
     }),
   },
   again: {
@@ -621,6 +697,8 @@ export const course = {
     errors: feedback({
       nämnde: 'Byt mn i svenska «nämnde» mot vn och välj ändelsen -te. På Skandisk heter det nevnte.',
       nevner: 'Nevner är presens. För en avslutad händelse väljer du nevnte eller omtalte.',
+    }),
+    transferErrors: feedback({
       'vi nevner priset igen': 'Du har rätt verb och adverb. På Skandisk slutar prisen på -en.',
       'vi nämner priset igen': 'Jämför «nämner» med nevner och «priset» med prisen. Igen kan du behålla.',
     }),

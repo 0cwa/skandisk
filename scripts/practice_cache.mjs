@@ -12,7 +12,7 @@ const output = new URL('precache.js', root);
 const names = readdirSync(root, {recursive: true, withFileTypes: true})
   .filter(entry => entry.isFile() && /\.(mjs|css|html|json|webmanifest|png|svg|mp3)$/.test(entry.name))
   .map(entry => './' + relative(fileURLToPath(root), entry.parentPath + '/' + entry.name).replaceAll('\\', '/'));
-names.push('../media/skandisk-emblem.svg', '../data/v2-dictionary.json', '../locales/catalog.json', '../lessons-v2.json');
+names.push('../edition-contract.js', '../media/skandisk-emblem.svg', '../data/v2-dictionary.json', '../locales/catalog.json', '../lessons-v2.json');
 for (const lang of Object.keys(languages)) {
   if (lang !== 'en') names.push('../locales/lessons/skandisk-v2/' + lang + '.json');
 }

@@ -1,4 +1,7 @@
 import {languages} from './course.mjs';
+import * as contract from '../edition-contract.js';
+
+const {lessonRule} = globalThis.UscanEditionContract || contract.default;
 
 // Query parameters are portable lesson links. Without one, prefer the
 // learner's explicit course preference, then the guide, then the browser.
@@ -18,8 +21,10 @@ export function combine(lang, route, copy, catalog, lessons, translations = null
   const extract = prefix => Object.fromEntries(Object.entries(messages)
     .filter(([key]) => key.startsWith(prefix)).map(([key, value]) => [key.slice(prefix.length), value.text]));
   const ui = {...copy, pos: extract('v2dict.pos.'), slots: extract('v2dict.slot.')};
-  const topics = new Map(lessons.map(lesson => [lesson.id,
-    lang === 'en' ? lesson : translations.lessons[lesson.id]]));
+  const topics = new Map(lessons.map(lesson => {
+    const topic = lang === 'en' ? lesson : translations.lessons[lesson.id];
+    return [lesson.id, {...topic, rules: topic.rules.map(rule => lessonRule('skandisk-v2', lesson.id, rule))}];
+  }));
   return {lang, ui, topics, ...route};
 }
 

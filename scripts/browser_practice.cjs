@@ -751,6 +751,7 @@ async function languageJourneys() {
         assert.ok((await page.locator('meta[name=description]').getAttribute('content')).startsWith(ui.title));
         assert.equal(await page.locator('nav').getAttribute('aria-label'), ui.navigation);
         assert.equal(await page.locator('#skip').textContent(), ui.skip);
+        for (const status of ['#save-state', '#offline']) assert.equal(await page.locator(status).getAttribute('role'), 'status');
         assert.equal(new URL(page.url()).searchParams.get('ortho'), mode);
         await fits();
         if (phone) {
@@ -773,13 +774,21 @@ async function languageJourneys() {
           for (const step of steps) {
             const task = sceneTask(data, locale, id, step);
             assert.equal(await title(), task.question, lang + ' ' + id + ' ' + step);
+            const wrongQuestion = lang === 'sv' && id === 'ask' && step === 'transfer';
             if (task.kind === 'choice') {
+              if (lang === 'da' && id === 'ask') {
+                assert.equal(await by('button', task.answers[0]).locator('span').getAttribute('lang'), 'x-skandisk');
+              }
               await click(task.answers[0]);
             } else if (task.kind === 'build') {
               for (const word of task.tokens) await page.locator('.tokens').getByRole('button', {name: sk(word), exact: true}).first().click();
               await click(ui.check);
             } else if (task.kind === 'self') {
               await enter('Private-' + lang);
+            } else if (wrongQuestion) {
+              await enter('När kommer ni?');
+              await wait('Du frågar var de bor. Börja med hvor och sätt bor före ni.');
+              assert.doesNotMatch(await text(), /Spara kommer ni/);
             } else if (step === 'extra' && id === 'ask') {
               const [wrong, feedback] = Object.entries(task.errors)[0];
               await enter(sk(wrong));
@@ -798,7 +807,7 @@ async function languageJourneys() {
             if (step === 'self') {
               await wait(ui.model);
               assert.ok((await text()).includes(ui.selfNote));
-            } else if (step !== 'extra' || id !== 'ask') await wait(ui.correct);
+            } else if (!wrongQuestion && (step !== 'extra' || id !== 'ask')) await wait(ui.correct);
             assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H1');
             await action('next');
           }
@@ -853,6 +862,17 @@ async function languageJourneys() {
           if (phone && name === 'course') await page.addStyleTag({content: ':root {font-size:200%}'});
           await fits();
         }
+        await visit('go/news');
+        await action('reveal');
+        const panel = page.locator('details.grammar');
+        await panel.locator('summary').click();
+        assert.match(await panel.innerText(), /gøres/);
+        assert.doesNotMatch(await panel.innerText(), /gjøres/);
+        await context.setOffline(false);
+        await panel.locator('a').click();
+        await page.locator('.rule-list').waitFor();
+        assert.match(await page.locator('.rule-list').innerText(), /gøres/);
+        assert.doesNotMatch(await page.locator('.rule-list').innerText(), /gjøres/);
       });
     }
     await check(lang + ' · localized data-load failure and storage warning', async () => {

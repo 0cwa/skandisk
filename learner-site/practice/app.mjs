@@ -24,7 +24,7 @@ function status() {
   const u = locale.ui;
   const warning = document.querySelector('#storage');
   const state = document.querySelector('#save-state');
-  if (state) state.textContent = u[saved];
+  if (state && state.textContent !== u[saved]) state.textContent = u[saved];
   warning.innerHTML = saved === 'unsaved' || saved === 'transient'
     ? '<div class="bar">' + u[saved] + (db ? button('retry', u.trySave) : '') + button('export', u.download) + '</div>' : '';
 }
@@ -53,7 +53,7 @@ function show() {
   document.documentElement.lang = htmlLang(locale.lang);
   document.querySelector('#skip').textContent = u.skip;
   document.querySelector('#header').innerHTML = view.header(kind);
-  document.querySelector('#footer').innerHTML = view.footer(offline);
+  document.querySelector('#footer').innerHTML = view.footer(offline, saved);
   status();
   const pages = {today: view.today, course: view.path, words: () => view.words(filter),
     progress: () => progressPage(view, p, locale, Date.now()), settings: () => settingsPage(view, p, !!db)};
@@ -255,6 +255,7 @@ async function start() {
     if (!db?.existing || before.history !== p.history.length || before.lang !== lang ||
         before.spelling !== p.prefs.spelling) save();
     register(status => {
+      if (offline === status) return;
       offline = status;
       document.querySelector('#offline').textContent = locale.ui[status];
     });

@@ -115,12 +115,13 @@ function localizedLesson(lesson) {
   const locale = learnerLocale?.locale;
   const copy = lessonTranslations.get(locale)?.[lesson.id];
   if (state.lessonMeta.edition === 'machine-recommended-0.2' || state.lessonMeta.edition === 'skandisk-v2') {
+    const rule = value => window.UscanEditionContract?.lessonRule?.(state.lessonMeta.edition, lesson.id, value) ?? value;
     const bundle = lessonTranslations.get(locale);
     const boundCopy = bundle?.edition === state.lessonMeta.edition
       ? bundle.lessons?.[lesson.id] : null;
     if (!boundCopy || !Array.isArray(boundCopy.rules) || boundCopy.rules.length !== lesson.rules.length
         || !Array.isArray(boundCopy.examples) || boundCopy.examples.length !== lesson.examples.length) {
-      return {...lesson, lang: 'en'};
+      return {...lesson, rules: lesson.rules.map(rule), lang: 'en'};
     }
     const htmlLang = window.UscanLocalization.definitions[locale].htmlLang;
     const quiz = boundCopy.quiz && Array.isArray(boundCopy.quiz.options)
@@ -144,7 +145,7 @@ function localizedLesson(lesson) {
       },
       title: boundCopy.title ?? lesson.title,
       summary: boundCopy.summary ?? lesson.summary,
-      rules: lesson.rules.map((value, index) => boundCopy.rules[index] ?? value),
+      rules: lesson.rules.map((value, index) => rule(boundCopy.rules[index] ?? value)),
       examples: lesson.examples.map((example, index) => ({
         ...example,
         translation: boundCopy.examples[index].translation ?? example.translation,
