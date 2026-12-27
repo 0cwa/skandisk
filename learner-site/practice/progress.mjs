@@ -1,4 +1,4 @@
-import {defaultPrefs, newProgress, probeGoals, probeSkills, rounds, skills} from './schedule.mjs';
+import {DAY, defaultPrefs, newProgress, probeGoals, probeSkills, rounds, skills} from './schedule.mjs';
 
 export const lessonKeys = [
   'uscan-skandisk-successor-preview-0.4-anki-0.1-learning-v1',
@@ -41,7 +41,7 @@ function checkCard(c) {
   requireValid(fields(c, ['due', 'stability', 'difficulty', 'elapsed_days', 'scheduled_days',
     'reps', 'lapses', 'learning_steps', 'state', 'last_review', 'streak', 'lastWin', 'helped']));
   requireValid(time(c.due) && time(c.last_review) && c.due >= c.last_review &&
-    (c.lastWin === null || (time(c.lastWin) && c.lastWin <= c.last_review)) &&
+    (c.streak === 0 ? c.lastWin === null : time(c.lastWin) && c.lastWin <= c.last_review) &&
     between(c.stability, 0.001, 36500) && between(c.difficulty, 1, 10) &&
     [1, 2, 3].includes(c.state) && [0, 1].includes(c.learning_steps) &&
     [c.elapsed_days, c.scheduled_days, c.reps, c.lapses, c.streak, c.helped].every(count) &&
@@ -58,11 +58,13 @@ function checkStudy(study) {
     for (const [day, answers] of Object.entries(data)) {
       requireValid(rounds.map(String).includes(day) && Array.isArray(answers) &&
         answers.length <= probeSkills.length && (!Number(day) || data[0]?.length === probeSkills.length));
+      let earliest = Number(day) ? data[0].at(-1).at + Number(day) * DAY : study.started;
       for (const answer of answers) {
         requireValid(fields(answer, ['at', 'correct', 'helped', 'skipped', 'seconds', 'elapsed', 'lastReview']) &&
-          time(answer.at) && [answer.correct, answer.helped, answer.skipped].every(bool) &&
+          time(answer.at) && answer.at >= earliest && [answer.correct, answer.helped, answer.skipped].every(bool) &&
           count(answer.seconds) && count(answer.elapsed) &&
           (answer.lastReview === null || time(answer.lastReview)));
+        earliest = answer.at;
       }
     }
   }
@@ -76,7 +78,8 @@ export function validated(value, catalog) {
     && ['ae_oe', 'a_o'].includes(prefs.spelling) && bool(prefs.sound)
     && [80, 85, 90, 95].includes(prefs.retention)
     && [5, 10, 20, 40, 80].includes(prefs.reviews) && [0, 3, 5, 10, 20].includes(prefs.fresh));
-  requireValid(Array.isArray(value.history) && value.history.length <= catalog.lessons.length &&
+  requireValid(Array.isArray(value.history) && new Set(value.history).size === value.history.length &&
+    value.history.length <= catalog.lessons.length &&
     value.history.every(id => catalog.lessons.some(lesson => lesson.id === id)));
   requireValid(value.placement === null || (Array.isArray(value.placement) &&
     value.placement.length <= placements.length && value.placement.every(result =>
@@ -89,6 +92,7 @@ export function validated(value, catalog) {
   }
   for (const [date, day] of Object.entries(value.days)) {
     requireValid(/^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
+      new Date(date).toISOString().slice(0, 10) === date &&
       fields(day, ['seconds', 'fresh', 'reviews', 'guided', 'self', ...skills]) &&
       [day.seconds, day.fresh, day.reviews, day.guided, day.self].every(count));
     for (const skill of skills) {
@@ -132,7 +136,7 @@ export async function storage(catalog) {
   let queue = Promise.resolve();
   function save(progress, restoring = false) {
     const snapshot = structuredClone(progress);
-    queue = queue.then(() => new Promise((resolve, reject) => {
+    queue = queue.catch(() => {}).then(() => new Promise((resolve, reject) => {
       const tx = db.transaction('progress', 'readwrite');
       const store = tx.objectStore('progress');
       const request = store.get('current');

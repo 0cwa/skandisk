@@ -154,3 +154,24 @@ test('opt-in first attempts separate holdouts, assistance, nonresponse, late rev
   assert.deepEqual(p.cards, {});
   assert.deepEqual(validated(p, catalog), p);
 });
+
+test('duplicate submissions, date rollover and damaged evidence cannot advance progress', () => {
+  for (const correct of [true, false]) {
+    const p = newProgress();
+    const card = record(p, hit, noon);
+    const review = {...hit, review: true, correct};
+    record(p, review, card.due);
+    record(p, review, card.due);
+    assert.equal(plan(p, card.due).day.reviews, 1);
+    assert.equal(p.cards['write/hello'].reps, 2);
+    const day = plan(p, card.due).day;
+    assert.throws(() => validated({...p, days: {'2026-02-31': day}}, catalog));
+    assert.throws(() => validated({...p, history: ['first-words', 'first-words']}, catalog));
+    assert.throws(() => validated({...p, cards: {'write/hello': {...p.cards['write/hello'], streak: 2, lastWin: null}}}, catalog));
+    startStudy(p, 'some', noon);
+    probeSkills.forEach((s, i) => observe(p, 'hello', 0, i, hit, noon));
+    p.study.observations.hello[30] = p.study.observations.hello[0];
+    assert.throws(() => validated(p, catalog));
+    assert.equal(studySummary(p, noon + 30 * DAY)[2].counts[0].correct, 0);
+  }
+});

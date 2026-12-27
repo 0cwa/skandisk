@@ -32,9 +32,13 @@ export const activeSeconds = p => Object.values(p.days).reduce((sum, d) => sum +
 // Read, listen and write are never inferred from one another. Each card is
 // addressed by skill plus canonical concept ID or stable communicative goal.
 export function record(p, event, now) {
+  const {skill, id, correct, helped} = event;
+  const key = skill + '/' + id;
+  const old = p.cards[key];
+  if (!event.probe && old?.last_review >= now) return old;
   const day = p.days[localDay(now)] ??= emptyDay();
   day.seconds += event.seconds;
-  const {skill, id, correct, helped} = event;
+  if (event.skipped) return;
   if (skill === 'guided' || skill === 'self') {
     day[skill]++;
     return;
@@ -47,12 +51,10 @@ export function record(p, event, now) {
   // Parallel assessments must not push an ordinary card out of review.
   if (event.probe) return;
 
-  const key = skill + '/' + id;
-  const old = p.cards[key];
+  // Replaying the same success before the due time is practice only.
+  if (old && clean && old.due > now) return old;
   if (event.review) day.reviews++;
   if (!old && !Object.keys(p.cards).some(k => k.endsWith('/' + id))) day.fresh++;
-  // Replaying the same success before the due time is practice only.
-  if (old && (old.last_review > now || (clean && old.due > now))) return old;
   const scheduler = fsrs({
     request_retention: p.prefs.retention / 100, enable_fuzz: false,
     learning_steps: ['1m', '6m'], relearning_steps: ['2m'],
@@ -163,7 +165,7 @@ export function studySummary(p, now) {
       counts.forEach((c, i) => {
         c.eligible++;
         const answer = done[i];
-        if (!answer) return;
+        if (!answer || answer.at < due || answer.at > now) return;
         if (answer.skipped) { c.skipped++; return; }
         if (round && answer.at >= due + DAY) { c.late++; return; }
         c.answered++;
