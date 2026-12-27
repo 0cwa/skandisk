@@ -1,7 +1,7 @@
 {
   "schema": "skandisk_v2_lessons_1",
   "edition": "skandisk-v2",
-  "description": "Fourteen grammar, spelling, and pronunciation lessons for Skandisk v2 (3,226-concept release).",
+  "description": "Fourteen grammar, spelling, and pronunciation lessons for Skandisk v2 (3,201-concept release covering 3,226 source concept IDs via 25 aliases).",
   "lessons": [
     {
       "id": "first-words",
@@ -254,7 +254,7 @@
         "Start a yes/no question with the finite verb, followed by the subject (V1 order).",
         "In a main clause, ikke goes after the finite verb. A short unstressed object pronoun (mig, dig, ham, henne, os, jer, dem) goes before ikke.",
         "In a subordinate clause starting with at or som, ikke goes before the finite verb.",
-        "Core question words in Skandisk v2 are hvad /ˈvɑːd/ (what), hvem /ˈvɛm/ (who), hvor /ˈvʊr/ (where), når /ˈnoːr/ (when), hvordan (how), and hvorfor (why)."
+        "Core question words in Skandisk v2 are hvad /ˈvɑːd/ (what), hvem /ˈvɛm/ (who), hvor /ˈvʊr/ (where), når /ˈnɔr/ (when), hvordan (how), and hvorfor (why)."
       ],
       "examples": [
         {
@@ -386,13 +386,13 @@
     {
       "id": "nouns",
       "title": "Common & neuter nouns",
-      "summary": "Every Skandisk v2 noun has a complete 8-slot paradigm (indefinite, definite, plural, and genitive) with zero missing forms.",
+      "summary": "Standard countable Skandisk v2 nouns have a complete 8-slot paradigm (indefinite, definite, plural, and genitive), while 3 singular-only direction nouns list only the 4 singular slots.",
       "duration": "5–7 min",
       "rules": [
-        "Common singular nouns take en; neuter singular nouns take et (also ett for the numeral “one”).",
+        "Common singular nouns take en; neuter singular nouns take the indefinite article et (en bok, et hus). Keep the numeral ett (“one”) separate from the indefinite article et.",
         "Definite singular attaches to the end of the noun: -en (-n after e) for common, -et (-t after e) for neuter.",
         "Regular common plurals take -er (-r after e) and definite plural -erne. Regular neuter monosyllables have zero indefinite plural and take -ene in the definite plural (hus → husene, bord → bordene).",
-        "Every noun in the v2 dictionary lists all 8 forms (including genitive -s, or apostrophe after s like hus') with 0% empty cells.",
+        "Standard countable nouns in the v2 dictionary list all 8 forms (including genitive -s, or apostrophe after s like hus') with 0% empty cells. Three singular-only direction nouns (nord, syd, øst) list only the 4 singular slots (nord / norden / nords / nordens) and omit plurals.",
         "Mass nouns like vann, mat, melk, kaffe, and brød appear without en/et in ordinary use; irregular plurals like bok → bøker are listed directly in the dictionary."
       ],
       "examples": [
@@ -443,13 +443,13 @@
         "explanation": "Skandisk v2 uses -ene for neuter definite plurals: et hus, huset, hus, husene."
       },
       "source": [
-        "Skandisk v2 · complete noun morphology (0% null cells, locked neuter definite plural -ene)"
+        "Skandisk v2 · noun morphology (8-slot standard paradigms, 4-slot singular-only directions, locked neuter definite plural -ene)"
       ]
     },
     {
       "id": "adjectives",
       "title": "Match adjectives to nouns",
-      "summary": "Adjectives agree with common, neuter, plural, and definite nouns, and every v2 adjective lists its full inflection table.",
+      "summary": "Adjectives agree with common, neuter, plural, and definite nouns, and each v2 adjective lists the slots that apply to its class.",
       "duration": "4–6 min",
       "rules": [
         "Use the base form with a common singular noun (en stor bok). Add -t for neuter singular (et stort hus).",
@@ -566,7 +566,7 @@
     {
       "id": "verbs-time",
       "title": "Use verb forms",
-      "summary": "Every v2 verb has a full paradigm (infinitive, present, past, supine, imperative, participles, and passive) with zero missing cells.",
+      "summary": "Single-word v2 verbs have a 9-slot paradigm (infinitive, present, past, supine, imperative, participles, and passive), while multiword verb phrases (like gå fra) list 7 active slots.",
       "duration": "5–7 min",
       "rules": [
         "Use at before a standalone infinitive (“to …”). After a modal verb (kan, vil, skal, må, bør), drop at and use the bare infinitive.",
@@ -629,7 +629,7 @@
         "explanation": "Use har (or past hadde) plus the verb’s supine form (har lest, har sovet, har fått)."
       },
       "source": [
-        "Skandisk v2 · complete 9-slot verb paradigms (0% null cells)"
+        "Skandisk v2 · verb paradigms (9-slot single verbs, 7-slot verb phrases, 0% null cells)"
       ]
     },
     {
@@ -638,10 +638,10 @@
       "summary": "Form comparatives and superlatives with -ere/-est, irregular stems, or mer/mest for longer and participial adjectives.",
       "duration": "4–6 min",
       "rules": [
-        "Most short gradable adjectives take -ere (comparative) and -est (superlative), listed directly in every v2 adjective entry.",
+        "Most short gradable adjectives take -ere (comparative) and -est or -st (superlative, with -st on -ig and -som stems like kunstig → kunstigere → kunstigst). Fourteen non-gradable adjective forms (such as ordinals første, andre, tredje, plus neste, nuværende, aktuell, indefinite viss, and fel) list only the 4 positive agreement slots and omit comparison.",
         "Core irregular comparisons are god → bedre → best, stor → større → størst, liten → mindre → minst, and få → færre → færrest.",
-        "Longer adjectives and participial adjectives use mer (“more”) and mest (“most”).",
-        "Check the v2 dictionary entry to see the exact comparative and superlative forms."
+        "Longer adjectives and participial adjectives use mer (“more”) and mest (“most”). Before a definite noun, regular synthetic superlatives add -e (den beste boken, det største huset, den kunstigste løsningen), while analytic superlatives keep mest + the definite form.",
+        "Check the v2 dictionary entry to see the supplied comparative and superlative slots — and omit comparison on non-gradable entries."
       ],
       "examples": [
         {
@@ -668,7 +668,7 @@
         {
           "form": "kunstig / kunstigere / kunstigst",
           "translation": "artificial / more artificial / most artificial",
-          "note": "Regular -ere / -est comparison listed in v2 (konstgjord is also accepted).",
+          "note": "Regular -ig comparison (-ere / -st) listed in v2; before a definite noun add -e (den kunstigste). Konstgjord is also accepted.",
           "pattern": false,
           "evidence_label": "Regular comparison"
         }
@@ -693,9 +693,9 @@
       "summary": "Use -s passives or bli + past participle cleanly, and watch the high-risk Scandinavian false friends tracked in v2.",
       "duration": "5–7 min",
       "rules": [
-        "Every v2 verb lists its -s passive infinitive and present (leses, køres, gjøres) as well as its past participle for bli + past participle (huset blir bygget / boken leses).",
+        "Single-word v2 verbs list their -s passive infinitive and present (leses, køres, gjøres) as well as past participle for bli + past participle (huset blir bygget / boken leses); multiword verb phrases like gå fra omit automatic -s passives.",
         "When speaking to mixed Scandinavian audiences, prefer active sentences or clear passive forms listed in the dictionary.",
-        "Skandisk v2 tracks 528 entries with 724 structured false-friend and homograph notes tailored to English, Danish, Swedish, and Norwegian speakers.",
+        "Skandisk v2 tracks 604 entries with 763 structured false-friend and homograph notes tailored to English, Danish, Swedish, and Norwegian speakers.",
         "Key v2 false-friend solutions: morgenmad/frukost (avoids Danish lunch frokost), innen/føre (avoids før), gutt/dreng (avoids Swedish kille), damm (avoids Swedish lady dam), gruve/mine, gå fra/forlade."
       ],
       "examples": [
@@ -741,8 +741,8 @@
       "summary": "Compound numbers put tens before ones, and dates, times, and amounts follow clear international Nordic formats.",
       "duration": "4–6 min",
       "rules": [
-        "Zero to ten: null, en/ett (et), to, tre, fire, fem, seks, sju, åtte, nio, ti. “One” agrees with the noun’s gender.",
-        "Put tens before ones: tjue to (twenty-two). Avoid Danish-style reversed tens (toogtyve).",
+        "Zero to ten: nul, en/ett, to, tre, fire, fem, seks, sju, åtte, nio, ti. Keep the neuter numeral ett (“one”) distinct from the indefinite article et (as in et hus).",
+        "Put tens before ones: tjugo to (twenty-two). Avoid Danish-style reversed tens (toogtyve).",
         "Write ordinals as digits with a period: 1., 2., 21. Spell out ordinals using listed v2 entries like første, andre, tredje.",
         "Write dates as YYYY-MM-DD or DD.MM.YYYY (avoid slashes). Use 24-hour time with an explicit time zone when needed.",
         "Use a decimal comma, spaces to group thousands, and an ISO currency code (NOK, SEK, DKK, EUR)."
@@ -756,9 +756,9 @@
           "evidence_label": "v2 core"
         },
         {
-          "form": "tjue to",
+          "form": "tjugo to",
           "translation": "twenty-two",
-          "note": "Tens before ones.",
+          "note": "Tens before ones (tjugo + to).",
           "pattern": false,
           "evidence_label": "Numbers"
         },
@@ -787,12 +787,12 @@
       "quiz": {
         "question": "How is twenty-two written in Skandisk v2?",
         "options": [
-          "to tjue",
-          "tjue to",
-          "nio tjue"
+          "to tjugo",
+          "tjugo to",
+          "nio tjugo"
         ],
         "answer": 1,
-        "explanation": "Tens always come before ones: tjue to."
+        "explanation": "Tens always come before ones: tjugo to (from tjugo + to)."
       },
       "source": [
         "Skandisk v2 · numerals (including locked sju and nio) and Nordic numeric formatting"
@@ -804,7 +804,7 @@
       "summary": "Put the v2 dictionary, Piper audio, Anki deck, and translator together into a daily study routine.",
       "duration": "4–6 min",
       "rules": [
-        "Open the v2 Dictionary (3,226 concepts) and pick your native language (English, Danish, Swedish, or Norwegian) to highlight false friends that specifically affect you.",
+        "Open the v2 Dictionary (3,201 concepts covering 3,226 source IDs) and pick your native language (English, Danish, Swedish, or Norwegian) to highlight false friends that specifically affect you.",
         "Toggle between å æ ø and å ä ö freely — both spellings are equal across the dictionary, translator, and Anki deck.",
         "Download the Skandisk v2 Anki deck (.apkg) with embedded Piper TTS audio to review words in frequency order (Band 1 first).",
         "Remember that v2 meanings, inflections, and synthetic Piper audio are automated drafts and have not yet been validated by native listeners."
@@ -847,10 +847,10 @@
           "Only its rank number"
         ],
         "answer": 0,
-        "explanation": "Familiar-looking words can be false friends across English, Swedish, Danish, and Norwegian — v2 flags 528 entries with speaker-specific conflict notes."
+        "explanation": "Familiar-looking words can be false friends across English, Swedish, Danish, and Norwegian — v2 flags 604 entries with speaker-specific conflict notes."
       },
       "source": [
-        "Skandisk v2 · 3,226-concept dictionary, conflicts.json, v2 Anki deck, and v2 translator"
+        "Skandisk v2 · 3,201-concept dictionary (3,226 source IDs), conflicts.json, v2 Anki deck, and v2 translator"
       ]
     }
   ]
