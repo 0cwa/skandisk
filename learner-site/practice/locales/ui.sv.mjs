@@ -75,7 +75,7 @@ export const ui = {
   lastDays: 'Senaste övningsdagarna', day: 'Datum', week: 'Dag 7', month: 'Dag 30', base: 'Första testet',
   checks: 'Privata minnestest', optIn: 'Välj privata minnestest', optLead: 'Prova samma färdigheter i dag och sedan efter 7 och 30 dagar. Ordet och inspelningen återkommer. Du får nya läs- och skrivuppgifter.',
   optDetails: 'Resultaten sparas bara i den här webbläsaren. Säkerhetskopian innehåller resultat och tider. Dina formuleringar och din röst sparas aldrig. Testen är frivilliga.',
-  exposure: 'Hur mycket Skandisk kunde du före kursen?', exposureNone: 'Inget alls', exposureSome: 'Lite', exposureOften: 'Jag använder Skandisk regelbundet',
+  exposure: 'Hur mycket Skandisk kunde du före kursen?', exposureNone: 'Inget alls', exposureSome: 'Lite', exposureOften: 'Jag använde det ofta',
   enable: 'Starta minnestesten', checkNow: 'Gör ett minnestest', checkIntro: 'Ditt första svar räknas. Du får se facit på slutet och kan hoppa över vilken fråga som helst.',
   checkDone: 'Minnestestet är klart', checkNext: 'Nästa test', pass: 'Hoppa över', assistedPass: 'Jag tog hjälp',
   delayed: 'Vad du minns senare', eligible: 'Aktuella', answered: 'Besvarade', late: 'Sena', skipped: 'Överhoppade',

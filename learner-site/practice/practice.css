@@ -84,9 +84,11 @@ input:not([type=checkbox],[type=file]), textarea,select {display:block;width:100
 textarea {resize:vertical;min-height:7rem}
 .check {display:flex;gap:.7rem;align-items:center;min-height:44px;font-weight:480}
 input[type=checkbox] {width:1.3rem;height:1.3rem;accent-color:var(--green);flex:none}
-.fields,#filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:1rem}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:1rem}
 .fields>* {margin:0}
-#filters {grid-template-columns:1.65fr 1fr 1fr}
+#filters {display:flex;flex-wrap:wrap;align-items:end;gap:1rem}
+#filters>label {flex:1 1 14rem;min-width:0}
+#filters>label:first-child {flex-basis:100%}
 #results {margin-top:1.6rem}
 #results>.row {margin:.8rem 0}
 .entry {display:grid;grid-template-columns:1fr 1.3fr .8fr 22px}
@@ -164,8 +166,6 @@ footer .bar {flex-wrap:wrap}
   .section {margin-top:1.55rem}
   .entry {grid-template-columns:1fr 1fr 22px}
   .entry .tag {display:none}
-  #filters {grid-template-columns:repeat(2,minmax(0,1fr))}
-  #filters>label:first-child {grid-column:span 2}
   .fields {grid-template-columns:1fr}
   .stats {grid-template-columns:1fr 1fr;padding:1rem}
   .stats dd {font-size:1.3rem}
@@ -188,7 +188,3 @@ h1[tabindex="-1"]:focus {outline:0}
 .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #preferences .panel+.panel {margin-top:1rem}
 .feedback p+p,.feedback .passage+p,.section .topics {margin-top:.95rem}
-@media (max-width:480px) {
-  #filters {grid-template-columns:1fr}
-  #filters>label:first-child {grid-column:auto}
-}

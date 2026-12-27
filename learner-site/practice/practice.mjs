@@ -159,7 +159,9 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     if (task.kind === 'build') {
       choiceOrder = shuffle(task.tokens);
       if (choiceOrder.join(' ') === task.tokens.join(' ')) choiceOrder.push(choiceOrder.shift());
-      return '<p class="muted">' + u.tap + '</p><div id="tiles"></div>';
+      return '<p class="muted">' + u.tap + '</p><div id="tiles">'
+        + '<div role="group" aria-live="polite" aria-atomic="true" aria-label="' + u.answerRow + '" class="sentence"></div>'
+        + '<div role="group" aria-label="' + u.available + '" class="tokens"></div></div>';
     }
     return entry + (task.kind === 'self' ? '<p class="muted">' + u.private + '</p>' : '');
   }
@@ -169,8 +171,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     error('');
     const active = tokens.map((token, i) => button('remove-' + i, sk(choiceOrder[token]))).join('');
     const available = choiceOrder.map((token, i) => tokens.includes(i) ? '' : button('add-' + i, sk(token))).join('');
-    tiles.innerHTML = '<div role="group" aria-live="polite" aria-label="' + u.answerRow + '" class="sentence">' + active
-      + '</div><div role="group" aria-label="' + u.available + '" class="tokens">' + available + '</div>';
+    tiles.querySelector('.sentence').innerHTML = active;
+    tiles.querySelector('.tokens').innerHTML = available;
   }
 
   function show(draft) {

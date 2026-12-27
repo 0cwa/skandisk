@@ -1,7 +1,6 @@
 {
   "name": "Skandisk",
   "short_name": "Skandisk",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

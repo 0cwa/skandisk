@@ -79,6 +79,19 @@ const fits = async () => {
       .map(e => e.textContent.trim().slice(0, 40)));
   assert.deepEqual(clipped, []);
 };
+async function optionsFit(selector) {
+  const controls = page.locator(selector);
+  await controls.first().waitFor();
+  // A native select can clip its text without changing its scrollWidth.
+  const clipped = await controls.evaluateAll(nodes => nodes.flatMap(select => {
+    const style = getComputedStyle(select);
+    const canvas = document.createElement('canvas').getContext('2d');
+    canvas.font = style.font;
+    const width = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 20;
+    return [...select.options].map(option => option.text).filter(text => canvas.measureText(text).width > width);
+  }));
+  assert.deepEqual(clipped, []);
+}
 const enter = async value => {
   await page.locator('#response').fill(value);
   await page.locator('#answer [type="submit"]').click();
@@ -128,6 +141,11 @@ async function main() {
     await fits();
     await screenshot('home-phone');
     await wait('Ready offline');
+    const client = await context.newCDPSession(page);
+    const {manifest, errors} = await client.send('Page.getAppManifest');
+    assert.deepEqual(errors, []);
+    for (const key of ['id', 'scope', 'startUrl']) assert.equal(manifest[key], origin + '/practice/');
+    await client.detach();
   });
   await check('prior exposure removes just the guided exercise', async () => {
     await by('link', 'Start practising').click();
@@ -778,9 +796,19 @@ async function pausedTopic(fresh) {
     await wait(prompt);
     await page.reload();
     await page.locator('#tiles').waitFor();
+    const sentence = await page.locator('.sentence').elementHandle();
+    assert.equal(await sentence.getAttribute('aria-live'), 'polite');
+    assert.equal(await sentence.getAttribute('aria-atomic'), 'true');
+    await page.locator('.tokens').getByRole('button', {name: 'i', exact: true}).press('Enter');
+    assert.equal(await sentence.innerText(), 'i');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Enter');
+    assert.equal(await sentence.innerText(), '');
+    assert.ok(await sentence.evaluate(node => node.isConnected));
     for (const word of ['i', 'morgen', 'kommer', 'jeg']) {
       await page.locator('.tokens').getByRole('button', {name: word, exact: true}).press('Enter');
     }
+    assert.ok(await sentence.evaluate(node => node.isConnected));
     await page.keyboard.press('Enter');
     await action('next');
     await page.locator('#answer .player').waitFor();
@@ -1107,7 +1135,17 @@ async function languageJourneys() {
         await wait(ui.rightHelp);
         await visit('progress');
         await fits();
+        if (phone) {
+          await page.setViewportSize({width: 320, height: 800});
+          await page.locator('details:has(#exposure) summary').click();
+          await optionsFit('#exposure');
+        }
         await visit('words');
+        for (const edge of phone ? [320, 511, 651] : [1440]) {
+          await page.setViewportSize({width: edge, height: 850});
+          await optionsFit('#filters select');
+        }
+        await page.setViewportSize({width, height: 850});
         if (lang === 'project') {
           const focus = page.locator('#focus');
           assert.equal(await focus.locator('option[value=risk]').count(), 0);
