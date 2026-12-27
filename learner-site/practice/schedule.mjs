@@ -29,11 +29,27 @@ function emptyDay() {
 
 export const activeSeconds = p => Object.values(p.days).reduce((sum, d) => sum + d.seconds, 0);
 
-// Read, listen and write are never inferred from one another. Each card is
-// addressed by skill plus canonical concept ID or stable communicative goal.
+// The original two-part keys remain the primary reading, dictation and gap.
+// Distinct writing and reading targets need their own schedules. A success
+// with tid must not clear a missed timer, even after the timer card is due.
+function cardKey(p, event) {
+  const {skill, id, step} = event;
+  const base = skill + '/' + id;
+  if (step === 'extra') return base + '/extra/' + p.prefs.lang;
+  if (!['review', 'transfer', 'challenge'].includes(step)) return base;
+  const target = base + '/' + step;
+  // A clean diagnostic seeds a follow-up on the alternate example. Never
+  // repurpose an existing schedule or a prompt answered with assistance.
+  if (event.diagnostic && event.correct && !event.helped && !p.cards[target]) {
+    const other = step === 'challenge' ? base + '/transfer' : base;
+    if (!p.cards[other]) return other;
+  }
+  return target;
+}
+
 export function record(p, event, now) {
   const {skill, id, correct, helped} = event;
-  const key = skill + '/' + id;
+  const key = cardKey(p, event);
   const old = p.cards[key];
   if (!event.probe && old?.last_review >= now) return old;
   const day = p.days[localDay(now)] ??= emptyDay();
@@ -54,7 +70,7 @@ export function record(p, event, now) {
   // Replaying the same success before the due time is practice only.
   if (old && clean && old.due > now) return old;
   if (event.review) day.reviews++;
-  if (!old && !Object.keys(p.cards).some(k => k.endsWith('/' + id))) day.fresh++;
+  if (!old && !Object.keys(p.cards).some(k => k.split('/')[1] === id)) day.fresh++;
   const scheduler = fsrs({
     request_retention: p.prefs.retention / 100, enable_fuzz: false,
     learning_steps: ['1m', '6m'], relearning_steps: ['2m'],
@@ -80,9 +96,10 @@ export function plan(p, now, eligible = () => true) {
   const day = p.days[localDay(now)] || emptyDay();
   const remaining = Math.max(0, p.prefs.reviews - day.reviews);
   const items = Object.entries(p.cards).map(([key, card]) => {
-    const [skill, id] = key.split('/');
-    return {skill, id, card};
-  }).filter(item => (item.skill !== 'listen' || p.prefs.sound) && eligible(item));
+    const [skill, id, step, lang] = key.split('/');
+    return {skill, id, step, lang, card};
+  }).filter(item => (!item.lang || item.lang === p.prefs.lang)
+    && (item.skill !== 'listen' || p.prefs.sound) && eligible(item));
   const due = items.filter(item => item.card.due <= now)
     .sort((a, b) => Number(a.card.streak > 0) - Number(b.card.streak > 0)
       || a.card.due - b.card.due);
@@ -149,10 +166,13 @@ export function observe(p, goal, round, index, result, now) {
   record(p, {...result, skill: channel, probe: true}, now);
   const byGoal = p.study.observations[goal] ??= {};
   const answers = byGoal[round] ??= [];
+  const prefix = channel + '/' + goal;
+  const lastReview = Object.entries(p.cards).reduce((latest, [key, card]) =>
+    key === prefix || key.startsWith(prefix + '/') ? Math.max(latest ?? 0, card.last_review) : latest, null);
   answers.push({
     at: now, correct: result.correct, helped: result.helped, skipped: !!result.skipped,
     seconds: result.seconds, elapsed: activeSeconds(p) - p.study.seconds,
-    lastReview: p.cards[channel + '/' + goal]?.last_review ?? null,
+    lastReview,
   });
   return true;
 }

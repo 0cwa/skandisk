@@ -46,7 +46,8 @@ export function views(data, locale, p, now = Date.now()) {
   const sk = value => '<span lang="x-skandisk">' + esc(spelling(value, p.prefs.spelling)) + '</span>';
   const topic = id => locale.topics.get(scenes[id].lesson);
   const title = (kicker, headline, text = '') => overline(kicker) + '<h1>' + headline + '</h1>' + (text ? note(text) : '');
-  const review = plan(p, now, ({skill, id}) => !data.entries.has(id) || wordTask(data, locale, data.entries.get(id), skill));
+  const review = plan(p, now, ({skill, id, step}) => data.entries.has(id)
+    ? wordTask(data, locale, data.entries.get(id), skill) : step !== 'extra' || course[id].extra);
   const pending = nextProbe(p, now);
   const upcoming = nextGoal(p, order);
   const go = id => link('go/' + id, (p.goals[id]?.resume ? u.resume : u.start) + icon('arrow'), 'primary');

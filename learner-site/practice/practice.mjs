@@ -190,7 +190,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
 
   function progress(result) {
     const now = Date.now();
-    const event = {...result, seconds: touch(), skill: task.skill, id: task.id, review: kind === 'review' || kind === 'repair'};
+    const event = {...result, seconds: touch(), skill: task.skill, id: task.id, step: task.step,
+      diagnostic, review: kind === 'review' || kind === 'repair'};
     touch = null;
     if (assessment) {
       const {goal, round} = view.pending;

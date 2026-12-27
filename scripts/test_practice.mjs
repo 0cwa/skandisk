@@ -275,8 +275,51 @@ test('diagnostic and recall change support without turning recognition into mast
   assert.ok(!routeSteps(p, 'cafe').includes('build'));
   const missed = record(p, {...hit, correct: false}, noon);
   assert.equal(reviewTask(data, locale, {id: 'hello', skill: 'write', card: missed}).step, 'write');
-  const fixed = record(p, hit, missed.due);
-  assert.equal(reviewTask(data, locale, {id: 'hello', skill: 'write', card: fixed}).step, 'transfer');
+  record(p, hit, missed.due);
+  assert.ok(!routeSteps(p, 'hello').includes('build'));
+  p.goals.hello.rounds++;
+  assert.ok(routeSteps(p, 'hello').includes('challenge'));
+});
+
+test('a later success does not erase the exact form missed in another part of a situation', () => {
+  const p = newProgress();
+  const attempt = (step, correct, seconds) =>
+    record(p, {...hit, id: 'time', step, correct}, noon + seconds * 1000);
+  attempt('write', true, 0);
+  const miss = attempt('extra', false, 1);
+  attempt('transfer', true, 73);
+  const restored = validated(JSON.parse(JSON.stringify(p)), data);
+  const review = plan(restored, noon + 74000);
+  assert.equal(review.day.fresh, 1);
+  assert.equal(review.weak, 1);
+  assert.equal(review.queue[0].step, 'extra');
+  const repair = reviewTask(data, locale, review.queue[0]);
+  assert.deepEqual(repair.answers, ['timer']);
+  assert.equal(judge(repair, 'tid').correct, false);
+  restored.prefs.lang = 'sv';
+  assert.equal(plan(restored, noon + 74000).due, 0);
+  restored.prefs.lang = 'en';
+  assert.equal(plan(restored, noon + 74000).due, 1);
+  record(restored, {...hit, ...repair, review: true}, noon + 75000);
+  assert.equal(restored.cards['write/time/extra/en'].streak, 1);
+  assert.equal(restored.cards['write/time'].reps, 1);
+  for (const key of ['write/time/extra', 'read/time/transfer', 'write/time/extra/unknown', 'write/c_9b333fe90f/extra/en']) {
+    assert.throws(() => validated({...p, cards: {[key]: miss}}, data));
+  }
+});
+
+test('placement repeats a missed prompt, but checks a different example after initial success', () => {
+  for (const correct of [true, false]) {
+    const p = newProgress();
+    for (const index of [0, 2]) {
+      const task = placementTask(data, locale, index);
+      record(p, {...hit, ...task, correct, diagnostic: true}, noon);
+    }
+    record(p, {...hit, ...exercise('hello', 'write')}, noon + 72000);
+    const queue = plan(validated(p, data), noon + 6 * 60000).queue;
+    const steps = queue.map(item => reviewTask(data, locale, item).step);
+    assert.deepEqual(steps, correct ? ['read', 'transfer'] : ['review', 'challenge']);
+  }
 });
 
 test('English prompt counts are generated, distinct by direction and separate from rubrics', t => {

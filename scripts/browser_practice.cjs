@@ -343,8 +343,8 @@ async function advanced() {
   await check('short repair, a late return and double submission preserve the review limit', async () => {
     await setTime(2 * 60000);
     await go('repair');
-    await wait('Who gets the tea?');
-    await click('Liv');
+    await wait('Which drink needs milk?');
+    await click('The tea');
     await action('next');
     await page.locator('#response').fill('melk');
     await page.locator('#answer').evaluate(form => { form.requestSubmit(); form.requestSubmit(); });
@@ -384,6 +384,49 @@ async function advanced() {
   await delayed();
   await extraExercises();
   await listeningLab();
+  await exactRepair();
+}
+
+async function exactRepair() {
+  await context.close();
+  context = await browser.newContext({reducedMotion: 'reduce', acceptDownloads: true});
+  const start = new Date(2026, 3, 5, 12).getTime();
+  await context.clock.setFixedTime(new Date(start));
+  page = await context.newPage();
+  monitor(page);
+  await check('a later correct sentence leaves the missed plural ready to repair after restart', async () => {
+    await go('go/time');
+    await click('One hour');
+    await action('next');
+    await tiles('jeg har en time');
+    await action('next');
+    await enter('tid');
+    await action('next');
+    await action('pass');
+    await enter('tider');
+    await wait('Try this pattern again.');
+    await action('next');
+    await enter('Jeg har tid.');
+    await action('next');
+    await context.clock.setFixedTime(new Date(start + 72000));
+    await enter('Jeg venter en time.');
+    await wait('That fits.');
+    await action('next');
+    await go('today');
+    await wait('Saved in this browser');
+    await page.reload();
+    await by('link', 'Practise missed items').click();
+    await wait('Vi har to ___.');
+    await enter('timer');
+    await wait('That fits.');
+    await action('next');
+    await wait('Session complete');
+    await go('settings');
+    const saved = await exportFile();
+    assert.equal(saved.cards['write/time/extra/en'].streak, 1);
+    assert.equal(saved.cards['write/time'].reps, 1);
+    assert.equal(saved.cards['write/time/transfer'].reps, 1);
+  });
 }
 
 async function delayed() {

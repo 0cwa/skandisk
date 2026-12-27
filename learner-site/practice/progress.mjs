@@ -106,10 +106,17 @@ export function validated(value, catalog) {
   for (const [key, card] of Object.entries(value.cards)) {
     const [skill, id, ...extra] = key.split('/');
     const canonical = Object.hasOwn(catalog.aliases, id) ? catalog.aliases[id] : id;
-    requireValid(!extra.length && skills.includes(skill) &&
-      (catalog.entries.has(canonical) || Object.hasOwn(catalog.scenes, canonical)));
+    const scene = Object.hasOwn(catalog.scenes, canonical);
+    requireValid(skills.includes(skill) && (catalog.entries.has(canonical) || scene));
+    if (extra.length) {
+      const [step, lang] = extra;
+      requireValid(scene && (
+        extra.length === 1 && (skill === 'read' && step === 'review'
+          || skill === 'write' && ['transfer', 'challenge'].includes(step))
+        || extra.length === 2 && skill === 'write' && step === 'extra' && catalog.languages.includes(lang)));
+    }
     checkCard(card);
-    const target = skill + '/' + canonical;
+    const target = [skill, canonical, ...extra].join('/');
     // Do not add two copies of the same review history.
     if (!cards[target] || cards[target].last_review < card.last_review) cards[target] = card;
   }

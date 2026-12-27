@@ -237,9 +237,7 @@ export function wordTask(catalog, locale, entry, skill, turn = 0) {
 export function reviewTask(catalog, locale, item) {
   const {id, skill, card} = item;
   if (catalog.entries.has(id)) return wordTask(catalog, locale, catalog.entries.get(id), skill, card.reps);
-  const step = skill === 'write' ? (!card.streak ? 'write' : card.reps % 2 ? 'challenge' : 'transfer')
-    : skill === 'read' ? (card.reps % 2 ? 'review' : 'read') : 'listen';
-  return sceneTask(catalog, locale, id, step);
+  return sceneTask(catalog, locale, id, item.step || skill);
 }
 
 export function wordPlan(catalog, locale, p, count) {
