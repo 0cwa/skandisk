@@ -88,7 +88,7 @@ export function validated(value, catalog) {
   for (const [id, status] of Object.entries(value.goals)) {
     requireValid(Object.hasOwn(catalog.scenes, id) && fields(status, ['completed', 'resume', 'rounds', 'advanced'])
       && (status.completed === null || time(status.completed)) && bool(status.advanced)
-      && count(status.rounds) && (status.resume === null || stages.includes(status.resume)));
+      && count(status.rounds) && (status.resume === null || status.resume === 'extra' || stages.includes(status.resume)));
   }
   for (const [date, day] of Object.entries(value.days)) {
     requireValid(/^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&

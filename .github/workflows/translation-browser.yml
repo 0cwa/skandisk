@@ -77,6 +77,17 @@ jobs:
           npm install --prefix work/translation-browser-deps --no-save --ignore-scripts playwright@1.57.0
           node work/translation-browser-deps/node_modules/playwright/cli.js install --with-deps chromium
 
+      - name: Check the practice schedule, language packs, offline updates and learning journeys
+        env:
+          PLAYWRIGHT_MODULE: ${{ github.workspace }}/work/translation-browser-deps/node_modules/playwright
+          SITE_DIR: ${{ github.workspace }}/work/translation-browser-skandisk
+          QA_OUTPUT: ${{ github.workspace }}/work/translation-browser-proof/practice
+        run: |
+          python scripts/build_practice_evidence.py --verify
+          node scripts/practice_cache.mjs --check
+          node --test scripts/test_practice*.mjs
+          node scripts/browser_practice.cjs
+
       - name: Exercise translation and localization at mobile and desktop widths
         env:
           PLAYWRIGHT_MODULE: ${{ github.workspace }}/work/translation-browser-deps/node_modules/playwright

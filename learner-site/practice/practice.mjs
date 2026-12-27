@@ -33,7 +33,7 @@ function contents(data, locale, p, view, kind, id, skill) {
   switch (kind) {
     case 'go': {
       if (!Object.hasOwn(scenes, id)) return null;
-      const steps = routeSteps(p, id);
+      const steps = routeSteps(p, id, locale);
       const resume = p.goals[id]?.resume;
       const index = steps.findIndex(step => canonicalStep(step) === resume);
       return {title: locale.course[id].title, tasks: steps.map(step => sceneTask(data, locale, id, step)),

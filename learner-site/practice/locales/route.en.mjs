@@ -52,6 +52,15 @@ export const course = {
     sound: 'This recording is a two-word expression. Listen for the light i before morgen.',
   },
   time: {
+    steps: ['read', 'build', 'write', 'listen', 'extra', 'self', 'transfer'],
+    extra: {
+      question: 'A friend asks exactly how long you can stay. Add the word for “hours”.',
+      passage: 'Vi har to ___.', answers: ['{c_9b333fe90f.pl_ind}'],
+      cue: 'Two hours are a countable duration. Start with time and add the plural ending.',
+      memory: 'Tid for availability, en time for an hour, to timer for two hours.',
+      errors: {tider: 'Tider describes times or periods. To measure two hours, write timer.',
+        time: 'Time names one hour. Add r for more than one.'},
+    },
     why: ['En time gives a duration of one hour. Tid alone would leave the duration open.', 'To timer gives a count of two hours.'],
     title: 'Make time for a friend', hook: '“Time” looks familiar. Check what it means before you agree to wait.',
     lines: ['Do you have time?', 'Yes. I have an hour.', 'We can drink coffee.'],
@@ -68,6 +77,15 @@ export const course = {
     errors: {time: 'That would count an hour. There is no number or article here, so use tid.'},
   },
   ask: {
+    steps: ['read', 'build', 'extra', 'listen', 'write', 'self', 'transfer'],
+    extra: {
+      question: 'Ask “Where do you live?” Fill the gap with a single verb.',
+      passage: 'Hvor ___ du?', answers: ['{c_7f1c2f8d3c.present}'],
+      cue: 'English adds “do” to this question. Skandisk just moves the verb for “live” in front of du.',
+      memory: 'Du bor becomes hvor bor du. Keep one verb between the question word and du.',
+      errors: {gør: 'Leave out the English helper “do”. You need the verb for “live” here.',
+        bo: 'Bo is the dictionary form. Add r to ask where someone lives now.'},
+    },
     why: ['Hvor asks for the place, so Oslo is a natural reply.', 'The last question asks about nu, “now”. The reply gives Oslo.'],
     title: 'Ask when and where', hook: 'Get the right detail before you set off.',
     lines: ['Where do you live?', 'I live in Oslo.', 'When are you coming?', 'I’m coming tomorrow.'],

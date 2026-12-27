@@ -101,7 +101,8 @@ export function views(data, locale, p, now = Date.now()) {
     const history = p.history.length ? note(fill(u.oldCount, {count: p.history.length})) : '';
     return reminder() + '<section class="hero"><div>'
       + title(introduction ? u.welcome : session ? u.review : u.next, mainTitle, intro)
-      + '<div class="actions">' + action + (session && review.weak ? link('repair', u.repair) : '') + '</div>'
+      + '<div class="actions">' + action + (introduction ? link('placement', u.placeCta)
+        : session && review.weak ? link('repair', u.repair) : '') + '</div>'
       + '</div><img src="./harbour.svg" alt="" width="540" height="372"></section>'
       + (!introduction ? '<section class="pace">' + stats([[u.todayNew, review.day.fresh], [u.due, review.due],
         [u.nextReview, review.next ? date(review.next) : '—']])
@@ -109,7 +110,7 @@ export function views(data, locale, p, now = Date.now()) {
       + '<section class="section"><div class="row"><h2>' + (introduction ? u.firstGoals : u.pathTitle) + '</h2>'
       + link('course', u.viewPath + icon('arrow')) + '</div>' + history
       + goals(introduction ? probeGoals : order.slice(Math.max(0, order.indexOf(upcoming)), Math.max(0, order.indexOf(upcoming)) + 3))
-      + '</section><aside class="row minor"><strong>' + u.place + '</strong>' + link('placement', u.placeCta) + '</aside>';
+      + '</section>' + (introduction ? '' : '<aside class="row minor"><strong>' + u.place + '</strong>' + link('placement', u.placeCta) + '</aside>');
   }
 
   function path() {

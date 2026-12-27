@@ -84,6 +84,10 @@ export function sceneTask(catalog, locale, id, step) {
     case 'build': return {...base, kind: 'build', skill: 'guided', question: c.build,
       answers: [s.build], tokens: s.build.replace(/[,.!?]/gu, '').toLowerCase().split(' ')};
     case 'write': return {...base, question: c.gap, passage: [s.gap], answers: expand(catalog, s.answer)};
+    case 'extra': {
+      const {question, passage, answers, cue, memory, errors} = c.extra;
+      return {...base, question, passage: [passage], answers: expand(catalog, answers), cue, memory, errors};
+    }
     case 'self': return {...base, kind: 'self', skill: 'self', question: c.open, criteria: c.criteria, model: s.model};
     case 'transfer':
     case 'challenge': return {...base, question: c[step], answers: expand(catalog, s[step])};
@@ -91,10 +95,12 @@ export function sceneTask(catalog, locale, id, step) {
   }
 }
 
-export function routeSteps(p, id) {
+export function routeSteps(p, id, locale) {
   const status = p.goals[id];
   const prior = p.history.includes(scenes[id].lesson);
-  const steps = stages.filter(step => {
+  const c = locale?.course[id];
+  const sequence = c?.steps || (c?.extra ? [...stages.slice(0, 4), 'extra', ...stages.slice(4)] : stages);
+  const steps = sequence.filter(step => {
     if (step === 'listen') return p.prefs.sound;
     if (step === 'build') return !status?.advanced && !prior && !p.cards['write/' + id]?.streak;
     return true;

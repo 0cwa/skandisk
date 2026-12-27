@@ -8,7 +8,7 @@ const root = new URL('../learner-site/practice/', import.meta.url);
 const file = path => readFileSync(new URL(path, root));
 const output = new URL('precache.js', root);
 const names = readdirSync(root, {recursive: true, withFileTypes: true})
-  .filter(entry => entry.isFile() && /\.(mjs|css|html|json|webmanifest|png|svg)$/.test(entry.name))
+  .filter(entry => entry.isFile() && /\.(mjs|css|html|json|webmanifest|png|svg|mp3)$/.test(entry.name))
   .map(entry => './' + entry.parentPath.slice(root.pathname.length).replace(/^\//, '') +
     (entry.parentPath.length > root.pathname.length ? '/' : '') + entry.name);
 names.push('../media/skandisk-emblem.svg', '../data/v2-dictionary.json', '../locales/catalog.json', '../lessons-v2.json');

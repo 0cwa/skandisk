@@ -382,6 +382,7 @@ async function advanced() {
     assert.ok(p.goals.hello.advanced && p.goals.note.advanced);
   });
   await delayed();
+  await extraExercises();
 }
 
 async function delayed() {
@@ -433,5 +434,29 @@ async function delayed() {
     assert.ok(observations[7].every(answer => answer.correct && !answer.helped));
     assert.equal(observations[30][0].helped, true);
     assert.equal(observations[30][1].skipped, true);
+  });
+}
+
+async function extraExercises() {
+  await check('English learners practise two contrastive questions with specific error feedback', async () => {
+    await go('go/ask');
+    await click('Hvor bor du?');
+    await action('next');
+    await action('reveal');
+    await action('next');
+    await wait('Ask “Where do you live?” Fill the gap with a single verb.');
+    await enter('gör');
+    assert.match(await text(), /Leave out the English helper/);
+    await go('go/time');
+    await click('One hour');
+    await action('next');
+    await tiles('jeg har en time');
+    await action('next');
+    await enter('tid');
+    await action('next');
+    await action('pass');
+    await wait('A friend asks exactly how long you can stay. Add the word for “hours”.');
+    await enter('time');
+    assert.match(await text(), /Add r for more than one/);
   });
 }

@@ -1,0 +1,109 @@
+// A language pack can be tested independently before enabling the locale.
+// PRACTICE_LANG=sv node --test scripts/test_practice_locales.mjs
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {combine} from '../learner-site/practice/locale.mjs';
+import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
+  judge, spelling, notices} from '../learner-site/practice/course.mjs';
+import {newProgress, probeGoals, rounds} from '../learner-site/practice/schedule.mjs';
+import {stages} from '../learner-site/practice/progress.mjs';
+import {ui as englishUI} from '../learner-site/practice/locales/ui.en.mjs';
+import * as english from '../learner-site/practice/locales/route.en.mjs';
+
+const site = new URL('../learner-site/', import.meta.url);
+const json = path => JSON.parse(readFileSync(new URL(path, site)));
+const labels = json('locales/catalog.json');
+const {lessons} = json('lessons-v2.json');
+const data = makeCatalog(json('data/v2-dictionary.json'), json('practice/data/evidence.json'), lessons);
+const selected = process.env.PRACTICE_LANG ? [process.env.PRACTICE_LANG] : Object.keys(languages);
+const keys = object => Object.keys(object).sort();
+const slots = text => [...text.matchAll(/\{[a-zA-Z]+\}/g)].map(m => m[0]).sort();
+
+function copy(reference, target, key, lang) {
+  if (typeof reference === 'string') {
+    assert.ok(typeof target === 'string' && target.trim().length, key);
+    assert.deepEqual(slots(target), slots(reference), key);
+    if (lang !== 'en' && /[a-z]{3,} [a-z]{3,}/i.test(reference) && !key.includes('.read.') && !key.includes('.review.')) {
+      assert.notEqual(target, reference, 'Untranslated instruction at ' + key);
+    }
+    return;
+  }
+  assert.ok(target && typeof target === 'object', key);
+  for (const [k, item] of Object.entries(reference)) {
+    if (['extra', 'steps', 'errors'].includes(k) && key.startsWith('course.')) continue;
+    copy(item, target[k], key + '.' + k, lang);
+  }
+}
+
+for (const lang of selected) {
+  assert.ok(Object.hasOwn(labels.locales, lang));
+  const {ui} = await import('../learner-site/practice/locales/ui.' + lang + '.mjs');
+  const route = await import('../learner-site/practice/locales/route.' + lang + '.mjs');
+  const locale = combine(lang, route, ui, labels, lessons, lang === 'en' ? null : json('locales/lessons/skandisk-v2/' + lang + '.json'));
+  test(lang + ' contains all interface strings, course material and private check prompts', () => {
+    copy(englishUI, ui, 'ui', lang);
+    copy(english.course, route.course, 'course', lang);
+    copy(english.checks, route.checks, 'checks', lang);
+    assert.deepEqual(keys(route.course), keys(data.scenes));
+    assert.deepEqual([...route.order].sort(), keys(data.scenes));
+    for (const lesson of lessons) assert.ok(locale.topics.get(lesson.id)?.title);
+    if (lang !== 'en') assert.notDeepEqual(route.order, english.order);
+  });
+  test(lang + ' supplies route-specific teaching and accepts either orthography', () => {
+    let extra = 0;
+    for (const id of route.order) {
+      const c = route.course[id];
+      const sequence = routeSteps(newProgress(), id, locale);
+      assert.deepEqual([...sequence].sort(), [...stages, ...c.extra ? ['extra'] : []].sort());
+      assert.equal(c.lines.length, data.scenes[id].dialogue.length);
+      for (const step of [...sequence, 'review', 'challenge']) {
+        const task = sceneTask(data, locale, id, step);
+        assert.ok(task.question && task.memory && task.cue, id + ' ' + step);
+        if (task.kind === 'choice') {
+          assert.equal(new Set(task.options).size, task.options.length);
+          assert.ok(task.reason);
+        }
+        if (task.kind === 'self') continue;
+        assert.ok(task.answers.length);
+        for (const answer of task.answers) {
+          assert.ok(judge(task, answer).correct, id + ' ' + answer);
+          assert.ok(judge(task, spelling(answer, 'a_o')).correct, id + ' ' + answer);
+        }
+        if (step === 'extra') {
+          extra++;
+          assert.ok(task.passage[0] && Object.keys(task.errors || {}).length > 0);
+          for (const [wrong, feedback] of Object.entries(task.errors)) {
+            const result = judge(task, wrong);
+            assert.equal(result.correct, false);
+            assert.equal(result.error, feedback);
+          }
+        }
+      }
+    }
+    assert.ok(extra > 0, 'Include at least one contextual exercise addressing a speaker-specific difficulty.');
+    for (const goal of probeGoals) for (const round of rounds) for (let i = 0; i < 4; i++) {
+      const task = probeTask(data, locale, goal, round, i);
+      assert.ok(task.question && task.answers.length);
+    }
+  });
+  test(lang + ' generates supported word practice directly from the screened feed', t => {
+    const counts = {read: 0, write: 0, listen: 0, form: 0};
+    for (const entry of data.entries.values()) {
+      for (const role of notices(entry, lang)) assert.ok(locale.ui.localNames[role.where], role.where);
+      for (const skill of keys(counts)) {
+        const task = wordTask(data, locale, entry, skill);
+        if (!task) continue;
+        counts[skill]++;
+        assert.ok(task.answers.length && task.question && !task.question.includes('undefined'));
+        if (skill === 'listen') assert.equal(task.audio.id, entry.id);
+        else if (skill === 'write') assert.deepEqual(task.answers, entry.af.map(af => af.f));
+        if (skill === 'read') assert.ok(task.answers.every(word => (lang === 'en' ? [entry.m] : entry.screen.native[lang]).includes(word)));
+      }
+    }
+    assert.equal(counts.listen, 3201);
+    assert.ok(counts.form > 2000);
+    if (lang !== 'project') assert.ok(counts.read > 1000 && counts.write > 1000);
+    t.diagnostic(JSON.stringify(counts));
+  });
+}
