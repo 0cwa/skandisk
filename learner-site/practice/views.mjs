@@ -137,12 +137,15 @@ export function views(data, locale, p, now = Date.now()) {
   }
 
   function listed(entry) {
-    return esc(meaning(entry, lang).join(' · '));
+    const text = meaning(entry, lang, locale.vocabulary).join(' · ');
+    if (!text) return '/' + esc(entry.af[0].ipa) + '/';
+    return lang === 'project' ? sk(text) : esc(text);
   }
 
   function list(filter) {
     const term = normalized(filter.term);
-    const matches = [...data.entries.values()].filter(entry => (!term || entry.search.includes(term)) &&
+    const matches = [...data.entries.values()].filter(entry => (!term || entry.search.includes(term)
+      || (lang === 'project' && normalized(locale.vocabulary[entry.id]?.meaning || '').includes(term))) &&
       (!filter.band || entry.b === Number(filter.band)) &&
       (filter.focus !== 'risk' || notices(entry, lang).length > 0) &&
       (filter.focus !== 'studying' || skills.some(skill => p.cards[skill + '/' + entry.id])));

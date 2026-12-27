@@ -125,7 +125,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     if (task.kind === 'choice') {
       choiceOrder = shuffle(task.options);
       return '<div class="choices">' + choiceOrder.map((option, i) =>
-        button('choose-' + i, task.pair ? sk(option) : esc(option))).join('') + '</div>';
+        button('choose-' + i, task.pair || task.targetOptions ? sk(option) : esc(option))).join('') + '</div>';
     }
     const label = task.native ? u.yourAnswer : u.writeHere;
     const inputLang = task.native ? locale.lang : 'x-skandisk';
@@ -250,7 +250,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   }
 
   function solutions(item) {
-    const source = item.native || (item.kind === 'choice' && !item.pair);
+    const source = item.native || (item.kind === 'choice' && !item.pair && !item.targetOptions);
     return item.answers.map(a => source ? esc(a) : sk(a)).join(' · ');
   }
 

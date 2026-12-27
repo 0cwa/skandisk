@@ -180,7 +180,7 @@ import * as route from '../learner-site/practice/locales/route.en.mjs';
 import {ui} from '../learner-site/practice/locales/ui.en.mjs';
 import {combine} from '../learner-site/practice/locale.mjs';
 import {makeCatalog, expand, sceneTask, probeTask, placementTask, routeSteps, nextGoal, place,
-  normalized, spelling, notices, judge, wordTask, wordPlan, reviewTask} from '../learner-site/practice/course.mjs';
+  normalized, spelling, notices, judge, meaning, wordTask, wordPlan, reviewTask} from '../learner-site/practice/course.mjs';
 import {scenes, probes} from '../learner-site/practice/scenes.mjs';
 import {placements} from '../learner-site/practice/progress.mjs';
 
@@ -188,6 +188,30 @@ const locale = combine('en', route, ui, json('locales/catalog.json'), lessons);
 const data = makeCatalog(dictionary, json('practice/data/evidence.json'), lessons);
 const audio = new Map(json('downloads/v2/skandisk-v2-audio-manifest.json').entries.map(row => [row.id, row]));
 const exercise = (id, step) => sceneTask(data, locale, id, step);
+
+test('immersion uses contrasting definitions and contextual gaps, then continues with sound and forms', () => {
+  const book = data.entries.get('c_c0d386cfa2'), house = data.entries.get('c_40fd751a2c');
+  const vocabulary = {
+    [book.id]: {meaning: 'Du leser den.', gap: 'Jeg leser en ___.', contrast: house.id},
+    [house.id]: {meaning: 'Du bor i det.', gap: 'Jeg bor i et ___.', contrast: book.id},
+  };
+  const immersion = {...locale, lang: 'project', vocabulary};
+  const read = wordTask(data, immersion, book, 'read');
+  const write = wordTask(data, immersion, book, 'write');
+  assert.ok(judge(read, 'Du leser den.').correct);
+  assert.ok(!judge(read, 'Du bor i det.').correct);
+  assert.deepEqual(write.passage, ['Du leser den.', 'Jeg leser en ___.']);
+  assert.ok(judge(write, 'bok').correct);
+  assert.equal(meaning(house, 'project', vocabulary)[0], 'Du bor i det.');
+  const p = newProgress();
+  for (const id of Object.keys(vocabulary)) record(p, {...hit, id}, noon);
+  const remaining = wordPlan(data, immersion, p, 3);
+  assert.equal(remaining.filter(t => t.audio).length, 3);
+  for (const task of remaining) {
+    assert.ok(task.audio || task.form);
+    assert.deepEqual(meaning(data.entries.get(task.id), 'project', vocabulary), []);
+  }
+});
 
 test('authored material covers the grammar and uses released forms, with held-out exam contexts', () => {
   assert.deepEqual(new Set(route.order), new Set(Object.keys(scenes)));

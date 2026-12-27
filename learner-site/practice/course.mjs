@@ -195,8 +195,8 @@ export function notices(entry, lang) {
   }));
 }
 
-export function meaning(entry, lang) {
-  if (lang === 'project') return entry.af.map(a => a.f);
+export function meaning(entry, lang, vocabulary) {
+  if (lang === 'project') return vocabulary?.[entry.id] ? [vocabulary[entry.id].meaning] : [];
   if (lang === 'en') return [entry.m];
   return entry.ne[lang] || [];
 }
@@ -232,6 +232,20 @@ export function wordTask(catalog, locale, entry, skill, turn = 0) {
       question: ui.transform.replace('{slot}', ui.slots[slot]),
       answers: [value], cue: ui.firstLetter.replace('{letter}', value[0])};
   }
+  if (lang === 'project') {
+    const example = locale.vocabulary[id];
+    if (!example) return null;
+    const {meaning, gap, contrast} = example;
+    const memory = gap.replace('___', entry.f);
+    if (skill === 'read') {
+      return {...base, ...choice([ui.recallMeaning, meaning, locale.vocabulary[contrast].meaning], [entry.f]),
+        targetOptions: true, cue: gap, memory};
+    }
+    if (skill === 'write') {
+      return {...base, open: true, question: ui.recallHead.replace('{pos}', ui.pos[entry.p]),
+        passage: [meaning, gap], answers: af.map(a => a.f), memory};
+    }
+  }
   if (skill === 'read' && screen.read[lang]?.length) {
     const heads = screen.read[lang];
     const answers = lang === 'en' ? [entry.m] : screen.native[lang];
@@ -261,11 +275,20 @@ export function wordPlan(catalog, locale, p, count) {
     - Number(entry.l === 'learn:' + audience(locale.lang)) * 3
     - Number(notices(entry, locale.lang).some(n => n.type === 'listener')) * 2;
   pool.sort((a, b) => priority(a) - priority(b) || a.r - b.r);
+  // No Skandisk translation of an isolated Skandisk headword. After the
+  // contextual vocabulary, continue with perception and safe inflection.
+  if (locale.lang === 'project' && p.prefs.sound && pool.length < count) {
+    for (const entry of catalog.entries.values()) {
+      if (!visited.has(entry.id) && !locale.vocabulary[entry.id]) pool.push(entry);
+      if (pool.length >= count) break;
+    }
+  }
   const selected = pool.slice(0, Math.min(3, count));
   const tasks = [];
-  for (const skill of ['read', 'listen', 'write']) {
+  for (const skill of ['read', 'listen', 'write', 'form']) {
     if (skill === 'listen' && !p.prefs.sound) continue;
     for (const entry of selected) {
+      if (skill === 'form' && (locale.lang !== 'project' || locale.vocabulary[entry.id])) continue;
       const task = wordTask(catalog, locale, entry, skill);
       if (task) tasks.push(task);
     }

@@ -99,12 +99,26 @@ for (const lang of selected) {
         assert.ok(task.answers.length && task.question && !task.question.includes('undefined'));
         if (skill === 'listen') assert.equal(task.audio.id, entry.id);
         else if (skill === 'write') assert.deepEqual(task.answers, entry.af.map(af => af.f));
-        if (skill === 'read') assert.ok(task.answers.every(word => (lang === 'en' ? [entry.m] : entry.screen.native[lang]).includes(word)));
+        if (skill === 'read' && lang === 'project') {
+          const item = route.vocabulary[entry.id];
+          assert.ok(item.meaning && item.gap.split('___').length === 2, entry.id);
+          assert.notEqual(normalized(item.meaning), normalized(entry.f));
+          assert.notEqual(normalized(item.meaning), normalized(route.vocabulary[item.contrast].meaning));
+          assert.deepEqual(task.answers, [item.meaning]);
+          assert.ok(judge(task, spelling(item.meaning, 'a_o')).correct);
+        } else if (skill === 'read') {
+          const native = lang === 'en' ? [entry.m] : entry.screen.native[lang];
+          assert.ok(task.answers.every(word => native.includes(word)));
+        }
       }
     }
     assert.equal(counts.listen, 3201);
     assert.ok(counts.form > 2000);
-    if (lang !== 'project') assert.ok(counts.read > 1000 && counts.write > 1000);
+    if (lang === 'project') {
+      assert.ok(counts.read > 0);
+      assert.equal(counts.read, keys(route.vocabulary).length);
+      assert.equal(counts.write, counts.read);
+    } else assert.ok(counts.read > 1000 && counts.write > 1000);
     t.diagnostic(JSON.stringify(counts));
   });
 
