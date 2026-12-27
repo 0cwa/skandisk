@@ -5,7 +5,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {combine} from '../learner-site/practice/locale.mjs';
 import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
-  judge, spelling, notices, soundTasks, phraseTasks} from '../learner-site/practice/course.mjs';
+  judge, spelling, notices, normalized, soundTasks, phraseTasks} from '../learner-site/practice/course.mjs';
 import {probes} from '../learner-site/practice/scenes.mjs';
 import {newProgress, probeGoals, rounds} from '../learner-site/practice/schedule.mjs';
 import {stages} from '../learner-site/practice/progress.mjs';
@@ -136,6 +136,21 @@ for (const lang of selected) {
         assert.deepEqual(tasks[0].phrases.map(t => t.text), data.scenes.cafe.dialogue);
         assert.equal(tasks[0].answers[0], route.course.cafe.read[1]);
         assert.equal(tasks[0].reason, route.course.cafe.why[0]);
+      }
+    }
+  });
+
+  test(lang + ' models the pattern without revealing the full transfer answer', () => {
+    const words = text => ' ' + normalized(text).replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
+    for (const [id, scene] of Object.entries(data.scenes)) {
+      const {transfer, challenge, ...before} = route.course[id];
+      const sources = {...before, dialogue: scene.dialogue, tiles: scene.build, model: scene.model, reading: scene.reading};
+      for (const step of ['transfer', 'challenge']) {
+        const {answers} = sceneTask(data, locale, id, step);
+        for (const [key, source] of Object.entries(sources)) {
+          for (const answer of answers) assert.ok(!words(JSON.stringify(source)).includes(words(answer)),
+            id + ' ' + key + ' already gives ' + answer);
+        }
       }
     }
   });

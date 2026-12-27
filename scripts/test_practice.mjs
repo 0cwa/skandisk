@@ -235,7 +235,7 @@ test('authored material covers the grammar and uses released forms, with held-ou
 test('grade explicit slots, contextual choices and Nordic variants, retaining meaningful accents', () => {
   assert.deepEqual(expand(data, '{c_50bd3f54b2.present}'), ['våger', 'tør']);
   assert.deepEqual(exercise('dare', 'transfer').answers, ['Jeg torde ikke.']);
-  assert.deepEqual(exercise('dare', 'challenge').answers, ['Jeg har ikke tort.']);
+  assert.deepEqual(exercise('dare', 'challenge').answers, ['Vi har ikke tort.']);
   assert.ok(judge(exercise('dare', 'write'), 'TO\u0308R').correct);
   assert.ok(!judge(exercise('dare', 'write'), 'tor').correct);
   assert.ok(!judge(exercise('ask', 'write'), 'hvor').correct);
@@ -244,8 +244,8 @@ test('grade explicit slots, contextual choices and Nordic variants, retaining me
   assert.ok(!judge(exercise('home', 'write'), 'ett').correct);
   assert.deepEqual(exercise('morning', 'write').answers, ['morgenmad', 'frukost']);
   assert.ok(!judge(exercise('morning', 'write'), 'frokost').correct);
-  assert.ok(judge(exercise('again', 'challenge'), 'Jeg nevnte prisen igen').correct);
-  assert.ok(judge(exercise('again', 'challenge'), 'Jeg omtalte prisen atter').correct);
+  assert.ok(judge(exercise('again', 'challenge'), 'Hun nevnte prisen igen').correct);
+  assert.ok(judge(exercise('again', 'challenge'), 'Hun omtalte prisen atter').correct);
   assert.ok(judge(exercise('pass', 'write'), 'rakte').correct);
   assert.ok(!judge(exercise('pass', 'write'), 'rakk').correct);
   assert.ok(!judge(exercise('pass', 'write'), 'sendte').correct);

@@ -36,7 +36,7 @@ export const scenes = {
     build: 'Jeg har en time.', model: 'Jeg har tid. Jeg kan vente en time.',
     gap: 'Jeg har ___ til kaffe.', answer: '{c_516cafb4bf}',
     transfer: 'Jeg venter en time.',
-    reading: 'Vi har tid. Vi venter to timer.',
+    reading: 'Jeg har tid. Vi venter to timer.',
     challenge: 'Vi har tid.',
   },
   ask: {
@@ -82,7 +82,7 @@ export const scenes = {
     gap: 'Det er et ___ hus.', answer: '{c_327b543e07.neuter}',
     transfer: 'To {c_327b543e07.plural} bøker.',
     reading: 'Liv har et lite hus. Bo har et stort hus og to små bøker.',
-    challenge: 'Et lite hus.',
+    challenge: 'En stor bok og et lite hus.',
   },
   owner: {
     lesson: 'possession', audio: 'c_87e12ff092',
@@ -109,7 +109,7 @@ export const scenes = {
     gap: 'Jeg ___ ikke.', answer: '{c_50bd3f54b2.present:tore}',
     transfer: 'Jeg {c_50bd3f54b2.past:tore} ikke.',
     reading: 'Bo torde ikke i går. I dag tør han.',
-    challenge: 'Jeg har ikke {c_50bd3f54b2.supine:tore}.',
+    challenge: 'Vi har ikke {c_50bd3f54b2.supine:tore}.',
   },
   compare: {
     lesson: 'comparison', audio: 'c_fad7dd9e03',
@@ -118,7 +118,7 @@ export const scenes = {
     gap: 'Et ___ hus.', answer: '{c_327b543e07.comparative}',
     transfer: 'Det største huset.',
     reading: 'Bo har en god bok. Liv har en bedre bok. Ada har den beste boken.',
-    challenge: 'En bedre bok.',
+    challenge: 'Et bedre hus.',
   },
   numbers: {
     lesson: 'numbers', audio: 'c_73f54c4ce3',
@@ -126,7 +126,7 @@ export const scenes = {
     build: 'Vi er nio.', model: 'Vi er to. Vi har nio bøker.',
     gap: 'Vi er ___.', answer: '{c_73f54c4ce3}',
     transfer: 'Tjugo to bøker.',
-    reading: 'Ni har to hus. Vi har nio hus og tjugo to bøker.',
+    reading: 'Ni har to hus. I dag har vi nio hus og tjugo bøker.',
     challenge: 'Vi har nio hus.',
   },
   town: {
@@ -136,7 +136,7 @@ export const scenes = {
     gap: 'Bo bor i en ___.', answer: '{c_d550cb30c2}',
     transfer: 'Vi bor i en by.',
     reading: 'Liv bor i en by. I morgen kommer hun til en landsby.',
-    challenge: 'Jeg bor i en landsby.',
+    challenge: 'Hun bor i en landsby.',
   },
   morning: {
     lesson: 'passive-wordbuilding', audio: 'c_61bb5c5552',
@@ -145,7 +145,7 @@ export const scenes = {
     gap: 'Vi spiser ___.', answer: '{c_61bb5c5552}',
     transfer: 'Jeg {c_f58d742232.present} lunch.',
     reading: 'Til morgenmad drikker jeg kaffe. Til lunch drikker jeg te.',
-    challenge: 'Vi {c_f58d742232.present} {c_61bb5c5552}.',
+    challenge: 'I dag {c_f58d742232.present} jeg {c_61bb5c5552}.',
   },
   vis: {
     lesson: 'adjectives', audio: 'c_c0d386cfa2',
@@ -154,7 +154,7 @@ export const scenes = {
     gap: 'Vi leser på samme ___.', answer: '{c_aac73fcfa7}',
     transfer: 'Hun er {c_9944b29ddf}.',
     reading: 'Liv er vis. Bo, vis mig huset! Vi bygger på samme vis.',
-    challenge: 'Vis mig huset!',
+    challenge: 'Vis mig et hus!',
   },
   pass: {
     lesson: 'verbs-time', audio: 'c_486711d2dd',
@@ -171,8 +171,8 @@ export const scenes = {
     build: 'Stolerne står i en rekke.', model: 'En rad hus. En serie bøker.',
     gap: 'En ___ hendelser.', answer: '{c_a07562ce66}',
     transfer: 'En {c_438f443443} stoler.',
-    reading: 'Jeg ser en rekke stoler. Vi leser om en rekke hendelser.',
-    challenge: 'En {c_a07562ce66} {c_ad4eafed1e.pl_ind}.',
+    reading: 'Jeg ser en rekke hus. Bo leser om en rekke hendelser.',
+    challenge: 'Vi leser om en {c_a07562ce66} {c_ad4eafed1e.pl_ind}.',
   },
   news: {
     lesson: 'passive-wordbuilding', audio: 'c_8128e547df',
@@ -180,7 +180,7 @@ export const scenes = {
     build: 'Boken leses av mange.', model: 'Vi leser boken. Boken leses.',
     gap: 'Boken ___ av mange.', answer: '{c_8128e547df.passive_present}',
     transfer: 'Huset blir bygget.',
-    reading: 'Huset blir bygget i dag. Boken leses i morgen.',
+    reading: 'I dag blir huset bygget. Boken leses i morgen.',
     challenge: 'Boken leses i dag.',
   },
   again: {
@@ -190,7 +190,7 @@ export const scenes = {
     gap: 'Jeg ___ prisen igen.', answer: '{c_175ae376ca.past}',
     transfer: 'Vi {c_175ae376ca.present} prisen {c_42d75ab7ef}.',
     reading: 'Jeg nevner prisen i dag. Jeg omtalte prisen i går.',
-    challenge: 'Jeg {c_175ae376ca.past} prisen {c_42d75ab7ef}.',
+    challenge: 'Hun {c_175ae376ca.past} prisen {c_42d75ab7ef}.',
   },
 };
 
