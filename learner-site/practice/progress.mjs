@@ -140,26 +140,39 @@ export async function storage(catalog) {
   });
   const current = await read('current');
   let revision = current?.revision ?? 0;
+  let live = current ? validated(current.data, catalog) : newProgress();
   let queue = Promise.resolve();
+  let replacing = false;
   function save(progress, restoring = false) {
+    if (replacing) return Promise.reject(new Error('Restore in progress'));
     const snapshot = structuredClone(progress);
+    // The latest attempted edit may still be unsaved. Include it in the
+    // undo copy even after a failed ordinary save or an aborted replacement.
+    const before = restoring ? structuredClone(live) : null;
+    if (restoring) replacing = true;
+    else live = progress;
     queue = queue.catch(() => {}).then(() => new Promise((resolve, reject) => {
       const tx = db.transaction('progress', 'readwrite');
       const store = tx.objectStore('progress');
       const request = store.get('current');
       request.onsuccess = () => {
         if ((request.result?.revision ?? 0) !== revision) return tx.abort();
-        if (restoring && request.result) store.put(request.result.data, 'before-restore');
+        if (restoring) store.put(before, 'before-restore');
         store.put({revision: revision + 1, data: snapshot}, 'current');
       };
-      tx.oncomplete = () => { revision++; resolve(); };
+      tx.oncomplete = () => {
+        revision++;
+        if (restoring) live = progress;
+        resolve(before);
+      };
       tx.onabort = () => reject(new Error('Progress write failed'));
     }));
+    if (restoring) queue = queue.finally(() => { replacing = false; });
     return queue;
   }
   return {
     existing: !!current,
-    progress: current ? validated(current.data, catalog) : newProgress(),
+    get progress() { return live; },
     save, previous: () => read('before-restore'),
   };
 }

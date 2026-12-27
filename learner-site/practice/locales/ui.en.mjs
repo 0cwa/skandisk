@@ -93,6 +93,7 @@ export const ui = {
   preview: 'Check the backup', restoreWarning: 'This replaces current practice and settings. The previous version will remain available to export here. The original guide is untouched.',
   before: 'Export the previous version', cancel: 'Cancel', badFile: 'This file is incomplete, damaged or from an unsupported version. No progress changed.',
   saved: 'Saved in this browser', saving: 'Saving…', unsaved: 'Changes are only in this tab. Try saving again or export your progress before leaving.',
+  restoreFailed: 'Could not restore the backup. Your current progress is unchanged.',
   transient: 'Browser storage is unavailable. Export before closing this tab.', trySave: 'Try saving again', restored: 'Backup restored.',
   install: 'Install and use offline', installBody: 'Open the browser menu and choose Install or Add to Home Screen. Once ready, the course works offline. Extra word recordings save as you play them.',
   cacheAudio: 'Save all 3,201 recordings · about 14 MB', caching: 'Recordings saved · {count} of {total}', pause: 'Stop download',

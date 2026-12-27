@@ -98,6 +98,7 @@ export const ui = {
   preview: 'Kontroller kopien', restoreWarning: 'Kopien erstatter din framgang og dine valg her. Du kan fortsatt laste ned den forrige versionen. Ingenting endres i Lær Skandisk.',
   before: 'Last ned den forrige versionen', cancel: 'Avbryt', badFile: 'Filen mangler noget, er skadet eller har en version vi ikke kan lese. Ingenting er endret.',
   saved: 'Lagret i denne nettleseren', saving: 'Lagrer…', unsaved: 'Endringerne finnes bare i denne fanen. Prøv at lagre igen eller last ned en kopi innen du går.',
+  restoreFailed: 'Vi kunne ikke ta kopien i bruk. Ingenting er endret.',
   transient: 'Kan ikke lagre i nettleseren. Last ned en kopi innen du lukker fanen.', trySave: 'Prøv at lagre igen', restored: 'Kopien er tatt i bruk.',
   install: 'Installer og øv uten nett', installBody: 'Åpne menyen i nettleseren. Velg «Installer» eller «Legg til på hjemmeskjermen». Når kurset er klart, kan du øve uten nett. Flere lydklipp lagres når du hører dem.',
   cacheAudio: 'Hent alle 3 201 lydklipp til bruk uten nett · cirka 14 MB', caching: 'Lydklipp lagret · {count} av {total}', pause: 'Stopp her',

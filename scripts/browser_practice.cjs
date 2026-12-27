@@ -672,6 +672,97 @@ async function listeningLab() {
   await context.setOffline(false);
 }
 
+async function backupJourneys(fresh) {
+  const load = async () => {
+    await fresh({serviceWorkers: 'block'});
+    await go('settings');
+    await wait('Saved in this browser');
+  };
+  await check('a failed optional undo read preserves current progress while importing guide history', async () => {
+    await load();
+    await page.locator('#reviews').selectOption('40');
+    await wait('Saved in this browser');
+    await page.addInitScript(() => {
+      localStorage.setItem('uscan-historical-v1-learning-v1', JSON.stringify({completed: ['first-words']}));
+      const get = IDBObjectStore.prototype.get;
+      IDBObjectStore.prototype.get = function(key) {
+        if (key === 'before-restore') throw new Error('test failure reading undo copy');
+        return get.call(this, key);
+      };
+    });
+    await page.reload();
+    await wait('Saved in this browser');
+    assert.equal(await page.locator('#reviews').inputValue(), '40');
+    await page.reload();
+    const saved = await exportFile();
+    assert.equal(saved.prefs.reviews, 40);
+    assert.deepEqual(saved.history, ['first-words']);
+  });
+  await check('failed replacement and retry preserve the unsaved live version and freeze controls until commit', async () => {
+    await load();
+    const backup = await exportFile();
+    backup.prefs.fresh = 3;
+    backup.prefs.lang = 'sv';
+    const failWrite = () => page.evaluate(() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function(value, key) {
+        const request = put.call(this, value, key);
+        if (key === 'current') {
+          IDBObjectStore.prototype.put = put;
+          this.transaction.abort();
+        }
+        return request;
+      };
+    });
+    const prepare = async () => {
+      await page.locator('#backup').setInputFiles({
+        name: 'practice.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)),
+      });
+      await wait('Check the backup');
+    };
+    await failWrite();
+    await page.locator('#fresh').selectOption('10');
+    await by('button', 'Try saving again').waitFor();
+    await prepare();
+    await failWrite();
+    await action('restore');
+    await wait('Could not restore the backup. Your current progress is unchanged.');
+    assert.equal(await page.locator('#fresh').inputValue(), '10');
+    assert.ok(await page.locator('#previous').isHidden());
+    await prepare();
+    const requests = '**/locales/lessons/skandisk-v2/sv.json';
+    const release = Promise.withResolvers();
+    await page.route(requests, async route => { await release.promise; await route.continue(); }, {times: 1});
+    await Promise.all([page.waitForRequest(requests), action('restore')]);
+    assert.ok(await page.locator('#fresh').evaluate(input => !!input.closest('[inert]') || input.disabled));
+    release.resolve();
+    await page.locator('#previous').waitFor();
+    assert.equal(await page.locator('#fresh').inputValue(), '3');
+    await page.reload();
+    const download = page.waitForEvent('download');
+    await action('backup');
+    const previous = JSON.parse(await fs.readFile(await (await download).path(), 'utf8'));
+    assert.equal(previous.prefs.fresh, 10);
+    assert.equal(previous.prefs.lang, 'en');
+    assert.deepEqual(await exportFile(), backup);
+  });
+  await check('a replacement excludes concurrent ordinary writes and stale writers from other tabs', async () => {
+    await load();
+    const result = await page.evaluate(async () => {
+      const {storage} = await import('./progress.mjs');
+      const catalog = {languages: ['en'], lessons: [], aliases: {}, entries: new Map(), scenes: {}};
+      const handle = await storage(catalog), stale = await storage(catalog);
+      const version = fresh => ({...handle.progress, prefs: {...handle.progress.prefs, fresh}});
+      const pending = [handle.save(version(10)), handle.save(version(3), true), handle.save(version(20))];
+      const attempts = await Promise.allSettled(pending);
+      attempts.push(...await Promise.allSettled([stale.save(version(5), true), stale.save(version(0))]));
+      const next = await storage(catalog);
+      return [attempts.map(item => item.status), next.progress.prefs.fresh, (await next.previous()).prefs.fresh];
+    });
+    assert.deepEqual(result, [['fulfilled', 'fulfilled', 'rejected', 'rejected', 'rejected'], 3, 10]);
+  });
+}
+
 // Exercise the compiled language modules at real entry points. The English
 // journeys above use independently specified answers. Here we also verify
 // every registered route against the questions and keys its author supplied.
@@ -762,6 +853,7 @@ async function languageJourneys() {
     monitor(page);
   }
 
+  await backupJourneys(fresh);
   if (languages.sv) await check('the historical guide retains Swedish, completed lessons, learned words and quiz history', async () => {
     await fresh({});
     const records = {

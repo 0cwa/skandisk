@@ -11,7 +11,7 @@ const root = document.querySelector('#main');
 const query = new URLSearchParams(location.search);
 const filter = {term: '', page: 1, focus: 'any', band: ''};
 let data, labels, locale, p, db, current, view, candidate, previous;
-let offline = 'offlineWait', saved = 'saved', saveTicket = 0;
+let offline = 'offlineWait', saved = 'saved', saveTicket = 0, restoring = false;
 const route = () => (location.hash.slice(1) || 'today').split('/');
 const focus = () => {
   const heading = root.querySelector('h1') || root;
@@ -24,6 +24,10 @@ const focus = () => {
 function status() {
   const u = locale.ui;
   const warning = document.querySelector('#storage');
+  if (restoring) {
+    warning.textContent = u.saving;
+    return;
+  }
   const state = document.querySelector('#save-state');
   if (state && state.textContent !== u[saved]) state.textContent = u[saved];
   warning.innerHTML = saved === 'unsaved' || saved === 'transient'
@@ -31,7 +35,7 @@ function status() {
 }
 
 async function save() {
-  if (!db) return;
+  if (!db || restoring) return;
   const ticket = ++saveTicket;
   saved = 'saving';
   status();
@@ -45,6 +49,7 @@ async function save() {
 }
 
 function show() {
+  if (restoring) return;
   silence();
   current = candidate = null;
   const [kind, id, skill] = route();
@@ -91,8 +96,15 @@ function acceptLocale(next) {
 async function preference(input) {
   const key = input.name;
   if (key === 'lang') {
-    try { acceptLocale(await loadLocale(input.value, labels, data.lessons)); }
-    catch { input.value = locale.lang; return failure(locale.ui); }
+    let next;
+    try { next = await loadLocale(input.value, labels, data.lessons); }
+    catch {
+      if (restoring || !input.isConnected) return;
+      input.value = locale.lang;
+      return failure(locale.ui);
+    }
+    if (restoring || !input.isConnected) return;
+    acceptLocale(next);
     show();
     document.querySelector('#lang')?.focus();
   } else if (key === 'spelling') {
@@ -136,27 +148,34 @@ async function inspect(file) {
 }
 
 async function restore() {
-  if (!candidate || !db) return;
+  if (!candidate || !db || restoring) return;
   const value = candidate;
   candidate = null;
-  const result = root.querySelector('#restore');
-  result.textContent = locale.ui.saving;
-  // Do not swap the live session until the atomic backup and write succeed.
+  // Freeze edits while loading the replacement language as well as during
+  // the transaction. Rebuild the requested route even after a Back gesture.
+  restoring = true;
+  const controls = document.querySelectorAll('#skip, #header, #main, #footer');
+  for (const control of controls) control.inert = true;
+  status();
+  let next;
   try {
-    const next = await loadLocale(value.prefs.lang, labels, data.lessons);
-    await db.save(value, true);
-    p = value;
-    previous = await db.previous();
+    next = await loadLocale(value.prefs.lang, labels, data.lessons);
+    previous = await db.save(value, true);
+  } catch { next = null; }
+  restoring = false;
+  for (const control of controls) control.inert = false;
+  if (next) {
+    p = db.progress;
     acceptLocale(next);
     saved = 'saved';
-    show();
-    root.querySelector('#restore').textContent = locale.ui.restored;
-  } catch {
-    result.textContent = locale.ui.unsaved;
   }
+  show();
+  const result = root.querySelector('#restore');
+  if (result) result.textContent = next ? locale.ui.restored : locale.ui.restoreFailed;
 }
 
 async function action(key, target) {
+  if (restoring) return;
   if (key === 'export') return download(p);
   if (key === 'retry') return save();
   if (current) return current.action(key, target);
@@ -215,6 +234,7 @@ function bind() {
   });
   root.addEventListener('submit', event => event.preventDefault());
   root.addEventListener('change', event => {
+    if (restoring) return;
     const input = event.target;
     if (input.form?.id === 'preferences') preference(input);
     if (input.id === 'backup') { inspect(input.files[0]); input.value = ''; }
@@ -246,8 +266,9 @@ async function start() {
     try {
       db = await storage(data);
       p = db.progress;
-      previous = await db.previous();
     } catch { p = newProgress(); saved = 'transient'; }
+    // The optional undo copy must never replace a valid current record.
+    if (db) previous = await db.previous().catch(() => undefined);
     const before = {history: p.history.length, ...p.prefs};
     previousLessons(p, data.lessons, key => localStorage.getItem(key));
     if (db?.existing) lang = selectLanguage(query.get('lang'), p.prefs.lang, lang);

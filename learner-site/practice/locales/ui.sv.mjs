@@ -93,6 +93,7 @@ export const ui = {
   preview: 'Granska säkerhetskopian', restoreWarning: 'Dina nuvarande övningsresultat och inställningar ersätts. Du kan fortfarande exportera den tidigare versionen här. Dina framsteg i guiden påverkas inte.',
   before: 'Exportera den tidigare versionen', cancel: 'Avbryt', badFile: 'Filen är ofullständig, skadad eller från en version som inte stöds. Inga framsteg har ändrats.',
   saved: 'Sparat i den här webbläsaren', saving: 'Sparar…', unsaved: 'Ändringarna finns bara i den här fliken. Försök spara igen eller exportera dina framsteg innan du lämnar sidan.',
+  restoreFailed: 'Det gick inte att återställa säkerhetskopian. Dina framsteg är oförändrade.',
   transient: 'Webbläsaren kan inte spara dina framsteg. Exportera dem innan du stänger fliken.', trySave: 'Försök spara igen', restored: 'Säkerhetskopian har återställts.',
   install: 'Installera och använd utan nät', installBody: 'Öppna webbläsarens meny och välj Installera eller Lägg till på hemskärmen. När kursen har sparats kan du öva utan nät. Fler inspelningar sparas när du lyssnar på dem.',
   cacheAudio: 'Spara alla 3 201 ordinspelningar · cirka 14 MB', caching: 'Sparade inspelningar · {count} av {total}', pause: 'Stoppa hämtningen',

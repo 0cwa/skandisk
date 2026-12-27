@@ -93,6 +93,7 @@ export const ui = {
   preview: 'Tjek sikkerhedskopien', restoreWarning: 'Kopien erstatter dine nuværende fremskridt og indstillinger. Du kan stadig hente den forrige version her. Dine resultater i guiden bliver bevaret.',
   before: 'Hent den forrige version', cancel: 'Annuller', badFile: 'Filen er ufuldstændig, beskadiget eller fra en version der ikke understøttes. Dine fremskridt er uændrede.',
   saved: 'Gemt i denne browser', saving: 'Gemmer…', unsaved: 'Ændringerne findes kun i denne fane. Prøv at gemme igen, eller hent dine fremskridt før du forlader siden.',
+  restoreFailed: 'Sikkerhedskopien kunne ikke gendannes. Dine fremskridt er uændrede.',
   transient: 'Browseren kan ikke gemme dine fremskridt. Hent en kopi før du lukker fanen.', trySave: 'Prøv at gemme igen', restored: 'Sikkerhedskopien er gendannet.',
   install: 'Installér og brug offline', installBody: 'Åbn browsermenuen, og vælg Installér eller Føj til hjemmeskærm. Når kurset er klar, kan du bruge det offline. Flere ordoptagelser gemmes efterhånden som du afspiller dem.',
   cacheAudio: 'Gem alle 3.201 ordoptagelser · ca. 14 MB', caching: 'Gemt · {count} af {total} optagelser', pause: 'Stop hentning',

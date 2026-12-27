@@ -93,6 +93,7 @@ export const ui = {
   preview: 'Kontroller sikkerhetskopien', restoreWarning: 'Dette erstatter fremgangen og innstillingene dine i øvingsdelen. Du kan fortsatt eksportere forrige versjon her. Fremgangen i guiden beholdes.',
   before: 'Eksporter forrige versjon', cancel: 'Avbryt', badFile: 'Filen er ufullstendig, skadet eller fra en versjon som ikke støttes. Fremgangen er uendret.',
   saved: 'Lagret i denne nettleseren', saving: 'Lagrer …', unsaved: 'Endringene finnes bare i denne fanen. Prøv å lagre på nytt eller eksporter fremgangen før du går videre.',
+  restoreFailed: 'Kunne ikke gjenopprette sikkerhetskopien. Fremgangen er uendret.',
   transient: 'Nettleseren kan ikke lagre fremgangen. Eksporter den før du lukker fanen.', trySave: 'Prøv å lagre på nytt', restored: 'Sikkerhetskopien er gjenopprettet.',
   install: 'Installer og bruk uten nett', installBody: 'Åpne nettlesermenyen og velg «Installer» eller «Legg til på startskjermen». Når kurset er lagret, kan du øve uten nett. Ekstra ordopptak lagres når du spiller dem av.',
   cacheAudio: 'Lagre alle 3 201 ordopptak · ca. 14 MB', caching: 'Lagrede opptak · {count} av {total}', pause: 'Stopp nedlastingen',
