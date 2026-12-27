@@ -6,7 +6,8 @@ import {readFileSync} from 'node:fs';
 import {views} from '../learner-site/practice/views.mjs';
 import {combine} from '../learner-site/practice/locale.mjs';
 import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
-  judge, spelling, notices, normalized, soundTasks, phraseTasks} from '../learner-site/practice/course.mjs';
+  judge, spelling, notices, normalized, soundTasks, phraseTasks, readingDeck} from '../learner-site/practice/course.mjs';
+import {readings} from '../learner-site/practice/readings.mjs';
 import {probes} from '../learner-site/practice/scenes.mjs';
 import {newProgress, probeGoals, rounds, record} from '../learner-site/practice/schedule.mjs';
 import {stages} from '../learner-site/practice/progress.mjs';
@@ -243,6 +244,33 @@ for (const lang of selected) {
     assert.deepEqual(sizes(practice), counts);
     t.diagnostic(JSON.stringify({lang, eligible: counts, practiced: sizes(practice),
       prompts: sizes(prompts), recordingHeads: heads.size, ipaInputs: signals.size}));
+  });
+
+  test(lang + ' keeps reading comprehension guided and replies private', () => {
+    for (const story of Object.values(readings)) for (const mode of ['a_o', 'ae_oe']) {
+      const {tasks, title} = readingDeck(story, lang, mode);
+      assert.ok(title);
+      const p = newProgress();
+      const reply = tasks.at(-1);
+      assert.equal(reply.kind, 'self');
+      assert.equal(reply.skill, 'self');
+      assert.equal(reply.answers, undefined);
+      assert.deepEqual(reply.passage, story.paragraphs);
+      for (const task of tasks.slice(0, -1)) {
+        assert.equal(task.skill, 'guided');
+        assert.equal(task.kind, 'choice');
+        assert.ok(task.cue && task.reason);
+        assert.deepEqual(task.passage, story.paragraphs);
+        for (const [i, option] of task.options.entries()) {
+          const label = task.targetOptions ? spelling(option, mode) : option;
+          const answer = judge(task, label);
+          assert.equal(answer.correct, i === 0, label);
+          record(p, {...answer, skill: task.skill, seconds: 1}, Date.UTC(2026, 6, 1));
+        }
+      }
+      assert.deepEqual(p.cards, {});
+      assert.equal(p.study, null);
+    }
   });
 
   test(lang + ' contrasts distinct primary clips and uses each phrase’s own transcript', () => {

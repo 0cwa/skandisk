@@ -116,6 +116,13 @@ progress::-webkit-progress-value {background:var(--green)}
 .passage,.example {font:clamp(1.5rem,3vw,1.9rem)/1.32 var(--serif)}
 .passage {padding:1rem 1.2rem;background:#eef3eb;border-radius:.8rem}
 .passage p+p {margin-top:.6rem}
+.thread {font:clamp(1.2rem,2.4vw,1.38rem)/1.44 var(--serif)}
+.thread p {background:#eef3eb;padding:.75rem 1rem;border-radius:.85rem .85rem .85rem .2rem;margin-right:1rem}
+.thread p:nth-child(even) {background:#faefd9;border-radius:.85rem .85rem .2rem .85rem;margin-left:1rem;margin-right:0}
+.thread p+p {margin-top:.55rem}
+.thread strong {font:700 .93rem system-ui,sans-serif}
+.rubric {padding-left:1.3rem}
+#draft {white-space:pre-wrap}
 .passage p:nth-child(even) {padding-left:1.5rem;color:var(--green)}
 .passage small {font:.96rem/1.4 system-ui,sans-serif}
 .example {color:var(--green)}

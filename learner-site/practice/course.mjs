@@ -103,6 +103,22 @@ export function phraseTasks(manifest, locale, id) {
   return tasks;
 }
 
+// A longer conversation has guided comprehension and one private reply.
+// Neither the choices nor the open response create a scheduled card.
+export function readingDeck(story, lang, orthography) {
+  const {title, lead, questions, reply, criteria} = story[lang];
+  const local = text => lang === 'project' ? spelling(text, orthography) : text;
+  const shared = {passage: story.paragraphs, intro: local(lead)};
+  const tasks = questions.map(({prompt, options, why, cue}) => ({
+    ...shared, ...choice([local(prompt), ...options], story.paragraphs), step: 'read',
+    skill: 'guided', targetOptions: lang === 'project', native: lang !== 'project',
+    reason: local(why), cue: local(cue),
+  }));
+  tasks.push({...shared, kind: 'self', skill: 'self', question: local(reply),
+    model: story.model, criteria: criteria.map(local)});
+  return {title: local(title), lead: local(lead), tasks};
+}
+
 export function sceneTask(catalog, locale, id, step) {
   const s = scenes[id], c = locale.course[id];
   const base = {id, step, cue: c.cue, memory: c.memory, skill: 'write', kind: 'type'};

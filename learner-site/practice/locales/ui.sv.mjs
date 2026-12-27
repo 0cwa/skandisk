@@ -1,4 +1,7 @@
 export const ui = {
+  readReply: 'Läs och svara', revise: 'Ändra mitt svar',
+  readLead: 'Läs meddelandena, svara på två frågor och skriv ett svar. Jämför med ett exempel och ändra ditt svar om du vill.',
+  readDone: 'Ditt svar är privat. Övningen påverkar varken repetitionerna eller minnestesten.',
   title: 'Öva på Skandisk', skip: 'Hoppa till innehållet', navigation: 'Meny för övningarna',
   today: 'I dag', course: 'Kurs', words: 'Ord', progress: 'Framsteg', settings: 'Inställningar',
   guide: 'Studieguide', sources: 'Källor', online: 'Ansluten', offline: 'Utan nätanslutning', offlineReady: 'Klar att använda utan nät',

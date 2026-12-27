@@ -85,7 +85,7 @@ jobs:
         run: |
           python scripts/build_practice_evidence.py --verify
           node scripts/practice_cache.mjs --check
-          node --test scripts/test_practice*.mjs
+          node --test scripts/test_practice*.mjs scripts/test_readings.mjs
           node scripts/browser_practice.cjs
 
       - name: Exercise translation and localization at mobile and desktop widths

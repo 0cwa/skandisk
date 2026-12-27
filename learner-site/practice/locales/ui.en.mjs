@@ -1,4 +1,7 @@
 export const ui = {
+  readReply: 'Read and reply', revise: 'Revise my reply',
+  readLead: 'Read the messages, answer two questions and write a reply. Compare it with an example and revise it if you like.',
+  readDone: 'Your reply stays private. This activity has no effect on your review plan or recall checks.',
   title: 'Skandisk practice', skip: 'Skip to content', navigation: 'Practice navigation',
   today: 'Today', course: 'Course', words: 'Words', progress: 'Progress', settings: 'Settings',
   guide: 'Learning guide', sources: 'Sources', online: 'Online', offline: 'Offline', offlineReady: 'Ready offline',

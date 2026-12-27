@@ -1,3 +1,4 @@
+import {readings} from './readings.mjs';
 import {htmlLang, makeCatalog} from './course.mjs';
 import {previousLessons, validated, storage, limitBytes} from './progress.mjs';
 import {newProgress, startStudy} from './schedule.mjs';
@@ -60,7 +61,8 @@ function show() {
   const canonical = Object.hasOwn(data.aliases, id) ? data.aliases[id] : id;
   if (Object.hasOwn(pages, kind)) root.innerHTML = pages[kind]();
   else if (kind === 'word' && data.entries.has(canonical)) root.innerHTML = view.word(data.entries.get(canonical));
-  else if (['go', 'extend', 'train', 'review', 'repair', 'new', 'placement', 'check', 'hear', 'sounds'].includes(kind)) {
+  else if (kind === 'read' && !id) root.innerHTML = view.library();
+  else if (['read', 'go', 'extend', 'train', 'review', 'repair', 'new', 'placement', 'check', 'hear', 'sounds'].includes(kind)) {
     current = session({data, locale, p, root, view, save, focus, kind, id: canonical, skill,
       play: (...args) => play(...args, u)});
   } else root.innerHTML = '<h1>' + u.notFound + '</h1>' + link('today', u.today);
@@ -235,6 +237,7 @@ async function start() {
     ]);
     data = makeCatalog(dictionary, evidence, lessons.lessons);
     data.phrases = phrases;
+    data.readings = readings;
     labels = copy;
     try {
       db = await storage(data);

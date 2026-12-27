@@ -32,6 +32,7 @@ function stopwatch() {
 function contents(data, locale, p, view, kind, id, skill) {
   const {u, review, pending} = view;
   switch (kind) {
+    case 'read': return view.reading(id);
     case 'extend': return Object.hasOwn(scenes, id)
       && {title: locale.course[id].title, tasks: variants(p, id, Date.now()).map(step => sceneTask(data, locale, id, step))};
     case 'sounds': return {title: u.pronunciation, tasks: soundTasks(data, locale)};
@@ -80,8 +81,9 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   let task, played, settled = false, hint = false, tokens = [], choiceOrder = [], touch = null;
   const results = [];
   const wordIntro = kind === 'new' || kind === 'train';
+  const reading = kind === 'read';
   const practiceAudio = kind === 'hear' || kind === 'sounds';
-  const pause = link(kind === 'train' ? 'word/' + id : practiceAudio ? 'course' : 'today', u.exit);
+  const pause = link(kind === 'train' ? 'word/' + id : reading ? 'read' : practiceAudio ? 'course' : 'today', u.exit);
   const key = () => task.step || task.skill;
   const taskName = () => key() === 'review' ? u.read : u[key()];
   const audioStep = () => !!(task?.audio || task?.phrases);
@@ -106,11 +108,17 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   function passage(translate = false) {
     const lines = task.phrases && translate ? task.phrases.map(line => line.text) : task.passage;
     if (!lines) return '';
+    if (reading) return '<div class="thread">' + lines.map(line => {
+      const dash = line.indexOf(' — ');
+      return '<p>' + (dash < 0 ? sk(line) : '<strong>' + sk(line.slice(0, dash)) + '</strong> '
+        + sk(line.slice(dash + 1))) + '</p>';
+    }).join('') + '</div>';
     return '<div class="passage">' + lines.map((line, i) =>
       '<p>' + sk(line) + (translate && task.lines ? '<small>' + esc(task.lines[i]) + '</small>' : '') + '</p>').join('') + '</div>';
   }
 
   function models() {
+    if (reading) return '';
     if (task.phrases) {
       const links = task.kind === 'type' ? '<div class="actions">' + task.phrases[0].words.map(word =>
         link('word/' + word.id, sk(word.form))).join('') + '</div>' : '';
@@ -131,7 +139,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     const inputLang = task.native ? locale.lang : 'x-skandisk';
     const letters = p.prefs.spelling === 'a_o' ? ['å', 'ä', 'ö'] : ['å', 'æ', 'ø'];
     const entry = '<label for="response">' + label + '</label>'
-      + (task.kind === 'self' ? '<textarea id="response" rows="3" maxlength="800" lang="x-skandisk" spellcheck="false"></textarea>'
+      + (task.kind === 'self' ? '<textarea id="response" rows="3" autocomplete="off" maxlength="800" lang="x-skandisk" spellcheck="false"></textarea>'
         : '<input type="text" id="response" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="180" lang="' + inputLang + '">')
       + (task.native ? '' : '<div class="letters" role="group" aria-label="' + u.letters + '">'
         + letters.map((letter, i) => button('letter-' + i, letter)).join('') + '</div>');
@@ -152,7 +160,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       + '</div><div role="group" aria-label="' + u.available + '" class="tokens">' + available + '</div>';
   }
 
-  function show() {
+  function show(draft) {
     if (index >= tasks.length) return finish();
     task = tasks[index];
     settled = false;
@@ -170,8 +178,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       + '<div class="meter"><progress value="' + (index + 1) + '" max="' + tasks.length + '" aria-label="' + step + '"></progress>' + step + '</div>'
       + '<form id="answer" class="panel"><p class="eyebrow">' + taskName() + '</p><h1>' + esc(task.question) + '</h1>'
       + (old ? '<p class="muted">' + u.oldNote + '</p>' : '')
-      + passage() + (task.nativePrompt ? '<p class="passage">' + esc(task.nativePrompt) + '</p>' : '')
-      + (task.intro ? '<p>' + esc(task.intro) + '</p>' : '')
+      + (task.intro ? '<p>' + esc(task.intro) + '</p>' : '') + passage() + (task.nativePrompt ? '<p class="passage">' + esc(task.nativePrompt) + '</p>' : '')
+      + (draft !== undefined ? '<ul class="rubric">' + task.criteria.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '')
       + (task.phrases ? view.phrases() : task.audio ? view.player(task.audio, true) : '')
       + (assessment ? '<label class="check"><input type="checkbox" id="helped">' + u.assistedPass + '</label>' : '')
       + controls() + '<p id="answer-error" role="alert"></p>'
@@ -181,6 +189,12 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         : button('hint', task.phrases ? u.transcript : u.showCue, 'text') + button('reveal', u.showAnswer, 'text'))
       + (audioStep() && !assessment ? button('pass', u.listenSkip, 'text') : '') + '</div>'
       + '<div id="hint" role="status"></div></form>');
+    if (draft !== undefined) {
+      const field = root.querySelector('#response');
+      field.value = draft;
+      field.focus();
+      field.setSelectionRange(draft.length, draft.length);
+    }
     if (task.kind === 'build') renderTiles();
     root.querySelector('#answer').onsubmit = event => {
       event.preventDefault();
@@ -233,7 +247,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     if (assessment || skipped) return next();
     const label = self ? u.model : outcome.other ? u.other : outcome.correct ? helped ? u.rightHelp : u.correct : u.again;
     const response = input ? '<p class="muted">' + u.yourAnswer + ' · ' + (inSourceLanguage(task) ? esc(input)
-      : '<span lang="x-skandisk">' + esc(input) + '</span>') + '</p>' : '';
+      : '<span id="draft" lang="x-skandisk">' + esc(input) + '</span>') + '</p>' : '';
     const comparison = self ? '<p class="example">' + sk(task.model) + '</p>' + response + '<p>' + u.selfNote + '</p>'
       + task.criteria.map(c => '<label class="check"><input type="checkbox">' + esc(c) + '</label>').join('')
       : (task.lines ? passage(true) : '') + '<div id="expected"><small>' + (task.open ? u.solution : u.expected)
@@ -245,7 +259,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     const context = repeat ? u.review : ['transfer', 'challenge'].includes(task.step) ? u.transfer : '';
     panel('<section class="panel feedback"><p class="eyebrow">' + u.feedback + (context ? ' · ' + context : '') + '</p><h1'
       + (self ? '' : ' aria-describedby="expected"') + '>' + label + '</h1>'
-      + comparison + '<div class="actions">' + button('next', (self ? u.selfDone : u.continue) + icon('arrow'), 'primary') + '</div></section>'
+      + comparison + '<div class="actions">' + (reading && self ? button('revise', u.revise) : '') + button('next', (self ? u.selfDone : u.continue) + icon('arrow'), 'primary') + '</div>'
+      + (reading ? passage() : '') + '</section>'
       + (scenes[task.id] ? view.grammar(task.id) : ''));
   }
 
@@ -266,6 +281,11 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
   function finish() {
     task = null;
     touch = null;
+    if (reading) {
+      panel(view.title(esc(title), u.stepDone, u.readDone) + '<div class="actions">'
+        + link('read', u.readReply, 'primary') + button('repeat', u.repeat) + link('course', u.course) + '</div>');
+      return;
+    }
     const scored = results.filter(r => !r.guided && !r.skipped);
     const correct = scored.filter(r => !r.helped && r.correct).length;
     const helped = scored.filter(r => r.helped).length;
@@ -293,7 +313,10 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     touch?.();
     const [key, raw] = name.split('-');
     const n = Number(raw);
-    if (key === 'repeat' && !task && practiceAudio) {
+    if (key === 'revise' && reading && settled && task?.kind === 'self') {
+      // Retain only the current screen's draft. No reply is persisted.
+      show(root.querySelector('#draft')?.textContent || '');
+    } else if (key === 'repeat' && !task && (practiceAudio || reading)) {
       index = results.length = 0;
       if (kind === 'sounds') tasks.splice(0, tasks.length, ...soundTasks(data, locale));
       show();
@@ -322,7 +345,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         if (task.phrases) {
           target.textContent = output.hasChildNodes() ? u.transcript : u.hideTranscript;
           output.innerHTML = output.hasChildNodes() ? '' : passage(true);
-        } else output.innerHTML = '<p class="notice">' + esc(task.cue) + '<small>' + u.supportNote + '</small></p>';
+        } else output.innerHTML = '<p class="notice">' + esc(task.cue) + (reading ? '' : '<small>' + u.supportNote + '</small>') + '</p>';
       } else if (key === 'choose') answer(choiceOrder[n]);
       else if (key === 'reveal') answer('', true);
       else if (key === 'pass') answer('', false, true);

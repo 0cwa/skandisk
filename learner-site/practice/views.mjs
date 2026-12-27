@@ -1,4 +1,4 @@
-import {audience, htmlLang, languages, meaning, nextGoal, normalized, notices, spelling, variants, wordTask} from './course.mjs';
+import {audience, htmlLang, languages, meaning, nextGoal, normalized, notices, spelling, variants, wordTask, readingDeck} from './course.mjs';
 import {DAY, activeSeconds, milestone, nextProbe, plan, probeGoals, probeSkills, probeWindow,
   rounds, skills, strong, studySummary} from './schedule.mjs';
 import {scenes} from './scenes.mjs';
@@ -63,7 +63,7 @@ export function views(data, locale, p, now = Date.now()) {
     '<label>' + label + '<select id="' + name + '" name="' + name + '">' + options(values, active) + '</select></label>';
 
   function header(view) {
-    const current = ({go: 'course', extend: 'course', hear: 'course', sounds: 'course', word: 'words', check: 'progress', placement: 'course'})[view] || view;
+    const current = ({read: 'course', go: 'course', extend: 'course', hear: 'course', sounds: 'course', word: 'words', check: 'progress', placement: 'course'})[view] || view;
     return '<div class="bar"><a href="#today" class="brand"><img src="../media/skandisk-emblem.svg" width="38" height="38" alt="">Skandisk</a>'
       + '<nav aria-label="' + u.navigation + '">' + ['today', 'course', 'words', 'progress', 'settings'].map(tab =>
         '<a href="#' + tab + '"' + (tab === current ? ' aria-current="page"' : '') + '>' + icon(tab) + u[tab] + '</a>').join('')
@@ -127,10 +127,24 @@ export function views(data, locale, p, now = Date.now()) {
       + '</section>' + (introduction ? '' : '<aside class="row minor"><strong>' + u.place + '</strong>' + link('placement', u.placeCta) + '</aside>');
   }
 
+  function reading(id) {
+    return Object.hasOwn(data.readings, id) && readingDeck(data.readings[id], lang, p.prefs.spelling);
+  }
+
+  function library() {
+    return link('course', '← ' + u.course) + title(u.practiceOnly, u.readReply, u.readLead)
+      + '<ol class="topics">' + Object.keys(data.readings).map(id => {
+        const item = reading(id);
+        return '<li><a href="#read/' + id + '"><span class="marker">' + icon('course')
+          + '</span><div><strong>' + esc(item.title) + '</strong><small>' + esc(item.lead)
+          + '</small></div>' + icon('arrow') + '</a></li>';
+      }).join('') + '</ol>';
+  }
+
   function path() {
     const groups = [0, 3, 7, 11, 16, order.length];
     return title(u.course, u.pathTitle, u.pathLead) + '<div class="actions">' + link('placement', u.placeCta + icon('arrow'))
-      + link('sounds', icon('play') + u.pronunciation) + link('hear/cafe', icon('play') + u.hearCafe) + '</div>'
+      + link('read', icon('course') + u.readReply) + link('sounds', icon('play') + u.pronunciation) + link('hear/cafe', icon('play') + u.hearCafe) + '</div>'
       + (p.history.length ? note(fill(u.oldCount, {count: p.history.length})) : '')
       + u.stages.map((label, index) => '<section class="section"><h2>' + label + '</h2>'
         + goals(order.slice(groups[index], groups[index + 1])) + '</section>').join('');
@@ -217,7 +231,7 @@ export function views(data, locale, p, now = Date.now()) {
   }
 
   return {u, lang, sk, date, number, title, player, phrases, listed, warning, header, footer,
-    grammar, today, path, words, list, word, planned, select, reminder, review, pending, upcoming, recommendations, extend};
+    grammar, today, path, library, reading, words, list, word, planned, select, reminder, review, pending, upcoming, recommendations, extend};
 }
 
 export function progressPage(v, p, locale, now) {

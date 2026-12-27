@@ -1,4 +1,7 @@
 export const ui = {
+  readReply: 'Læs og svar', revise: 'Ret mit svar',
+  readLead: 'Læs beskederne, besvar to spørgsmål og skriv et svar. Sammenlign med et eksempel, og ret dit svar hvis du vil.',
+  readDone: 'Dit svar er privat. Øvelsen ændrer hverken din plan for repetition eller dine huskeprøver.',
   title: 'Øv dig i Skandisk', skip: 'Gå til indholdet', navigation: 'Menu for øvelser',
   today: 'I dag', course: 'Kursus', words: 'Ord', progress: 'Fremskridt', settings: 'Indstillinger',
   guide: 'Læringsguide', sources: 'Kilder', online: 'Online', offline: 'Offline', offlineReady: 'Klar til brug offline',

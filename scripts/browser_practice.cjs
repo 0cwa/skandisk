@@ -686,6 +686,63 @@ async function languageJourneys() {
   const data = makeCatalog(await read('data/v2-dictionary.json'), await read('practice/data/evidence.json'),
     (await read('lessons-v2.json')).lessons);
 
+  const {readings} = await courseModule('readings');
+
+  async function exchange(lang, ui, sk, phone, prior) {
+    await visit('course');
+    await by('link', ui.readReply).click();
+    await wait(ui.readLead);
+    await fits();
+    const ids = Object.keys(readings);
+    const id = ids[(Object.keys(languages).indexOf(lang) + Number(phone)) % ids.length];
+    const story = readings[id], copy = story[lang];
+    const local = text => lang === 'project' ? sk(text) : text;
+    assert.equal(await page.locator('.topics a[href^="#read/"]').count(), ids.length);
+    await page.locator('a[href="#read/' + id + '"]').click();
+    const thread = async () => {
+      const lines = await page.locator('.thread p').allTextContents();
+      assert.deepEqual(lines, story.paragraphs.map(sk));
+    };
+    for (const [i, question] of copy.questions.entries()) {
+      await wait(local(question.prompt));
+      await thread();
+      assert.ok(!(await text()).includes(sk(story.model)));
+      if (!i) {
+        await action('hint');
+        await wait(local(question.cue));
+        if (lang === 'en') await screenshot('read-' + id + (phone ? '-phone' : '-desktop'));
+      }
+      await click(local(question.options[i === 0 ? 1 : 0]));
+      await wait(local(question.why));
+      await thread();
+      assert.ok(!(await text()).includes(sk(story.model)));
+      await action('next');
+    }
+    await wait(local(copy.reply));
+    await thread();
+    const draft = 'Private-' + lang + ' <test> &\n2';
+    await enter(draft);
+    await wait(ui.selfNote);
+    await wait(sk(story.model));
+    await thread();
+    for (const criterion of copy.criteria) await wait(local(criterion));
+    await fits();
+    await action('revise');
+    await page.locator('#response').waitFor();
+    assert.equal(await page.locator('#response').inputValue(), draft);
+    assert.deepEqual(await page.locator('.rubric li').allTextContents(), copy.criteria.map(local));
+    assert.ok(!(await text()).includes(sk(story.model)));
+    await enter(draft + '!');
+    await action('next');
+    await wait(ui.readDone);
+    assert.doesNotMatch(await text(), /Private-|0 \/ 0/);
+    await visit('settings');
+    const after = await exportFile();
+    assert.deepEqual(after.cards, prior.cards);
+    assert.deepEqual(after.study, prior.study);
+    assert.ok(!JSON.stringify(after).includes('Private-'));
+  }
+
   async function visit(name) {
     await page.evaluate(hash => { location.hash = hash; }, name);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -741,7 +798,7 @@ async function languageJourneys() {
       const mode = width === 375 ? 'a_o' : 'ae_oe';
       const sk = value => spelling(value, mode);
       const phone = width === 375;
-      await check(lang + ' · three goals, language-specific correction, perception and offline recovery at ' + width + 'px', async () => {
+      await check(lang + ' · three goals, language-specific correction, perception, reading and offline recovery at ' + width + 'px', async () => {
         await fresh({viewport: {width, height: 850}, hasTouch: phone});
         await page.goto(origin + '/?lang=' + lang + '&ortho=' + mode);
         const entry = page.locator('nav [data-locale-href="./practice/"][href*="ortho=' + mode + '"]');
@@ -892,6 +949,7 @@ async function languageJourneys() {
         await page.reload();
         await wait(ui.settingsTitle);
         await wait(ui.offlineReady);
+        await exchange(lang, ui, sk, phone, prior);
         await visit('hear/cafe');
         await action('hint');
         await wait(locale.course.cafe.lines[1]);
