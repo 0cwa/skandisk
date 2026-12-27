@@ -4,6 +4,9 @@
 // Controls such as «Installer», «Last ned» and «Legg til på hjemmeskjermen»
 // name browser actions. They are not vocabulary items or graded forms.
 export const ui = {
+  readReply: 'Les og svar', revise: 'Skriv igen',
+  readLead: 'Les samtalen. Svar på to spørgsmål og skriv et svar. Se på et eksempel og skriv igen hvis du vil.',
+  readDone: 'Bare du ser ditt svar. Denne opgaven endrer ikke din plan.',
   title: 'Øv på Skandisk', skip: 'Gå til innholdet', navigation: 'Velg hvor du vil øve',
   today: 'I dag', course: 'Kursus', words: 'Ord', progress: 'Framgang', settings: 'Valg',
   guide: 'Lær Skandisk', sources: 'Kilder', online: 'På nett', offline: 'Uten nett', offlineReady: 'Klar til bruk uten nett',
@@ -24,7 +27,7 @@ export const ui = {
   place: 'Kan du litt Skandisk?', placeCta: 'Finn mitt utgangspunkt', placeTitle: 'Hvor kan du starte?',
   placeIntro: 'Prøv tre samtaler uten leksjon først. Les, hør og skriv. Med tre korrekte svar uten hjelp i en samtale kan du gå videre til neste tema.',
   placeResult: 'Prøven er ferdig', placeResultBody: 'Du klaret alle tre deler i {count} av 3 temaer. De andre kan du øve på i kurset.',
-  placeRetry: 'Ta prøven igen', noAudioPlace: 'Lyd er av. Du kan lese og skrive, men du må også høre for at klare hele prøven.',
+  placeRetry: 'Ta prøven igen', noAudioPlace: 'Lyd er av. Du kan lese og skrive. For at klare et helt tema må du også høre.',
   hard: 'Prøv med mindre hjelp', exit: 'Ta en pause', step: 'Steg {now} av {total}', stepDone: 'Runden er ferdig',
   sessionHelp: 'Med hjelp', independent: 'Korrekt uten hjelp', missed: 'Prøv igen senere',
   summary: 'Du møter mønsteret igen. Steg med eksempel og svar du selv kontrollerer, telles for sig.',

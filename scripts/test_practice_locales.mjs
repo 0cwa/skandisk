@@ -310,6 +310,10 @@ for (const lang of selected) {
     for (const [id, scene] of Object.entries(data.scenes)) {
       const {transfer, challenge, ...before} = route.course[id];
       const sources = {...before, dialogue: scene.dialogue, tiles: scene.build, model: scene.model, reading: scene.reading};
+      for (const step of ['write', ...before.extra ? ['extra'] : []]) {
+        const task = sceneTask(data, locale, id, step);
+        sources[step + 'Solved'] = task.answers.map(value => task.passage[0].replace('___', value));
+      }
       for (const step of ['transfer', 'challenge']) {
         const {answers} = sceneTask(data, locale, id, step);
         for (const [key, source] of Object.entries(sources)) {

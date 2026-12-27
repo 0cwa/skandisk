@@ -2,7 +2,7 @@ import {scenes, probes} from './scenes.mjs';
 import {stages, placements} from './progress.mjs';
 import {rounds, skills, strong} from './schedule.mjs';
 
-export const languages = {en: 'English', sv: 'Svenska', da: 'Dansk', nb: 'Norsk (bokmål)'};
+export const languages = {en: 'English', sv: 'Svenska', da: 'Dansk', nb: 'Norsk (bokmål)', project: 'Skandisk'};
 export const htmlLang = lang => lang === 'project' ? 'x-skandisk' : lang;
 export const audience = lang => lang === 'nb' ? 'no' : lang;
 export const spelling = (text, set) => set === 'a_o'
@@ -97,7 +97,7 @@ export function phraseTasks(manifest, locale, id) {
     memory: '/' + clip.words.map(word => word.ipa).join(' ') + '/'}];
   if (id === 'cafe') {
     tasks.unshift({...choice(course.cafe.read), step: 'listen', skill: 'guided', id,
-      intro: ui.phraseIntro, phrases: manifest.cafeTurns, cue: course.cafe.cue,
+      intro: ui.phraseIntro, phrases: manifest.cafeTurns, cue: course.cafe.cue, targetOptions: locale.lang === 'project',
       lines: course.cafe.lines, reason: course.cafe.why[0]});
   }
   return tasks;
@@ -123,8 +123,10 @@ export function sceneTask(catalog, locale, id, step) {
   const s = scenes[id], c = locale.course[id];
   const base = {id, step, cue: c.cue, memory: c.memory, skill: 'write', kind: 'type'};
   switch (step) {
-    case 'read': return {...base, reason: c.why[0], skill: 'read', targetOptions: c.targetOptions, ...choice(c.read, s.dialogue), lines: c.lines};
-    case 'review': return {...base, reason: c.why[1], skill: 'read', ...choice(c.review, [s.reading])};
+    case 'read': return {...base, reason: c.why[0], skill: 'read', targetOptions: c.targetOptions || locale.lang === 'project',
+      ...choice(c.read, s.dialogue), lines: c.lines};
+    case 'review': return {...base, reason: c.why[1], skill: 'read', targetOptions: locale.lang === 'project',
+      ...choice(c.review, [s.reading])};
     case 'listen': return {...base, ...listening(catalog, s.audio, locale.ui, c)};
     case 'build': return {...base, kind: 'build', skill: 'guided', question: c.build,
       answers: [s.build], tokens: s.build.replace(/[,.!?]/gu, '').toLowerCase().split(' ')};

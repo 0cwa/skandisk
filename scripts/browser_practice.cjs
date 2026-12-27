@@ -710,7 +710,15 @@ async function languageJourneys() {
       if (!i) {
         await action('hint');
         await wait(local(question.cue));
-        if (lang === 'en') await screenshot('read-' + id + (phone ? '-phone' : '-desktop'));
+        if (lang === 'en' || lang === 'project') {
+          const skip = page.locator('#skip');
+          assert.equal(await skip.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+          await screenshot('read-' + id + (phone ? '-phone' : '-desktop') + (lang === 'en' ? '' : '-' + lang));
+          await skip.focus();
+          assert.equal(await skip.evaluate(el => getComputedStyle(el).clipPath), 'none');
+          await skip.press('Enter');
+          assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H1');
+        }
       }
       await click(local(question.options[i === 0 ? 1 : 0]));
       await wait(local(question.why));
@@ -953,7 +961,7 @@ async function languageJourneys() {
         await visit('hear/cafe');
         await action('hint');
         await wait(locale.course.cafe.lines[1]);
-        await click(locale.course.cafe.read[1]);
+        await click(lang === 'project' ? sk(locale.course.cafe.read[1]) : locale.course.cafe.read[1]);
         await wait(ui.rightHelp);
         await visit('progress');
         await fits();
@@ -973,7 +981,8 @@ async function languageJourneys() {
           await wait(ui.noAudioPlace);
           await action('begin');
           for (const goal of probeGoals) {
-            await click(sceneTask(data, locale, goal, 'review').answers[0]);
+            const review = sceneTask(data, locale, goal, 'review');
+            await click(review.targetOptions ? sk(review.answers[0]) : review.answers[0]);
             await action('next');
             await enter(sk(sceneTask(data, locale, goal, 'challenge').answers[0]));
             await action('next');

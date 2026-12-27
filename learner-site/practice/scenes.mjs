@@ -88,7 +88,7 @@ export const scenes = {
     lesson: 'possession', audio: 'c_87e12ff092',
     dialogue: ['Er det din bok?', 'Ja, det er min bok.', 'Og det er mitt hus.'],
     build: 'Det er mitt hus.', model: 'Det er min bok. Det er mitt hus.',
-    gap: 'Det er ___ bøker.', answer: '{c_4dd670873b.possessive_plural}',
+    gap: 'Her er ___ bøker.', answer: '{c_4dd670873b.possessive_plural}',
     transfer: 'Det er ditt hus.',
     reading: 'Bo, det er din bok. Det er mitt hus. Liv har to bøker.',
     challenge: 'Det er mine bøker.',

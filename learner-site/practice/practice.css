@@ -24,8 +24,8 @@ button:disabled {opacity:.65;cursor:default}
 button:hover,a:hover {color:var(--green)}
 :focus-visible {outline:3px solid #af442f;outline-offset:4px}
 main:focus,#results:focus {outline:0}
-#skip {position:fixed;left:1rem;top:-12rem;padding:.7rem 1rem;z-index:5;background:var(--cream)}
-#skip:focus {top:1rem}
+#skip {position:fixed;left:1rem;top:1rem;padding:.7rem 1rem;z-index:5;background:var(--cream)}
+#skip:not(:focus) {clip-path:inset(50%);pointer-events:none}
 #header {border-bottom:1px solid var(--line);background:var(--cream)}
 .bar {width:min(1120px,91%);display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:auto}
 #header .bar {padding-block:1.05rem}
