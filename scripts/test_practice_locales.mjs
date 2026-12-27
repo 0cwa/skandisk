@@ -54,6 +54,17 @@ for (const lang of selected) {
   const {ui} = await import('../learner-site/practice/locales/ui.' + lang + '.mjs');
   const route = await import('../learner-site/practice/locales/route.' + lang + '.mjs');
   const locale = combine(lang, route, ui, labels, lessons, lang === 'en' ? null : json('locales/lessons/skandisk-v2/' + lang + '.json'));
+  test(lang + ' keeps the paused tile exercise after an earlier writing success', () => {
+    for (const id of route.order) {
+      const p = newProgress();
+      const sequence = routeSteps(p, id, locale);
+      record(p, {skill: 'write', id, correct: true, helped: false, seconds: 5}, Date.UTC(2026, 9, 1));
+      p.goals[id] = {resume: 'build', advanced: false, completed: null, rounds: 0};
+      assert.deepEqual(routeSteps(p, id, locale), sequence, id);
+      p.goals[id].resume = null;
+      assert.ok(!routeSteps(p, id, locale).includes('build'));
+    }
+  });
   test(lang + ' contains all interface strings, course material and private check prompts', () => {
     copy(englishUI, ui, 'ui', lang);
     copy(english.course, route.course, 'course', lang);

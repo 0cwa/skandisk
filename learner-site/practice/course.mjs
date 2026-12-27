@@ -161,7 +161,10 @@ export function routeSteps(p, id, locale) {
   const sequence = c?.steps || (c?.extra ? [...stages.slice(0, 4), 'extra', ...stages.slice(4)] : stages);
   const steps = sequence.filter(step => {
     if (step === 'listen') return p.prefs.sound;
-    if (step === 'build') return !status?.advanced && !prior && !p.cards['write/' + id]?.streak;
+    // Some courses put writing before tiles. A correct gap should fade the
+    // tiles on a later visit, never remove the very step the learner paused.
+    if (step === 'build') return status?.resume === step ||
+      (!status?.advanced && !prior && !p.cards['write/' + id]?.streak);
     return true;
   });
   return steps.map(step => {

@@ -763,6 +763,35 @@ async function backupJourneys(fresh) {
   });
 }
 
+async function pausedTopic(fresh) {
+  await check('a Swedish writing success keeps the paused tiles, then respects disabled sound', async () => {
+    await fresh({serviceWorkers: 'block'});
+    await page.goto(origin + '/practice/?lang=sv#go/note');
+    await click('Nästa dag');
+    await action('next');
+    await enter('kommer');
+    await action('next');
+    await page.locator('#tiles').waitFor();
+    const prompt = await page.locator('main h1').innerText();
+    await page.locator('.exercise a[href="#today"]').click();
+    await page.locator('.hero a[href="#go/note"]').click();
+    await wait(prompt);
+    await page.reload();
+    await page.locator('#tiles').waitFor();
+    for (const word of ['i', 'morgen', 'kommer', 'jeg']) {
+      await page.locator('.tokens').getByRole('button', {name: word, exact: true}).press('Enter');
+    }
+    await page.keyboard.press('Enter');
+    await action('next');
+    await page.locator('#answer .player').waitFor();
+    await page.locator('nav a[href="#settings"]').click();
+    await page.locator('[name=sound]').uncheck();
+    await page.locator('nav a[href="#today"]').click();
+    await page.locator('.hero a[href="#go/note"]').click();
+    await page.locator('textarea#response').waitFor();
+  });
+}
+
 // Exercise the compiled language modules at real entry points. The English
 // journeys above use independently specified answers. Here we also verify
 // every registered route against the questions and keys its author supplied.
@@ -854,6 +883,7 @@ async function languageJourneys() {
   }
 
   await backupJourneys(fresh);
+  await pausedTopic(fresh);
   if (languages.sv) await check('the historical guide retains Swedish, completed lessons, learned words and quiz history', async () => {
     await fresh({});
     const records = {

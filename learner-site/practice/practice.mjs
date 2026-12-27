@@ -2,7 +2,7 @@ import {sceneTask, placementTask, probeTask, place, routeSteps, wordTask,
   wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants, teachingText} from './course.mjs';
 import {playPhrases, silence} from './offline.mjs';
 import {cardKey, observe, record, probeSkills} from './schedule.mjs';
-import {placements} from './progress.mjs';
+import {placements, stages} from './progress.mjs';
 import {scenes} from './scenes.mjs';
 import {button, esc, fill, icon, link, stats} from './views.mjs';
 
@@ -42,7 +42,15 @@ function contents(data, locale, p, view, kind, id, skill) {
       if (!Object.hasOwn(scenes, id)) return null;
       const steps = routeSteps(p, id, locale);
       const resume = p.goals[id]?.resume;
-      const index = steps.findIndex(step => canonicalStep(step) === resume);
+      let index = steps.findIndex(step => canonicalStep(step) === resume);
+      if (resume && index < 0) {
+        // Sound was disabled or the new language has no matching extra.
+        // Continue after listening, or at the first closing activity.
+        const order = locale.course[id].steps || stages;
+        index = steps.findIndex(step => resume === 'listen'
+          ? order.indexOf(canonicalStep(step)) > order.indexOf(resume)
+          : ['self', 'transfer'].includes(canonicalStep(step)));
+      }
       return {title: locale.course[id].title, tasks: steps.map(step => sceneTask(data, locale, id, step)),
         index: Math.max(0, index)};
     }
