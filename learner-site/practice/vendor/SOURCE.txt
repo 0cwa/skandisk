@@ -1,0 +1,11 @@
+ts-fsrs 5.4.2 (FSRS-6), Open Spaced Repetition, MIT. See ts-fsrs.LICENSE.
+https://github.com/open-spaced-repetition/ts-fsrs
+https://registry.npmjs.org/ts-fsrs/-/ts-fsrs-5.4.2.tgz
+npm pack --ignore-scripts ts-fsrs@5.4.2
+npm integrity sha512-z4qop4pzTcyTzuJ566d9EaX/4bZZzhYfeaPImfVr+xcYT65c5oBgFDijUhCE/D+C78eaolHIhKRZ04/RwF+v2g==
+package/dist/index.mjs copied intact to ts-fsrs.mjs
+SHA-256 ad4a4b3b7e259fcbf02764454c8f9db4ea3bf5aae2f473198129ecb7728f1a19
+package/LICENSE copied intact to ts-fsrs.LICENSE
+The browser bundle has no external imports. It installs its legacy Date helpers
+on the practice page only. The site and tests support Node 22. Version 6 of the
+npm package requires a newer runtime.
