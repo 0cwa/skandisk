@@ -201,8 +201,10 @@ export function studySummary(p, now) {
 
 export function milestone(p, goal) {
   const samples = p.study?.observations[goal] || {};
+  // An on-time month check can precede a late week check.
   const good = rounds.map(round => samples[round]).filter(sample =>
     sample?.length === probeSkills.length &&
-    sample.every(item => item.correct && !item.helped && !item.skipped));
+    sample.every(item => item.correct && !item.helped && !item.skipped))
+    .sort((a, b) => a.at(-1).at - b.at(-1).at);
   return good.find(sample => sample[0].at - good[0].at(-1).at >= DAY)?.at(-1) || null;
 }

@@ -155,6 +155,20 @@ test('opt-in first attempts separate holdouts, assistance, nonresponse, late rev
   assert.deepEqual(validated(p, catalog), p);
 });
 
+test('a late week check can confirm an earlier month success without counting as on time', () => {
+  for (const gap of [DAY - 1, DAY]) {
+    const p = newProgress();
+    startStudy(p, 'none', noon);
+    for (const [round, at] of [[0, noon], [30, noon + 30 * DAY], [7, noon + 30 * DAY + gap]]) {
+      probeSkills.forEach((_, i) => assert.ok(observe(p, 'hello', round, i, {...hit, correct: round !== 0}, at)));
+    }
+    assert.equal(milestone(p, 'hello'), gap < DAY ? null : p.study.observations.hello[7].at(-1));
+    const [, week, month] = studySummary(p, noon + 31 * DAY);
+    assert.ok(week.counts.every(c => c.correct === 0 && c.late === 1));
+    assert.ok(month.counts.every(c => c.correct === 1 && c.late === 0));
+  }
+});
+
 test('duplicate submissions, date rollover and damaged evidence cannot advance progress', () => {
   for (const correct of [true, false]) {
     const p = newProgress();
