@@ -36,6 +36,7 @@
   let copyKey = null;
   let loadFailed = false;
   let controller = null;
+  let loadedConcepts = null;
   let translationTimer;
   let composing = false;
   const formLanguages = ['sv', 'da', 'nb'];
@@ -47,7 +48,7 @@
   });
 
   const emergencyEnglish = {
-    'status.loading': 'Loading Skandisk v2 translation data…',
+    'status.loading': 'Loading translation data…',
     'status.ready': 'Pick a source language and enter text to start.',
     'status.changed': 'Updating the translation…',
     'error.bundle': 'Could not load the translation data. Reload the page to try again — your text is still in the box.',
@@ -62,32 +63,32 @@
     'result.unsupported': 'No matching words found',
     'result.summary': 'Matched words: {mapped}. Unmatched or ambiguous: {unresolved}.',
     'result.mapped': 'Suggested match',
-    'result.unknown': 'Not in v2 dictionary — left unchanged',
+    'result.unknown': 'Not in dictionary — left unchanged',
     'result.ambiguousSpan': 'Multiple meanings — left unchanged',
     'result.preserved': 'Kept as written',
     'evidence.meaning': 'Meaning',
-    'evidence.entry': 'Concept ID',
+    'evidence.entry': 'Entry ID',
     'evidence.intent': 'Meaning ID',
     'evidence.pos': 'Part of speech',
     'evidence.sourceSlot': 'Source form',
     'evidence.targetSlot': 'Target form',
-    'evidence.provenance': 'Source records & v2 metadata',
-    'evidence.machine': 'Skandisk v2 draft',
-    'evidence.none': 'No match found in the 3,226-concept v2 dictionary.',
+    'evidence.provenance': 'Source records & hashes',
+    'evidence.machine': 'Automated match',
+    'evidence.none': 'No match found for this word.',
     'evidence.count': 'Showing {shown} of {total} items.',
     'copy.success': 'Copied.',
     'copy.failure': 'Could not copy automatically. Select the text and copy it manually.',
-    'target.heading': 'Word lookup (v2)',
-    'target.warning': 'Looks up words, inflected forms, and phrases in the 3,226-concept Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed.',
+    'target.heading': 'Word lookup',
+    'target.warning': 'Looks up words, inflected forms, and phrases in the Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed.',
     'result.legend': 'Highlighted words were either unmatched or had more than one meaning. Check the breakdown below for options.',
     'evidence.description': "Dictionary matches don't read sentence context, so check other meanings below if a word looks off.",
-    'controlled.heading': 'Sentence result (v2)',
+    'controlled.heading': 'Sentence result',
     'controlled.warning': 'Experimental Skandisk v2 draft: handles common Scandinavian clause patterns (SVO, V2, yes/no and wh-questions, negation, modals, and perfect tense). Unsupported sentences stay untouched.',
     'controlled.draft': 'Matched supported sentence patterns',
     'controlled.partial': 'Partial draft — some sentences were left unchanged',
     'controlled.unsupported': 'No sentence matched a supported pattern',
     'controlled.summary': 'Drafted sentences: {drafted}. Left unchanged: {abstained}.',
-    'controlled.sentenceDraft': 'Matched a supported v2 pattern',
+    'controlled.sentenceDraft': 'Matched a supported pattern',
     'controlled.sentenceAbstained': 'Left unchanged',
     'controlled.legend': 'Highlighted sentences were skipped. See the breakdown below for why.',
     'controlled.evidenceDescription': 'Shows how each part of the sentence matched, plus other dictionary matches.',
@@ -100,12 +101,12 @@
     'reason.protected': 'This sentence contains a link, number, email, or code, so it was left untouched.',
     'reason.punctuation': 'This punctuation or sentence type is not supported in sentence mode.',
     'reason.shape': 'This word order or clause shape is not supported in sentence mode.',
-    'reason.unknown': 'At least one word in this sentence is not in the v2 dictionary yet.',
+    'reason.unknown': 'At least one word in this sentence is not in the supported vocabulary yet.',
     'reason.ambiguity': 'More than one grammar reading is possible, so this sentence was skipped.',
     'reason.predicate': 'This verb or sentence pattern is not supported in sentence mode yet.',
     'reason.fallback': 'This sentence does not match a supported rule.',
     'slot.subject': 'Subject', 'slot.predicate': 'Verb', 'slot.negation': 'Negation',
-    'slot.time': 'Time / place', 'slot.object': 'Object / complement', 'slot.wh': 'Question word',
+    'slot.time': 'Time phrase', 'slot.object': 'Object', 'slot.wh': 'Question word',
     'slot.subordinator': 'Subordinator', 'slot.fallback': 'Grammar role',
   };
 
@@ -113,8 +114,12 @@
     if (controller) {
       try { return controller.message(key, params); } catch { /* fall back to emergencyEnglish */ }
     }
+    let fallbackText = emergencyEnglish[key] || '';
+    if (key === 'target.warning' && loadedConcepts) {
+      fallbackText = `Looks up words, inflected forms, and phrases in the ${number(loadedConcepts)}-concept Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed.`;
+    }
     return {
-      text: (emergencyEnglish[key] || '').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name])),
+      text: fallbackText.replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (_, name) => String(params[name])),
       lang: 'en', fallback: true, status: 'source',
     };
   }
@@ -518,7 +523,9 @@
 
   async function initialize() {
     async function loadJson(path) {
-      const response = await fetch(path);
+      const ver = document.documentElement?.dataset?.assetVersion || '';
+      const url = window.UscanLocalization?.assetUrl ? window.UscanLocalization.assetUrl(path, ver) : path;
+      const response = await fetch(url);
       if (!response.ok) throw new Error('Translation data unavailable');
       return response.json();
     }
@@ -531,6 +538,7 @@
     label(document.querySelector('#input-limit'), 'source.limit', {max: number(MAX)});
     try {
       const bundle = await loadJson('./data/v2-translation.json');
+      loadedConcepts = bundle?.stats?.concepts || bundle?.concepts?.length || null;
       translator = window.UscanV2Translation.createTranslator(bundle);
       source.querySelector('[value="en"]').disabled = false;
       renderMode();

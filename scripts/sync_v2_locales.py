@@ -14,20 +14,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "learner-site" / "locales" / "catalog.json"
+V2_DICT_PATH = ROOT / "learner-site" / "data" / "v2-dictionary.json"
 
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def format_concepts(locale: str, count: int) -> str:
+    formatted = f"{count:,}"
+    if locale == "da":
+        return formatted.replace(",", ".")
+    if locale in ("sv", "nb", "project"):
+        return formatted.replace(",", " ")
+    return formatted
+
+
 # Updates to existing English + all 4 target locales where wording changed for v2 or had 0.2 drift.
 UPDATED_MESSAGES: dict[str, dict[str, str]] = {
     "page.intro": {
-        "en": "Translate words, inflected forms, and controlled Scandinavian sentences from Swedish, Danish, Norwegian Bokmål, or English using the 3,226-concept Skandisk v2 dictionary.",
-        "sv": "Översätt ord, böjda former och kontrollerade skandinaviska meningar från svenska, danska, norskt bokmål eller engelska med Skandisk v2-ordboken (3 226 begrepp).",
-        "da": "Oversæt ord, bøjede former og kontrollerede skandinaviske sætninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordbogen (3.226 begreber).",
-        "nb": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (3 226 begreper).",
-        "project": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (3 226 begreper).",
+        "en": "Translate words, inflected forms, and controlled Scandinavian sentences from Swedish, Danish, Norwegian Bokmål, or English using the __CONCEPTS__-concept Skandisk v2 dictionary.",
+        "sv": "Översätt ord, böjda former och kontrollerade skandinaviska meningar från svenska, danska, norskt bokmål eller engelska med Skandisk v2-ordboken (__CONCEPTS__ begrepp).",
+        "da": "Oversæt ord, bøjede former og kontrollerede skandinaviske sætninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordbogen (__CONCEPTS__ begreber).",
+        "nb": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (__CONCEPTS__ begreper).",
+        "project": "Oversett ord, bøyde former og kontrollerte skandinaviske setninger fra svensk, dansk, norsk bokmål eller engelsk med Skandisk v2-ordboken (__CONCEPTS__ begreper).",
     },
     "controlled.warning": {
         "en": "Experimental Skandisk v2 draft: handles common Scandinavian clause patterns (SVO, V2, yes/no and wh-questions, negation, modals, and perfect tense). Unsupported sentences stay untouched.",
@@ -37,11 +47,11 @@ UPDATED_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Eksperimentelt Skandisk v2-utkast: klarer vanlige skandinaviske setningsmønster (SVO, V2, ja/nej- og spørsmål, nektelse, modalverb og perfektum). Setninger utenfor mønstrene forblir uendret.",
     },
     "target.warning": {
-        "en": "Looks up words, inflected forms, and phrases in the 3,226-concept Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed.",
-        "sv": "Slår upp ord, böjda former och uttryck i Skandisk v2-ordboken (3 226 begrepp) utan meningsgrammatik. Okända eller flertydiga ord lämnas som skrivna.",
-        "da": "Slår ord, bøjede former og udtryk op i Skandisk v2-ordbogen (3.226 begreber) uden sætningsgrammatik. Ukendte eller flertydige ord bliver stående.",
-        "nb": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (3 226 begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet.",
-        "project": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (3 226 begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet.",
+        "en": "Looks up words, inflected forms, and phrases in the __CONCEPTS__-concept Skandisk v2 dictionary without sentence grammar. Unknown or ambiguous words stay as typed.",
+        "sv": "Slår upp ord, böjda former och uttryck i Skandisk v2-ordboken (__CONCEPTS__ begrepp) utan meningsgrammatik. Okända eller flertydiga ord lämnas som skrivna.",
+        "da": "Slår ord, bøjede former og udtryk op i Skandisk v2-ordbogen (__CONCEPTS__ begreber) uden sætningsgrammatik. Ukendte eller flertydige ord bliver stående.",
+        "nb": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (__CONCEPTS__ begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet.",
+        "project": "Slår opp ord, bøyde former og uttrykk i Skandisk v2-ordboken (__CONCEPTS__ begreper) uten setningsgrammatikk. Ukjente eller flertydige ord blir stående som skrevet.",
     },
     "footer.scope": {
         "en": "Experimental Skandisk v2 translator.",
@@ -51,11 +61,11 @@ UPDATED_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Eksperimentell Skandisk v2-oversetter.",
     },
     "learner.home.intro": {
-        "en": "Grammar lessons, a searchable 3,226-concept v2 dictionary, Piper TTS audio, a v2 translator, and Anki decks for a shared language built from Swedish, Danish, and Norwegian.",
-        "sv": "Grammatiklektioner, en sökbar v2-ordbok med 3 226 begrepp, Piper TTS-ljud, en v2-översättare och Anki-kortlekar för ett gemensamt språk byggt på svenska, danska och norska.",
-        "da": "Grammatiklektioner, en søgbar v2-ordbog med 3.226 begreber, Piper TTS-lyd, en v2-oversætter og Anki-kort til et fælles sprog bygget på svensk, dansk og norsk.",
-        "nb": "Grammatikkleksjoner, en søkbar v2-ordbok med 3 226 begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk.",
-        "project": "Grammatikkleksjoner, en søkbar v2-ordbok med 3 226 begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk.",
+        "en": "Grammar lessons, a searchable __CONCEPTS__-concept v2 dictionary, Piper TTS audio, a v2 translator, and Anki decks for a shared language built from Swedish, Danish, and Norwegian.",
+        "sv": "Grammatiklektioner, en sökbar v2-ordbok med __CONCEPTS__ begrepp, Piper TTS-ljud, en v2-översättare och Anki-kortlekar för ett gemensamt språk byggt på svenska, danska och norska.",
+        "da": "Grammatiklektioner, en søgbar v2-ordbog med __CONCEPTS__ begreber, Piper TTS-lyd, en v2-oversætter og Anki-kort til et fælles sprog bygget på svensk, dansk og norsk.",
+        "nb": "Grammatikkleksjoner, en søkbar v2-ordbok med __CONCEPTS__ begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk.",
+        "project": "Grammatikkleksjoner, en søkbar v2-ordbok med __CONCEPTS__ begreper, Piper TTS-lyd, en v2-oversetter og Anki-kort for et felles språk bygd på svensk, dansk og norsk.",
     },
     "learner.sounds.vowelDetails": {
         "en": "Watch tongue position (front vs. back) and lip rounding. Both å æ ø and å ä ö represent the same Skandisk v2 vowel sounds.",
@@ -189,18 +199,18 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "{count} begreper",
     },
     "learner.home.v2PracticeCopy": {
-        "en": "Download the Skandisk v2 Anki deck (3,226 concepts with embedded Piper TTS audio, full inflections, and false-friend notes), or grab the .tsv / .jsonl.gz files.",
-        "sv": "Ladda ner Skandisk v2 Anki-kortleken (3 226 begrepp med inbäddat Piper TTS-ljud, fullständiga böjningar och varningar för falska vänner), eller hämta .tsv- och .jsonl.gz-filerna.",
-        "da": "Download Skandisk v2 Anki-sættet (3.226 begreber med indlejret Piper TTS-lyd, fulde bøjninger og noter om falske venner), eller hent .tsv- og .jsonl.gz-filerne.",
-        "nb": "Last ned Skandisk v2 Anki-kortstokken (3 226 begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene.",
-        "project": "Last ned Skandisk v2 Anki-kortene (3 226 begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene.",
+        "en": "Download the Skandisk v2 Anki deck (__CONCEPTS__ concepts with embedded Piper TTS audio, full inflections, and false-friend notes), or grab the .tsv / .jsonl.gz files.",
+        "sv": "Ladda ner Skandisk v2 Anki-kortleken (__CONCEPTS__ begrepp med inbäddat Piper TTS-ljud, fullständiga böjningar och varningar för falska vänner), eller hämta .tsv- och .jsonl.gz-filerna.",
+        "da": "Download Skandisk v2 Anki-sættet (__CONCEPTS__ begreber med indlejret Piper TTS-lyd, fulde bøjninger og noter om falske venner), eller hent .tsv- og .jsonl.gz-filerne.",
+        "nb": "Last ned Skandisk v2 Anki-kortstokken (__CONCEPTS__ begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene.",
+        "project": "Last ned Skandisk v2 Anki-kortene (__CONCEPTS__ begreper med innebygd Piper TTS-lyd, fulle bøyninger og merknader om falske venner), eller hent .tsv- og .jsonl.gz-filene.",
     },
     "learner.words.v2NoticeTitle": {
-        "en": "New — Skandisk v2 Dictionary (3,226 concepts):",
-        "sv": "Nytt — Skandisk v2-ordbok (3 226 begrepp):",
-        "da": "Nyt — Skandisk v2-ordbog (3.226 begreber):",
-        "nb": "Nytt — Skandisk v2-ordbok (3 226 begreper):",
-        "project": "Nytt — Skandisk v2-ordbok (3 226 begreper):",
+        "en": "New — Skandisk v2 Dictionary (__CONCEPTS__ concepts):",
+        "sv": "Nytt — Skandisk v2-ordbok (__CONCEPTS__ begrepp):",
+        "da": "Nyt — Skandisk v2-ordbog (__CONCEPTS__ begreber):",
+        "nb": "Nytt — Skandisk v2-ordbok (__CONCEPTS__ begreper):",
+        "project": "Nytt — Skandisk v2-ordbok (__CONCEPTS__ begreper):",
     },
     "learner.words.v2NoticeBody": {
         "en": "Full inflections, Norwegian-anchored clear IPA, Piper audio, å æ ø / å ä ö toggle, and false-friend warnings for English, Danish, Swedish, and Norwegian speakers.",
@@ -231,11 +241,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Åpne v2-ordboken →",
     },
     "learner.sounds.v2Intro": {
-        "en": "Skandisk v2 Norwegian-anchored clear IPA guide, 3,226 Piper TTS clips, and Swedish, Danish, and Norwegian voice comparisons.",
-        "sv": "Skandisk v2:s norskförankrade tydliga IPA-guide, 3 226 Piper TTS-klipp samt svenska, danska och norska röstjämförelser.",
-        "da": "Skandisk v2's norskforankrede tydelige IPA-guide, 3.226 Piper TTS-klip samt svenske, danske og norske stemmesammenligninger.",
-        "nb": "Skandisk v2s norskforankrede tydelige IPA-guide, 3 226 Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger.",
-        "project": "Skandisk v2s norskforankrede tydelige IPA-guide, 3 226 Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger.",
+        "en": "Skandisk v2 Norwegian-anchored clear IPA guide, __CONCEPTS__ Piper TTS clips, and Swedish, Danish, and Norwegian voice comparisons.",
+        "sv": "Skandisk v2:s norskförankrade tydliga IPA-guide, __CONCEPTS__ Piper TTS-klipp samt svenska, danska och norska röstjämförelser.",
+        "da": "Skandisk v2's norskforankrede tydelige IPA-guide, __CONCEPTS__ Piper TTS-klip samt svenske, danske og norske stemmesammenligninger.",
+        "nb": "Skandisk v2s norskforankrede tydelige IPA-guide, __CONCEPTS__ Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger.",
+        "project": "Skandisk v2s norskforankrede tydelige IPA-guide, __CONCEPTS__ Piper TTS-klipp samt svenske, danske og norske stemmesammenligninger.",
     },
     "learner.sounds.v2GuideHeading": {
         "en": "How Skandisk v2 sounds",
@@ -329,11 +339,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Last ned Skandisk v2 Anki-kortene (med innebygd Piper-lyd) eller hent v2-ordlisten og de strukturerte utgivelsesfilene.",
     },
     "learner.downloads.v2SectionHeading": {
-        "en": "Skandisk v2 (3,226 concepts · current release)",
-        "sv": "Skandisk v2 (3 226 begrepp · aktuell utgåva)",
-        "da": "Skandisk v2 (3.226 begreber · aktuel udgave)",
-        "nb": "Skandisk v2 (3 226 begreper · gjeldende utgave)",
-        "project": "Skandisk v2 (3 226 begreper · nåværende utgave)",
+        "en": "Skandisk v2 (__CONCEPTS__ concepts · current release)",
+        "sv": "Skandisk v2 (__CONCEPTS__ begrepp · aktuell utgåva)",
+        "da": "Skandisk v2 (__CONCEPTS__ begreber · aktuel udgave)",
+        "nb": "Skandisk v2 (__CONCEPTS__ begreper · gjeldende utgave)",
+        "project": "Skandisk v2 (__CONCEPTS__ begreper · nåværende utgave)",
     },
     "learner.downloads.v2SectionBody": {
         "en": "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind recheck at {errors}/{rows} = {auditPct}%). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners.",
@@ -341,6 +351,13 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "da": "Fuld v2-ordbog ({sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde {round} af uafhængig genkontrol af samme stikprøve med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske udkast og endnu ikke valideret af modersmålstalere.",
         "nb": "Full v2-ordbok ({sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere.",
         "project": "Full v2-ordbok ({sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere.",
+    },
+    "learner.downloads.v2SectionBodyFresh": {
+        "en": "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind review at {errors}/{rows} = {auditPct}%). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners.",
+        "sv": "Fullständig v2-ordbok ({sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; godkänd i omgång {round} av oberoende blind granskning med {errors}/{rows} = {auditPct} %). Betydelser, IPA och Piper TTS-ljud är automatiska utkast och ännu inte granskade av modersmålstalare.",
+        "da": "Fuld v2-ordbog ({sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde {round} af uafhængig blind gennemgang med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske udkast og endnu ikke valideret af modersmålstalere.",
+        "nb": "Full v2-ordbok ({sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av uavhengig blind gjennomgang med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere.",
+        "project": "Full v2-ordbok ({sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av uavhengig blind gjennomgang med {errors}/{rows} = {auditPct} %). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere.",
     },
     "learner.downloads.v2RecommendedKind": {
         "en": "Recommended · Spaced repetition",
@@ -357,11 +374,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Skandisk v2 Anki-kort",
     },
     "learner.downloads.v2AnkiDesc": {
-        "en": "All 3,226 v2 concepts with embedded Piper TTS MP3 audio, å æ ø & å ä ö spellings, full inflections, IPA, and en/da/sv/no false-friend notes.",
-        "sv": "Alla 3 226 v2-begrepp med inbäddat Piper TTS MP3-ljud, stavning med å æ ø och å ä ö, fullständiga böjningar, IPA samt varningar för falska vänner (en/da/sv/no).",
-        "da": "Alle 3.226 v2-begreber med indlejret Piper TTS MP3-lyd, stavning med å æ ø og å ä ö, fulde bøjninger, IPA samt noter om falske venner (en/da/sv/no).",
-        "nb": "Alle 3 226 v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no).",
-        "project": "Alle 3 226 v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no).",
+        "en": "All __CONCEPTS__ v2 concepts with embedded Piper TTS MP3 audio, å æ ø & å ä ö spellings, full inflections, IPA, and en/da/sv/no false-friend notes.",
+        "sv": "Alla __CONCEPTS__ v2-begrepp med inbäddat Piper TTS MP3-ljud, stavning med å æ ø och å ä ö, fullständiga böjningar, IPA samt varningar för falska vänner (en/da/sv/no).",
+        "da": "Alle __CONCEPTS__ v2-begreber med indlejret Piper TTS MP3-lyd, stavning med å æ ø og å ä ö, fulde bøjninger, IPA samt noter om falske venner (en/da/sv/no).",
+        "nb": "Alle __CONCEPTS__ v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no).",
+        "project": "Alle __CONCEPTS__ v2-begreper med innebygd Piper TTS MP3-lyd, staving med å æ ø og å ä ö, fulle bøyninger, IPA samt merknader om falske venner (en/da/sv/no).",
     },
     "learner.downloads.v2AnkiBtn": {
         "en": "Download v2 .apkg ↓",
@@ -378,11 +395,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Skandisk v2-ordliste (.tsv)",
     },
     "learner.downloads.v2TsvDesc": {
-        "en": "Tab-separated table of all 3,226 concepts for spreadsheets or your own flashcard tools.",
-        "sv": "Tabbseparerad tabell med alla 3 226 begrepp för kalkylblad eller egna flashcard-verktyg.",
-        "da": "Tabulatorsepareret tabel med alle 3.226 begreber til regneark eller egne flashcard-værktøjer.",
-        "nb": "Tabulatorseparert tabell med alle 3 226 begreper for regneark eller egne øvingsverktøy.",
-        "project": "Tabulatorseparert tabell med alle 3 226 begreper for regneark eller egne øvingsverktøy.",
+        "en": "Tab-separated table of all __CONCEPTS__ concepts for spreadsheets or your own flashcard tools.",
+        "sv": "Tabbseparerad tabell med alla __CONCEPTS__ begrepp för kalkylblad eller egna flashcard-verktyg.",
+        "da": "Tabulatorsepareret tabel med alle __CONCEPTS__ begreber til regneark eller egne flashcard-værktøjer.",
+        "nb": "Tabulatorseparert tabell med alle __CONCEPTS__ begreper for regneark eller egne øvingsverktøy.",
+        "project": "Tabulatorseparert tabell med alle __CONCEPTS__ begreper for regneark eller egne øvingsverktøy.",
     },
     "learner.downloads.v2TsvBtn": {
         "en": "Download v2 .tsv ↓",
@@ -440,12 +457,19 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "nb": "Byggsammendrag & kvittering fra ny kontroll av samme utvalg runde {round} (.json) ↓",
         "project": "Byggsammendrag og kvittering fra ny kontroll av samme utvalg runde {round} (.json) ↓",
     },
+    "learner.downloads.v2LinkSummaryFresh": {
+        "en": "Build summary & Round {round} blind review receipt (.json) ↓",
+        "sv": "Byggsammanfattning & kvitto från blind granskning omgång {round} (.json) ↓",
+        "da": "Byggeoversigt & kvittering fra blind gennemgang runde {round} (.json) ↓",
+        "nb": "Byggsammendrag & kvittering fra blind gjennomgang runde {round} (.json) ↓",
+        "project": "Byggsammendrag og kvittering fra blind gjennomgang runde {round} (.json) ↓",
+    },
     "learner.downloads.v2LinkAudioManifest": {
-        "en": "Piper TTS MP3 audio manifest (.json, 3,226 clips) ↓",
-        "sv": "Piper TTS MP3-ljudmanifest (.json, 3 226 klipp) ↓",
-        "da": "Piper TTS MP3-lydmanifest (.json, 3.226 klip) ↓",
-        "nb": "Piper TTS MP3-lydmanifest (.json, 3 226 klipp) ↓",
-        "project": "Piper TTS MP3-lydmanifest (.json, 3 226 klipp) ↓",
+        "en": "Piper TTS MP3 audio manifest (.json, __CONCEPTS__ clips) ↓",
+        "sv": "Piper TTS MP3-ljudmanifest (.json, __CONCEPTS__ klipp) ↓",
+        "da": "Piper TTS MP3-lydmanifest (.json, __CONCEPTS__ klip) ↓",
+        "nb": "Piper TTS MP3-lydmanifest (.json, __CONCEPTS__ klipp) ↓",
+        "project": "Piper TTS MP3-lydmanifest (.json, __CONCEPTS__ klipp) ↓",
     },
     "learner.downloads.legacyHeading": {
         "en": "Legacy 0.4 preview & upgrade decks",
@@ -462,11 +486,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Beholdt for brukere som oppgraderer en tidligere Skandisk 0.1- eller 0.2-kortstokk i Anki.",
     },
     "learner.about.intro": {
-        "en": "Skandisk v2 (3,226 concepts)",
-        "sv": "Skandisk v2 (3 226 begrepp)",
-        "da": "Skandisk v2 (3.226 begreber)",
-        "nb": "Skandisk v2 (3 226 begreper)",
-        "project": "Skandisk v2 (3 226 begreper)",
+        "en": "Skandisk v2 (__CONCEPTS__ concepts)",
+        "sv": "Skandisk v2 (__CONCEPTS__ begrepp)",
+        "da": "Skandisk v2 (__CONCEPTS__ begreber)",
+        "nb": "Skandisk v2 (__CONCEPTS__ begreper)",
+        "project": "Skandisk v2 (__CONCEPTS__ begreper)",
     },
     "learner.about.v2EditionDesc": {
         "en": "Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind recheck at {errors}/{rows} = {auditPct}%) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users.",
@@ -474,6 +498,13 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "da": "Skandisk v2 ({count} begreber; {sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde {round} af uafhængig genkontrol af samme stikprøve med {errors}/{rows} = {auditPct} %) er den aktuelle udgave på hele siden. Både å æ ø og å ä ö er ligestillet overalt. Ældre 0.4-sæt findes stadig under Downloads til tidligere Anki-brugere.",
         "nb": "Skandisk v2 ({count} begreper; {sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %) er den gjeldende utgaven på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kortstokker ligger fortsatt under Nedlastinger for tidligere Anki-brukere.",
         "project": "Skandisk v2 ({count} begreper; {sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {auditPct} %) er nåværende utgave på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kort ligger ennå under Nedlastinger for tidligere Anki-brukere.",
+    },
+    "learner.about.v2EditionDescFresh": {
+        "en": "Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind review at {errors}/{rows} = {auditPct}%) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users.",
+        "sv": "Skandisk v2 ({count} begrepp; {sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; godkänd i omgång {round} av oberoende blind granskning med {errors}/{rows} = {auditPct} %) är den aktuella utgåvan på hela webbplatsen. Både å æ ø och å ä ö godkänns överallt. Äldre 0.4-kortlekar finns kvar under Nedladdningar för tidigare Anki-användare.",
+        "da": "Skandisk v2 ({count} begreber; {sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; bestod runde {round} af uafhængig blind gennemgang med {errors}/{rows} = {auditPct} %) er den aktuelle udgave på hele siden. Både å æ ø og å ä ö er ligestillet overalt. Ældre 0.4-sæt findes stadig under Downloads til tidligere Anki-brugere.",
+        "nb": "Skandisk v2 ({count} begreper; {sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av uavhengig blind gjennomgang med {errors}/{rows} = {auditPct} %) er den gjeldende utgaven på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kortstokker ligger fortsatt under Nedlastinger for tidligere Anki-brukere.",
+        "project": "Skandisk v2 ({count} begreper; {sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; besto runde {round} av uavhengig blind gjennomgang med {errors}/{rows} = {auditPct} %) er nåværende utgave på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kort ligger ennå under Nedlastinger for tidligere Anki-brukere.",
     },
     "learner.about.v2SourcesIntro": {
         "en": "Skandisk v2 dictionary files, Anki deck, Piper audio manifest, and audit receipts are published under downloads/v2/ alongside legacy 0.4 upgrade archives.",
@@ -489,12 +520,19 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "nb": "Skandisk v2 bygg- & ny kontroll av samme utvalgoversikt (runde {round})",
         "project": "Skandisk v2 bygg- og ny kontroll av samme utvalgoversikt (runde {round})",
     },
+    "learner.about.v2SummaryLinkFresh": {
+        "en": "Skandisk v2 build & Round {round} blind review summary",
+        "sv": "Skandisk v2 bygg- & blind granskningsöversikt (omgång {round})",
+        "da": "Skandisk v2 bygge- & blind gennemgangsoversigt (runde {round})",
+        "nb": "Skandisk v2 bygg- & blind gjennomgangsoversikt (runde {round})",
+        "project": "Skandisk v2 bygg- og blind gjennomgangsoversikt (runde {round})",
+    },
     "learner.about.v2AudioManifestLink": {
-        "en": "Skandisk v2 Piper audio manifest (3,226 clips)",
-        "sv": "Skandisk v2 Piper-ljudmanifest (3 226 klipp)",
-        "da": "Skandisk v2 Piper-lydmanifest (3.226 klip)",
-        "nb": "Skandisk v2 Piper-lydmanifest (3 226 klipp)",
-        "project": "Skandisk v2 Piper-lydmanifest (3 226 klipp)",
+        "en": "Skandisk v2 Piper audio manifest (__CONCEPTS__ clips)",
+        "sv": "Skandisk v2 Piper-ljudmanifest (__CONCEPTS__ klipp)",
+        "da": "Skandisk v2 Piper-lydmanifest (__CONCEPTS__ klip)",
+        "nb": "Skandisk v2 Piper-lydmanifest (__CONCEPTS__ klipp)",
+        "project": "Skandisk v2 Piper-lydmanifest (__CONCEPTS__ klipp)",
     },
     "learner.about.v2DictJsonLink": {
         "en": "Skandisk v2 dictionary (JSON)",
@@ -702,11 +740,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "v2-ordbok · Skandisk",
     },
     "v2dict.metaDescription": {
-        "en": "Search the Skandisk v2 dictionary: 3,226 concepts with full inflections, Norwegian-anchored IPA, Piper audio, å æ ø / å ä ö equivalence, and false-friend warnings.",
-        "sv": "Sök i Skandisk v2-ordboken: 3 226 begrepp med fullständiga böjningar, norskförankrad IPA, Piper-ljud, å æ ø / å ä ö och varningar för falska vänner.",
-        "da": "Søg i Skandisk v2-ordbogen: 3.226 begreber med fulde bøjninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mod falske venner.",
-        "nb": "Søk i Skandisk v2-ordboken: 3 226 begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner.",
-        "project": "Søk i Skandisk v2-ordboken: 3 226 begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner.",
+        "en": "Search the Skandisk v2 dictionary: __CONCEPTS__ concepts with full inflections, Norwegian-anchored IPA, Piper audio, å æ ø / å ä ö equivalence, and false-friend warnings.",
+        "sv": "Sök i Skandisk v2-ordboken: __CONCEPTS__ begrepp med fullständiga böjningar, norskförankrad IPA, Piper-ljud, å æ ø / å ä ö och varningar för falska vänner.",
+        "da": "Søg i Skandisk v2-ordbogen: __CONCEPTS__ begreber med fulde bøjninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mod falske venner.",
+        "nb": "Søk i Skandisk v2-ordboken: __CONCEPTS__ begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner.",
+        "project": "Søk i Skandisk v2-ordboken: __CONCEPTS__ begreper med fulle bøyninger, norskforankret IPA, Piper-lyd, å æ ø / å ä ö og advarsler mot falske venner.",
     },
     "v2dict.eyebrow": {
         "en": "Skandisk v2 release dictionary",
@@ -772,11 +810,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Felles for SV / DA / NO ({shared})",
     },
     "v2dict.statTop100": {
-        "en": "Top-100 everyday coverage",
-        "sv": "Täckning av topp 100 vardagsord",
-        "da": "Dækning af top-100 hverdagsord",
-        "nb": "Dekning av topp 100 hverdagsord",
-        "project": "Dekning av topp 100 hverdagsord",
+        "en": "Top-100 frequency proxy coverage",
+        "sv": "Täckning av topp 100 (frekvensproxy)",
+        "da": "Dækning af top-100 (frekvensproxy)",
+        "nb": "Dekning av topp 100 (frekvensproxy)",
+        "project": "Dekning av topp 100 (frekvensproxy)",
     },
     "v2dict.statMissing": {
         "en": "Missing inflections & IPA",
@@ -786,11 +824,18 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Manglende bøyninger og IPA",
     },
     "v2dict.statAudit": {
-        "en": "Independent blind recheck ({errors}/{rows} PASS)",
-        "sv": "Oberoende omgranskning av samma urval ({errors}/{rows} GODKÄND)",
-        "da": "Uafhængig genkontrol af samme stikprøve ({errors}/{rows} BESTÅET)",
-        "nb": "Ny uavhengig kontroll av samme utvalg ({errors}/{rows} BESTÅTT)",
-        "project": "Ny uavhengig kontroll av samme utvalg ({errors}/{rows} BESTÅTT)",
+        "en": "Round {round} blind recheck ({errors}/{rows} PASS)",
+        "sv": "Omgång {round} blind omgranskning ({errors}/{rows} GODKÄND)",
+        "da": "Runde {round} blind genkontrol ({errors}/{rows} BESTÅET)",
+        "nb": "Runde {round} ny blind kontroll ({errors}/{rows} BESTÅTT)",
+        "project": "Runde {round} ny blind kontroll ({errors}/{rows} BESTÅTT)",
+    },
+    "v2dict.statAuditFresh": {
+        "en": "Round {round} independent blind review ({errors}/{rows} PASS)",
+        "sv": "Omgång {round} oberoende blind granskning ({errors}/{rows} GODKÄND)",
+        "da": "Runde {round} uafhængig blind gennemgang ({errors}/{rows} BESTÅET)",
+        "nb": "Runde {round} uavhengig blind gjennomgang ({errors}/{rows} BESTÅTT)",
+        "project": "Runde {round} uavhengig blind gjennomgang ({errors}/{rows} BESTÅTT)",
     },
     "v2dict.statConflicts": {
         "en": "Entries with speaker conflict notes",
@@ -807,11 +852,18 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Utkastmerknad:",
     },
     "v2dict.draftNoticeBody": {
-        "en": "Skandisk v2 sense choices are automated drafts (cross-checked by an independent blind recheck at {errors}/{rows} = {pct}% against a 5% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.",
-        "sv": "Betydelsevalen i Skandisk v2 är automatiska utkast (kontrollerade i en oberoende omgranskning av samma urval med {errors}/{rows} = {pct} % mot en 5 %-gräns). Former, böjningar, IPA och Piper-ljud har ännu inte granskats av modersmålstalare.",
-        "da": "Betydningsvalgene i Skandisk v2 er automatiske udkast (kontrolleret i en uafhængig genkontrol af samme stikprøve med {errors}/{rows} = {pct} % mod en 5 %-grænse). Former, bøjninger, IPA og Piper-lyd er endnu ikke valideret af modersmålstalere.",
-        "nb": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {pct} % mot en 5 %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere.",
-        "project": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en ny uavhengig kontroll av samme utvalg med {errors}/{rows} = {pct} % mot en 5 %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere.",
+        "en": "Skandisk v2 sense choices are automated drafts (cross-checked by Round {round} independent blind recheck at {errors}/{rows} = {pct}% against a {limit}% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.",
+        "sv": "Betydelsevalen i Skandisk v2 är automatiska utkast (kontrollerade i en oberoende omgranskning av samma urval, omgång {round}, med {errors}/{rows} = {pct} % mot en {limit} %-gräns). Former, böjningar, IPA och Piper-ljud har ännu inte granskats av modersmålstalare.",
+        "da": "Betydningsvalgene i Skandisk v2 er automatiske udkast (kontrolleret i en uafhængig genkontrol af samme stikprøve, runde {round}, med {errors}/{rows} = {pct} % mod en {limit} %-grænse). Former, bøjninger, IPA og Piper-lyd er endnu ikke valideret af modersmålstalere.",
+        "nb": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en ny uavhengig kontroll av samme utvalg, runde {round}, med {errors}/{rows} = {pct} % mot en {limit} %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere.",
+        "project": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en ny uavhengig kontroll av samme utvalg, runde {round}, med {errors}/{rows} = {pct} % mot en {limit} %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere.",
+    },
+    "v2dict.draftNoticeBodyFresh": {
+        "en": "Skandisk v2 sense choices are automated drafts (checked by Round {round} independent blind review at {errors}/{rows} = {pct}% against a {limit}% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.",
+        "sv": "Betydelsevalen i Skandisk v2 är automatiska utkast (kontrollerade i en oberoende blind granskning, omgång {round}, med {errors}/{rows} = {pct} % mot en {limit} %-gräns). Former, böjningar, IPA och Piper-ljud har ännu inte granskats av modersmålstalare.",
+        "da": "Betydningsvalgene i Skandisk v2 er automatiske udkast (kontrolleret i en uafhængig blind gennemgang, runde {round}, med {errors}/{rows} = {pct} % mod en {limit} %-grænse). Former, bøjninger, IPA og Piper-lyd er endnu ikke valideret af modersmålstalere.",
+        "nb": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en uavhengig blind gjennomgang, runde {round}, med {errors}/{rows} = {pct} % mot en {limit} %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere.",
+        "project": "Betydningsvalgene i Skandisk v2 er automatiske utkast (kontrollert i en uavhengig blind gjennomgang, runde {round}, med {errors}/{rows} = {pct} % mot en {limit} %-grense). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere.",
     },
     "v2dict.letterSetLabel": {
         "en": "Letter set (both accepted)",
@@ -912,11 +964,11 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "project": "Bånd 3 (751–1 500)",
     },
     "v2dict.band4": {
-        "en": "Band 4 (1,501–3,226)",
-        "sv": "Band 4 (1 501–3 226)",
-        "da": "Bånd 4 (1.501–3.226)",
-        "nb": "Bånd 4 (1 501–3 226)",
-        "project": "Bånd 4 (1 501–3 226)",
+        "en": "Band 4 (1,501–{max})",
+        "sv": "Band 4 (1 501–{max})",
+        "da": "Bånd 4 (1.501–{max})",
+        "nb": "Bånd 4 (1 501–{max})",
+        "project": "Bånd 4 (1 501–{max})",
     },
     "v2dict.statusAll": {
         "en": "All statuses",
@@ -1051,6 +1103,13 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "nb": "Begreps-ID",
         "project": "Begreps-ID",
     },
+    "v2dict.modalAliases": {
+        "en": "Merged alias IDs",
+        "sv": "Sammanslagna alias-ID",
+        "da": "Sammenlagte alias-ID'er",
+        "nb": "Sammenslåtte alias-ID-er",
+        "project": "Sammenslåtte alias-ID-er",
+    },
     "v2dict.modalDraftNote": {
         "en": "Skandisk v2 draft (automated sense choices, rule-derived inflections, Norwegian-anchored clear IPA; not yet validated by native listeners).",
         "sv": "Skandisk v2-utkast (automatiska betydelseval, regelstyrda böjningar, norskförankrad tydlig IPA; ännu inte granskat av modersmålstalare).",
@@ -1121,6 +1180,27 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
         "nb": "Bygg- & kontrollsammendrag (.json) ↓",
         "project": "Bygg- og kontrollsammendrag (.json) ↓",
     },
+    "v2dict.dlAudioManifest": {
+        "en": "Audio manifest (.json) ↓",
+        "sv": "Ljudmanifest (.json) ↓",
+        "da": "Lydmanifest (.json) ↓",
+        "nb": "Lydmanifest (.json) ↓",
+        "project": "Lydmanifest (.json) ↓",
+    },
+    "v2dict.dlNotes": {
+        "en": "Package notes (README.txt) ↓",
+        "sv": "Paketinformation (README.txt) ↓",
+        "da": "Pakkenoter (README.txt) ↓",
+        "nb": "Pakkenotater (README.txt) ↓",
+        "project": "Pakkenotater (README.txt) ↓",
+    },
+    "v2dict.dlAttribution": {
+        "en": "Source attribution (.md)",
+        "sv": "Källhänvisningar (.md)",
+        "da": "Kildeangivelser (.md)",
+        "nb": "Kildeopplysninger (.md)",
+        "project": "Kildeopplysninger (.md)",
+    },
     "v2dict.loadError": {
         "en": "Could not load the Skandisk v2 dictionary data. Open this site over HTTP or download the v2 wordlist (.tsv) directly.",
         "sv": "Kunde inte ladda Skandisk v2-ordboken. Öppna sidan över HTTP eller ladda ner v2-ordlistan (.tsv) direkt.",
@@ -1181,19 +1261,21 @@ NEW_MESSAGES: dict[str, dict[str, str]] = {
 
 def sync() -> dict:
     catalog = json.loads(CATALOG_PATH.read_text("utf-8"))
+    v2_summary = json.loads(V2_DICT_PATH.read_text("utf-8"))["summary"]
+    concepts = int(v2_summary["concepts"])
     locales = catalog["locales"]
     en_msgs = locales["en"]["messages"]
 
     # Apply updated multi-locale messages
     for key, texts in {**UPDATED_MESSAGES, **NEW_MESSAGES}.items():
-        en_text = texts["en"]
+        en_text = texts["en"].replace("__CONCEPTS__", format_concepts("en", concepts))
         h = sha256_text(en_text)
         for loc in ("en", "sv", "da", "nb", "project"):
             locales[loc]["messages"][key] = {
                 "evidence_class": "model_proposed",
                 "source_sha256": h,
                 "status": "source" if loc == "en" else "draft",
-                "text": texts[loc],
+                "text": texts[loc].replace("__CONCEPTS__", format_concepts(loc, concepts)),
             }
 
     # Apply Skandisk v2 canonical orthography repairs on existing `project` keys

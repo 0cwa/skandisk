@@ -267,9 +267,13 @@ def export(uscan_dir: Path, source_commit: str) -> dict:
     # Each concept: [id, rank, pos, primary_form, a_o_form, meaning_en, ipa, sv_list, da_list, nb_list, label, has_conflicts]
     concepts = []
     cid_to_idx: dict[str, int] = {}
+    aliases: dict[str, str] = {}
     for idx, e in enumerate(entries):
         cid = e["id"]
         cid_to_idx[cid] = idx
+        for alias_id in e.get("aliases") or ():
+            cid_to_idx[alias_id] = idx
+            aliases[alias_id] = cid
         af0 = e["accepted_forms"][0]
         a_o = e["orthographies"]["a_o"]
         concepts.append({
@@ -418,6 +422,7 @@ def export(uscan_dir: Path, source_commit: str) -> dict:
         "source_commit": source_commit,
         "source_dictionary_sha256": sha256_bytes(dict_gz.read_bytes()),
         "evidence_class": "model_proposed",
+        "aliases": aliases,
         "stats": {"concepts": len(concepts), **stats},
         "grammar": {
             "modals": modals,

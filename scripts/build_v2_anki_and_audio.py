@@ -398,22 +398,74 @@ def build_apkg(entries: list[dict], audio_map: dict[str, tuple[str, bytes]], des
     }
 
 
-def write_readme(path: Path, summary: dict, apkg_info: dict, audio_bytes_total: int) -> None:
+def write_readme(
+    path: Path,
+    summary: dict,
+    apkg_info: dict,
+    audio_bytes_total: int,
+    *,
+    aliases: dict[str, str] | None = None,
+    audit_details: dict | None = None,
+) -> None:
+    audit = summary["audit"]
+    round_num = audit["round"]
+    auditor = audit.get("auditor", "independent reviewer")
+    if audit_details is not None and "recheck" in audit_details:
+        is_recheck = bool(audit_details["recheck"])
+    else:
+        is_recheck = ("recheck" in str(auditor).lower()) or bool(audit.get("initial_review"))
+
+    audit_kind = "independent blind recheck" if is_recheck else "independent blind review"
+    alias_count = len(aliases or {})
+    source_concepts = summary["concepts"] + alias_count
+    alias_note = (
+        f" (covering {source_concepts:,} source concept IDs via {alias_count:,} merged aliases)"
+        if alias_count
+        else ""
+    )
+
+    if is_recheck and round_num == 8:
+        audit_para = (
+            "The initial Round 8 review flagged 16 of 200 rows (8%). The first recheck\n"
+            "found 15 of 200 (7.5%). Each recheck used the same sample after corrections and\n"
+            "a separate model reviewer who had not seen the previous findings.\n"
+            "The recheck measures residual issues in that sample only."
+        )
+    elif is_recheck:
+        criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
+        audit_para = (
+            f"Round {round_num} independent blind recheck ({auditor}) found "
+            f"{audit['error_rows']} of {audit['rows']} rows ({audit['error_rate']:.1%})."
+            + (f" Errors by criterion: {criteria}." if criteria else "")
+        )
+    else:
+        criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
+        borderline = (audit_details or {}).get("borderline_count")
+        borderline_note = (
+            f" {borderline} borderline notes were logged separately without counting as errors."
+            if borderline
+            else ""
+        )
+        audit_para = (
+            f"Round {round_num} fresh independent blind review ({auditor}) found "
+            f"{audit['error_rows']} of {audit['rows']} rows ({audit['error_rate']:.1%}) "
+            f"against a {audit.get('limit', 0.05):.0%} limit."
+            + (f" Errors by criterion: {criteria}." if criteria else "")
+            + borderline_note
+        )
+
     text = f"""Skandisk v2 — Dictionary, Anki Deck & Synthetic Audio Package
 ==============================================================
 
 Contents of learner-site/downloads/v2/:
 - skandisk-v2.apkg                 Anki 2.1 deck ({apkg_info['notes']} concepts, {apkg_info['media_files']} embedded Piper MP3 clips)
-- skandisk-v2-dictionary.tsv       UTF-8 tab-separated wordlist ({summary['concepts']} concepts)
+- skandisk-v2-dictionary.tsv       UTF-8 tab-separated wordlist ({summary['concepts']} concepts){alias_note}
 - skandisk-v2-dictionary.jsonl.gz  Full structured v2 release (inflections, IPA, sense IDs, conflicts)
 - skandisk-v2-conflicts.json       Per-language false-friend & homograph index (en, da, sv, no)
-- skandisk-v2-summary.json         Build metrics and passing Round {summary['audit']['round']} independent blind recheck ({summary['audit']['error_rows']}/{summary['audit']['rows']} = {summary['audit']['error_rate']:.1%})
+- skandisk-v2-summary.json         Build metrics and passing Round {round_num} {audit_kind} ({audit['error_rows']}/{audit['rows']} = {audit['error_rate']:.1%})
 - skandisk-v2-audio-manifest.json  SHA-256 manifest for all {apkg_info['media_files']} Piper TTS MP3 clips ({audio_bytes_total:,} bytes total)
 
-The initial Round 8 review flagged 16 of 200 rows (8%). The first recheck
-found 15 of 200 (7.5%). Each recheck used the same sample after corrections and
-a separate model reviewer who had not seen the previous findings.
-The recheck measures residual issues in that sample only.
+{audit_para}
 
 How to import into Anki:
 1. Install Anki (https://apps.ankiweb.net/).
@@ -422,7 +474,7 @@ How to import into Anki:
    Each note uses a stable concept GUID (`skandisk-v2-<concept_id>`) so future v2.x updates
    can refresh card content without losing your review history.
 4. The deck keeps its original name, Skandisk v2 (3,225 concepts), so updates add cards
-   to the same deck. This package contains {apkg_info['notes']:,} notes.
+   to the same deck. This package contains {apkg_info['notes']:,} notes{alias_note}.
 
 What each Anki card includes:
 - Primary Skandisk form (å æ ø), automatic å ä ö equivalent when different, and accepted alternatives
@@ -565,7 +617,14 @@ def main(argv=None) -> int:
     manifest_path.write_bytes(manifest_bytes)
 
     readme_path = out_dir / "README.txt"
-    write_readme(readme_path, summary, apkg_info, total_audio_bytes)
+    write_readme(
+        readme_path,
+        summary,
+        apkg_info,
+        total_audio_bytes,
+        aliases=payload.get("aliases"),
+        audit_details=payload.get("audit_details"),
+    )
 
     print(json.dumps({
         "apkg": apkg_info,

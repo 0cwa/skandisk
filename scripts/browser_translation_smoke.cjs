@@ -634,7 +634,7 @@ async function testMainViewport(viewport) {
       await page.locator('[data-locale-selector]').selectOption('sv');
       await page.evaluate(() => { location.hash = 'downloads'; });
       await waitForText('main h1', catalog.locales.sv.messages['learner.downloads.heading'].text);
-      const v2Deck = page.locator('.v2-download-card a[href$="skandisk-v2.apkg"]');
+      const v2Deck = page.locator('.v2-download-card a[href*="skandisk-v2.apkg"]');
       assert.equal(await v2Deck.count(), 1);
       const deckCards = page.locator('.legacy-decks .download-card').filter({has: page.locator('a[href$=".apkg"]')});
       assert.deepEqual(await deckCards.locator('h2').allTextContents(), [
@@ -801,7 +801,11 @@ async function testMainViewport(viewport) {
       await page.goto(origin + '/dictionary.html?lang=en', {waitUntil: 'domcontentloaded'});
       const search = page.locator('#v2-search');
       await search.waitFor({state: 'visible'});
-      assert.ok((await page.locator('.v2-stats').textContent()).includes('3,226'));
+      const v2DictData = JSON.parse(await fs.readFile(path.join(siteDir, 'data/v2-dictionary.json'), 'utf8'));
+      const expectedConcepts = Number(v2DictData.summary.concepts).toLocaleString('en');
+      const statsText = await page.locator('.v2-stats').textContent();
+      assert.ok(statsText.includes(expectedConcepts), `Expected .v2-stats to include ${expectedConcepts}: ${statsText}`);
+      assert.ok(!/NaN/.test(statsText), `Unexpected NaN in .v2-stats: ${statsText}`);
       await noOverflow(page);
 
       await search.fill('köre');
@@ -816,8 +820,8 @@ async function testMainViewport(viewport) {
       assert.equal(await dialog.locator('#v2-word-title').textContent(), 'köre');
       assert.ok((await dialog.locator('#v2-dialog-content').textContent()).includes('/ˈkjøː.rə/'));
       const v2AudioSrc = await dialog.locator('#v2-dialog-content audio').getAttribute('src');
-      assert.equal(v2AudioSrc, './media/v2/skandisk-v2-c_f727516668.mp3');
-      const audioRes = await page.request.get(origin + '/media/v2/skandisk-v2-c_f727516668.mp3');
+      assert.ok(v2AudioSrc.startsWith('./media/v2/skandisk-v2-c_f727516668.mp3'), `Unexpected v2 audio src: ${v2AudioSrc}`);
+      const audioRes = await page.request.get(new URL(v2AudioSrc, origin).href);
       assert.equal(audioRes.status(), 200);
       await page.locator('#v2-close').click();
       await page.locator('#v2-ortho-ae').click();
@@ -859,7 +863,7 @@ async function testProgressMigration(viewport) {
   });
   const {context} = await newContext(viewport);
   let lessonRequests = 0;
-  await context.route('**/lessons.json', async route => {
+  await context.route(url => new URL(url).pathname.endsWith('/lessons.json'), async route => {
     lessonRequests += 1;
     if (lessonRequests === 1) await route.fulfill({status: 503, contentType: 'application/json', body: '{}'});
     else await route.continue();
@@ -923,7 +927,7 @@ async function testProgressMigrationConcurrentWrite(viewport) {
   const requestStarted = deferred();
   const releaseRequest = deferred();
   let requests = 0;
-  await context.route('**/lessons.json', async route => {
+  await context.route(url => new URL(url).pathname.endsWith('/lessons.json'), async route => {
     requests += 1;
     if (requests === 1) {
       requestStarted.resolve();
@@ -973,7 +977,7 @@ async function testProgressMigrationConcurrentReset(viewport) {
   const {context} = await newContext(viewport);
   const requestStarted = deferred();
   const releaseRequest = deferred();
-  await context.route('**/lessons.json', async route => {
+  await context.route(url => new URL(url).pathname.endsWith('/lessons.json'), async route => {
     requestStarted.resolve();
     await releaseRequest.promise;
     await route.continue();
@@ -1015,7 +1019,7 @@ async function testFailureMode(viewport, kind) {
   const reached = deferred();
   const endpoint = kind === 'catalog' ? '/locales/catalog.json' : '/data/v2-translation.json';
   let intercepted = false;
-  await context.route('**' + endpoint, async route => {
+  await context.route(url => new URL(url).pathname.endsWith(endpoint), async route => {
     intercepted = true;
     reached.resolve();
     await gate.promise;
@@ -1052,7 +1056,7 @@ async function testFailureMode(viewport, kind) {
       await noOverflow(page);
       assert.deepEqual(observed.pageErrors, []);
       assert.deepEqual(observed.external, []);
-      assert.ok(observed.resourceErrors.every(error => error.url.endsWith(endpoint) && error.status === 503));
+      assert.ok(observed.resourceErrors.every(error => new URL(error.url).pathname.endsWith(endpoint) && error.status === 503));
       await screenshot(page, 'translation-' + kind + '-error-' + viewport.width);
     });
   } catch (error) {

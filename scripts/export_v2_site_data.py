@@ -79,6 +79,8 @@ def compact_entry(entry: dict) -> dict:
     a_o = entry["orthographies"]["a_o"]
     if a_o != entry["primary_form"]:
         out["o"] = a_o
+    if entry.get("aliases"):
+        out["al"] = list(entry["aliases"])
     if entry.get("conflicts"):
         out["cf"] = [compact_conflict(c) for c in entry["conflicts"]]
     return out
@@ -134,11 +136,36 @@ def export(release_dir: Path, source_commit: str) -> dict:
         raise ValueError(f"Entry count mismatch: {len(entries)} vs {summary['concepts']}")
 
     compact = [compact_entry(e) for e in entries]
+    aliases = {
+        alias_id: e["id"]
+        for e in entries
+        for alias_id in (e.get("aliases") or ())
+    }
+    audit_details = None
+    release_audit_path = release_dir.parent / "data" / "release_audit.json"
+    if release_audit_path.is_file():
+        raw = json.loads(release_audit_path.read_text("utf-8"))
+        if raw.get("round") == audit.get("round"):
+            is_recheck = (
+                bool(raw.get("recheck"))
+                or ("recheck" in str(raw.get("auditor", "")).lower())
+                or ("recheck" in str(audit.get("auditor", "")).lower())
+                or bool(audit.get("initial_review"))
+            )
+            audit_details = {
+                "recheck": is_recheck,
+                "borderline_count": len(raw.get("borderline_not_counted", ())),
+                "method": raw.get("method", ""),
+            }
+
     site_payload = {
         "schema": SCHEMA,
         "source_repo": "https://github.com/0cwa/universal-skandinavian",
         "source_commit": source_commit,
         "source_dictionary_sha256": sha256_bytes(dict_gz.read_bytes()),
+        "source_concept_ids": len(entries) + len(aliases),
+        "aliases": aliases,
+        **({"audit_details": audit_details} if audit_details is not None else {}),
         "summary": {
             "concepts": summary["concepts"],
             "accepted_forms": summary["accepted_forms"],
@@ -174,7 +201,10 @@ def export(release_dir: Path, source_commit: str) -> dict:
         DOWNLOADS_DIR / "skandisk-v2-summary.json",
     ]
     return {
-        p.relative_to(ROOT).as_posix(): {"bytes": p.stat().st_size, "sha256": sha256_bytes(p.read_bytes())}
+        (p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.as_posix()): {
+            "bytes": p.stat().st_size,
+            "sha256": sha256_bytes(p.read_bytes()),
+        }
         for p in outputs
     }
 
