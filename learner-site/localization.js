@@ -166,8 +166,22 @@
     let selection = resolveLocale({urlLocale: explicitLocale(),
       storedLocale: stored, browserLanguages: navigator?.languages || []});
     let locale = selection.locale;
+    let practiceSpelling = new URL(location.href).searchParams.get('ortho');
     const translate = (key, params) => message(catalog, locale, key, params);
     let controller;
+
+    function practiceAddress(href) {
+      const url = new URL(href);
+      if (['ae_oe', 'a_o'].includes(practiceSpelling)) url.searchParams.set('ortho', practiceSpelling);
+      return url.href;
+    }
+
+    function setPracticeSpelling(value) {
+      practiceSpelling = value;
+      document.querySelectorAll('[data-locale-href="./practice/"]').forEach(link => {
+        link.href = practiceAddress(link.href);
+      });
+    }
 
     function apply(scope = document) {
       scope.querySelectorAll('[data-i18n]').forEach(element => setText(element, translate(element.dataset.i18n)));
@@ -182,7 +196,7 @@
       scope.querySelectorAll('[data-locale-href]').forEach(link => {
         const href = withLocale(link.dataset.localeHref, locale, document.baseURI);
         const rawPath = link.dataset.localeHref.split(/[?#]/)[0];
-        if (rawPath === './practice/') { link.href = href; return; }
+        if (rawPath === './practice/') { link.href = practiceAddress(href); return; }
         const page = rawPath === './translation.html' ? 'translation' : rawPath === './dictionary.html' ? 'dictionary' : 'index';
         link.href = sharePage ? shareAddress(new URL(href), page, locale) : href;
       });
@@ -238,7 +252,7 @@
       if (explicit !== locale) setLocale(explicit ?? 'en', {persist: false, updateUrl: false});
     });
     controller = Object.freeze({catalog, get locale() { return locale; }, message: translate,
-      setLocale, apply, syncShareRoute, coverage: () => coverage(catalog, locale), setText});
+      setLocale, apply, syncShareRoute, setPracticeSpelling, coverage: () => coverage(catalog, locale), setText});
     apply();
     if (sharePage === 'translation' || sharePage === 'dictionary') syncShareRoute();
     document.querySelectorAll('[data-localization-status]').forEach(element => { element.hidden = true; });

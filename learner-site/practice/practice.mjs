@@ -232,7 +232,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     if (!progress(result)) return;
     if (assessment || skipped) return next();
     const label = self ? u.model : outcome.other ? u.other : outcome.correct ? helped ? u.rightHelp : u.correct : u.again;
-    const response = input ? '<p class="muted">' + u.yourAnswer + ' · ' + (task.native ? esc(input)
+    const response = input ? '<p class="muted">' + u.yourAnswer + ' · ' + (task.native || (task.kind === 'choice' && !task.pair) ? esc(input)
       : '<span lang="x-skandisk">' + esc(input) + '</span>') + '</p>' : '';
     const comparison = self ? '<p class="example">' + sk(task.model) + '</p>' + response + '<p>' + u.selfNote + '</p>'
       + task.criteria.map(c => '<label class="check"><input type="checkbox">' + esc(c) + '</label>').join('')

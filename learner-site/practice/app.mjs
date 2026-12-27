@@ -1,7 +1,7 @@
-import {htmlLang, languages, makeCatalog} from './course.mjs';
+import {htmlLang, makeCatalog} from './course.mjs';
 import {previousLessons, validated, storage, limitBytes} from './progress.mjs';
 import {newProgress, startStudy} from './schedule.mjs';
-import {json, loadLocale} from './locale.mjs';
+import {json, loadLocale, selectLanguage} from './locale.mjs';
 import {views, progressPage, settingsPage, preview, button, link, fill} from './views.mjs';
 import {session} from './practice.mjs';
 import {pack, play, register, silence} from './offline.mjs';
@@ -12,8 +12,6 @@ const filter = {term: '', page: 1, focus: 'any', band: ''};
 let data, labels, locale, p, db, current, view, candidate, previous;
 let offline = 'offlineWait', saved = 'saved', saveTicket = 0;
 const route = () => (location.hash.slice(1) || 'today').split('/');
-const language = value => value === 'no' ? 'nb' : value === 'x-skandisk' ? 'project' : value;
-const supported = code => Object.hasOwn(languages, code);
 const focus = () => {
   const heading = root.querySelector('h1') || root;
   document.title = heading.textContent + ' · Skandisk';
@@ -51,6 +49,7 @@ function show() {
   const [kind, id, skill] = route();
   const u = locale.ui;
   view = views(data, locale, p);
+  syncAddress();
   document.documentElement.lang = htmlLang(locale.lang);
   document.querySelector('#skip').textContent = u.skip;
   document.querySelector('#header').innerHTML = view.header(kind);
@@ -69,13 +68,18 @@ function show() {
   focus();
 }
 
+function syncAddress() {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', locale.lang);
+  url.searchParams.set('ortho', p.prefs.spelling);
+  if (url.href !== location.href) history.replaceState(null, '', url);
+}
+
 function acceptLocale(next) {
   locale = next;
   p.prefs.lang = locale.lang;
-  const url = new URL(location.href);
-  url.searchParams.set('lang', locale.lang);
-  url.searchParams.delete('ortho');
-  history.replaceState(null, '', url);
+  document.querySelector('meta[name=description]').content = locale.ui.title + ' · ' + locale.ui.pathLead;
+  syncAddress();
 }
 
 async function preference(input) {
@@ -85,8 +89,11 @@ async function preference(input) {
     catch { input.value = locale.lang; return failure(locale.ui); }
     show();
     document.querySelector('#lang')?.focus();
-  } else if (key === 'spelling') p.prefs.spelling = input.value;
-  else if (key === 'sound') p.prefs.sound = input.checked;
+  } else if (key === 'spelling') {
+    p.prefs.spelling = input.value;
+    show();
+    document.querySelector('#spelling')?.focus();
+  } else if (key === 'sound') p.prefs.sound = input.checked;
   else if (['retention', 'reviews', 'fresh'].includes(key)) p.prefs[key] = Number(input.value);
   save();
 }
@@ -213,13 +220,14 @@ function bind() {
 function failure(u) {
   root.innerHTML = '<section class="panel"><h1>' + u.failure + '</h1><a href="">' + u.reload + '</a></section>';
   root.querySelector('a').onclick = event => { event.preventDefault(); location.reload(); };
+  focus();
 }
 
 async function start() {
-  let lang = language(query.get('lang'));
-  if (!supported(lang)) {
-    try { lang = language(localStorage.getItem('uscan-ui-locale-v1')); } catch { /* Optional. */ }
-  }
+  let guide;
+  try { guide = localStorage.getItem('uscan-ui-locale-v1'); } catch { /* Optional. */ }
+  let lang = selectLanguage(query.get('lang'), guide, ...navigator.languages);
+  document.documentElement.lang = htmlLang(lang);
   try {
     const [dictionary, evidence, lessons, copy, phrases] = await Promise.all([
       json('../data/v2-dictionary.json'), json('./data/evidence.json'), json('../lessons-v2.json'), json('../locales/catalog.json'),
@@ -233,22 +241,28 @@ async function start() {
       p = db.progress;
       previous = await db.previous();
     } catch { p = newProgress(); saved = 'transient'; }
+    const before = {history: p.history.length, ...p.prefs};
     previousLessons(p, data.lessons, key => localStorage.getItem(key));
-    if (!query.has('lang') && db && (Object.keys(p.days).length || p.prefs.lang !== 'en')) lang = p.prefs.lang;
-    if (!supported(lang)) lang = p.prefs.lang;
+    if (db?.existing) lang = selectLanguage(query.get('lang'), p.prefs.lang, lang);
+    document.documentElement.lang = htmlLang(lang);
     const requestedSpelling = query.get('ortho');
     if (['ae_oe', 'a_o'].includes(requestedSpelling)) p.prefs.spelling = requestedSpelling;
     acceptLocale(await loadLocale(lang, labels, data.lessons));
     bind();
     show();
-    save();
+    // Opening another tab to read a word should not invalidate the first
+    // tab's revision. Only write a new preference or imported history here.
+    if (!db?.existing || before.history !== p.history.length || before.lang !== lang ||
+        before.spelling !== p.prefs.spelling) save();
     register(status => {
       offline = status;
       document.querySelector('#offline').textContent = locale.ui[status];
     });
   } catch {
-    const {ui} = await import('./locales/ui.' + (supported(lang) ? lang : 'en') + '.mjs');
-    failure(ui);
+    try {
+      const {ui} = await import('./locales/ui.' + lang + '.mjs');
+      failure(ui);
+    } catch { failure({failure: 'Skandisk', reload: '↻ Skandisk'}); }
   }
 }
 start();

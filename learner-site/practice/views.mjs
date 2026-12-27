@@ -1,4 +1,4 @@
-import {languages, meaning, nextGoal, normalized, notices, spelling, variants, wordTask} from './course.mjs';
+import {audience, htmlLang, languages, meaning, nextGoal, normalized, notices, spelling, variants, wordTask} from './course.mjs';
 import {DAY, activeSeconds, milestone, nextProbe, plan, probeGoals, probeSkills, probeWindow,
   rounds, skills, strong, studySummary} from './schedule.mjs';
 import {scenes} from './scenes.mjs';
@@ -25,7 +25,8 @@ const paths = {
 };
 export const icon = key => '<svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[key] + '"/></svg>';
 const options = (values, active) => Object.entries(values).map(([value, name]) =>
-  '<option value="' + esc(value) + '"' + (String(active) === value ? ' selected' : '') + '>' + esc(name) + '</option>').join('');
+  '<option value="' + esc(value) + '"' + (values === languages ? ' lang="' + htmlLang(value) + '"' : '')
+    + (String(active) === value ? ' selected' : '') + '>' + esc(name) + '</option>').join('');
 const choices = values => Object.fromEntries(values.map(v => [v, v]));
 const tag = text => '<span class="tag">' + text + '</span>';
 const note = text => '<p class="muted">' + text + '</p>';
@@ -40,6 +41,7 @@ function table(labels, rows) {
 
 export function views(data, locale, p, now = Date.now()) {
   const {ui: u, lang, order, course} = locale;
+  const guideQuery = '?lang=' + lang + '&amp;ortho=' + p.prefs.spelling;
   const format = lang === 'project' ? 'nb' : lang;
   const date = ts => new Date(ts).toLocaleString(format, {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'});
   const number = n => n.toLocaleString(format, {maximumFractionDigits: 2});
@@ -69,16 +71,16 @@ export function views(data, locale, p, now = Date.now()) {
   }
 
   function footer(offline) {
-    return '<div class="bar"><a href="../?lang=' + lang + '">' + u.guide + ' ↗</a>'
+    return '<div class="bar"><a href="../' + guideQuery + '">' + u.guide + ' ↗</a>'
       + '<span id="save-state"></span><span id="offline">' + u[offline] + '</span>'
-      + '<a href="../?lang=' + lang + '#about">' + u.sources + ' ↗</a></div>';
+      + '<a href="../' + guideQuery + '#about">' + u.sources + ' ↗</a></div>';
   }
 
   function grammar(id) {
     const lesson = topic(id);
     return '<details class="grammar"><summary>' + u.grammar + ' · ' + esc(lesson.title) + '</summary><ul>'
       + lesson.rules.map(rule => '<li>' + esc(rule) + '</li>').join('')
-      + '</ul><a href="../?lang=' + lang + '#learn/' + scenes[id].lesson + '">' + u.guide + ' ↗</a></details>';
+      + '</ul><a href="../' + guideQuery + '#learn/' + scenes[id].lesson + '">' + u.guide + ' ↗</a></details>';
   }
 
   function goals(group) {
@@ -193,7 +195,8 @@ export function views(data, locale, p, now = Date.now()) {
       + warning(entry) + '</section><h2>' + u.forms + '</h2>'
       + entry.af.map(af => '<details><summary>' + sk(af.f) + ' · /' + esc(af.ipa) + '/</summary>'
         + table([u.form, u.words], Object.entries(af.sl).map(([slot, value]) => [u.slots[slot], sk(value)])) + '</details>').join('')
-      + '<p><a href="../dictionary.html?lang=' + lang + '&amp;ortho=' + p.prefs.spelling + '&amp;id=' + entry.id + '">'
+      + '<p><a href="../dictionary.html' + guideQuery + (lang === 'project' ? '' : '&amp;speaker=' + audience(lang))
+      + '&amp;id=' + entry.id + '">'
       + u.inspect + ' ↗</a></p>';
   }
 

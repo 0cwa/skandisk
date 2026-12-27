@@ -58,7 +58,10 @@ const action = key => page.locator('[data-do="' + key + '"]').click();
 const text = () => page.locator('main').innerText();
 const wait = name => page.getByText(name, {exact: true}).first().waitFor();
 const go = async route => {
-  await page.goto(origin + '/practice/?lang=en#' + route);
+  const current = new URL(page.url());
+  if (current.origin === origin && current.pathname === '/practice/' && current.searchParams.get('lang') === 'en') {
+    await page.evaluate(route => { location.hash = route; }, route);
+  } else await page.goto(origin + '/practice/?lang=en#' + route);
   await page.waitForFunction(() => !!document.querySelector('main h1'));
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 };
@@ -385,6 +388,47 @@ async function advanced() {
   await extraExercises();
   await listeningLab();
   await exactRepair();
+  await spellingLinks();
+  await check('a reload just after answering keeps the new attempt', async () => {
+    await go('settings');
+    const count = p => Object.values(p.days).reduce((sum, day) => sum + day.guided, 0);
+    const before = count(await exportFile());
+    await go('hear/hello');
+    await action('hint');
+    await page.locator('#response').fill('Hej og velkommen!');
+    await Promise.all([page.waitForNavigation(), page.evaluate(() => {
+      document.querySelector('#answer').requestSubmit();
+      location.reload();
+    })]);
+    await wait('Write the sentence as you hear it.');
+    await go('settings');
+    assert.equal(count(await exportFile()), before + 1);
+  });
+}
+
+async function spellingLinks() {
+  await check('guide, dictionary and direct practice links preserve language and chosen spelling independently', async () => {
+    await page.goto(origin + '/practice/?lang=en-GB&ortho=a_o#word/c_f727516668');
+    await wait('köre');
+    const prefs = () => Object.fromEntries(new URL(page.url()).searchParams);
+    assert.deepEqual(prefs(), {lang: 'en', ortho: 'a_o'});
+    await page.locator('main a[href*="dictionary.html"]').click();
+    await page.locator('#v2-ortho-ao[aria-pressed=true]').waitFor();
+    assert.deepEqual(prefs(), {lang: 'en', ortho: 'a_o', speaker: 'en', id: 'c_f727516668'});
+    await page.keyboard.press('Escape');
+    await page.locator('#v2-ortho-ae').click();
+    const practice = page.locator('nav [data-locale-href="./practice/"]');
+    await practice.click();
+    await page.locator('main h1').waitFor();
+    assert.deepEqual(prefs(), {lang: 'en', ortho: 'ae_oe'});
+    await go('settings');
+    await page.locator('#spelling').selectOption('a_o');
+    await wait('Saved in this browser');
+    await by('link', 'Learning guide ↗').click();
+    await practice.click();
+    await page.locator('main h1').waitFor();
+    assert.deepEqual(prefs(), {lang: 'en', ortho: 'a_o'});
+  });
 }
 
 async function exactRepair() {

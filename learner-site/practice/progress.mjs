@@ -158,6 +158,7 @@ export async function storage(catalog) {
     return queue;
   }
   return {
+    existing: !!current,
     progress: current ? validated(current.data, catalog) : newProgress(),
     save, previous: () => read('before-restore'),
   };

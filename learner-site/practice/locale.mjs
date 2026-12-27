@@ -1,5 +1,18 @@
 import {languages} from './course.mjs';
 
+// Query parameters are portable lesson links. Without one, prefer the
+// learner's explicit course preference, then the guide, then the browser.
+export function selectLanguage(...candidates) {
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string') continue;
+    const tag = candidate.trim().toLowerCase();
+    const base = tag === 'x-skandisk' ? 'project' : tag.split('-')[0];
+    const lang = base === 'no' ? 'nb' : base;
+    if (Object.hasOwn(languages, lang)) return lang;
+  }
+  return 'en';
+}
+
 export function combine(lang, route, copy, catalog, lessons, translations = null) {
   const messages = catalog.locales[lang].messages;
   const extract = prefix => Object.fromEntries(Object.entries(messages)
