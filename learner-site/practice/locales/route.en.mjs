@@ -83,6 +83,7 @@ export const course = {
     errors: {time: 'That would count an hour. There is no number or article here, so use tid.'},
   },
   ask: {
+    targetOptions: true,
     steps: ['read', 'build', 'extra', 'listen', 'write', 'self', 'transfer'],
     extra: {
       question: 'Ask “Where do you live?” Fill the gap with a single verb.',

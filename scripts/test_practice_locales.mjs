@@ -33,7 +33,7 @@ function copy(reference, target, key, lang) {
   }
   assert.ok(target && typeof target === 'object', key);
   for (const [k, item] of Object.entries(reference)) {
-    if (['extra', 'steps', 'errors', 'transferErrors', 'challengeErrors'].includes(k) && key.startsWith('course.')) continue;
+    if (['extra', 'steps', 'errors', 'transferErrors', 'challengeErrors', 'targetOptions'].includes(k) && key.startsWith('course.')) continue;
     copy(item, target[k], key + '.' + k, lang);
   }
 }
@@ -106,6 +106,30 @@ for (const lang of selected) {
       assert.ok(task.question && task.answers.length);
     }
   });
+  if (lang === 'nb') test('Bokmål distinguishes nu and both verb and noun readings of rekke', () => {
+    const examples = [
+      ['ask', 'extra', ['nu'], ['nå', 'når']],
+      ['pass', 'write', ['rakte', 'langet'], ['rakk', 'sendte']],
+      ['pass', 'extra', ['rukket'], ['rakt', 'rakk']],
+      ['pass', 'transfer', ['Kaffen rakk til alle.'], ['Kaffen rakte til alle.']],
+      ['pass', 'challenge', ['Hun har rakt mig saltet.', 'Hun har langet mig saltet.'], ['Hun har rukket mig saltet.']],
+      ['row', 'extra', ['rad', 'rekke'], ['serie']],
+      ['row', 'write', ['serie', 'rekke'], ['rad']],
+      ['row', 'transfer', ['En rad stoler.', 'En rekke stoler.'], ['En serie stoler.']],
+      ['row', 'challenge', ['Vi leser om en rekke hendelser.', 'Vi leser om en serie begivenheder.'],
+        ['Vi leser om en rad hendelser.']],
+    ];
+    for (const [id, step, accepted, rejected] of examples) {
+      const task = sceneTask(data, locale, id, step);
+      for (const value of accepted) assert.ok(judge(task, value).correct, value);
+      for (const value of rejected) {
+        const result = judge(task, value);
+        assert.equal(result.correct, false, value);
+        assert.ok(result.error, value);
+      }
+    }
+  });
+
   test(lang + ' generates supported word practice directly from the screened feed', t => {
     const counts = {read: 0, write: 0, listen: 0, form: 0};
     const prompts = Object.fromEntries(keys(counts).map(skill => [skill, new Set()]));

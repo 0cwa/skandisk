@@ -779,10 +779,11 @@ async function languageJourneys() {
             assert.equal(await title(), task.question, lang + ' ' + id + ' ' + step);
             const wrongQuestion = lang === 'sv' && id === 'ask' && step === 'transfer';
             if (task.kind === 'choice') {
-              if (lang === 'da' && id === 'ask') {
-                assert.equal(await by('button', task.answers[0]).locator('span').getAttribute('lang'), 'x-skandisk');
+              const choice = task.targetOptions ? sk(task.answers[0]) : task.answers[0];
+              if (['en', 'da', 'nb'].includes(lang) && id === 'ask') {
+                assert.equal(await by('button', choice).locator('span').getAttribute('lang'), 'x-skandisk');
               }
-              await click(task.answers[0]);
+              await click(choice);
             } else if (task.kind === 'build') {
               for (const word of task.tokens) await page.locator('.tokens').getByRole('button', {name: sk(word), exact: true}).first().click();
               await click(ui.check);

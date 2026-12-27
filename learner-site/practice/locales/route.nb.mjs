@@ -40,8 +40,10 @@ export const course = {
     open: 'Hils og si hva du heter. Du kan finne på et navn. Prøv gjerne å si hele replikken høyt.',
     criteria: ['Jeg hilste med hej.', 'Jeg satte «jeg er» eller «jeg heter» foran navnet.'],
     sound: 'I uttaleforslaget rimer hej /hæɪ/ på jeg /jæɪ/. Prøv å si begge i ett drag.',
-    errors: {hei: 'Du har skrevet hilsenen på bokmål. På Skandisk slutter den på j.',
-      meg: 'Meg er objektsform på bokmål. Her forteller Liv selv hvem hun er. Bruk jeg.'},
+    errors: {
+      hei: 'Hei er en hilsen. Her skal Liv si hvem hun er. Sett inn jeg som subjekt.',
+      meg: 'Meg er objektsform på bokmål. Her forteller Liv selv hvem hun er. Bruk jeg.',
+    },
   },
   cafe: {
     steps: ['read', 'listen', 'build', 'write', 'self', 'transfer'],
@@ -58,8 +60,12 @@ export const course = {
     open: 'Bestill noe å drikke med melk i. Si bestillingen høyt hvis du vil, og husk å takke.',
     criteria: ['Jeg nevnte drikken før «med melk».', 'Jeg avsluttet med takk.'],
     sound: 'I kaffe /ˈkɑ.fə/ ligger trykket på første stavelse. La den korte a-lyden få mest trykk og den siste e-en bli lett.',
-    errors: {mjølk: 'Mjølk er en norsk form. I denne bestillingen på Skandisk skriver du melk.',
-      'kaffe med te takk': 'Med gjør teen til noe du har i kaffen. Bind to separate bestillinger sammen med og.'},
+    errors: {
+      mjølk: 'Mjølk er en norsk form. I denne bestillingen på Skandisk skriver du melk.',
+    },
+    challengeErrors: {
+      'kaffe med te takk': 'Med gjør teen til noe du har i kaffen. Bind to separate bestillinger sammen med og.',
+    },
   },
   note: {
     steps: ['read', 'build', 'write', 'listen', 'self', 'transfer'],
@@ -76,10 +82,16 @@ export const course = {
     open: 'Skriv to setninger i en melding. Si at du er hjemme i dag og kommer i morgen. Sett dagen først i én av setningene.',
     criteria: ['Jeg skilte mellom i dag og i morgen.', 'Da jeg begynte med dagen, satte jeg verbet rett etter tidsuttrykket.'],
     sound: 'Lytt etter den korte i-lyden før trykket i morgen. Selv om ordene glir sammen, skal det være mellomrom.',
-    errors: {imorgen: 'Du har fått med begge delene. Skriv i og morgen hver for seg.',
+    errors: {
       komme: 'Komme er grunnformen. For å fortelle om avtalen i presens legger du til r.',
+    },
+    transferErrors: {
       'i dag jeg kommer': 'I dag tar første plass. Sett kommer rett etterpå, før jeg.',
-      'i morgen vi kommer': 'La hele tidsuttrykket stå først. Bytt så plass på vi og kommer.'},
+    },
+    challengeErrors: {
+      'imorgen kommer vi': 'Du har fått med begge delene. Skriv i og morgen hver for seg.',
+      'i morgen vi kommer': 'La hele tidsuttrykket stå først. Bytt så plass på vi og kommer.',
+    },
   },
   people: {
     steps: ['read', 'listen', 'extra', 'build', 'write', 'self', 'transfer'],
@@ -105,10 +117,16 @@ export const course = {
     open: 'Spør to venner om de ser deg. Si så rett til dem at du ser dem. Prøv å si begge replikkene uten å se på teksten.',
     criteria: ['Jeg spurte «Ser ni mig?»', 'Jeg brukte jer om de to jeg fikk øye på.'],
     sound: 'Ni /niː/ har én stavelse. Dette er ordet for «dere» som subjekt. Tallet 9 får en egen vokal til slutt i nio.',
-    errors: {dere: 'Bokmål bruker dere i begge rollene. Etter «jeg ser» trenger du objektsformen jer.',
+    errors: {
+      dere: 'Bokmål bruker dere i begge rollene. Etter «jeg ser» trenger du objektsformen jer.',
       dem: 'Dem bruker du om andre. Når du snakker direkte til flere som du ser, bruker du jer.',
+    },
+    transferErrors: {
       'jeg ser deg ikke': 'Rekkefølgen er riktig. Skandisk skriver dig med i.',
-      'vi ser dere ikke': 'Dere er objektet for ser. Bytt ut dere med jer når du snakker til gruppen.'},
+    },
+    challengeErrors: {
+      'vi ser dere ikke': 'Dere er objektet for ser. Bytt ut dere med jer når du snakker til gruppen.',
+    },
   },
   numbers: {
     steps: ['listen', 'read', 'build', 'write', 'extra', 'self', 'transfer'],
@@ -134,22 +152,29 @@ export const course = {
     open: 'Si hvor mange dere er i gruppen og hvor mange bøker dere har. Velg tall større enn én.',
     criteria: ['Jeg skrev tallene med bokstaver og brukte nio hvis jeg mente 9.', 'Jeg brukte flertall av bok etter tallet.'],
     sound: 'I nio /ˈniː.ɔ/ har i og o hver sin stavelse. Hold i-lyden litt før du går over til o. I ni /niː/ stopper du etter i.',
-    errors: {ni: 'På bokmål er dette tallet 9. På Skandisk tiltaler ni en gruppe. Legg til o når du teller.',
+    errors: {
+      ni: 'På bokmål er dette tallet 9. På Skandisk tiltaler ni en gruppe. Legg til o når du teller.',
       '9': 'Antallet stemmer. Skriv tallet med bokstaver, og husk o til slutt.',
+    },
+    transferErrors: {
       'tjueto bøker': 'Bokmål skriver tallet i ett. Bruk tjugo for 20 og sett mellomrom foran to.',
       'tjugoto bøker': 'Du har begge delene av tallet. Skill tierne fra enerne med et mellomrom.',
-      'vi har ni hus': 'Det er ni hus dere teller. Tallordet trenger en o til slutt på Skandisk.'},
+    },
+    challengeErrors: {
+      'vi har ni hus': 'Det er ni hus dere teller. Tallordet trenger en o til slutt på Skandisk.',
+    },
   },
   ask: {
     steps: ['read', 'write', 'extra', 'build', 'listen', 'self', 'transfer'],
+    targetOptions: true,
     extra: {
-      question: 'Du vet allerede når vennene kommer. Nå vil du vite hvilket sted de er på. Skriv bare spørreordet.',
-      passage: '___ er ni nu? — I Oslo.', answers: ['{c_0048fe22ab}'],
-      cue: '«Nu» betyr «nå». Svaret er et stedsnavn, og «ni» viser til dem du spør.',
-      memory: 'I Oslo og i morgen begynner begge med i. Det er ordet etter i som røper om du skal spørre om sted eller tid.',
-      errors: {når: 'Du vet allerede tidspunktet. Oslo er stedet, så begynn med hvor.',
-        nå: 'Nå peker på tiden. Nu står allerede sist i spørsmålet. Du mangler spørreordet hvor.',
-        kor: 'Kanskje sier du kor når du spør. På Skandisk skriver du hvor, med hv som på bokmål.'},
+      question: 'Du står utenfor døren. Svar at du kommer akkurat nå, og fyll inn bare tidsadverbet.',
+      passage: 'Når kommer du? — Jeg kommer ___.', answers: ['{c_7f7e515a73}'],
+      cue: 'På bokmål sier du «nå». Tidsordet har to bokstaver også på Skandisk, men slutter på u.',
+      memory: 'Når spør etter tidspunktet. Nu er svaret når noe skjer akkurat nå. På Skandisk kan nå være et verb som betyr «komme fram til».',
+      errors: {nå: 'På bokmål er dette tidsordet. På Skandisk bytter du å med u og skriver nu.',
+        når: 'Når hører til i spørsmålet. I svaret skal du si at du kommer med det samme. Bruk nu.',
+        hvor: 'Hvor spør etter et sted. Her svarer du på når du kommer. Skriv nu.'},
     },
     why: ['Oslo er et sted og svarer på «hvor». «I morgen» sier noe om tid og svarer på «når».', 'Det andre spørsmålet gjelder akkurat nå. Anna er i Oslo. I dag i det første svaret forteller når hun kommer.'],
     title: 'Avtal tid og sted', hook: 'Du skal møte noen venner. Finn ut hvor de er nå og når de kommer.',
@@ -164,9 +189,15 @@ export const course = {
     open: 'Still én venn to spørsmål. Finn ut hvor vennen bor og når vennen kommer.',
     criteria: ['Jeg brukte hvor for sted og når for tid.', 'I begge spørsmålene satte jeg verbet foran du.'],
     sound: 'I forslaget til uttale begynner hvor /vʊr/ med v-lyd. Husk h når du skriver, uansett hvordan du sier spørreordet selv.',
-    errors: {nå: 'Nå gir et tidspunkt. For å spørre etter tidspunktet trenger du når med r.',
+    errors: {
+      nå: 'Nå gir et tidspunkt. For å spørre etter tidspunktet trenger du når med r.',
+    },
+    transferErrors: {
       'hvor bor dere': 'Du har spurt om sted. Bytt ut subjektet dere med ni.',
-      'når kommer dere': 'Du har spurt om tid. Bruk ni om gruppen du snakker til.'},
+    },
+    challengeErrors: {
+      'når kommer dere': 'Du har spurt om tid. Bruk ni om gruppen du snakker til.',
+    },
   },
   sound: {
     steps: ['listen', 'read', 'build', 'write', 'extra', 'self', 'transfer'],
@@ -192,10 +223,16 @@ export const course = {
     open: 'Si hva du kan kjøre, og nevn så noe du kan se. Prøv gjerne å si køre og skip langsomt først.',
     criteria: ['Jeg brukte infinitiv uten «å» etter «kan».', 'Jeg skrev køre eller köre uten j og fortalte hva jeg så.'],
     sound: 'Lytt til overgangen fra /kj/ til en lang ø-lyd i køre /ˈkjøː.rə/. Også [ç], [ɕ] og [kʲ] er mulige i starten.',
-    errors: {kjøre: 'Du har med j som på bokmål. Skriv køre eller köre, selv om du hører en j-lyd.',
+    errors: {
+      kjøre: 'Du har med j som på bokmål. Skriv køre eller köre, selv om du hører en j-lyd.',
       kører: 'Etter kan bruker du infinitiv uten r. Kører er presens.',
+    },
+    transferErrors: {
       'jeg kjører bil': 'Presens og ordstilling stemmer. Stryk j i verbet for å få Skandisk.',
-      'vi kan kjøre bil': 'Etter kan passer infinitiven. Skriv den uten j på Skandisk.'},
+    },
+    challengeErrors: {
+      'vi kan kjøre bil': 'Etter kan passer infinitiven. Skriv den uten j på Skandisk.',
+    },
   },
   morning: {
     steps: ['read', 'build', 'listen', 'extra', 'write', 'self', 'transfer'],
@@ -222,10 +259,16 @@ export const course = {
     open: 'Fortell i én setning at du spiser frokost og hva du drikker til.',
     criteria: ['Jeg valgte morgenmad eller frukost for morgenmåltidet.', 'Jeg bandt sammen de to handlingene med og.'],
     sound: 'I opptaket hører du morgenmad. Lytt etter morgen først og en ny lang vokal i mad. Ordet frukost har sin egen uttale.',
-    errors: {frokost: 'Slik skriver du morgenmåltidet på bokmål. På Skandisk bytter du o med u i første stavelse eller velger morgenmad.',
+    errors: {
+      frokost: 'Slik skriver du morgenmåltidet på bokmål. På Skandisk bytter du o med u i første stavelse eller velger morgenmad.',
       morgenmat: 'I morgenmad trenger du d til slutt. Frukost passer også her.',
+    },
+    transferErrors: {
       'jeg spiser lunsj': 'Du har valgt riktig måltid. Skriv lunch med ch på Skandisk.',
-      'i dag spiser jeg frokost': 'Du satte verbet riktig etter I dag. Skriv frukost med u eller bruk morgenmad.'},
+    },
+    challengeErrors: {
+      'i dag spiser jeg frokost': 'Du satte verbet riktig etter I dag. Skriv frukost med u eller bruk morgenmad.',
+    },
   },
   pass: {
     steps: ['read', 'build', 'write', 'extra', 'listen', 'self', 'transfer'],
@@ -251,12 +294,18 @@ export const course = {
     open: 'Fortell i fortid hvem som rakte deg saltet. Si så at det var nok melk til alle. Bruk rekke i begge setningene.',
     criteria: ['Jeg brukte rakte og tok med mottakeren mig.', 'Jeg brukte rakk til alle om melken.'],
     sound: 'Du hører salt /sɑlt/ i ubestemt form. Prøv selv å legge til en stavelse for å få saltet.',
-    errors: {rakk: 'Rakk passer når det var nok av noe. Her gir han meg saltet med hånden. Skriv rakte eller langet.',
+    errors: {
+      rakk: 'Rakk passer når det var nok av noe. Her gir han meg saltet med hånden. Skriv rakte eller langet.',
       rakt: 'Rakt passer etter har. Uten har trenger du preteritum rakte.',
       sendte: 'På bokmål kan du sende saltet over bordet. For selve overleveringen har Skandisk rakte og langet. Sende passer for eksempel om et brev.',
+    },
+    transferErrors: {
       'kaffen rakte til alle': 'Ingen gir fra seg noe her. Det var nok kaffe, så velg rakk.',
+    },
+    challengeErrors: {
       'hun har rukket mig saltet': 'Hun har gitt meg noe med hånden. Etter har velger du rakt eller langet her.',
-      'hun har rakt meg saltet': 'Du valgte riktig verbform. Skriv mottakeren mig med i på Skandisk.'},
+      'hun har rakt meg saltet': 'Du valgte riktig verbform. Skriv mottakeren mig med i på Skandisk.',
+    },
   },
   row: {
     steps: ['read', 'extra', 'build', 'listen', 'write', 'self', 'transfer'],
@@ -282,8 +331,17 @@ export const course = {
     open: 'Skriv to korte bildetekster. På det første bildet står hus på rad. Det andre viser bøker som hører til samme serie.',
     criteria: ['Jeg brukte rad eller rekke om husene.', 'Jeg brukte serie eller rekke om bøkene.'],
     sound: 'Du hører rad /rɑːd/. Prøv å holde a-lyden litt før d. Rekke er et annet ord for samme plassering.',
-    errors: {rekker: 'Artikkelen en viser at du skal ha entall. Det er hendelsene det er flere av.',
-      'en rad stolerne': 'Etter rad trenger du ubestemt flertall her. Behold stoler og ta bort ne.'},
+    errors: {
+      rekker: 'Artikkelen en viser at du skal ha entall. Det er hendelsene det er flere av.',
+      rad: 'Rad beskriver hvordan noe står plassert. Hendelsene følger etter hverandre i tid. Skriv serie eller rekke.',
+    },
+    transferErrors: {
+      'en rad stolerne': 'Etter rad trenger du ubestemt flertall her. Behold stoler og ta bort ne.',
+      'en serie stoler': 'Stolene står ved siden av hverandre. Bruk rad eller rekke når du beskriver plasseringen.',
+    },
+    challengeErrors: {
+      'vi leser om en rad hendelser': 'Hendelsene skjer i tur og orden. Bytt rad med serie eller rekke.',
+    },
   },
   time: {
     why: ['Vennen har en time til rådighet. «Jeg har tid» alene ville ikke sagt hvor lenge.', '«To timer» gir lengden på ventetiden. «Har tid» i første setning forteller bare at det passer å vente.'],
@@ -299,8 +357,12 @@ export const course = {
     open: 'Si at du har tid. Tilby deg så å vente i én time.',
     criteria: ['Jeg brukte tid om at det passer.', 'Jeg brukte en time om hvor lenge jeg kan vente.'],
     sound: 'Time /ˈtiː.mə/ har en lett stavelse etter den lange i-lyden. Tid /tiː/ og tallet ti lyder likt i uttaleforslaget. I en setning hjelper sammenhengen.',
-    errors: {tiden: 'I uttrykket «har tid til» bruker du ubestemt form uten artikkel.',
-      'jeg venter i en time': 'Meningen er klar. Øv på den korte formen med fire ord ved å sløyfe i foran varigheten.'},
+    errors: {
+      tiden: 'I uttrykket «har tid til» bruker du ubestemt form uten artikkel.',
+    },
+    transferErrors: {
+      'jeg venter i en time': 'Meningen er klar. Øv på den korte formen med fire ord ved å sløyfe i foran varigheten.',
+    },
   },
   home: {
     steps: ['read', 'extra', 'write', 'build', 'listen', 'self', 'transfer'],
@@ -326,10 +388,16 @@ export const course = {
     open: 'Fortell at du bor i et hus, og nevn hvor mange bøker du har.',
     criteria: ['Jeg brukte et foran hus i entall.', 'Jeg valgte bok eller bøker ut fra antallet.'],
     sound: 'I hus /hʉːs/ er u-lyden lang. Prøv å holde leppene rundet helt frem til s-lyden.',
-    errors: {en: 'En passer til bok. Hus er intetkjønn og får artikkelen et.',
+    errors: {
+      en: 'En passer til bok. Hus er intetkjønn og får artikkelen et.',
       ett: 'Ett fremhever at det bare er ett hus. Her trenger du den ubestemte artikkelen et.',
+    },
+    transferErrors: {
       'to bøker og ett hus': 'Antallene stemmer. Oppgaven ber om artikkelen et med én t foran hus.',
-      'ei bok og to hus': 'Bok kan være hunkjønn på bokmål. På Skandisk er det felleskjønn. Skriv en foran bok.'},
+    },
+    challengeErrors: {
+      'ei bok og to hus': 'Bok kan være hunkjønn på bokmål. På Skandisk er det felleskjønn. Skriv en foran bok.',
+    },
   },
   owner: {
     steps: ['read', 'build', 'write', 'extra', 'listen', 'self', 'transfer'],
@@ -355,10 +423,16 @@ export const course = {
     open: 'Pek ut én bok og ett hus som du eier. Bruk en kort setning om hver.',
     criteria: ['Jeg satte min foran bok.', 'Jeg satte mitt foran hus.'],
     sound: 'Lytt etter den korte i-lyden i min /mɪn/. Si så min bok og mitt hus og legg merke til hvordan slutten av eiendomsordet skifter.',
-    errors: {mi: 'Mi kan passe til boka på bokmål. Her er det flere bøker. Skriv mine.',
+    errors: {
+      mi: 'Mi kan passe til boka på bokmål. Her er det flere bøker. Skriv mine.',
       mitt: 'Mitt hører til ett hus. Bruk mine om flere bøker.',
+    },
+    transferErrors: {
       'det er huset ditt': 'På bokmål kan du sette eiendomsordet sist. Her øver du på å sette det foran hus i ubestemt form.',
-      'det er mine bøkene': 'Etter mine trenger du ubestemt flertall. Skriv bøker eller böker.'},
+    },
+    challengeErrors: {
+      'det er mine bøkene': 'Etter mine trenger du ubestemt flertall. Skriv bøker eller böker.',
+    },
   },
   size: {
     why: ['Nej avviser forslaget om et stort hus. Lite forteller hvordan huset faktisk er.', 'Bo har et stort hus, mens Liv har et lite hus. Små gjelder bøkene til Bo.'],
@@ -374,8 +448,12 @@ export const course = {
     open: 'Si i én setning at du har et stort hus og en liten bok.',
     criteria: ['Jeg brukte stort til et hus.', 'Jeg brukte en foran beskrivelsen av boken.'],
     sound: 'I uttaleforslaget har stor /stuːr/ en lang, rund vokal. Si stor og legg så til t i stort.',
-    errors: {store: 'Store passer i flertall, for eksempel om to hus. Her viser et at det er ett hus. Bruk stort.',
-      'to stor bøker': 'To krever flertall både av adjektivet og av bok. Legg til e i stor.'},
+    errors: {
+      store: 'Store passer i flertall, for eksempel om to hus. Her viser et at det er ett hus. Bruk stort.',
+    },
+    transferErrors: {
+      'to stor bøker': 'To krever flertall både av adjektivet og av bok. Legg til e i stor.',
+    },
   },
   compare: {
     extra: {
@@ -400,9 +478,13 @@ export const course = {
     open: 'Beskriv tre bøker etter størrelse. Begynn med en stor bok, sammenlign den med en til og pek ut den største til slutt.',
     criteria: ['Jeg brukte større da jeg sammenlignet to bøker.', 'Jeg satte største mellom den og boken.'],
     sound: 'God /ɡuː/ slutter på en lang vokal i uttaleforslaget. Husk den siste d-en i skrift selv om du ikke hører den.',
-    errors: {størst: 'Størst peker ut den aller største. Når du sammenligner med ett annet hus, trenger du større.',
+    errors: {
+      størst: 'Størst peker ut den aller største. Når du sammenligner med ett annet hus, trenger du større.',
+    },
+    transferErrors: {
       'det størst huset': 'Du har riktig superlativ. Legg til e når den står mellom det og huset.',
-      'det største hus': 'Her trenger også substantivet bestemt form. Legg til et på slutten av hus.'},
+      'det største hus': 'Her trenger også substantivet bestemt form. Legg til et på slutten av hus.',
+    },
   },
   town: {
     why: ['Den siste som svarer, sier «landsby». Den første sier «by», som har samme betydning som på bokmål.', 'Se etter bor. Liv bor i en by. Landsbyen er stedet hun kommer til i morgen.'],
@@ -418,8 +500,12 @@ export const course = {
     open: 'Fortell om du bor i en by eller en landsby. Spør så den andre hvor hen bor.',
     criteria: ['Jeg valgte by eller landsby ut fra stedet jeg beskrev.', 'Jeg spurte med hvor og satte bor foran du.'],
     sound: 'Hold den lange y-lyden i by /byː/. Prøv å si i med tungen langt fremme og rund så leppene. Samme y-lyd avslutter landsby.',
-    errors: {'vi bor i en landsby': 'Her er hjemstedet en by i norsk betydning. Bruk det korte ordet by.',
-      'hun bor i en by': 'Ada bor i en landsby. Legg land og s foran by for å få med forskjellen.'},
+    transferErrors: {
+      'vi bor i en landsby': 'Her er hjemstedet en by i norsk betydning. Bruk det korte ordet by.',
+    },
+    challengeErrors: {
+      'hun bor i en by': 'Ada bor i en landsby. Legg land og s foran by for å få med forskjellen.',
+    },
   },
   past: {
     why: ['Sov sier hva som faktisk skjedde i natt. Kan lese sier bare hva som er mulig nå.', 'Liv har lest en bok. Bo kan lese i morgen, så vi vet ikke om han allerede har lest noe.'],
@@ -435,9 +521,15 @@ export const course = {
     open: 'Skriv først noe du har gjort, så noe du kan gjøre i dag.',
     criteria: ['Jeg sjekket formen etter har, for eksempel sovet.', 'Jeg satte et verb i grunnform etter kan.'],
     sound: 'Du hører grunnformen sove /ˈsoː.və/. Lytt etter den lette e-en på slutten. Prøv så å si preteritumsformen sov selv.',
-    errors: {sov: 'Sov kan stå alene om det som skjedde i natt. Etter har trenger du sovet.',
+    errors: {
+      sov: 'Sov kan stå alene om det som skjedde i natt. Etter har trenger du sovet.',
+    },
+    transferErrors: {
       'jeg lest en bok': 'Lest passer etter har. Når verbet skal stå alene i fortid, bruker du leste.',
-      'vi har leste en bok': 'Leste er preteritum. Ta bort e-en til slutt når «har» står foran verbet.'},
+    },
+    challengeErrors: {
+      'vi har leste en bok': 'Leste er preteritum. Ta bort e-en til slutt når «har» står foran verbet.',
+    },
   },
   dare: {
     steps: ['read', 'write', 'build', 'extra', 'listen', 'self', 'transfer'],
@@ -463,12 +555,18 @@ export const course = {
     open: 'I går våget du ikke. I dag gjør du det. Si begge delene med tore og begynn hver setning med dagen.',
     criteria: ['Jeg brukte torde om i går.', 'Jeg brukte tør eller tör om i dag.'],
     sound: 'Opptaket gjelder våge /ˈvoː.ɡə/, det andre verbet for å våge. Lytt etter den lange å-lyden. Du kan øve på tore uten opptak.',
-    errors: {tørre: 'Tørre er en norsk infinitiv. Her trenger du presens av tore, altså tør eller tör.',
+    errors: {
+      tørre: 'Tørre er en norsk infinitiv. Her trenger du presens av tore, altså tør eller tör.',
       tørr: 'Med to r-er kan ordet beskrive noe som ikke er vått. Verbet i presens har bare én r.',
       våger: 'Våger gir riktig mening. Her er oppgaven å bøye tore, og da blir presens tør.',
+    },
+    transferErrors: {
       'jeg turte ikke': 'Turte passer på bokmål. På Skandisk heter det torde i preteritum.',
+    },
+    challengeErrors: {
       'vi har ikke turt': 'Etter har er formen av tore tort med o.',
-      'vi har ikke våget': 'Du brukte våge riktig. Prøv samme setning med tort, formen av tore som følger etter har.'},
+      'vi har ikke våget': 'Du brukte våge riktig. Prøv samme setning med tort, formen av tore som følger etter har.',
+    },
   },
   vis: {
     why: ['I «Vis mig boken!» er vis en oppfordring. Mig viser hvem som skal få se boken.', 'Bo blir bedt om å vise frem huset. «Liv er vis» beskriver en person, og «samme vis» sier noe om hvordan de bygger.'],
@@ -484,9 +582,15 @@ export const course = {
     open: 'Beskriv en klok person. Be så noen om å vise deg en bok.',
     criteria: ['Jeg brukte vis eller klok om personen.', 'Jeg begynte oppfordringen med vis mig.'],
     sound: 'Opptaket er av bok /buːk/. Prøv å holde vokalen litt. Vis i betydningene «klok» og «måte» har samme uttaleforslag, så lyden alene avgjør ikke betydningen.',
-    errors: {viss: 'En viss bok er en bestemt bok. Når du mener «på samme måte», kan du bruke vis med én s eller måte.',
+    errors: {
+      viss: 'En viss bok er en bestemt bok. Når du mener «på samme måte», kan du bruke vis med én s eller måte.',
+    },
+    transferErrors: {
       'hun er viss': 'Viss kan bety «sikker». For å beskrive klokskap velger du vis med én s eller klok.',
-      'vis meg et hus': 'Du har truffet med både verbet og artikkelen. Bytt e med i i meg på Skandisk.'},
+    },
+    challengeErrors: {
+      'vis meg et hus': 'Du har truffet med både verbet og artikkelen. Bytt e med i i meg på Skandisk.',
+    },
   },
   news: {
     why: ['Nå står boken først. Av mange viser at det fortsatt er mange som leser.', 'I dag hører til byggingen av huset. Lesingen skjer i morgen.'],
@@ -502,10 +606,16 @@ export const course = {
     open: 'Skriv hvem som leser en bok. Lag så en passiv setning der den samme boken kommer først.',
     criteria: ['I første setning sa jeg hvem som leser.', 'I den andre satte jeg boken foran leses.'],
     sound: 'Du hører lese /ˈleː.sə/. Prøv å legge til s etter den siste e-en selv. Da får du passivformen leses.',
-    errors: {leser: 'Da blir boken den som leser. Bytt ut siste r med s for å vise at noen leser boken.',
+    errors: {
+      leser: 'Da blir boken den som leser. Bytt ut siste r med s for å vise at noen leser boken.',
       lest: 'Lest passer etter blir. Her skal verbet stå alene i s-passiv. Bruk leses.',
+    },
+    transferErrors: {
       'huset blir bygd': 'Bygd er en norsk form. I denne bøyningen på Skandisk har partisippet endelsen et.',
-      'boka leses i dag': 'På Skandisk har bok felleskjønn. Bruk boken i bestemt form.'},
+    },
+    challengeErrors: {
+      'boka leses i dag': 'På Skandisk har bok felleskjønn. Bruk boken i bestemt form.',
+    },
   },
   again: {
     steps: ['read', 'listen', 'build', 'extra', 'write', 'self', 'transfer'],
@@ -531,10 +641,16 @@ export const course = {
     open: 'Fortell at du snakket om prisen to ganger. Bytt verb i den andre setningen og få frem at du gjentok deg.',
     criteria: ['Jeg brukte både nevne og omtale i fortid.', 'Jeg satte igen eller atter sist i den andre setningen.'],
     sound: 'Opptaket er av atter /ˈɑ.tər/. Legg merke til trykket i starten. I uttaleforslaget for igen ligger trykket på den andre stavelsen.',
-    errors: {nevnt: 'Nevnt passer etter har. Når verbet står alene i preteritum, trenger du nevnte.',
+    errors: {
+      nevnt: 'Nevnt passer etter har. Når verbet står alene i preteritum, trenger du nevnte.',
       omtalt: 'Omtalt passer etter har. Her skal du bruke preteritum omtalte.',
+    },
+    transferErrors: {
       'vi nevner prisen igjen': 'Presensformen stemmer. Ta bort j i det siste ordet, eller bruk atter.',
-      'hun nevnte prisen igjen': 'Fortidsformen stemmer. Skriv igen uten j eller bruk atter.'},
+    },
+    challengeErrors: {
+      'hun nevnte prisen igjen': 'Fortidsformen stemmer. Skriv igen uten j eller bruk atter.',
+    },
   },
 };
 

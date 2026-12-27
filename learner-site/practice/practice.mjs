@@ -232,7 +232,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     if (!progress(result)) return;
     if (assessment || skipped) return next();
     const label = self ? u.model : outcome.other ? u.other : outcome.correct ? helped ? u.rightHelp : u.correct : u.again;
-    const response = input ? '<p class="muted">' + u.yourAnswer + ' · ' + (task.native || (task.kind === 'choice' && !task.pair) ? esc(input)
+    const response = input ? '<p class="muted">' + u.yourAnswer + ' · ' + (inSourceLanguage(task) ? esc(input)
       : '<span lang="x-skandisk">' + esc(input) + '</span>') + '</p>' : '';
     const comparison = self ? '<p class="example">' + sk(task.model) + '</p>' + response + '<p>' + u.selfNote + '</p>'
       + task.criteria.map(c => '<label class="check"><input type="checkbox">' + esc(c) + '</label>').join('')
@@ -249,9 +249,12 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       + (scenes[task.id] ? view.grammar(task.id) : ''));
   }
 
+  function inSourceLanguage(item) {
+    return item.native || (item.kind === 'choice' && !item.pair && !item.targetOptions);
+  }
+
   function solutions(item) {
-    const source = item.native || (item.kind === 'choice' && !item.pair && !item.targetOptions);
-    return item.answers.map(a => source ? esc(a) : sk(a)).join(' · ');
+    return item.answers.map(a => inSourceLanguage(item) ? esc(a) : sk(a)).join(' · ');
   }
 
   function next() {
