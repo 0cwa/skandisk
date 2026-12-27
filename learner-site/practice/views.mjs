@@ -1,4 +1,4 @@
-import {audience, htmlLang, languages, meaning, nextGoal, normalized, notices, spelling, variants, wordTask, readingDeck} from './course.mjs';
+import {audience, htmlLang, languages, meaning, nextGoal, normalized, notices, spelling, variants, wordTask, readingDeck, teachingText} from './course.mjs';
 import {DAY, activeSeconds, milestone, nextProbe, plan, probeGoals, probeSkills, probeWindow,
   rounds, skills, strong, studySummary} from './schedule.mjs';
 import {scenes} from './scenes.mjs';
@@ -46,6 +46,7 @@ export function views(data, locale, p, now = Date.now()) {
   const date = ts => new Date(ts).toLocaleString(format, {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'});
   const number = n => n.toLocaleString(format, {maximumFractionDigits: 2});
   const sk = value => '<span lang="x-skandisk">' + esc(spelling(value, p.prefs.spelling)) + '</span>';
+  const display = text => teachingText(text, lang, p.prefs.spelling);
   const topic = id => locale.topics.get(scenes[id].lesson);
   const title = (kicker, headline, text = '') => overline(kicker) + '<h1>' + headline + '</h1>' + (text ? note(text) : '');
   function recommendations(at) {
@@ -57,7 +58,7 @@ export function views(data, locale, p, now = Date.now()) {
   }
   const {review, upcoming, extension} = recommendations(now);
   const pending = nextProbe(p, now);
-  const extend = id => link('extend/' + id, u.hard + ' · ' + course[id].title + icon('arrow'), 'primary');
+  const extend = id => link('extend/' + id, u.hard + ' · ' + display(course[id].title) + icon('arrow'), 'primary');
   const go = id => link('go/' + id, (p.goals[id]?.resume ? u.resume : u.start) + icon('arrow'), 'primary');
   const select = (name, label, values, active) =>
     '<label>' + label + '<select id="' + name + '" name="' + name + '">' + options(values, active) + '</select></label>';
@@ -79,7 +80,7 @@ export function views(data, locale, p, now = Date.now()) {
   function grammar(id) {
     const lesson = topic(id);
     return '<details class="grammar"><summary>' + u.grammar + ' · ' + esc(lesson.title) + '</summary><ul>'
-      + lesson.rules.map(rule => '<li>' + esc(rule) + '</li>').join('')
+      + lesson.rules.map(rule => '<li>' + esc(display(rule)) + '</li>').join('')
       + '</ul><a href="../' + guideQuery + '#learn/' + scenes[id].lesson + '">' + u.guide + ' ↗</a></details>';
   }
 
@@ -90,13 +91,13 @@ export function views(data, locale, p, now = Date.now()) {
         : status?.resume ? u.resume : p.history.includes(scenes[id].lesson) ? u.oldLesson : '';
       const number = String(order.indexOf(id) + 1).padStart(2, '0');
       return '<li><a href="#go/' + id + '"><span class="marker">' + (status?.completed ? icon('tick') : number)
-        + '</span><div><strong>' + course[id].title + '</strong><small>' + esc(topic(id).title)
+        + '</span><div><strong>' + display(course[id].title) + '</strong><small>' + esc(topic(id).title)
         + (label ? ' · ' + label : '') + '</small></div>' + icon('arrow') + '</a></li>';
     }).join('') + '</ol>';
   }
 
   function reminder() {
-    return pending ? '<div class="banner">' + u.checks + ' · ' + course[pending.goal].title
+    return pending ? '<div class="banner">' + u.checks + ' · ' + display(course[pending.goal].title)
       + link('check', u.checkNow, 'secondary') + '</div>' : '';
   }
 
@@ -105,9 +106,9 @@ export function views(data, locale, p, now = Date.now()) {
     const session = review.queue.length > 0;
     const resting = !session && !upcoming && !extension && !review.fresh;
     const mainTitle = session ? fill(u.dueCount, {count: review.due}) : resting ? u.today
-      : extension ? course[extension].title : upcoming ? course[upcoming].title : u.dictionary;
+      : extension ? display(course[extension].title) : upcoming ? display(course[upcoming].title) : u.dictionary;
     const intro = session ? u.summary : resting ? (review.due ? u.limit : u.rest)
-      : extension ? u.challenge : upcoming ? course[upcoming].hook : u.noReview;
+      : extension ? u.challenge : upcoming ? display(course[upcoming].hook) : u.noReview;
     const action = session ? link('review', u.reviewDue + icon('arrow'), 'primary')
       : resting ? link('progress', u.progress, 'primary') : extension ? link('extend/' + extension, u.hard, 'primary')
       : upcoming ? go(upcoming) : link('words', u.dictionary, 'primary');
@@ -162,6 +163,7 @@ export function views(data, locale, p, now = Date.now()) {
       || (lang === 'project' && normalized(locale.vocabulary[entry.id]?.meaning || '').includes(term))) &&
       (!filter.band || entry.b === Number(filter.band)) &&
       (filter.focus !== 'risk' || notices(entry, lang).length > 0) &&
+      (filter.focus !== 'glossed' || locale.vocabulary?.[entry.id]) &&
       (filter.focus !== 'studying' || skills.some(skill => p.cards[skill + '/' + entry.id])));
     const pages = Math.ceil(matches.length / 20);
     const offset = (filter.page - 1) * 20;
@@ -174,12 +176,15 @@ export function views(data, locale, p, now = Date.now()) {
   }
 
   function words(filter) {
+    // The conflict feed addresses speakers of the four source languages.
+    // In immersion, offer the authored examples as a useful starting set.
+    const group = lang === 'project' ? {glossed: u.glossed} : {risk: u.risk};
     return title(u.words, u.dictionary, u.dictionaryLead)
       + (review.fresh ? link('new', u.wordSession + icon('arrow'), 'primary') : note(review.due ? u.backlog : u.rest))
       + '<form id="filters"><label>' + u.search + '<input type="search" id="search" maxlength="80" autocomplete="off" placeholder="'
       + u.searchTip + '" value="' + esc(filter.term) + '"></label>'
       + select('band', u.band, {'': u.all, '1': '1', '2': '2', '3': '3', '4': '4'}, filter.band)
-      + select('focus', u.select, {any: u.any, risk: u.risk, studying: u.studying}, filter.focus)
+      + select('focus', u.select, {any: u.any, ...group, studying: u.studying}, filter.focus)
       + '</form><div class="sr-only" id="search-status" role="status"></div><div id="results" tabindex="-1">' + list(filter) + '</div>';
   }
 

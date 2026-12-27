@@ -678,7 +678,7 @@ async function listeningLab() {
 async function languageJourneys() {
   const {pathToFileURL} = require('node:url');
   const courseModule = file => import(pathToFileURL(path.join(site, 'practice', file + '.mjs')));
-  const {languages, makeCatalog, routeSteps, sceneTask, spelling, htmlLang, wordTask} = await courseModule('course');
+  const {languages, makeCatalog, routeSteps, sceneTask, spelling, htmlLang, wordTask, teachingText} = await courseModule('course');
   const {newProgress, probeGoals} = await courseModule('schedule');
   const read = async file => JSON.parse(await fs.readFile(path.join(site, file)));
   const {combine} = await courseModule('locale');
@@ -805,6 +805,7 @@ async function languageJourneys() {
     for (const width of [375, 1200]) {
       const mode = width === 375 ? 'a_o' : 'ae_oe';
       const sk = value => spelling(value, mode);
+      const example = value => teachingText(value, lang, mode);
       const phone = width === 375;
       await check(lang + ' · three goals, language-specific correction, perception, reading and offline recovery at ' + width + 'px', async () => {
         await fresh({viewport: {width, height: 850}, hasTouch: phone});
@@ -814,7 +815,7 @@ async function languageJourneys() {
         await entry.click();
         await wait(ui.offlineReady);
         const title = () => page.locator('main h1').innerText();
-        assert.equal(await title(), locale.course[locale.order[0]].title);
+        assert.equal(await title(), example(locale.course[locale.order[0]].title));
         assert.equal(await page.locator('html').getAttribute('lang'), htmlLang(lang));
         assert.ok((await page.locator('meta[name=description]').getAttribute('content')).startsWith(ui.title));
         assert.equal(await page.locator('nav').getAttribute('aria-label'), ui.navigation);
@@ -841,7 +842,7 @@ async function languageJourneys() {
           if (id === 'ask') assert.ok(steps.includes('extra'));
           for (const step of steps) {
             const task = sceneTask(data, locale, id, step);
-            assert.equal(await title(), task.question, lang + ' ' + id + ' ' + step);
+            assert.equal(await title(), example(task.question), lang + ' ' + id + ' ' + step);
             const wrongQuestion = lang === 'sv' && id === 'ask' && step === 'transfer';
             if (task.kind === 'choice') {
               const choice = task.targetOptions ? sk(task.answers[0]) : task.answers[0];
@@ -861,7 +862,7 @@ async function languageJourneys() {
             } else if (step === 'extra' && id === 'ask') {
               const [wrong, feedback] = Object.entries(task.errors)[0];
               await enter(sk(wrong));
-              await wait(feedback);
+              await wait(example(feedback));
               assert.equal(await title(), ui.again);
               await fits();
               await screenshot(lang + '-correction-' + width);
@@ -885,14 +886,33 @@ async function languageJourneys() {
         await visit('course');
         await fits();
         await by('link', ui.pronunciation).click();
-        await wait(locale.soundPairs[0].prompt);
+        await wait(example(locale.soundPairs[0].prompt));
         const clip = await page.locator('.player').getAttribute('data-audio');
         assert.ok(locale.soundPairs[0].ids.includes(clip));
         await action('play');
         await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
         await click(sk(data.entries.get(clip).f));
-        await wait(locale.soundPairs[0].tip);
+        await wait(example(locale.soundPairs[0].tip));
         await fits();
+        if (lang === 'project') {
+          await visit('go/home');
+          await wait(sk('Hvor mange bøker har den som svarer?'));
+          await click('2');
+          await action('next');
+          await enter('et');
+          await action('next');
+          await action('reveal');
+          await action('next');
+          await wait(sk('Jeg ser to bøker. Jeg vil lese ___.'));
+          await enter('boken');
+          await wait(sk('Boken er bare en. Du vil lese begge, så skriv bøkerne.'));
+          assert.ok((await text()).includes(sk('Bøkerne er de to du ser.')));
+          await visit('go/sound');
+          await action('play');
+          await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+          await enter('køre');
+          assert.ok((await text()).includes(sk('Køre') + ' /ˈkjøː.rə/'));
+        }
         if (lang === 'nb') {
           for (const [id, expected] of [['c_417e17843b', /svensk lytter.*landsby/],
             ['c_d5ff0da277', /dansk lytter.*tallet 9/], ['c_7c17e00d2e', /På bokmål sier du «å lese»/]]) {
@@ -912,7 +932,7 @@ async function languageJourneys() {
           await page.locator('form#answer').waitFor();
           const prompt = await title();
           const candidates = Array.from({length: 20}, (_, turn) => wordTask(data, locale, word, skill, turn));
-          const task = candidates.find(item => item.question === prompt);
+          const task = candidates.find(item => example(item.question) === prompt);
           assert.ok(task, prompt);
           assert.doesNotMatch(await text(), /undefined|\[object Object\]/);
           if (task.audio) {
@@ -923,7 +943,7 @@ async function languageJourneys() {
           if (task.kind === 'choice') await click(sk(task.answers[0]));
           else {
             const head = skill === 'form' && await page.locator('.passage').innerText();
-            const match = head ? candidates.find(item => item.question === prompt && sk(item.passage[0]) === head) : task;
+            const match = head ? candidates.find(item => example(item.question) === prompt && sk(item.passage[0]) === head) : task;
             assert.ok(match, head);
             await enter(match.native ? match.answers[0] : sk(match.answers[0]));
           }
@@ -960,12 +980,32 @@ async function languageJourneys() {
         await exchange(lang, ui, sk, phone, prior);
         await visit('hear/cafe');
         await action('hint');
-        await wait(locale.course.cafe.lines[1]);
+        await wait(example(locale.course.cafe.lines[1]));
         await click(lang === 'project' ? sk(locale.course.cafe.read[1]) : locale.course.cafe.read[1]);
         await wait(ui.rightHelp);
         await visit('progress');
         await fits();
         await visit('words');
+        if (lang === 'project') {
+          const focus = page.locator('#focus');
+          assert.equal(await focus.locator('option[value=risk]').count(), 0);
+          await focus.selectOption({label: ui.glossed});
+          const count = Object.keys(locale.vocabulary).length;
+          assert.equal(await page.locator('#search-status').textContent(), ui.match.replace('{count}', count));
+          await fits();
+          const otherWord = [...data.entries.values()].find(e => !locale.vocabulary[e.id]
+            && wordTask(data, locale, e, 'form'));
+          await page.locator('#search').fill(otherWord.id);
+          assert.equal(await page.locator('#search-status').textContent(), ui.none);
+          await focus.selectOption('any');
+          await page.locator('.entry').click();
+          await wait(ui.manual);
+          for (const direction of directions) {
+            const links = await page.locator('a[href="#train/' + otherWord.id + '/' + direction + '"]').count();
+            assert.equal(links, Number(['form', 'listen'].includes(direction)));
+          }
+          await visit('words');
+        }
         await page.locator('#search').fill('qzxqzzx');
         assert.equal(await page.locator('#search-status').textContent(), ui.none);
         await fits();
@@ -998,7 +1038,7 @@ async function languageJourneys() {
         await action('reveal');
         const panel = page.locator('details.grammar');
         await panel.locator('summary').click();
-        assert.match(await panel.innerText(), /gøres/);
+        assert.ok((await panel.innerText()).includes(example('gøres')));
         assert.doesNotMatch(await panel.innerText(), /gjøres/);
         await context.setOffline(false);
         await panel.locator('a').click();

@@ -1,5 +1,5 @@
 import {sceneTask, placementTask, probeTask, place, routeSteps, wordTask,
-  wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants} from './course.mjs';
+  wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants, teachingText} from './course.mjs';
 import {playPhrases, silence} from './offline.mjs';
 import {cardKey, observe, record, probeSkills} from './schedule.mjs';
 import {placements} from './progress.mjs';
@@ -76,7 +76,9 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       : ['review', 'repair', 'extend'].includes(kind) ? u.noReview : u.notFound) + '</h1>' + link('today', u.today) + '</section>';
     return null;
   }
-  const {title, tasks} = deck;
+  const {tasks} = deck;
+  const note = value => esc(teachingText(value, locale.lang, p.prefs.spelling));
+  const title = note(deck.title);
   let index = deck.index || 0;
   let task, played, settled = false, hint = false, tokens = [], choiceOrder = [], touch = null;
   const results = [];
@@ -114,7 +116,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         + sk(line.slice(dash + 1))) + '</p>';
     }).join('') + '</div>';
     return '<div class="passage">' + lines.map((line, i) =>
-      '<p>' + sk(line) + (translate && task.lines ? '<small>' + esc(task.lines[i]) + '</small>' : '') + '</p>').join('') + '</div>';
+      '<p>' + sk(line) + (translate && task.lines ? '<small>' + note(task.lines[i]) + '</small>' : '') + '</p>').join('') + '</div>';
   }
 
   function models() {
@@ -126,7 +128,10 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     }
     if (task.pair) return task.pair.map(entry => view.player(entry)).join('');
     if (task.audio) return view.player(task.audio);
-    return '<p class="memory">' + esc(task.reason ? task.cue : task.memory) + '</p>';
+    const memory = data.entries.has(task.id)
+      ? '<span lang="x-skandisk">' + esc(teachingText(task.memory, 'project', p.prefs.spelling)) + '</span>'
+      : note(task.reason ? task.cue : task.memory);
+    return '<p class="memory">' + memory + '</p>';
   }
 
   function controls() {
@@ -176,10 +181,10 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     const needsSubmit = task.kind !== 'choice';
     panel('<div class="row"><strong>' + title + '</strong>' + pause + '</div>'
       + '<div class="meter"><progress value="' + (index + 1) + '" max="' + tasks.length + '" aria-label="' + step + '"></progress>' + step + '</div>'
-      + '<form id="answer" class="panel"><p class="eyebrow">' + taskName() + '</p><h1>' + esc(task.question) + '</h1>'
+      + '<form id="answer" class="panel"><p class="eyebrow">' + taskName() + '</p><h1>' + note(task.question) + '</h1>'
       + (old ? '<p class="muted">' + u.oldNote + '</p>' : '')
-      + (task.intro ? '<p>' + esc(task.intro) + '</p>' : '') + passage() + (task.nativePrompt ? '<p class="passage">' + esc(task.nativePrompt) + '</p>' : '')
-      + (draft !== undefined ? '<ul class="rubric">' + task.criteria.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '')
+      + (task.intro ? '<p>' + note(task.intro) + '</p>' : '') + passage() + (task.nativePrompt ? '<p class="passage">' + esc(task.nativePrompt) + '</p>' : '')
+      + (draft !== undefined ? '<ul class="rubric">' + task.criteria.map(c => '<li>' + note(c) + '</li>').join('') + '</ul>' : '')
       + (task.phrases ? view.phrases() : task.audio ? view.player(task.audio, true) : '')
       + (assessment ? '<label class="check"><input type="checkbox" id="helped">' + u.assistedPass + '</label>' : '')
       + controls() + '<p id="answer-error" role="alert"></p>'
@@ -247,13 +252,13 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     if (assessment || skipped) return next();
     const label = self ? u.model : outcome.other ? u.other : outcome.correct ? helped ? u.rightHelp : u.correct : u.again;
     const response = input ? '<p class="muted">' + u.yourAnswer + ' · ' + (inSourceLanguage(task) ? esc(input)
-      : '<span id="draft" lang="x-skandisk">' + esc(input) + '</span>') + '</p>' : '';
+      : ['choice', 'build'].includes(task.kind) ? sk(input) : '<span id="draft" lang="x-skandisk">' + esc(input) + '</span>') + '</p>' : '';
     const comparison = self ? '<p class="example">' + sk(task.model) + '</p>' + response + '<p>' + u.selfNote + '</p>'
-      + task.criteria.map(c => '<label class="check"><input type="checkbox">' + esc(c) + '</label>').join('')
+      + task.criteria.map(c => '<label class="check"><input type="checkbox">' + note(c) + '</label>').join('')
       : (task.lines ? passage(true) : '') + '<div id="expected"><small>' + (task.open ? u.solution : u.expected)
         + '</small><p class="example">' + solutions(task) + '</p></div>'
         + (!outcome.correct ? response : '') + (outcome.other ? '<p>' + u.unbounded + '</p>' : '')
-        + '<p>' + esc(outcome.error || task.reason || (audioStep() ? task.memory : task.cue)) + '</p>'
+        + '<p>' + note(outcome.error || task.reason || (audioStep() ? task.memory : task.cue)) + '</p>'
         + models()
         + (!result.guided && (helped || !outcome.correct) ? '<small>' + u.retryNote + '</small>' : '');
     const context = repeat ? u.review : ['transfer', 'challenge'].includes(task.step) ? u.transfer : '';
@@ -282,7 +287,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     task = null;
     touch = null;
     if (reading) {
-      panel(view.title(esc(title), u.stepDone, u.readDone) + '<div class="actions">'
+      panel(view.title(title, u.stepDone, u.readDone) + '<div class="actions">'
         + link('read', u.readReply, 'primary') + button('repeat', u.repeat) + link('course', u.course) + '</div>');
       return;
     }
@@ -292,7 +297,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     const status = assessment ? u.checkDone : diagnostic ? u.placeResult : u.stepDone;
     const placed = Object.values(p.goals).filter(g => g.advanced).length;
     const summary = practiceAudio ? '<p>' + u.guidedDone + '</p>' : assessment
-      ? tasks.map(t => '<div class="result"><p>' + esc(t.question) + '</p><strong>' + solutions(t) + '</strong></div>').join('')
+      ? tasks.map(t => '<div class="result"><p>' + note(t.question) + '</p><strong>' + solutions(t) + '</strong></div>').join('')
       : stats([[u.independent, correct + ' / ' + scored.length], [u.sessionHelp, helped], [u.missed, scored.length - correct - helped]])
         + '<p>' + (diagnostic ? fill(u.placeResultBody, {count: placed}) : u.summary) + '</p>';
     const {upcoming, extension, review} = view.recommendations(Date.now());
@@ -345,7 +350,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         if (task.phrases) {
           target.textContent = output.hasChildNodes() ? u.transcript : u.hideTranscript;
           output.innerHTML = output.hasChildNodes() ? '' : passage(true);
-        } else output.innerHTML = '<p class="notice">' + esc(task.cue) + (reading ? '' : '<small>' + u.supportNote + '</small>') + '</p>';
+        } else output.innerHTML = '<p class="notice">' + note(task.cue) + (reading ? '' : '<small>' + u.supportNote + '</small>') + '</p>';
       } else if (key === 'choose') answer(choiceOrder[n]);
       else if (key === 'reveal') answer('', true);
       else if (key === 'pass') answer('', false, true);

@@ -13,6 +13,18 @@ export const normalized = (text, project = true) => {
     .replace(/[.!?]+$/u, '').replace(/,\s+/gu, ' ').replaceAll('’', "'");
   return project ? clean.replaceAll('ä', 'æ').replaceAll('ö', 'ø') : clean;
 };
+// The spelling preference applies to Skandisk examples, never to IPA,
+// a deliberate pair of spelling variants or a learner's typed answer.
+export function teachingText(value, lang, set) {
+  if (lang !== 'project' || set !== 'a_o') return value;
+  return value.replace(/\/[^/\n]+\/|\[[^\]\n]+\]|\p{L}*[æøÆØ]\p{L}* (?:og|eller) \p{L}*[äöÄÖ]\p{L}*|[æøÆØ]/gu,
+    token => {
+      if (token.startsWith('/') || token.startsWith('[')) return token;
+      const [first, , other] = token.split(' ');
+      return other && normalized(first) === normalized(other) ? token : spelling(token, set);
+    });
+}
+
 export const clip = entry => '../media/v2/skandisk-v2-' + entry.id + '.mp3';
 
 export function makeCatalog(dictionary, evidence, lessons) {
@@ -107,7 +119,7 @@ export function phraseTasks(manifest, locale, id) {
 // Neither the choices nor the open response create a scheduled card.
 export function readingDeck(story, lang, orthography) {
   const {title, lead, questions, reply, criteria} = story[lang];
-  const local = text => lang === 'project' ? spelling(text, orthography) : text;
+  const local = text => teachingText(text, lang, orthography);
   const shared = {passage: story.paragraphs, intro: local(lead)};
   const tasks = questions.map(({prompt, options, why, cue}) => ({
     ...shared, ...choice([local(prompt), ...options], story.paragraphs), step: 'read',

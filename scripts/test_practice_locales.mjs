@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {views} from '../learner-site/practice/views.mjs';
 import {combine} from '../learner-site/practice/locale.mjs';
 import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
-  judge, spelling, notices, normalized, soundTasks, phraseTasks, readingDeck} from '../learner-site/practice/course.mjs';
+  judge, spelling, notices, normalized, soundTasks, phraseTasks, readingDeck, teachingText} from '../learner-site/practice/course.mjs';
 import {readings} from '../learner-site/practice/readings.mjs';
 import {probes} from '../learner-site/practice/scenes.mjs';
 import {newProgress, probeGoals, rounds, record} from '../learner-site/practice/schedule.mjs';
@@ -39,6 +39,15 @@ function copy(reference, target, key, lang) {
     copy(item, target[k], key + '.' + k, lang);
   }
 }
+
+test('example spelling keeps IPA, explicit contrasts and source-language prose intact', () => {
+  const convert = text => teachingText(text, 'project', 'a_o');
+  assert.equal(convert('Køre /ˈkjøː.rə/ har lang ø.'), 'Köre /ˈkjøː.rə/ har lang ö.');
+  assert.equal(convert('Tør har ø eller ö. Prøv tør eller tör.'), 'Tör har ø eller ö. Pröv tør eller tör.');
+  assert.equal(convert('Køre og köre. Skriv bøker eller böker.'), 'Køre og köre. Skriv bøker eller böker.');
+  assert.equal(convert('Bøkerne er de to du ser.'), 'Bökerne er de to du ser.');
+  assert.equal(teachingText('Skriv bøger og æble.', 'da', 'a_o'), 'Skriv bøger og æble.');
+});
 
 for (const lang of selected) {
   assert.ok(Object.hasOwn(labels.locales, lang));

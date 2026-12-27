@@ -78,6 +78,10 @@ function syncAddress() {
 }
 
 function acceptLocale(next) {
+  if (locale?.lang !== next.lang && ['risk', 'glossed'].includes(filter.focus)) {
+    filter.focus = 'any';
+    filter.page = 1;
+  }
   locale = next;
   p.prefs.lang = locale.lang;
   document.querySelector('meta[name=description]').content = locale.ui.title + ' · ' + locale.ui.pathLead;

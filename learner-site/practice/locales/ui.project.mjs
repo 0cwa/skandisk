@@ -59,7 +59,7 @@ export const ui = {
   selfDone: 'Jeg har kontrolleret svaret', model: 'Eksempel', practiceOnly: 'Bare øvelse',
   dictionary: 'Finn ord', dictionaryLead: 'Søk efter ord, former eller forklaringer. Til en gruppe ord har vi skrevet korte forklaringer og eksempler på Skandisk. Du kan høre alle ordene og øve på former av mange flere.',
   search: 'Søk i ordboken', searchTip: 'Prøv bok, bøker eller hus', band: 'Hvor vanlig er ordet?', all: 'Alle grupper',
-  select: 'Hvad vil du se?', any: 'Alle ord', risk: 'Ord du kan blande sammen', studying: 'Ord du øver på', match: '{count} begreper',
+  select: 'Hvad vil du se?', any: 'Alle ord', risk: 'Ord du kan blande sammen', glossed: 'Ord med forklaring', studying: 'Ord du øver på', match: '{count} begreper',
   earlier: 'Forrige', later: 'Neste', pages: 'Side {n} av {max}', none: 'Ingen treff. Prøv et kortere ord eller velg alle grupper og alle ord.',
   wordSession: 'Øv på nye ord', wordIntro: 'Øv på op til tre ord. Når du møter ordene igen, kan du få andre spørgsmål.',
   noNew: 'Ingen nye ord venter. Åpne selv et ord og velg en øvelse.', backWords: 'Tilbake til ordene',

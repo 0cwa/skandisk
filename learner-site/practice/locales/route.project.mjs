@@ -19,7 +19,7 @@ export const soundPairs = [
   {
     ids: ['c_417e17843b', 'c_d550cb30c2'],
     prompt: 'Hvilket ord hører du? Hør efter hvad som kommer foran /byː/.',
-    tip: 'Hold tungen som når du siger i. Gør munnen rund og sig y. Prøv først by, så landsby med /lɑns/ foran.',
+    tip: 'Hold tungen som når du siger i. Form en liten cirkel med lepperne og sig y. Prøv først by, så landsby med /lɑns/ foran.',
   },
   {
     ids: ['c_516cafb4bf', 'c_9b333fe90f'],
@@ -113,7 +113,7 @@ export const course = {
     lines: ['En person taler til to venner.', 'De to kan se den som spørger.', 'Den som spørger, kan ikke se de to.'],
     read: ['Hvem er «jer» i siste linje?', 'Liv og Bo', 'Bare Liv', 'Den som spørger'],
     review: ['Hvem kan den som taler se?', 'Bare Liv', 'Bo og Ada', 'Alle tre'],
-    why: ['Spørgsmålet går til Liv og Bo sammen. I spørgsmålet ser de to. Da heter det «ni». I siste linje ser en annen efter dem. Da heter det «jer».', 'Dig viser til Liv. I neste setning står ikke efter jer. Det er Bo og Ada.'],
+    why: ['Spørgsmålet går til Liv og Bo sammen. I spørgsmålet ser de to. Da heter det «ni». I siste linje ser en annen efter dem. Da heter det «jer».', 'Dig viser til Liv. I neste setning står «ikke» efter «jer». Det er Bo og Ada.'],
     cue: 'Til en venn siger du «Du ser mig. Jeg ser dig.» Til to venner siger du «Ni ser mig. Jeg ser jer.»',
     memory: 'Hvem ser? Du eller ni. Hvem ser jeg? Dig eller jer. Sett det korte ordet foran ikke.',
     build: 'Fortell de to at du ikke ser dem. Start med jeg.',
@@ -138,7 +138,7 @@ export const course = {
     steps: ['listen', 'read', 'build', 'write', 'extra', 'self', 'transfer'],
     title: 'Tell gruppen', hook: 'Snakk til hele gruppen. Tell så alle som er her.',
     lines: ['Spørgsmålet går til flere personer.', 'En svarer for alle 9.', 'Gruppen har 22 hus.'],
-    read: ['Hvor mange er de som svarer sammen?', '9', '2', '22'],
+    read: ['Hvor mange personer er det i gruppen?', '9', '2', '22'],
     review: ['Hvor mange hus har de som taler om sig selv?', '9', '2', '20'],
     why: ['Vi er nio ger antallet i gruppen. Tjugo to er antallet hus.', 'Følg vi. Gruppen som taler, har nio hus. Ni viser til dem som hører på.'],
     cue: 'Ni er flere som du taler til. Nio er 9. Sett 20 foran 2 når du skriver 22 med ord. Tjugo + to.',
@@ -204,7 +204,7 @@ export const course = {
     challengeErrors: {'hun bor i en by': '«By» passer til Oslo. Tenk på land foran by for det lille stedet.'},
     open: 'Fortell en venn om du bor i en by eller en landsby. Spørg så om vennens hjem.',
     criteria: ['Jeg valgte by eller landsby og satte en foran.', 'Jeg spurgte med hvor.'],
-    sound: 'By /byː/ har en lang y. Prøv med tungen som i ni og rund munnen.',
+    sound: 'By /byː/ har en lang y. Hold tungen som når du siger i. Form en liten cirkel med lepperne og sig y.',
     errors: {by: 'By passer til Oslo. Her bor Bo i en liten gruppe hus på landet. Skriv landsby.'},
   },
   home: {
@@ -215,7 +215,7 @@ export const course = {
     review: ['Hvem har flest bøker?', 'Liv', 'Bo', 'De har like mange'],
     why: ['Den som svarer, siger to. Bok blir bøker når det er flere.', 'Bo har bare en bok. Liv har to. Se efter ø eller ö i bøker eller böker.'],
     cue: 'Lær to ord sammen. En bok, men et hus. Når du teller, får du to bøker og to hus.',
-    memory: 'Tenk på slutten også. En bok → boken. Et hus → huset. Ett med to t er et tal.',
+    memory: 'Se også på de siste bokstaverne. En bok → boken. Et hus → huset. Ett med to t er et tal.',
     build: 'Svar på «Hvad har du?» med fire ord. Du har noget at lese. Bruk bok.',
     gap: 'Sett den ubestemte artikkelen foran hus. Du teller ikke her.',
     extra: {
@@ -342,7 +342,7 @@ export const course = {
     memory: 'Tid til kaffe kan være kort eller lang. Tell med en time, to timer.',
     build: 'Du har 60 minutter. Hvor lenge er det? Svar med fire ord. Start med jeg har.',
     gap: 'Du er ledig. Du vet ikke hvor lenge. Skriv det korte ordet uten et tal eller en artikkel foran.',
-    transfer: 'Du venter i 60 minutter. Skriv fire ord uten i. Start med jeg og bruk vente i presens. Regn om fra minutter.',
+    transfer: 'Du venter i 60 minutter. Skriv fire ord uten «i» foran tiden. Start med jeg og bruk vente i presens. Regn om fra minutter.',
     challenge: 'Begge er ledige. Svar på «Har ni tid?» Start med vi og bruk tre ord.',
     transferErrors: {'jeg venter en tid': 'En tid siger ikke hvor lenge. For 60 minutter trenger du time.'},
     challengeErrors: {'vi har time': 'Du siger ikke hvor lenge. Bruk det korte ordet tid uten et tal foran.'},
@@ -364,7 +364,7 @@ export const course = {
     lines: ['En spørger om den andre kan styre bilen.', 'Den andre kan selv styre den.', 'Ute på vannet er det et skip.'],
     read: ['Hvad kan den som svarer styre?', 'En bil', 'Et skip', 'Begge deler'],
     review: ['Hvem må ha hjelp hvis turen går med bil?', 'Bo', 'Liv', 'Begge'],
-    why: ['Det står køre om bilen. Om skipet står det bare se.', 'Hos Bo står ikke efter kan. Liv kan køre selv.'],
+    why: ['Det står køre om bilen. Om skipet står det bare se.', 'Hos Bo står «ikke» efter «kan». Liv kan køre selv.'],
     cue: 'Køre og köre har samme lyd. Efter kan står grunnformen. Uten kan får køre en r i presens. En bil går på veien, et skip på vannet.',
     memory: 'K i køre starter med /kj/ i forslaget til uttale. Sk i skip blir en lyd, /ʃ/. Ø og ö viser samme vokal.',
     build: 'Fortell hvad du kan gøre med en bil. Start med jeg kan.',
@@ -626,7 +626,7 @@ export const vocabulary = {
   // At the table
   c_e50b00c360: {
     meaning: 'Noget mørkt og ofte varmt som mange drikker sort eller med melk.',
-    gap: 'Bo vil ha en kopp ___, sterk og sort, uten melk.', contrast: 'c_038e19b50f',
+    gap: 'Bo vil ikke ha te. Han vil ha en kopp ___, sterk og sort, uten melk.', contrast: 'c_038e19b50f',
   },
   c_038e19b50f: {
     meaning: 'Det hvite fra en ko som mange har i teen.',
