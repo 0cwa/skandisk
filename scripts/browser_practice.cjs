@@ -696,6 +696,50 @@ async function backupJourneys(fresh) {
     await go('settings');
     await wait('Saved in this browser');
   };
+  // Keep a real reader ahead of the write until the document unloads.
+  const holdWrites = () => page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('skandisk-practice');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const store = request.result.transaction('progress').objectStore('progress');
+      const end = performance.now() + 5000;
+      const read = () => { if (performance.now() < end) store.get('held').onsuccess = read; };
+      read();
+      resolve();
+    };
+  }));
+  await check('immediate reload retains settings while the database write is still waiting', async () => {
+    await load();
+    await holdWrites();
+    await page.locator('#lang').selectOption('sv');
+    await page.locator('#spelling').selectOption('a_o');
+    await page.locator('[name=sound]').uncheck();
+    await page.locator('#reviews').selectOption('40');
+    await wait('Sparar…');
+    await page.reload();
+    await wait('Sparat i den här webbläsaren');
+    await page.goto(origin + '/practice/#settings');
+    assert.equal(await page.locator('#lang').inputValue(), 'sv');
+    assert.equal(await page.locator('#spelling').inputValue(), 'a_o');
+    assert.equal(await page.locator('[name=sound]').isChecked(), false);
+    assert.equal(await page.locator('#reviews').inputValue(), '40');
+  });
+  await check('an interrupted settings change cannot overwrite a newer tab on reload', async () => {
+    await load();
+    const newer = await context.newPage();
+    monitor(newer);
+    await newer.goto(origin + '/practice/?lang=sv#settings');
+    await newer.locator('#reviews').selectOption('40');
+    await newer.getByText('Sparat i den här webbläsaren', {exact: true}).waitFor();
+    await newer.close();
+    await holdWrites();
+    await page.locator('[name=sound]').uncheck();
+    await wait('Saving…');
+    await page.reload();
+    await wait('Sparat i den här webbläsaren');
+    assert.equal(await page.locator('[name=sound]').isChecked(), true);
+    assert.equal(await page.locator('#reviews').inputValue(), '40');
+  });
   await check('a failed optional undo read preserves current progress while importing guide history', async () => {
     await load();
     await page.locator('#reviews').selectOption('40');

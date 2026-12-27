@@ -1,6 +1,6 @@
 import {readings} from './readings.mjs';
 import {htmlLang, makeCatalog, switchCourse} from './course.mjs';
-import {previousLessons, validated, storage, limitBytes} from './progress.mjs';
+import {previousLessons, validated, validatedPrefs, storage, limitBytes} from './progress.mjs';
 import {newProgress, startStudy} from './schedule.mjs';
 import {json, loadLocale, selectLanguage} from './locale.mjs';
 import {views, progressPage, settingsPage, preview, button, link, fill} from './views.mjs';
@@ -9,6 +9,7 @@ import {pack, play, register, silence} from './offline.mjs';
 
 const root = document.querySelector('#main');
 const query = new URLSearchParams(location.search);
+const pendingSettings = 'skandisk-practice-pending-settings';
 const filter = {term: '', page: 1, focus: 'any', band: ''};
 let data, labels, locale, p, db, current, view, candidate, previous;
 let offline = 'offlineWait', saved = 'saved', restoring = false;
@@ -82,6 +83,35 @@ function syncAddress() {
   url.searchParams.set('lang', locale.lang);
   url.searchParams.set('ortho', p.prefs.spelling);
   if (url.href !== location.href) history.replaceState(null, '', url);
+}
+
+// Reload can interrupt IndexedDB before the revision check finishes. Keep
+// just the settings absent from the URL for this tab's immediate reload.
+function rememberSettings(event) {
+  if (event.persisted || restoring || saved !== 'saving' || route()[0] !== 'settings') return;
+  const {sound, retention, reviews, fresh} = p.prefs;
+  try {
+    sessionStorage.setItem(pendingSettings, JSON.stringify({revision: db.revision, sound, retention, reviews, fresh}));
+  } catch { /* Optional when browser storage is restricted. */ }
+}
+
+function recoverSettings() {
+  try {
+    const raw = sessionStorage.getItem(pendingSettings);
+    if (!raw) return;
+    sessionStorage.removeItem(pendingSettings);
+    if (!db || performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+    const {revision, sound, retention, reviews, fresh} = JSON.parse(raw);
+    if (!Number.isSafeInteger(revision) || revision < 0) return;
+    const prefs = validatedPrefs({...p.prefs, sound, retention, reviews, fresh}, data);
+    if (revision !== db.revision) {
+      // Another tab may have saved newer preferences, including its language.
+      query.delete('lang');
+      query.delete('ortho');
+      return;
+    }
+    p.prefs = prefs;
+  } catch { /* Ignore unavailable or malformed drafts. */ }
 }
 
 function acceptLocale(next) {
@@ -257,6 +287,7 @@ function bind() {
     if (input.id === 'backup') { inspect(input.files[0]); input.value = ''; }
   });
   window.addEventListener('hashchange', () => { languageTicket++; show(); });
+  window.addEventListener('pagehide', rememberSettings);
   window.addEventListener('pageshow', event => { if (event.persisted) show(); });
 }
 
@@ -287,6 +318,7 @@ async function start() {
     // The optional undo copy must never replace a valid current record.
     if (db) previous = await db.previous().catch(() => undefined);
     const before = {history: p.history.length, ...p.prefs};
+    recoverSettings();
     previousLessons(p, data.lessons, key => localStorage.getItem(key));
     if (db?.existing) lang = selectLanguage(query.get('lang'), p.prefs.lang, lang);
     document.documentElement.lang = htmlLang(lang);
@@ -297,8 +329,8 @@ async function start() {
     show();
     // Opening another tab to read a word should not invalidate the first
     // tab's revision. Only write a new preference or imported history here.
-    if (!db?.existing || before.history !== p.history.length || before.lang !== lang ||
-        before.spelling !== p.prefs.spelling) save();
+    if (!db?.existing || before.history !== p.history.length ||
+        Object.keys(p.prefs).some(key => before[key] !== p.prefs[key])) save();
     register(status => {
       if (offline === status) return;
       offline = status;

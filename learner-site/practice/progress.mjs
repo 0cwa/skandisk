@@ -70,14 +70,18 @@ function checkStudy(study) {
   }
 }
 
-export function validated(value, catalog) {
-  const fresh = newProgress();
-  requireValid(fields(value, Object.keys(fresh)) && value.schema === fresh.schema);
-  const prefs = value.prefs;
+export function validatedPrefs(prefs, catalog) {
   requireValid(fields(prefs, Object.keys(defaultPrefs)) && catalog.languages.includes(prefs.lang)
     && ['ae_oe', 'a_o'].includes(prefs.spelling) && bool(prefs.sound)
     && [80, 85, 90, 95].includes(prefs.retention)
     && [5, 10, 20, 40, 80].includes(prefs.reviews) && [0, 3, 5, 10, 20].includes(prefs.fresh));
+  return prefs;
+}
+
+export function validated(value, catalog) {
+  const fresh = newProgress();
+  requireValid(fields(value, Object.keys(fresh)) && value.schema === fresh.schema);
+  validatedPrefs(value.prefs, catalog);
   requireValid(Array.isArray(value.history) && new Set(value.history).size === value.history.length &&
     value.history.length <= catalog.lessons.length &&
     value.history.every(id => catalog.lessons.some(lesson => lesson.id === id)));
@@ -172,6 +176,7 @@ export async function storage(catalog) {
   }
   return {
     existing: !!current,
+    get revision() { return revision; },
     get progress() { return live; },
     save, previous: () => read('before-restore'),
   };
