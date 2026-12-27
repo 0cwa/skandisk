@@ -1,5 +1,5 @@
 import {readings} from './readings.mjs';
-import {htmlLang, makeCatalog} from './course.mjs';
+import {htmlLang, makeCatalog, switchCourse} from './course.mjs';
 import {previousLessons, validated, storage, limitBytes} from './progress.mjs';
 import {newProgress, startStudy} from './schedule.mjs';
 import {json, loadLocale, selectLanguage} from './locale.mjs';
@@ -90,7 +90,7 @@ function acceptLocale(next) {
     filter.page = 1;
   }
   locale = next;
-  p.prefs.lang = locale.lang;
+  switchCourse(p, locale);
   document.querySelector('meta[name=description]').content = locale.ui.title + ' · ' + locale.ui.pathLead;
   syncAddress();
 }

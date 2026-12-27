@@ -1,4 +1,4 @@
-import {sceneTask, placementTask, probeTask, place, routeSteps, wordTask,
+import {sceneTask, placementTask, probeTask, place, routeSteps, canonicalStep, wordTask,
   wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants, teachingText} from './course.mjs';
 import {playPhrases, silence} from './offline.mjs';
 import {cardKey, observe, record, probeSkills} from './schedule.mjs';
@@ -44,8 +44,7 @@ function contents(data, locale, p, view, kind, id, skill) {
       const resume = p.goals[id]?.resume;
       let index = steps.findIndex(step => canonicalStep(step) === resume);
       if (resume === 'listen' && !p.prefs.sound) {
-        // Skip disabled sound. A language-specific extra can appear before
-        // any core skill, so start over if the new route lacks that step.
+        // Continue after listening if sound was disabled during a pause.
         const order = locale.course[id].steps || stages;
         index = steps.findIndex(step => order.indexOf(canonicalStep(step)) > order.indexOf(resume));
       }
@@ -71,7 +70,6 @@ function contents(data, locale, p, view, kind, id, skill) {
     default: return null;
   }
 }
-const canonicalStep = step => ({review: 'read', challenge: 'transfer'})[step] || step;
 
 export function session({data, locale, p, root, view, save, play, kind, id, skill, focus}) {
   const {u, sk} = view;

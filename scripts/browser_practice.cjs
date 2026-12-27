@@ -792,20 +792,31 @@ async function backupJourneys(fresh) {
 }
 
 async function pausedTopic(fresh) {
-  await check('switching languages on a Danish-only extra keeps all the English core tasks', async () => {
+  const danishPrompt = 'Klokken er tolv. Dine danske kolleger går til frokost. Skriv navnet på det måltid I skal spise.';
+  async function pauseBreakfast() {
     await fresh({serviceWorkers: 'block'});
     await page.goto(origin + '/practice/?lang=da#go/morning');
     await click('Morgenmaden');
     await action('next');
-    await wait('Klokken er tolv. Dine danske kolleger går til frokost. Skriv navnet på det måltid I skal spise.');
+    await wait(danishPrompt);
     await page.locator('.exercise a[href="#today"]').click();
     await page.locator('nav a[href="#settings"]').click();
-    await page.locator('#lang').selectOption('en');
-    await wait('Saved in this browser');
-    assert.equal((await exportFile()).goals.morning.resume, 'extra');
+    await wait('Gemt i denne browser');
+    const saved = await exportFile();
+    assert.equal(saved.goals.morning.resume, 'extra');
+    assert.ok(saved.cards['read/morning']);
+    return saved;
+  }
+  async function resumeBreakfast() {
     await page.locator('nav a[href="#today"]').click();
     await page.locator('.hero a[href="#go/morning"]').click();
     await page.locator('#answer').waitFor();
+  }
+  await check('a locale link from a Danish-only extra keeps all the English core tasks', async () => {
+    await pauseBreakfast();
+    await page.goto(origin + '/practice/?lang=en#settings');
+    await wait('Saved in this browser');
+    await resumeBreakfast();
     assert.equal(await page.locator('main h1').innerText(), 'How many meals do the first two speakers refer to?');
     await click('One. Both mean breakfast.');
     await action('next');
@@ -815,6 +826,60 @@ async function pausedTopic(fresh) {
     await action('next');
     await enter('frukost');
     await wait('That fits.');
+  });
+  await check('a shared extra cannot skip earlier tasks in Bokmål, and restoring Danish keeps its own position', async () => {
+    const before = await pauseBreakfast();
+    await page.locator('#lang').selectOption('nb');
+    await wait('Lagret i denne nettleseren');
+    const after = await exportFile();
+    await resumeBreakfast();
+    assert.equal(await page.locator('main h1').innerText(), 'Snakker de om samme måltid i de to første replikkene?');
+    const expected = structuredClone(before);
+    expected.prefs.lang = 'nb';
+    expected.goals.morning.resume = 'read';
+    assert.deepEqual(after, expected);
+    await click('Ja, begge mener frokost');
+    await action('next');
+    for (const word of ['vi', 'spiser', 'morgenmad']) await click(word);
+    await click('Sjekk svaret');
+    await action('next');
+    await action('play');
+    await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+    await enter('morgenmad');
+    await wait('Det stemmer!');
+    await action('next');
+    await wait('Dere tar en kopp te til lunsj midt på dagen. Fyll inn navnet på måltidet på Skandisk.');
+    await page.locator('nav a[href="#settings"]').click();
+    await page.locator('#backup').setInputFiles({
+      name: 'practice.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(before)),
+    });
+    await action('restore');
+    await wait('Sikkerhedskopien er gendannet.');
+    assert.deepEqual(await exportFile(), before);
+    await page.locator('#spelling').selectOption('a_o');
+    await wait('Gemt i denne browser');
+    await page.reload();
+    await resumeBreakfast();
+    await wait(danishPrompt);
+  });
+  await check('a spelling-only change preserves both the Swedish extra and the later tiles', async () => {
+    await fresh({serviceWorkers: 'block'});
+    await page.goto(origin + '/practice/?lang=sv#go/ask');
+    await click('I morgon.');
+    await action('next');
+    await enter('når');
+    await action('next');
+    const prompt = 'Liv svarar med namnet på en stad. Fyll i frågeordet för svenska «var».';
+    await wait(prompt);
+    await page.locator('nav a[href="#settings"]').click();
+    await page.locator('#spelling').selectOption('a_o');
+    await page.locator('nav a[href="#today"]').click();
+    await page.locator('.hero a[href="#go/ask"]').click();
+    await wait(prompt);
+    await enter('hvor');
+    await action('next');
+    await wait('Fråga en person «Var bor du?»');
+    await page.locator('#tiles').waitFor();
   });
   await check('a Swedish writing success keeps the paused tiles, then respects disabled sound', async () => {
     await fresh({serviceWorkers: 'block'});

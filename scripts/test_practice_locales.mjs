@@ -5,7 +5,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {views} from '../learner-site/practice/views.mjs';
 import {combine} from '../learner-site/practice/locale.mjs';
-import {languages, makeCatalog, sceneTask, probeTask, routeSteps, wordTask,
+import {languages, makeCatalog, sceneTask, probeTask, routeSteps, switchCourse, wordTask,
   judge, spelling, notices, normalized, soundTasks, phraseTasks, readingDeck, teachingText} from '../learner-site/practice/course.mjs';
 import {readings} from '../learner-site/practice/readings.mjs';
 import {probes} from '../learner-site/practice/scenes.mjs';
@@ -21,6 +21,7 @@ const {lessons} = json('lessons-v2.json');
 const data = makeCatalog(json('data/v2-dictionary.json'), json('practice/data/evidence.json'), lessons);
 const audio = new Map(json('downloads/v2/skandisk-v2-audio-manifest.json').entries.map(clip => [clip.id, clip]));
 const selected = process.env.PRACTICE_LANG ? [process.env.PRACTICE_LANG] : Object.keys(languages);
+const courses = [];
 const keys = object => Object.keys(object).sort();
 const slots = text => [...text.matchAll(/\{[a-zA-Z]+\}/g)].map(m => m[0]).sort();
 
@@ -54,13 +55,16 @@ for (const lang of selected) {
   const {ui} = await import('../learner-site/practice/locales/ui.' + lang + '.mjs');
   const route = await import('../learner-site/practice/locales/route.' + lang + '.mjs');
   const locale = combine(lang, route, ui, labels, lessons, lang === 'en' ? null : json('locales/lessons/skandisk-v2/' + lang + '.json'));
+  courses.push(locale);
   test(lang + ' keeps the paused tile exercise after an earlier writing success', () => {
     for (const id of route.order) {
       const p = newProgress();
       const sequence = routeSteps(p, id, locale);
       record(p, {skill: 'write', id, correct: true, helped: false, seconds: 5}, Date.UTC(2026, 9, 1));
-      p.goals[id] = {resume: 'build', advanced: false, completed: null, rounds: 0};
-      assert.deepEqual(routeSteps(p, id, locale), sequence, id);
+      for (const resume of sequence) {
+        p.goals[id] = {resume, advanced: false, completed: null, rounds: 0};
+        assert.deepEqual(routeSteps(p, id, locale), sequence, id + ' paused before ' + resume);
+      }
       p.goals[id].resume = null;
       assert.ok(!routeSteps(p, id, locale).includes('build'));
     }
@@ -344,3 +348,31 @@ for (const lang of selected) {
     }
   });
 }
+
+test('switching courses restarts only paused positions in every language pair and sound mode', () => {
+  for (const from of courses) for (const to of courses) for (const sound of [true, false]) {
+    // Include a language-specific extra, completed topics and a repeat round.
+    for (let position = 0; position <= stages.length + 1; position++) {
+      const p = newProgress();
+      p.prefs.lang = from.lang;
+      p.prefs.sound = sound;
+      const now = Date.UTC(2026, 9, 1);
+      record(p, {skill: 'read', id: 'morning', correct: true, helped: false, seconds: 5}, now);
+      for (const id of from.order) {
+        const resume = routeSteps(p, id, from)[position] ?? null;
+        const rounds = !resume || position % 2 ? 1 : 0;
+        p.goals[id] = {resume, rounds, advanced: false, completed: rounds ? now : null};
+      }
+      const expected = structuredClone(p);
+      expected.prefs.lang = to.lang;
+      if (from.lang !== to.lang) {
+        for (const [id, goal] of Object.entries(expected.goals)) {
+          const order = to.course[id].steps || stages;
+          if (goal.resume) goal.resume = order.find(step => sound || step !== 'listen');
+        }
+      }
+      switchCourse(p, to);
+      assert.deepEqual(p, expected, [from.lang, to.lang, sound, position].join(' '));
+    }
+  }
+});
