@@ -1,0 +1,929 @@
+{
+  "source_commit": "fa73cad10a42edad363d879de1a5f43a1bd1acc9",
+  "dictionary": "../../data/v2-dictionary.json",
+  "dictionary_sha256": "6135fcf6615d6f50becef2341757b727dd927eb4cccff38170096cca357e2433",
+  "dictionary_attribution": "../../downloads/SOURCE_ATTRIBUTION.md",
+  "scenes": "../scenes.mjs",
+  "scene_commit": "90bc7bbefc552f178fdbf8847983e4756d601c1e",
+  "texts": "Café turns follow the dialogue in order. The café clip repeats its build line. Compare uses the first dialogue line. Other clips are original prompts on the scene theme.",
+  "producer": "scripts/build_practice_audio.py",
+  "voice": {
+    "name": "Norwegian Talesyntese medium",
+    "note": "One synthetic voice for all roles. Draft Skandisk IPA, sounds and sentence rhythm are unverified.",
+    "attribution": "../../downloads/successor/SOURCE_ATTRIBUTION.md#synthetic-pronunciation-audio",
+    "engine": "Piper 1.8.0 (GPL-3.0-or-later)",
+    "engine_url": "https://pypi.org/project/piper-tts/1.8.0/",
+    "runtime": "ONNX Runtime 1.32.0 CPU",
+    "repository": "https://huggingface.co/rhasspy/piper-voices",
+    "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+    "card": "https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/no/no_NO/talesyntese/medium/MODEL_CARD",
+    "terms": "Repository MIT. Card reports CC0 Talesyntese data and CC0 rdh base. No output license inferred.",
+    "model_sha256": "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f",
+    "config_sha256": "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b05865",
+    "card_sha256": "d728ecea4943d315ee7e4cd5de00f425a40b79c691e01f72062f4c9ebaaa8bb6",
+    "seed": 20261226,
+    "volume": 0.85,
+    "encoding": "FFmpeg 9.1 libmp3lame, 32 kb/s mono MP3, 22050 Hz"
+  },
+  "clips": {
+    "hello": {
+      "text": "Hej og velkommen!",
+      "words": [
+        {
+          "id": "c_f71c4608c3",
+          "form": "hej",
+          "slot": "base",
+          "pos": "INTJ",
+          "meaning": "hi, hello",
+          "ipa": "ˈhæɪ"
+        },
+        {
+          "id": "c_f7e885aeee",
+          "form": "og",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "and",
+          "ipa": "ˈoː"
+        },
+        {
+          "id": "c_86db8e5726",
+          "form": "velkommen",
+          "slot": "common",
+          "pos": "A",
+          "meaning": "welcome",
+          "ipa": "vəlˈkɔ.mən"
+        }
+      ],
+      "prompt": "[[ ˈhæɪ ˈoː vəlˈkɔmən! ]]",
+      "file": "hello.mp3",
+      "bytes": 5642,
+      "sha256": "3e296ac35025974b5b79f813893c25bbbf257b5f0b07baf3081328b2a2fe4d26"
+    },
+    "cafe": {
+      "text": "Te med melk, takk.",
+      "words": [
+        {
+          "id": "c_42f65cdd62",
+          "form": "te",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "tea",
+          "ipa": "ˈteː"
+        },
+        {
+          "id": "c_7ad68991fa",
+          "form": "med",
+          "slot": "base",
+          "pos": "PREP",
+          "meaning": "with, together with",
+          "ipa": "ˈmeː"
+        },
+        {
+          "id": "c_038e19b50f",
+          "form": "melk",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "milk",
+          "ipa": "ˈmɛlk"
+        },
+        {
+          "id": "c_ab3b798fed",
+          "form": "takk",
+          "slot": "base",
+          "pos": "INTJ",
+          "meaning": "thanks, thank you",
+          "ipa": "ˈtɑk"
+        }
+      ],
+      "prompt": "[[ ˈteː ˈmeː ˈmɛlk, ˈtɑk. ]]",
+      "file": "cafe.mp3",
+      "bytes": 8986,
+      "sha256": "a8f10cbed8f6c551cc7b70adbb1f767d2ce982314c379151c28a7aa08efb3740"
+    },
+    "note": {
+      "text": "Hjemme i morgen?",
+      "words": [
+        {
+          "id": "c_bac27c8025",
+          "form": "hjemme",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "at home",
+          "ipa": "ˈjɛ.mə"
+        },
+        {
+          "id": "c_6504782f8a",
+          "form": "i morgen",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "tomorrow",
+          "ipa": "ɪˈmoː.rən"
+        }
+      ],
+      "prompt": "[[ ˈjɛmə ɪˈmoːrən? ]]",
+      "file": "note.mp3",
+      "bytes": 4702,
+      "sha256": "a1f2dbc5ab94328de1294a3f002db3dda967c2e88664b590e3e01b27b8e4f43f"
+    },
+    "time": {
+      "text": "En time til?",
+      "words": [
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_9b333fe90f",
+          "form": "time",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "hour",
+          "ipa": "ˈtiː.mə"
+        },
+        {
+          "id": "c_d24d9f6186",
+          "form": "til",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "more, additional (one more)",
+          "ipa": "ˈtɪl"
+        }
+      ],
+      "prompt": "[[ ˈeːn ˈtiːmə ˈtɪl? ]]",
+      "file": "time.mp3",
+      "bytes": 5329,
+      "sha256": "6f97a4df0811fa4c688948fc6b5dd5bd8eaf4fc2e49e12fe6ac35ddd6cf61e3a"
+    },
+    "ask": {
+      "text": "Når og hvor?",
+      "words": [
+        {
+          "id": "c_02e66faa31",
+          "form": "når",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "when, at what time",
+          "ipa": "ˈnɔr"
+        },
+        {
+          "id": "c_f7e885aeee",
+          "form": "og",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "and",
+          "ipa": "ˈoː"
+        },
+        {
+          "id": "c_0048fe22ab",
+          "form": "hvor",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "where",
+          "ipa": "ˈvʊr"
+        }
+      ],
+      "prompt": "[[ ˈnɔr ˈoː ˈvʊr? ]]",
+      "file": "ask.mp3",
+      "bytes": 5538,
+      "sha256": "40c1b4272eaabc3e3fcb0a9104c21d4bc4b75926996710fd3d0301bd11596f95"
+    },
+    "home": {
+      "text": "Ta med en bok!",
+      "words": [
+        {
+          "id": "c_fa6926a71b",
+          "form": "ta med",
+          "slot": "imperative",
+          "pos": "V",
+          "meaning": "bring",
+          "ipa": "ˈtɑː ˈmeː"
+        },
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_c0d386cfa2",
+          "form": "bok",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "book",
+          "ipa": "ˈbuːk"
+        }
+      ],
+      "prompt": "[[ ˈtɑː ˈmeː ˈeːn ˈbuːk! ]]",
+      "file": "home.mp3",
+      "bytes": 7210,
+      "sha256": "3d74a84ff376db60a2e4191ca432278449429cb6698143ee672da4c8e0c19456"
+    },
+    "sound": {
+      "text": "Gå eller køre bil?",
+      "words": [
+        {
+          "id": "c_92e6d37ea9",
+          "form": "gå",
+          "slot": "infinitive",
+          "pos": "V",
+          "meaning": "go, walk",
+          "ipa": "ˈɡoː"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_f727516668",
+          "form": "køre",
+          "slot": "infinitive",
+          "pos": "V",
+          "meaning": "drive (a vehicle)",
+          "ipa": "ˈkjøː.rə"
+        },
+        {
+          "id": "c_c6708a7895",
+          "form": "bil",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "car",
+          "ipa": "ˈbiːl"
+        }
+      ],
+      "prompt": "[[ ˈɡoː ˈɛlər ˈkjøːrə ˈbiːl? ]]",
+      "file": "sound.mp3",
+      "bytes": 7837,
+      "sha256": "6ed4b1c2cd7d1466851a4832196ecc739732f4bded73807244c3f3b599431e0a"
+    },
+    "people": {
+      "text": "For mig eller for jer?",
+      "words": [
+        {
+          "id": "c_2bf4bfa62c",
+          "form": "for",
+          "slot": "base",
+          "pos": "PREP",
+          "meaning": "for",
+          "ipa": "ˈfɔr"
+        },
+        {
+          "id": "c_d832df10c1",
+          "form": "mig",
+          "slot": "object",
+          "pos": "PD",
+          "meaning": "me",
+          "ipa": "ˈmæɪ"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_2bf4bfa62c",
+          "form": "for",
+          "slot": "base",
+          "pos": "PREP",
+          "meaning": "for",
+          "ipa": "ˈfɔr"
+        },
+        {
+          "id": "c_2cd4337856",
+          "form": "jer",
+          "slot": "object",
+          "pos": "PD",
+          "meaning": "you (several people, object)",
+          "ipa": "ˈjeːr"
+        }
+      ],
+      "prompt": "[[ ˈfɔr ˈmæɪ ˈɛlər ˈfɔr ˈjeːr? ]]",
+      "file": "people.mp3",
+      "bytes": 7210,
+      "sha256": "eea09f1aafba46075987fdae075e8a4856984a01455bc4a9975bfdea58dbbc05"
+    },
+    "size": {
+      "text": "En stor bok?",
+      "words": [
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_327b543e07",
+          "form": "stor",
+          "slot": "common",
+          "pos": "A",
+          "meaning": "big, large",
+          "ipa": "ˈstuːr"
+        },
+        {
+          "id": "c_c0d386cfa2",
+          "form": "bok",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "book",
+          "ipa": "ˈbuːk"
+        }
+      ],
+      "prompt": "[[ ˈeːn ˈstuːr ˈbuːk? ]]",
+      "file": "size.mp3",
+      "bytes": 6374,
+      "sha256": "2bc18b0963bbe0066497b826eb697cd3724191497c4de0ffd3892401fc4fbcd2"
+    },
+    "owner": {
+      "text": "Min bok eller din bok?",
+      "words": [
+        {
+          "id": "c_87e12ff092",
+          "form": "min",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "my",
+          "ipa": "ˈmɪn"
+        },
+        {
+          "id": "c_c0d386cfa2",
+          "form": "bok",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "book",
+          "ipa": "ˈbuːk"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_9719f2c907",
+          "form": "din",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "your (one owner)",
+          "ipa": "ˈdɪn"
+        },
+        {
+          "id": "c_c0d386cfa2",
+          "form": "bok",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "book",
+          "ipa": "ˈbuːk"
+        }
+      ],
+      "prompt": "[[ ˈmɪn ˈbuːk ˈɛlər ˈdɪn ˈbuːk? ]]",
+      "file": "owner.mp3",
+      "bytes": 7941,
+      "sha256": "8470722d7e508ea747440c19caf7a524f65508cc5aacdc74fe20b09126105e18"
+    },
+    "past": {
+      "text": "I går eller i dag?",
+      "words": [
+        {
+          "id": "c_67e9d5280b",
+          "form": "i går",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "yesterday",
+          "ipa": "ɪˈɡoːr"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_127242c634",
+          "form": "i dag",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "today",
+          "ipa": "ɪˈdɑːɡ"
+        }
+      ],
+      "prompt": "[[ ɪˈɡoːr ˈɛlər ɪˈdɑːɡ? ]]",
+      "file": "past.mp3",
+      "bytes": 5851,
+      "sha256": "77794b3b783a34987787c08213abbaa9bd495f7ddba9335a1a0f936ce9712c0e"
+    },
+    "dare": {
+      "text": "Nej, ikke i dag.",
+      "words": [
+        {
+          "id": "c_b2ac1ae9da",
+          "form": "nej",
+          "slot": "base",
+          "pos": "INTJ",
+          "meaning": "no",
+          "ipa": "ˈnæɪ"
+        },
+        {
+          "id": "c_1bc7fdfc19",
+          "form": "ikke",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "not",
+          "ipa": "ˈɪ.kə"
+        },
+        {
+          "id": "c_127242c634",
+          "form": "i dag",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "today",
+          "ipa": "ɪˈdɑːɡ"
+        }
+      ],
+      "prompt": "[[ ˈnæɪ, ˈɪkə ɪˈdɑːɡ. ]]",
+      "file": "dare.mp3",
+      "bytes": 6165,
+      "sha256": "d738f483c9232ae6baa0af3cbe8b9efedff6ff559bc971f0dc43e7a29bbaf744"
+    },
+    "compare": {
+      "text": "En god bok!",
+      "words": [
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_fad7dd9e03",
+          "form": "god",
+          "slot": "common",
+          "pos": "A",
+          "meaning": "good",
+          "ipa": "ˈɡuː"
+        },
+        {
+          "id": "c_c0d386cfa2",
+          "form": "bok",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "book",
+          "ipa": "ˈbuːk"
+        }
+      ],
+      "prompt": "[[ ˈeːn ˈɡuː ˈbuːk! ]]",
+      "file": "compare.mp3",
+      "bytes": 6060,
+      "sha256": "2d260b658afa96d1ab13fd28912d2a61d46e4848fcd303b275a0027d2ef24f6d"
+    },
+    "numbers": {
+      "text": "To eller nio?",
+      "words": [
+        {
+          "id": "c_3fcd3fade3",
+          "form": "to",
+          "slot": "base",
+          "pos": "NUM",
+          "meaning": "two",
+          "ipa": "ˈtuː"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_73f54c4ce3",
+          "form": "nio",
+          "slot": "base",
+          "pos": "NUM",
+          "meaning": "nine",
+          "ipa": "ˈniː.ɔ"
+        }
+      ],
+      "prompt": "[[ ˈtuː ˈɛlər ˈniːɔ? ]]",
+      "file": "numbers.mp3",
+      "bytes": 5433,
+      "sha256": "476eabbcab6cc5f8bd47640789be9abef4077ffc33aab37dd48fb73d4fc54a05"
+    },
+    "town": {
+      "text": "I en by eller i en landsby?",
+      "words": [
+        {
+          "id": "c_96f2ca5be2",
+          "form": "i",
+          "slot": "base",
+          "pos": "PREP",
+          "meaning": "in, inside (place)",
+          "ipa": "ˈiː"
+        },
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_417e17843b",
+          "form": "by",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "city, town",
+          "ipa": "ˈbyː"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_96f2ca5be2",
+          "form": "i",
+          "slot": "base",
+          "pos": "PREP",
+          "meaning": "in, inside (place)",
+          "ipa": "ˈiː"
+        },
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_d550cb30c2",
+          "form": "landsby",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "village",
+          "ipa": "ˈlɑnsˌbyː"
+        }
+      ],
+      "prompt": "[[ ˈiː ˈeːn ˈbyː ˈɛlər ˈiː ˈeːn ˈlɑnsˌbyː? ]]",
+      "file": "town.mp3",
+      "bytes": 10449,
+      "sha256": "79b006ad6ab70bc357a4503c74426275bf811cb87e17a9c909953bc1a3e6dde9"
+    },
+    "morning": {
+      "text": "Morgenmad eller lunch?",
+      "words": [
+        {
+          "id": "c_61bb5c5552",
+          "form": "morgenmad",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "breakfast",
+          "ipa": "ˈmoː.rənˌmɑːd"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_225457fa10",
+          "form": "lunch",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "lunch",
+          "ipa": "ˈlœnʃ"
+        }
+      ],
+      "prompt": "[[ ˈmoːrənˌmɑːd ˈɛlər ˈlœnʃ? ]]",
+      "file": "morning.mp3",
+      "bytes": 7314,
+      "sha256": "399da13e8f28a2b6e2246ef3d577ee7df17cbc09703de8e4a66bb2847c20cff2"
+    },
+    "vis": {
+      "text": "En vis kvinne.",
+      "words": [
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_9944b29ddf",
+          "form": "vis",
+          "slot": "common",
+          "pos": "A",
+          "meaning": "wise",
+          "ipa": "ˈviːs"
+        },
+        {
+          "id": "c_2a555d9236",
+          "form": "kvinne",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "woman",
+          "ipa": "ˈkvɪ.nə"
+        }
+      ],
+      "prompt": "[[ ˈeːn ˈviːs ˈkvɪnə. ]]",
+      "file": "vis.mp3",
+      "bytes": 6478,
+      "sha256": "0700571b60ab5423b034dc181737bb7100531a1ccf71ff2b75aa03b5b3d92e6e"
+    },
+    "pass": {
+      "text": "Ge mig salt, takk.",
+      "words": [
+        {
+          "id": "c_4f856844a5",
+          "form": "ge",
+          "slot": "imperative",
+          "pos": "V",
+          "meaning": "give, hand over",
+          "ipa": "ˈjeː"
+        },
+        {
+          "id": "c_d832df10c1",
+          "form": "mig",
+          "slot": "object",
+          "pos": "PD",
+          "meaning": "me",
+          "ipa": "ˈmæɪ"
+        },
+        {
+          "id": "c_486711d2dd",
+          "form": "salt",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "salt",
+          "ipa": "ˈsɑlt"
+        },
+        {
+          "id": "c_ab3b798fed",
+          "form": "takk",
+          "slot": "base",
+          "pos": "INTJ",
+          "meaning": "thanks, thank you",
+          "ipa": "ˈtɑk"
+        }
+      ],
+      "prompt": "[[ ˈjeː ˈmæɪ ˈsɑlt, ˈtɑk. ]]",
+      "file": "pass.mp3",
+      "bytes": 9718,
+      "sha256": "c0342454e9e107d4198607308d0eb97a2c30f93eec7cbda80566553c04a58c01"
+    },
+    "row": {
+      "text": "Stå i en rekke!",
+      "words": [
+        {
+          "id": "c_ee95cc90f9",
+          "form": "stå",
+          "slot": "imperative",
+          "pos": "V",
+          "meaning": "stand",
+          "ipa": "ˈstoː"
+        },
+        {
+          "id": "c_96f2ca5be2",
+          "form": "i",
+          "slot": "base",
+          "pos": "PREP",
+          "meaning": "in, inside (place)",
+          "ipa": "ˈiː"
+        },
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_438f443443",
+          "form": "rekke",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "row, line",
+          "ipa": "ˈrɛ.kə"
+        }
+      ],
+      "prompt": "[[ ˈstoː ˈiː ˈeːn ˈrɛkə! ]]",
+      "file": "row.mp3",
+      "bytes": 5956,
+      "sha256": "c7e8a1765320caafc1afe3177b179e19a773619d7b96ce4c3c9e4c5e473655be"
+    },
+    "news": {
+      "text": "Åpne en avis!",
+      "words": [
+        {
+          "id": "c_6c067bbc60",
+          "form": "åpne",
+          "slot": "imperative",
+          "pos": "V",
+          "meaning": "open (something)",
+          "ipa": "ˈoːp.nə"
+        },
+        {
+          "id": "c_03968a1de5",
+          "form": "en",
+          "slot": "common",
+          "pos": "PD",
+          "meaning": "a, an",
+          "ipa": "ˈeːn"
+        },
+        {
+          "id": "c_bc1124e3d0",
+          "form": "avis",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "newspaper",
+          "ipa": "ɑˈviːs"
+        }
+      ],
+      "prompt": "[[ ˈoːpnə ˈeːn ɑˈviːs! ]]",
+      "file": "news.mp3",
+      "bytes": 6060,
+      "sha256": "865ae4d0ad9ea1e24d651198838c24546db507090ada03a20fd71a4ede34565f"
+    },
+    "again": {
+      "text": "Nu igen?",
+      "words": [
+        {
+          "id": "c_7f7e515a73",
+          "form": "nu",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "now",
+          "ipa": "ˈnʉː"
+        },
+        {
+          "id": "c_42d75ab7ef",
+          "form": "igen",
+          "slot": "base",
+          "pos": "ADV",
+          "meaning": "again, once more",
+          "ipa": "ɪˈjɛn"
+        }
+      ],
+      "prompt": "[[ ˈnʉː ɪˈjɛn? ]]",
+      "file": "again.mp3",
+      "bytes": 4389,
+      "sha256": "f87702de4c4b0d0b7645eca1d2511e8855ddde629cd6dbddf1814810d5c4442e"
+    }
+  },
+  "cafeTurns": [
+    {
+      "text": "Kaffe eller te?",
+      "words": [
+        {
+          "id": "c_e50b00c360",
+          "form": "kaffe",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "coffee",
+          "ipa": "ˈkɑ.fə"
+        },
+        {
+          "id": "c_c417399e4b",
+          "form": "eller",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "or",
+          "ipa": "ˈɛ.lər"
+        },
+        {
+          "id": "c_42f65cdd62",
+          "form": "te",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "tea",
+          "ipa": "ˈteː"
+        }
+      ],
+      "prompt": "[[ ˈkɑfə ˈɛlər ˈteː? ]]",
+      "file": "cafe-1.mp3",
+      "bytes": 5642,
+      "sha256": "7fbfac3003df87680bf209a4bf763c2ff07b881232aa7ccb1fcad150b77637b9"
+    },
+    {
+      "text": "Te med melk, takk.",
+      "words": [
+        {
+          "id": "c_42f65cdd62",
+          "form": "te",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "tea",
+          "ipa": "ˈteː"
+        },
+        {
+          "id": "c_7ad68991fa",
+          "form": "med",
+          "slot": "base",
+          "pos": "PREP",
+          "meaning": "with, together with",
+          "ipa": "ˈmeː"
+        },
+        {
+          "id": "c_038e19b50f",
+          "form": "melk",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "milk",
+          "ipa": "ˈmɛlk"
+        },
+        {
+          "id": "c_ab3b798fed",
+          "form": "takk",
+          "slot": "base",
+          "pos": "INTJ",
+          "meaning": "thanks, thank you",
+          "ipa": "ˈtɑk"
+        }
+      ],
+      "prompt": "[[ ˈteː ˈmeː ˈmɛlk, ˈtɑk. ]]",
+      "file": "cafe.mp3",
+      "bytes": 8986,
+      "sha256": "a8f10cbed8f6c551cc7b70adbb1f767d2ce982314c379151c28a7aa08efb3740"
+    },
+    {
+      "text": "Og du?",
+      "words": [
+        {
+          "id": "c_f7e885aeee",
+          "form": "og",
+          "slot": "base",
+          "pos": "CONJ",
+          "meaning": "and",
+          "ipa": "ˈoː"
+        },
+        {
+          "id": "c_d9c26afeac",
+          "form": "du",
+          "slot": "subject",
+          "pos": "PD",
+          "meaning": "you (one person, subject)",
+          "ipa": "ˈdʉː"
+        }
+      ],
+      "prompt": "[[ ˈoː ˈdʉː? ]]",
+      "file": "cafe-3.mp3",
+      "bytes": 4598,
+      "sha256": "4b46c844f208ba88f087d9fc478229ea1e5b96660fea916c44662db0a13e48d4"
+    },
+    {
+      "text": "Kaffe, takk.",
+      "words": [
+        {
+          "id": "c_e50b00c360",
+          "form": "kaffe",
+          "slot": "sg_ind",
+          "pos": "N",
+          "meaning": "coffee",
+          "ipa": "ˈkɑ.fə"
+        },
+        {
+          "id": "c_ab3b798fed",
+          "form": "takk",
+          "slot": "base",
+          "pos": "INTJ",
+          "meaning": "thanks, thank you",
+          "ipa": "ˈtɑk"
+        }
+      ],
+      "prompt": "[[ ˈkɑfə, ˈtɑk. ]]",
+      "file": "cafe-4.mp3",
+      "bytes": 6583,
+      "sha256": "af192907cc8bbdbcc0d9dccedbed16aac29e3feb8187f53ef884b073efdaf0f5"
+    }
+  ]
+}
