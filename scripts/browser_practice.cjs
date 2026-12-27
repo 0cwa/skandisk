@@ -1321,7 +1321,7 @@ async function languageJourneys() {
           await optionsFit('#exposure');
         }
         await visit('words');
-        for (const edge of phone ? [320, 511, 651] : [1440]) {
+        for (const edge of phone ? [320, 511, 574, 651] : [1440]) {
           await page.setViewportSize({width: edge, height: 850});
           await optionsFit('#filters select');
         }
