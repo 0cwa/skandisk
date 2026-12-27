@@ -143,6 +143,10 @@ export async function storage(catalog) {
     request.onerror = () => reject(request.error);
   });
   const current = await read('current');
+  // Identify this connection's commits even if reload wins the race with
+  // oncomplete. This metadata never enters the learner's exported progress.
+  const writer = crypto.getRandomValues(new Uint32Array(4)).join('-');
+  const openedWriter = current?.writer;
   let revision = current?.revision ?? 0;
   let live = current ? validated(current.data, catalog) : newProgress();
   let queue = Promise.resolve();
@@ -162,7 +166,7 @@ export async function storage(catalog) {
       request.onsuccess = () => {
         if ((request.result?.revision ?? 0) !== revision) return tx.abort();
         if (restoring) store.put(before, 'before-restore');
-        store.put({revision: revision + 1, data: snapshot}, 'current');
+        store.put({revision: revision + 1, writer, data: snapshot}, 'current');
       };
       tx.oncomplete = () => {
         revision++;
@@ -176,6 +180,7 @@ export async function storage(catalog) {
   }
   return {
     existing: !!current,
+    writer, openedWriter,
     get revision() { return revision; },
     get progress() { return live; },
     save, previous: () => read('before-restore'),

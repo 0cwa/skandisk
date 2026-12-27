@@ -9,10 +9,11 @@ import {pack, play, register, silence} from './offline.mjs';
 
 const root = document.querySelector('#main');
 const query = new URLSearchParams(location.search);
-const pendingSettings = 'skandisk-practice-pending-settings';
+const settingsDraftKey = 'skandisk-practice-pending-settings';
 const filter = {term: '', page: 1, focus: 'any', band: ''};
 let data, labels, locale, p, db, current, view, candidate, previous;
 let offline = 'offlineWait', saved = 'saved', restoring = false;
+let settingsPending = false;
 let saveTicket = 0, languageTicket = 0, previewTicket = 0;
 const route = () => (location.hash.slice(1) || 'today').split('/');
 const focus = () => {
@@ -40,7 +41,10 @@ async function save() {
   status();
   try {
     await db.save(p);
-    if (ticket === saveTicket) saved = 'saved';
+    if (ticket === saveTicket) {
+      saved = 'saved';
+      if (settingsPending) clearSettingsDraft();
+    }
   } catch {
     if (ticket === saveTicket) saved = 'unsaved';
   }
@@ -88,30 +92,45 @@ function syncAddress() {
 // Reload can interrupt IndexedDB before the revision check finishes. Keep
 // just the settings absent from the URL for this tab's immediate reload.
 function rememberSettings(event) {
-  if (event.persisted || restoring || saved !== 'saving' || route()[0] !== 'settings') return;
+  if (event.persisted || restoring || !settingsPending || saved !== 'saving') return;
   const {sound, retention, reviews, fresh} = p.prefs;
   try {
-    sessionStorage.setItem(pendingSettings, JSON.stringify({revision: db.revision, sound, retention, reviews, fresh}));
+    const {revision, writer} = db;
+    sessionStorage.setItem(settingsDraftKey, JSON.stringify({revision, writer, sound, retention, reviews, fresh}));
   } catch { /* Optional when browser storage is restricted. */ }
+}
+
+function clearSettingsDraft() {
+  settingsPending = false;
+  try { sessionStorage.removeItem(settingsDraftKey); } catch { /* Optional. */ }
 }
 
 function recoverSettings() {
   try {
-    const raw = sessionStorage.getItem(pendingSettings);
+    const raw = sessionStorage.getItem(settingsDraftKey);
     if (!raw) return;
-    sessionStorage.removeItem(pendingSettings);
-    if (!db || performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
-    const {revision, sound, retention, reviews, fresh} = JSON.parse(raw);
-    if (!Number.isSafeInteger(revision) || revision < 0) return;
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return clearSettingsDraft();
+    if (!db) return;
+    const {revision, writer, sound, retention, reviews, fresh} = JSON.parse(raw);
+    if (!Number.isSafeInteger(revision) || revision < 0) return clearSettingsDraft();
     const prefs = validatedPrefs({...p.prefs, sound, retention, reviews, fresh}, data);
-    if (revision !== db.revision) {
-      // Another tab may have saved newer preferences, including its language.
+    // Writes are serialized. At most one can have committed before its
+    // completion event reached the departing tab.
+    const ownCommit = writer && writer === db.openedWriter && db.revision === revision + 1;
+    if (revision !== db.revision && !ownCommit) {
+      // Remove this stale tab's choices before loading the newer language.
+      // A retry after a load error must also respect the newer preferences.
       query.delete('lang');
       query.delete('ortho');
-      return;
+      const url = new URL(location.href);
+      url.search = query;
+      history.replaceState(null, '', url);
+      return clearSettingsDraft();
     }
     p.prefs = prefs;
-  } catch { /* Ignore unavailable or malformed drafts. */ }
+    // Keep the draft through startup errors until the replay is durable.
+    settingsPending = true;
+  } catch { clearSettingsDraft(); }
 }
 
 function acceptLocale(next) {
@@ -145,6 +164,7 @@ async function preference(input) {
     refreshLinks();
   } else if (key === 'sound') p.prefs.sound = input.checked;
   else if (['retention', 'reviews', 'fresh'].includes(key)) p.prefs[key] = Number(input.value);
+  settingsPending = true;
   save();
 }
 
@@ -204,6 +224,7 @@ async function restore() {
   restoring = false;
   for (const control of controls) control.inert = false;
   if (next) {
+    clearSettingsDraft();
     p = db.progress;
     acceptLocale(next);
     saved = 'saved';
@@ -331,6 +352,7 @@ async function start() {
     // tab's revision. Only write a new preference or imported history here.
     if (!db?.existing || before.history !== p.history.length ||
         Object.keys(p.prefs).some(key => before[key] !== p.prefs[key])) save();
+    else if (settingsPending) clearSettingsDraft();
     register(status => {
       if (offline === status) return;
       offline = status;

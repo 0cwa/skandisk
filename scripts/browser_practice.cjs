@@ -724,18 +724,70 @@ async function backupJourneys(fresh) {
     assert.equal(await page.locator('[name=sound]').isChecked(), false);
     assert.equal(await page.locator('#reviews').inputValue(), '40');
   });
+  await check('a committed write with a late callback does not discard the next settings change', async () => {
+    await load();
+    await page.evaluate(() => {
+      // Let IndexedDB commit, but keep the app waiting for the notification.
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function(value, key) {
+        const request = put.call(this, value, key);
+        if (key === 'current') {
+          IDBObjectStore.prototype.put = put;
+          this.transaction.oncomplete = () => { window.committed = true; };
+        }
+        return request;
+      };
+    });
+    await page.locator('[name=sound]').uncheck();
+    await page.waitForFunction(() => window.committed);
+    await page.locator('#reviews').selectOption('40');
+    await page.locator('#spelling').selectOption('a_o');
+    await wait('Saving…');
+    await page.reload();
+    await wait('Saved in this browser');
+    assert.equal(await page.locator('[name=sound]').isChecked(), false);
+    assert.equal(await page.locator('#reviews').inputValue(), '40');
+    assert.equal(await page.locator('#spelling').inputValue(), 'a_o');
+  });
+  await check('a failed language load leaves the pending settings available for Reload', async () => {
+    await load();
+    await holdWrites();
+    await page.locator('[name=sound]').uncheck();
+    await page.route('**/practice/locales/route.en.mjs', route => route.abort(), {times: 1});
+    await page.reload();
+    await by('link', 'Reload').click();
+    await wait('Saved in this browser');
+    assert.equal(await page.locator('[name=sound]').isChecked(), false);
+  });
+  await check('leaving Settings for Words keeps a pending preference through reload', async () => {
+    await load();
+    await holdWrites();
+    await page.locator('[name=sound]').uncheck();
+    await page.locator('nav a[href="#words"]').click();
+    await page.locator('#filters').waitFor();
+    await wait('Saving…');
+    await page.reload();
+    await wait('Saved in this browser');
+    await page.locator('nav a[href="#settings"]').click();
+    assert.equal(await page.locator('[name=sound]').isChecked(), false);
+  });
   await check('an interrupted settings change cannot overwrite a newer tab on reload', async () => {
     await load();
+    await page.locator('#reviews').selectOption('40');
+    await wait('Saved in this browser');
+    // Exactly one new revision, like the delayed callback above, but from another tab.
     const newer = await context.newPage();
     monitor(newer);
     await newer.goto(origin + '/practice/?lang=sv#settings');
-    await newer.locator('#reviews').selectOption('40');
     await newer.getByText('Sparat i den här webbläsaren', {exact: true}).waitFor();
     await newer.close();
     await holdWrites();
     await page.locator('[name=sound]').uncheck();
+    await page.locator('#reviews').selectOption('20');
     await wait('Saving…');
+    await page.route('**/practice/locales/route.sv.mjs', route => route.abort(), {times: 1});
     await page.reload();
+    await by('link', 'Ladda om').click();
     await wait('Sparat i den här webbläsaren');
     assert.equal(await page.locator('[name=sound]').isChecked(), true);
     assert.equal(await page.locator('#reviews').inputValue(), '40');
