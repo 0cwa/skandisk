@@ -227,6 +227,11 @@
     const formsHtml = e.af.map((af, idx) => {
       const formText = displayAccepted(af);
       const twin = af.o ? (state.ortho === 'a_o' ? ` (${af.f})` : ` (${af.o})`) : '';
+      const morphBadge = af.cl === 'singular_only'
+        ? `<span class="tag">${t('v2dict.morph.singularOnly', 'Singular only')}</span>`
+        : af.cl === 'non_gradable'
+          ? `<span class="tag">${t('v2dict.morph.nonGradable', 'Positive forms only (non-gradable)')}</span>`
+          : '';
       const variants = af.sv && af.sv.length
         ? `<p class="example-note">${t('v2dict.modalSpeakerVariants', 'Accepted speaker variants: [{variants}]', { variants: af.sv.join(', ') })}</p>`
         : '';
@@ -238,6 +243,7 @@
           <strong lang="x-skandisk">${esc(formText)}</strong>
           ${twin ? `<span class="example-note">${esc(twin)}</span>` : ''}
           <span class="tag">${idx === 0 ? t('v2dict.modalPrimary', 'Primary form') : t('v2dict.modalAlternative', 'Accepted alternative')}</span>
+          ${morphBadge}
           <span class="v2-ipa-cell">/${esc(af.ipa)}/</span>
         </div>
         ${variants}
@@ -245,12 +251,41 @@
       </div>`;
     }).join('');
 
+    function formatWitness(item) {
+      if (typeof item === 'string') {
+        const corMatch = item.match(/^(.*?) \((COR\.[^)]+)\)$/);
+        if (corMatch) {
+          const [, word, sid] = corMatch;
+          const corLabel = msg('v2dict.witnessCorRef', 'COR lemma reference').text;
+          return `${esc(word)} (<code>${esc(sid)}</code> · ${esc(corLabel)})`;
+        }
+        return esc(item);
+      }
+      if (!item || typeof item !== 'object') return '';
+      const word = esc(item.w || '');
+      const sid = String(item.id || '');
+      const meta = [];
+      if (sid) meta.push(`<code>${esc(sid)}</code>`);
+      if (item.cor || sid.startsWith('COR.')) {
+        meta.push(esc(msg('v2dict.witnessCorRef', 'COR lemma reference').text));
+      }
+      if (item.pt) {
+        meta.push(esc(msg('v2dict.witnessPartial', 'partial').text));
+      }
+      if (Array.isArray(item.ex) && item.ex.length) {
+        const exText = item.ex.map(x => `<code>${esc(x)}</code>`).join(', ');
+        const exLabel = msg('v2dict.witnessUsageExamples', 'usage examples: {ids}', { ids: '__IDS__' }).text;
+        meta.push(esc(exLabel).replace('__IDS__', exText));
+      }
+      return meta.length ? `${word} (${meta.join(' · ')})` : word;
+    }
+
     const sourcesHtml = ['sv', 'da', 'nb'].map(lang => {
       const nameKey = { sv: 'source.swedish', da: 'source.danish', nb: 'source.bokmal' }[lang];
       const fallbackName = { sv: 'Swedish', da: 'Danish', nb: 'Norwegian Bokmål' }[lang];
       const dictTag = { sv: 'SALDO', da: 'DanNet / COR', nb: 'UiB' }[lang];
-      const vals = (e.se && e.se[lang]) || (e.ne && e.ne[lang]) || [];
-      return `<dt>${t(nameKey, fallbackName)} (${dictTag})</dt><dd>${esc(vals.join(', ') || '—')}</dd>`;
+      const vals = ((e.se && e.se[lang]) || (e.ne && e.ne[lang]) || []).map(formatWitness).filter(Boolean);
+      return `<dt>${t(nameKey, fallbackName)} (${dictTag})</dt><dd>${vals.join(', ') || '—'}</dd>`;
     }).join('');
 
     const audioUrl = assetUrl(`./media/v2/skandisk-v2-${encodeURIComponent(e.id)}.mp3`, v2MediaVersion());
@@ -385,16 +420,45 @@
     const missingPct = totalMorphIpa
       ? ((missingMorphIpa / totalMorphIpa) * 100).toFixed(missingMorphIpa ? 1 : 0)
       : '0';
-    const isRecheck = state.data.audit_details?.recheck ?? /recheck/i.test(s.audit.auditor || '');
+    const init = s.audit.initial_review;
+    const hasInitial = Boolean(init && typeof init.error_rows === 'number' && typeof init.rows === 'number');
+    const isRecheck = (state.data.audit_details?.recheck ?? /recheck/i.test(s.audit.auditor || '')) || hasInitial;
     const auditLimitPct = Math.round((s.audit.limit || 0.05) * 100);
-    const statAuditKey = isRecheck ? 'v2dict.statAudit' : 'v2dict.statAuditFresh';
+    const initErrors = hasInitial ? num(init.error_rows) : '–';
+    const initRows = hasInitial ? num(init.rows) : '–';
+    const initPct = hasInitial
+      ? ((init.error_rate ?? (init.rows ? init.error_rows / init.rows : 0)) * 100).toFixed(1)
+      : '–';
+    const statAuditKey = isRecheck
+      ? (hasInitial ? 'v2dict.statAuditWithInitial' : 'v2dict.statAudit')
+      : 'v2dict.statAuditFresh';
     const statAuditFallback = isRecheck
-      ? 'Round {round} blind recheck ({errors}/{rows} PASS)'
+      ? (hasInitial
+          ? 'Round {round} same-sample recheck ({errors}/{rows} PASS; initial {initErrors}/{initRows} = {initPct}%)'
+          : 'Round {round} same-sample blind recheck ({errors}/{rows} PASS)')
       : 'Round {round} independent blind review ({errors}/{rows} PASS)';
-    const draftBodyKey = isRecheck ? 'v2dict.draftNoticeBody' : 'v2dict.draftNoticeBodyFresh';
+    const statAuditParams = {
+      round: num(s.audit.round),
+      errors: num(s.audit.error_rows),
+      rows: num(s.audit.rows),
+      ...(hasInitial ? { initErrors, initRows, initPct } : {}),
+    };
+    const draftBodyKey = isRecheck
+      ? (hasInitial ? 'v2dict.draftNoticeBodyWithInitial' : 'v2dict.draftNoticeBody')
+      : 'v2dict.draftNoticeBodyFresh';
     const draftBodyFallback = isRecheck
-      ? 'Skandisk v2 sense choices are automated drafts (cross-checked by Round {round} independent blind recheck at {errors}/{rows} = {pct}% against a {limit}% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.'
+      ? (hasInitial
+          ? 'Skandisk v2 sense choices are automated drafts (Round {round} initial review found {initErrors}/{initRows} = {initPct}%; after fixes, an independent same-sample recheck found {errors}/{rows} = {pct}% against a {limit}% limit — residual issues in that same sample only). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.'
+          : 'Skandisk v2 sense choices are automated drafts (cross-checked by Round {round} independent same-sample blind recheck at {errors}/{rows} = {pct}% against a {limit}% limit — residual issues in that same sample only). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.')
       : 'Skandisk v2 sense choices are automated drafts (checked by Round {round} independent blind review at {errors}/{rows} = {pct}% against a {limit}% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.';
+    const draftBodyParams = {
+      round: num(s.audit.round),
+      errors: num(s.audit.error_rows),
+      rows: num(s.audit.rows),
+      pct: auditPct,
+      limit: num(auditLimitPct),
+      ...(hasInitial ? { initErrors, initRows, initPct } : {}),
+    };
     const mediaVer = v2MediaVersion();
     const posList = [...new Set(state.data.entries.map(e => e.p))].sort();
     const labelList = Object.keys(s.labels).sort();
@@ -411,10 +475,10 @@
         <div><strong>${sharedPct}%</strong>${t('v2dict.statShared', 'Shared across SV / DA / NO ({shared})', { shared: num(shared) })}</div>
         <div><strong>${top100}%</strong>${t('v2dict.statTop100', 'Top-100 frequency proxy coverage')}</div>
         <div><strong>${missingPct}%</strong>${t('v2dict.statMissing', 'Missing inflections & IPA')}</div>
-        <div><strong>${auditPct}%</strong>${t(statAuditKey, statAuditFallback, { round: num(s.audit.round), errors: num(s.audit.error_rows), rows: num(s.audit.rows) })}</div>
+        <div><strong>${auditPct}%</strong>${t(statAuditKey, statAuditFallback, statAuditParams)}</div>
         <div><strong>${num(s.conflicts.entries_with_conflicts)}</strong>${t('v2dict.statConflicts', 'Entries with speaker conflict notes')}</div>
       </section>
-      <p class="notice"><strong>${t('v2dict.draftNoticeTitle', 'Draft notice:')}</strong> ${t(draftBodyKey, draftBodyFallback, { round: num(s.audit.round), errors: num(s.audit.error_rows), rows: num(s.audit.rows), pct: auditPct, limit: num(auditLimitPct) })}</p>
+      <p class="notice"><strong>${t('v2dict.draftNoticeTitle', 'Draft notice:')}</strong> ${t(draftBodyKey, draftBodyFallback, draftBodyParams)}</p>
       <div class="v2-controls-row">
         <div class="field">
           <span>${t('v2dict.letterSetLabel', 'Letter set (both accepted)')}</span>

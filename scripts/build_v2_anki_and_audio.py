@@ -15,6 +15,7 @@ from html import escape
 import io
 import json
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
@@ -95,6 +96,8 @@ CARD_CSS = """
 .grid { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
 .grid dt { font-weight: 600; color: #4c635f; }
 .grid dd { margin: 0; }
+.morph-note { font-size: 12px; color: #4c635f; margin-bottom: 4px; }
+.nightMode .morph-note { color: #9cb5b0; }
 .conflict { background: #fff6e5; border-left: 3px solid #b86e00; padding: 6px 10px; margin: 6px 0; border-radius: 4px; font-size: 13px; }
 .nightMode .conflict { background: #2d2415; border-left-color: #e29b29; }
 .caveat { margin-top: 14px; font-size: 11px; color: #5f726e; }
@@ -159,13 +162,19 @@ def format_inflections(entry: dict) -> str:
         slots = af.get("sl") or {}
         if not slots:
             continue
+        cl = af.get("cl")
+        morph_note = ""
+        if cl == "singular_only":
+            morph_note = "<div class=\"morph-note\">Singular only</div>"
+        elif cl == "non_gradable":
+            morph_note = "<div class=\"morph-note\">Positive forms only (non-gradable)</div>"
         rows = "".join(
             f"<dt>{escape(SLOT_LABELS.get(k, k.replace('_', ' ')))}</dt>"
             f"<dd lang=\"x-skandisk\">{escape(str(v))}</dd>"
             for k, v in slots.items()
         )
         prefix = f"<div><strong>{escape(af['f'])}</strong></div>" if len(entry["af"]) > 1 else ""
-        blocks.append(f"{prefix}<dl class=\"grid\">{rows}</dl>")
+        blocks.append(f"{prefix}{morph_note}<dl class=\"grid\">{rows}</dl>")
     return "".join(blocks)
 
 
@@ -178,12 +187,31 @@ def format_natives(entry: dict) -> str:
     return f"<dl class=\"grid\">{''.join(parts)}</dl>"
 
 
+def format_witness(item: str | dict) -> str:
+    if isinstance(item, str):
+        match = re.match(r"^(.*?) \((COR\.[^)]+)\)$", item)
+        if match:
+            return f"{escape(match.group(1))} ({escape(match.group(2))} · COR lemma reference)"
+        return escape(item)
+    word = escape(str(item.get("w") or ""))
+    sense_id = str(item.get("id") or "")
+    notes = []
+    if item.get("cor") or sense_id.startswith("COR."):
+        notes.append("COR lemma reference")
+    if item.get("pt"):
+        notes.append("partial")
+    if item.get("ex"):
+        notes.append("usage examples: " + ", ".join(str(x) for x in item["ex"]))
+    meta_parts = ([escape(sense_id)] if sense_id else []) + [escape(n) for n in notes]
+    return f"{word} ({' · '.join(meta_parts)})" if meta_parts else word
+
+
 def format_senses(entry: dict) -> str:
     se = entry.get("se") or {}
     parts = []
     for code, label in (("sv", "SV"), ("da", "DA"), ("nb", "NO")):
-        vals = se.get(code) or []
-        parts.append(f"<span><strong>{label}:</strong> {escape(', '.join(vals) or '—')}</span>")
+        vals = [format_witness(item) for item in (se.get(code) or [])]
+        parts.append(f"<span><strong>{label}:</strong> {', '.join(vals) or '—'}</span>")
     return " · ".join(parts)
 
 
@@ -424,20 +452,35 @@ def write_readme(
         else ""
     )
 
-    if is_recheck and round_num == 8:
-        audit_para = (
-            "The initial Round 8 review flagged 16 of 200 rows (8%). The first recheck\n"
-            "found 15 of 200 (7.5%). Each recheck used the same sample after corrections and\n"
-            "a separate model reviewer who had not seen the previous findings.\n"
-            "The recheck measures residual issues in that sample only."
-        )
-    elif is_recheck:
+    if is_recheck:
+        init = audit.get("initial_review") or {}
+        parts = []
+        if init and "error_rows" in init and "rows" in init:
+            init_rate = init.get("error_rate")
+            if init_rate is None:
+                init_rate = (init["error_rows"] / init["rows"]) if init["rows"] else 0.0
+            parts.append(
+                f"The initial Round {round_num} review flagged {init['error_rows']} of {init['rows']} rows "
+                f"({init_rate:.1%})."
+            )
+            if "first_recheck_error_rows" in init:
+                first_rows = init["first_recheck_error_rows"]
+                first_rate = (first_rows / init["rows"]) if init["rows"] else 0.0
+                parts.append(
+                    f"The first recheck found {first_rows} of {init['rows']} ({first_rate:.1%})."
+                )
         criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
-        audit_para = (
-            f"Round {round_num} independent blind recheck ({auditor}) found "
-            f"{audit['error_rows']} of {audit['rows']} rows ({audit['error_rate']:.1%})."
+        parts.append(
+            f"The final Round {round_num} independent blind recheck ({auditor}) found "
+            f"{audit['error_rows']} of {audit['rows']} rows ({audit['error_rate']:.1%}) "
+            f"against a {audit.get('limit', 0.05):.0%} limit."
             + (f" Errors by criterion: {criteria}." if criteria else "")
         )
+        parts.append(
+            "Each recheck used the same sample after corrections and a separate model reviewer "
+            "who had not seen the previous findings. The recheck measures residual issues in that sample only."
+        )
+        audit_para = " ".join(parts)
     else:
         criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
         borderline = (audit_details or {}).get("borderline_count")

@@ -45,6 +45,25 @@ def compact_conflict(conflict: dict) -> dict:
     }
 
 
+def compact_witness(row: dict) -> str | dict:
+    """Compact a sense_evidence witness row while preserving COR/partial/example metadata."""
+    word = row["word"]
+    sense_id = row.get("sense_id") or ""
+    partial = bool(row.get("partial"))
+    examples = list(row.get("usage_examples") or ())
+    is_cor = sense_id.startswith("COR.")
+    if partial or examples or is_cor:
+        out: dict[str, object] = {"w": word, "id": sense_id}
+        if partial:
+            out["pt"] = True
+        if examples:
+            out["ex"] = examples
+        if is_cor:
+            out["cor"] = True
+        return out
+    return f"{word} ({sense_id})" if sense_id else word
+
+
 def compact_entry(entry: dict) -> dict:
     forms = []
     for af in entry["accepted_forms"]:
@@ -71,8 +90,7 @@ def compact_entry(entry: dict) -> dict:
         "af": forms,
         "ne": entry["native_equivalents"],
         "se": {
-            lang: [f"{row['word']} ({row['sense_id']})" if row.get("sense_id") else row["word"]
-                   for row in rows]
+            lang: [compact_witness(row) for row in rows]
             for lang, rows in entry["sense_evidence"].items()
         },
     }

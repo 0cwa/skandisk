@@ -17,6 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import export_v2_site_data
+import export_v2_translation
 import build_v2_anki_and_audio
 SITE = ROOT / "learner-site"
 V2_JSON = SITE / "data" / "v2-dictionary.json"
@@ -114,8 +115,13 @@ class V2DictionarySiteTests(unittest.TestCase):
                     self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone(), ("ok",))
                     self.assertEqual(conn.execute("SELECT count(*) FROM notes").fetchone()[0], len(entries))
                     self.assertEqual(conn.execute("SELECT count(*) FROM cards").fetchone()[0], len(entries))
+                    guids = {row[0] for row in conn.execute("SELECT guid FROM notes").fetchall()}
+                    self.assertEqual(guids, {f"skandisk-v2-{cid}" for cid in entries})
                 finally:
                     conn.close()
+
+        for page in ("index.html", "dictionary.html", "translation.html"):
+            self.assertIn("data-asset-version=", (SITE / page).read_text("utf-8"), page)
 
     def test_v2_lessons_pronunciation_and_translation_bundles(self):
         lessons_doc = json.loads(V2_LESSONS.read_text("utf-8"))
@@ -276,6 +282,14 @@ class V2DictionarySiteTests(unittest.TestCase):
                 "audit": {
                     "auditor": "Claude Opus 5.6 (independent blind recheck of Round 8)",
                     "round": 8,
+                    "initial_review": {
+                        "rows": 200,
+                        "error_rows": 16,
+                        "error_rate": 0.08,
+                        "passed": False,
+                        "same_sample": True,
+                        "first_recheck_error_rows": 15,
+                    },
                     "rows": 200,
                     "error_rows": 5,
                     "error_rate": 0.025,
@@ -293,6 +307,43 @@ class V2DictionarySiteTests(unittest.TestCase):
             self.assertIn("Round 8 independent blind recheck (5/200 = 2.5%)", r8_text)
             self.assertIn("16 of 200", r8_text)
             self.assertIn("15 of 200", r8_text)
+            self.assertIn("same sample", r8_text)
+
+            r12_path = tmp / "README-r12.txt"
+            r12_summary = {
+                "concepts": 3220,
+                "audit": {
+                    "auditor": "GPT-6.2 Sol (independent blind recheck of Round 12)",
+                    "round": 12,
+                    "initial_review": {
+                        "rows": 200,
+                        "error_rows": 22,
+                        "error_rate": 0.11,
+                        "passed": False,
+                        "same_sample": True,
+                    },
+                    "rows": 200,
+                    "error_rows": 4,
+                    "error_rate": 0.02,
+                    "limit": 0.05,
+                    "errors_by_criterion": {"sense": 2, "form": 1, "ipa": 1},
+                },
+            }
+            build_v2_anki_and_audio.write_readme(
+                r12_path,
+                r12_summary,
+                {"notes": 3220, "media_files": 3220},
+                123456,
+                audit_details={"recheck": True, "borderline_count": 0},
+            )
+            r12_text = r12_path.read_text("utf-8")
+            self.assertIn("Round 12 independent blind recheck (4/200 = 2.0%)", r12_text)
+            self.assertIn("22 of 200 rows (11.0%)", r12_text)
+            self.assertIn("4 of 200 rows (2.0%)", r12_text)
+            self.assertIn("same sample", r12_text)
+            self.assertIn("residual issues in that sample only", r12_text)
+            self.assertNotIn("15 of 200", r12_text)
+            self.assertNotIn("fresh independent blind review", r12_text)
 
     def test_v2_dictionary_js_alias_lookup_and_top100_rate_handling(self):
         self.assertIsNotNone(shutil.which("node"))
@@ -418,6 +469,376 @@ setImmediate(() => {
 });
 """
         result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_non_gradable_singular_only_and_cor_witness_export_and_anki_formatting(self):
+        adj_entry = {
+            "id": "c_ng_1",
+            "release_rank": 10,
+            "band": 1,
+            "pos": "A",
+            "meaning_en": "first",
+            "primary_form": "første",
+            "label": "shared",
+            "orthographies": {"a_o": "første"},
+            "accepted_forms": [{
+                "form": "første",
+                "project_ipa": "ˈfœr.stə",
+                "orthographies": {"a_o": "første"},
+                "morphology": {
+                    "class": "non_gradable",
+                    "slots": {
+                        "common": "første",
+                        "neuter": "første",
+                        "plural": "første",
+                        "definite": "første",
+                    },
+                },
+            }],
+            "native_equivalents": {"sv": ["första"], "da": ["første"], "nb": ["første"]},
+            "sense_evidence": {
+                "sv": [{"word": "första", "sense_id": "första..1", "partial": False}],
+                "da": [{
+                    "word": "første",
+                    "sense_id": "COR.31004",
+                    "partial": True,
+                    "usage_examples": ["sense-21081997", "sense-21027229"],
+                }],
+                "nb": [{"word": "første", "sense_id": "18890:1", "partial": False}],
+            },
+        }
+        noun_entry = {
+            "id": "c_so_1",
+            "release_rank": 11,
+            "band": 1,
+            "pos": "N",
+            "meaning_en": "north",
+            "primary_form": "nord",
+            "label": "shared",
+            "orthographies": {"a_o": "nord"},
+            "accepted_forms": [{
+                "form": "nord",
+                "project_ipa": "ˈnuːr",
+                "orthographies": {"a_o": "nord"},
+                "morphology": {
+                    "class": "singular_only",
+                    "slots": {
+                        "sg_ind": "nord",
+                        "sg_def": "nordet",
+                        "gen_sg_ind": "nords",
+                        "gen_sg_def": "nordets",
+                    },
+                },
+            }],
+            "native_equivalents": {"sv": ["nord"], "da": ["nord"], "nb": ["nord"]},
+            "sense_evidence": {
+                "sv": [{"word": "nord", "sense_id": "nord..1", "partial": False}],
+                "da": [{"word": "nord", "sense_id": "sense-21000480-i1", "partial": False}],
+                "nb": [{"word": "nord", "sense_id": "40944:1", "partial": False}],
+            },
+        }
+
+        c_adj = export_v2_site_data.compact_entry(adj_entry)
+        self.assertEqual(c_adj["af"][0]["cl"], "non_gradable")
+        self.assertEqual(set(c_adj["af"][0]["sl"]), {"common", "neuter", "plural", "definite"})
+        self.assertEqual(c_adj["se"]["da"], [{
+            "w": "første",
+            "id": "COR.31004",
+            "pt": True,
+            "ex": ["sense-21081997", "sense-21027229"],
+            "cor": True,
+        }])
+
+        c_noun = export_v2_site_data.compact_entry(noun_entry)
+        self.assertEqual(c_noun["af"][0]["cl"], "singular_only")
+        self.assertEqual(set(c_noun["af"][0]["sl"]), {"sg_ind", "sg_def", "gen_sg_ind", "gen_sg_def"})
+        self.assertEqual(c_noun["se"]["da"], ["nord (sense-21000480-i1)"])
+
+        inf_adj = build_v2_anki_and_audio.format_inflections(c_adj)
+        self.assertIn("Positive forms only (non-gradable)", inf_adj)
+        self.assertNotIn("Comparative", inf_adj)
+        self.assertNotIn("Superlative", inf_adj)
+
+        inf_noun = build_v2_anki_and_audio.format_inflections(c_noun)
+        self.assertIn("Singular only", inf_noun)
+        self.assertNotIn("Pl. indef.", inf_noun)
+        self.assertNotIn("Pl. def.", inf_noun)
+
+        senses_adj = build_v2_anki_and_audio.format_senses(c_adj)
+        self.assertIn("COR.31004", senses_adj)
+        self.assertIn("COR lemma reference", senses_adj)
+        self.assertIn("partial", senses_adj)
+        self.assertIn("usage examples: sense-21081997, sense-21027229", senses_adj)
+
+        senses_noun = build_v2_anki_and_audio.format_senses(c_noun)
+        self.assertIn("nord (sense-21000480-i1)", senses_noun)
+
+        legacy_cor_senses = build_v2_anki_and_audio.format_senses({"se": {"sv": [], "da": ["og (COR.00099)"], "nb": []}})
+        self.assertIn("COR.00099", legacy_cor_senses)
+        self.assertIn("COR lemma reference", legacy_cor_senses)
+
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            release_dir = base / "v2" / "release"
+            release_dir.mkdir(parents=True)
+            (release_dir / "dictionary.jsonl.gz").write_bytes(
+                gzip.compress(("\n".join(json.dumps(e) for e in (adj_entry, noun_entry)) + "\n").encode("utf-8"))
+            )
+            (release_dir / "summary.json").write_text(json.dumps({
+                "concepts": 2,
+                "audit": {"independent": True, "passed": True, "stale_rows": []},
+            }), encoding="utf-8")
+
+            orig_out = export_v2_translation.OUT
+            orig_root = export_v2_translation.ROOT
+            orig_index = export_v2_translation.index_native_lexicons
+            try:
+                export_v2_translation.ROOT = base
+                export_v2_translation.OUT = base / "v2-translation.json"
+                export_v2_translation.index_native_lexicons = lambda _dir: {
+                    "sv": {
+                        ("första", "A"): [{"common": ["första"], "comp": ["förstare"]}],
+                        ("nord", "N"): [{"sg_ind": ["nord"], "sg_def": ["norden"], "pl_ind": ["norder"]}],
+                    },
+                    "da": {
+                        ("første", "A"): [{"common": ["første"]}],
+                        ("nord", "N"): [{"sg_ind": ["nord"], "sg_def": ["nordet"]}],
+                    },
+                    "nb": {
+                        ("første", "A"): [{"common": ["første"]}],
+                        ("nord", "N"): [{"sg_ind": ["nord"], "sg_def": ["nordet"]}],
+                    },
+                }
+                result = export_v2_translation.export(base, "deadbeef")
+                bundle = json.loads(export_v2_translation.OUT.read_text("utf-8"))
+            finally:
+                export_v2_translation.ROOT = orig_root
+                export_v2_translation.OUT = orig_out
+                export_v2_translation.index_native_lexicons = orig_index
+
+            self.assertEqual(result["stats"]["concepts"], 2)
+            self.assertIn("første", bundle["maps"]["da"])
+            self.assertIn("nordet", bundle["maps"]["da"])
+            self.assertNotIn("förstare", bundle["maps"]["sv"])
+            self.assertNotIn("norder", bundle["maps"]["sv"])
+
+    def test_js_renders_morph_classes_cor_witness_and_round12_recheck_across_all_locales(self):
+        self.assertIsNotNone(shutil.which("node"))
+        script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const catalog = JSON.parse(fs.readFileSync('./learner-site/locales/catalog.json', 'utf8'));
+const loc = require('./learner-site/localization.js');
+const editionContract = require('./learner-site/edition-contract.js');
+
+const payload = {
+  schema: 'skandisk_v2_site_dictionary_v1',
+  source_dictionary_sha256: 'deadbeef12345678',
+  source_concept_ids: 3,
+  aliases: { c_old_ng: 'c_ng_1' },
+  audit_details: { recheck: true, borderline_count: 0, method: 'Hash draw' },
+  summary: {
+    concepts: 3220,
+    accepted_forms: 3390,
+    labels: { shared: 2900 },
+    morphology: { cells: 24800, null_cells: 0 },
+    ipa: { forms: 3390, null: 0 },
+    coverage: { top_100: { concepts: { found: 98, of: 100, rate: 0.98 } } },
+    conflicts: { entries_with_conflicts: 480 },
+    audit: {
+      auditor: 'GPT-6.2 Sol (independent blind recheck of Round 12)',
+      round: 12,
+      initial_review: { rows: 200, error_rows: 22, error_rate: 0.11, passed: false, same_sample: true },
+      rows: 200,
+      error_rows: 4,
+      error_rate: 0.02,
+      limit: 0.05,
+    },
+  },
+  entries: [
+    {
+      id: 'c_ng_1', r: 1, b: 1, p: 'A', m: 'first', f: 'første', l: 'shared',
+      al: ['c_old_ng'],
+      af: [{ f: 'første', ipa: 'ˈfœr.stə', cl: 'non_gradable', sl: { common: 'første', neuter: 'første', plural: 'første', definite: 'første' } }],
+      ne: { sv: ['första'], da: ['første'], nb: ['første'] },
+      se: {
+        sv: ['första (första..1)'],
+        da: [{ w: 'første', id: 'COR.31004', pt: true, ex: ['sense-21081997', 'sense-21027229'], cor: true }],
+        nb: ['første (18890:1)'],
+      },
+    },
+    {
+      id: 'c_so_1', r: 2, b: 1, p: 'N', m: 'north', f: 'nord', l: 'shared',
+      af: [{ f: 'nord', ipa: 'ˈnuːr', cl: 'singular_only', sl: { sg_ind: 'nord', sg_def: 'nordet', gen_sg_ind: 'nords', gen_sg_def: 'nordets' } }],
+      ne: { sv: ['nord'], da: ['nord'], nb: ['nord'] },
+      se: { sv: ['nord (nord..1)'], da: ['nord (sense-21000480-i1)'], nb: ['nord (40944:1)'] },
+    },
+  ],
+};
+
+function makeEl(id = '') {
+  return {
+    id, innerHTML: '', textContent: '', value: '', checked: false, open: false, hidden: false,
+    dataset: {}, attrs: {}, classList: { add() {}, remove() {}, toggle() {} },
+    listeners: {},
+    addEventListener(k, fn) { (this.listeners[k] ??= []).push(fn); },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    replaceChildren() {},
+    append() {},
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+    focus() {},
+    getBoundingClientRect() { return { left: 0, right: 100, top: 0, bottom: 100 }; },
+  };
+}
+
+const v2DictCode = fs.readFileSync('./learner-site/v2-dictionary.js', 'utf8');
+const appCode = fs.readFileSync('./learner-site/app.js', 'utf8');
+
+async function runLocaleChecks(locale) {
+  const byElId = {
+    'v2-main': makeEl('v2-main'),
+    'v2-dialog': makeEl('v2-dialog'),
+    'v2-dialog-content': makeEl('v2-dialog-content'),
+    'v2-results': makeEl('v2-results'),
+    'v2-close': makeEl('v2-close'),
+    'v2-ortho-ae': makeEl('v2-ortho-ae'),
+    'v2-ortho-ao': makeEl('v2-ortho-ao'),
+    'v2-speaker': makeEl('v2-speaker'),
+    'v2-conflicts-only': makeEl('v2-conflicts-only'),
+    'v2-search': makeEl('v2-search'),
+    'v2-pos': makeEl('v2-pos'),
+    'v2-band': makeEl('v2-band'),
+    'v2-label': makeEl('v2-label'),
+  };
+  const doc = {
+    baseURI: `https://example.invalid/dictionary.html?lang=${locale}`,
+    documentElement: { dataset: { assetVersion: 'v2-20261226' }, lang: locale },
+    getElementById: id => byElId[id] || makeEl(id),
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    createElement: tag => makeEl(tag),
+    addEventListener() {},
+    dispatchEvent() {},
+  };
+  const env = {
+    document: doc,
+    location: { href: `https://example.invalid/dictionary.html?lang=${locale}`, search: `?lang=${locale}&id=c_old_ng`, hash: '' },
+    history: { state: null, replaceState() {} },
+    navigator: { languages: [locale] },
+    CustomEvent: function(type, init) { this.type = type; this.detail = init?.detail; },
+  };
+  const ctrl = loc.createController(catalog, env);
+  const ctx = {
+    window: { UscanLocalization: { ...loc, ready: async () => ctrl }, addEventListener() {} },
+    document: doc,
+    location: env.location,
+    fetch: async () => ({ ok: true, json: async () => payload }),
+    Audio: function() { return { play: async () => {}, pause: () => {} }; },
+    addEventListener() {},
+    URLSearchParams, Promise, Map, Set, Number, String, Object, Array, Math, encodeURIComponent,
+  };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(v2DictCode, ctx);
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+
+  const mainHtml = byElId['v2-main'].innerHTML;
+  assert.ok(mainHtml.includes('22/200'), `${locale} v2-main missing initial 22/200`);
+  assert.ok(mainHtml.includes('11.0'), `${locale} v2-main missing initial 11.0%`);
+  assert.ok(mainHtml.includes('4/200'), `${locale} v2-main missing recheck 4/200`);
+  assert.ok(mainHtml.includes('2.0'), `${locale} v2-main missing recheck 2.0%`);
+  assert.ok(!/independent blind review/i.test(mainHtml), `${locale} v2-main must not claim fresh blind review`);
+
+  const ngModal = byElId['v2-dialog-content'].innerHTML;
+  assert.ok(ngModal.includes(ctrl.message('v2dict.morph.nonGradable').text), `${locale} missing nonGradable`);
+  assert.ok(ngModal.includes('COR.31004'), `${locale} missing COR.31004`);
+  assert.ok(ngModal.includes(ctrl.message('v2dict.witnessCorRef').text), `${locale} missing COR ref label`);
+  assert.ok(ngModal.includes(ctrl.message('v2dict.witnessPartial').text), `${locale} missing partial label`);
+  assert.ok(ngModal.includes('sense-21081997'), `${locale} missing usage example 1`);
+  assert.ok(ngModal.includes('sense-21027229'), `${locale} missing usage example 2`);
+  assert.ok(!ngModal.includes(ctrl.message('v2dict.slot.comparative').text), `${locale} non_gradable should omit comparative`);
+
+  const hashCtx = {
+    ...ctx,
+    location: { ...ctx.location, search: `?lang=${locale}`, hash: '#c_so_1' },
+    window: { ...ctx.window, addEventListener() {} },
+  };
+  hashCtx.globalThis = hashCtx;
+  vm.runInNewContext(v2DictCode, hashCtx);
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+  const soModal = byElId['v2-dialog-content'].innerHTML;
+  assert.ok(soModal.includes(ctrl.message('v2dict.morph.singularOnly').text), `${locale} missing singularOnly`);
+  assert.ok(soModal.includes('sense-21000480-i1'), `${locale} missing hyphenated sense ID`);
+  assert.ok(!soModal.includes(ctrl.message('v2dict.slot.pl_ind').text), `${locale} singular_only should omit pl_ind`);
+
+  // Verify app.js Downloads and About pages present both initial and recheck results cleanly
+  const appMain = makeEl('main');
+  const appDialog = makeEl('word-dialog');
+  const appDoc = {
+    baseURI: `https://example.invalid/index.html?lang=${locale}#downloads`,
+    documentElement: { dataset: { assetVersion: 'v2-20261226' }, lang: locale },
+    querySelector: sel => sel === 'main' ? appMain : sel === '#word-dialog' ? appDialog : makeEl(sel),
+    querySelectorAll: () => [],
+    createElement: tag => makeEl(tag),
+    addEventListener() {},
+  };
+  const appEnv = {
+    document: appDoc,
+    location: { href: `https://example.invalid/index.html?lang=${locale}#downloads`, hash: '#downloads', search: `?lang=${locale}` },
+    history: { state: null, replaceState() {} },
+    navigator: { languages: [locale] },
+    CustomEvent: function(type, init) { this.type = type; this.detail = init?.detail; },
+  };
+  const appCtrl = loc.createController(catalog, appEnv);
+  const successorCurr = { edition_binding: 'successor', edition_status: 'preview', edition_id: 'v2', entries: [], downloads: { fresh_apkg: './downloads/successor/successor-fresh.apkg', tsv: './downloads/successor/successor.tsv', readme: './downloads/successor/README.txt' } };
+  const appCtx = {
+    window: { UscanLocalization: { ...loc, ready: async () => appCtrl }, UscanEditionContract: editionContract, addEventListener() {}, scrollTo() {}, __appCtrl: appCtrl },
+    document: appDoc,
+    location: appEnv.location,
+    fetch: async url => {
+      if (url.includes('curriculum')) return { ok: true, json: async () => successorCurr };
+      if (url.includes('v2-dictionary')) return { ok: true, json: async () => payload };
+      return { ok: true, json: async () => ({ lessons: [], categories: [], rules: [] }) };
+    },
+    localStorage: { getItem: () => null, setItem() {} },
+    Promise, Map, Set, Number, String, Object, Array, Math, encodeURIComponent,
+  };
+  appCtx.globalThis = appCtx;
+  vm.createContext(appCtx);
+  vm.runInContext(appCode, appCtx);
+  vm.runInContext(`
+    learnerLocale = window.__appCtrl;
+    state.v2Dict = ${JSON.stringify(payload)};
+    state.curriculum = ${JSON.stringify(successorCurr)};
+    downloads();
+  `, appCtx);
+  const dlHtml = appMain.innerHTML;
+  assert.ok(dlHtml.includes('22/200'), `${locale} downloads missing initial 22/200`);
+  assert.ok(dlHtml.includes('4/200'), `${locale} downloads missing recheck 4/200`);
+  assert.ok(!/independent blind review/i.test(dlHtml), `${locale} downloads must not claim fresh blind review`);
+
+  vm.runInContext(`about();`, appCtx);
+  const aboutHtml = appMain.innerHTML;
+  assert.ok(aboutHtml.includes('22/200'), `${locale} about missing initial 22/200`);
+  assert.ok(aboutHtml.includes('4/200'), `${locale} about missing recheck 4/200`);
+  assert.ok(!/independent blind review/i.test(aboutHtml), `${locale} about must not claim fresh blind review`);
+}
+
+(async () => {
+  for (const locale of ['en', 'sv', 'da', 'nb', 'project']) {
+    await runLocaleChecks(locale);
+  }
+})();
+"""
+        result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
 
