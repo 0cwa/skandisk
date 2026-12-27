@@ -34,7 +34,7 @@ CONFIG_SHA256 = "48a75caac2cd2515e85aa4bc3fbf6c2c5f3b663b811291ca0a71628a51b0586
 MODEL_CARD_SHA256 = "d728ecea4943d315ee7e4cd5de00f425a40b79c691e01f72062f4c9ebaaa8bb6"
 
 ANKI_EPOCH = 1798243200  # 2026-12-26T00:00:00Z
-NOTE_UPDATED = 1798308000  # v2.1 content revision for imports into an existing collection
+NOTE_UPDATED = 1798336800  # 2026-12-27T02:00:00Z (v2.2 content revision for imports into an existing collection)
 MODEL_ID = 1798243201
 DECK_ID = 1798243202
 FIXED_ZIP_TIME = (2026, 12, 26, 0, 0, 0)
@@ -474,6 +474,7 @@ def write_readme(
     audio_bytes_total: int,
     *,
     aliases: dict[str, str] | None = None,
+    canonical_forms: dict[str, str] | None = None,
     audit_details: dict | None = None,
 ) -> None:
     audit = summary["audit"]
@@ -548,6 +549,31 @@ def write_readme(
             + borderline_note
         )
 
+    upgrade_section = ""
+    if aliases:
+        sorted_aliases = sorted(aliases.items())
+        browse_query = " OR ".join(f"ConceptId:{aid}" for aid, _ in sorted_aliases)
+        mapping_lines = "\n".join(
+            f"  {old_id} -> {canon_id} ({canonical_forms[canon_id]})"
+            if canonical_forms and canon_id in canonical_forms
+            else f"  {old_id} -> {canon_id}"
+            for old_id, canon_id in sorted_aliases
+        )
+        upgrade_section = f"""
+Upgrading from an earlier v2 deck (optional alias note suspension):
+- Importing skandisk-v2.apkg with Anki's default "Update notes when newer" setting updates all
+  canonical notes in place while keeping your review history.
+- The {alias_count:,} retired duplicate alias notes remain in your collection so no learner
+  history is deleted.
+- To find and optionally suspend (rather than delete) those retired alias notes in Anki:
+  1. Open Browse in Anki.
+  2. Paste the search query below into the search box and press Enter:
+     {browse_query}
+  3. Select all matching notes and press Ctrl+J (Toggle Suspend).
+- Retired alias -> canonical concept map:
+{mapping_lines}
+"""
+
     text = f"""Skandisk v2 — Dictionary, Anki Deck & Synthetic Audio Package
 ==============================================================
 
@@ -569,7 +595,7 @@ How to import into Anki:
    can refresh card content without losing your review history.
 4. The deck keeps its original name, Skandisk v2 (3,225 concepts), so updates add cards
    to the same deck. This package contains {apkg_info['notes']:,} notes{alias_note}.
-
+{upgrade_section}
 What each Anki card includes:
 - Primary Skandisk form (å æ ø), automatic å ä ö equivalent when different, and accepted alternatives
 - Synthetic citation-word audio rendered from the exact v2 IPA (no spelling-to-sound guessing)
@@ -717,6 +743,7 @@ def main(argv=None) -> int:
         apkg_info,
         total_audio_bytes,
         aliases=payload.get("aliases"),
+        canonical_forms={e["id"]: e["f"] for e in entries},
         audit_details=payload.get("audit_details"),
     )
 

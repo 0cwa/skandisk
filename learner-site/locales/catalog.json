@@ -826,6 +826,36 @@
           "status": "draft",
           "text": "Opdaterer en ældre Skandisk 0.1- eller 0.2-pakke og beholder din historik. Tag backup først og læs pakkenoterne."
         },
+        "learner.downloads.v2AliasCopied": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3",
+          "status": "draft",
+          "text": "Kopieret"
+        },
+        "learner.downloads.v2AliasCopyBtn": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "deff5ab60bb7c10cb06f31490c55731af1b6da3e138db31a24fa9e33d9e97c36",
+          "status": "draft",
+          "text": "Kopiér Anki-søgestreng"
+        },
+        "learner.downloads.v2AliasMapLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f872b214ac679b0df3d110587d373c0285e5a66110eed62dc4ee93453ae4a89f",
+          "status": "draft",
+          "text": "Udgåede alias → kanoniske begrebs-ID'er:"
+        },
+        "learner.downloads.v2AliasUpgradeBody": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4bceed722ebbde0452e5bb7ba4d2de6521d19b2c47996df8b03c8d2c19b204d7",
+          "status": "draft",
+          "text": "Når du importerer skandisk-v2.apkg med Ankis standardindstilling (opdater nyere noter), opdateres alle kanoniske noter på stedet, mens din repetitionsoversigt bevares. De {count} udgåede dubletnoter (alias) bliver i din samling, så ingen læringshistorik slettes. Sådan finder du dem og sætter dem i bero (suspend) i stedet for at slette dem: åbn Gennemse (Browse), indsæt søgeforespørgslen nedenfor, markér alle matchende noter, og tryk Ctrl+J."
+        },
+        "learner.downloads.v2AliasUpgradeSummary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a9226abf085d834025a68af5e4be4c8926a70f65c8de8163a27903b6ae925967",
+          "status": "draft",
+          "text": "Opgradering fra et tidligere v2-sæt ({count} udgåede aliasnoter)"
+        },
         "learner.downloads.v2AnkiBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "088a53eebd0ecaf71c9beafb61c656f4469ac48dbc79ce69d0a911419732ef30",
@@ -4161,6 +4191,36 @@
           "source_sha256": "8f0349bc207ed1a0546300816869a05ff3ad2fdc1db25265cde2de1814e1b820",
           "status": "source",
           "text": "Updates an older Skandisk 0.1 or 0.2 deck while keeping your review history. Back up first and check the package notes."
+        },
+        "learner.downloads.v2AliasCopied": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3",
+          "status": "source",
+          "text": "Copied"
+        },
+        "learner.downloads.v2AliasCopyBtn": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "deff5ab60bb7c10cb06f31490c55731af1b6da3e138db31a24fa9e33d9e97c36",
+          "status": "source",
+          "text": "Copy Anki Browse query"
+        },
+        "learner.downloads.v2AliasMapLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f872b214ac679b0df3d110587d373c0285e5a66110eed62dc4ee93453ae4a89f",
+          "status": "source",
+          "text": "Retired alias → canonical concept IDs:"
+        },
+        "learner.downloads.v2AliasUpgradeBody": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4bceed722ebbde0452e5bb7ba4d2de6521d19b2c47996df8b03c8d2c19b204d7",
+          "status": "source",
+          "text": "Importing skandisk-v2.apkg with Anki’s default “Update notes when newer” setting updates all canonical notes in place while keeping your review history. The {count} retired duplicate alias notes remain in your collection so no learner history is deleted. To find and optionally suspend (rather than delete) them in Anki: open Browse, paste the search query below, select all matching notes, and press Ctrl+J (Toggle Suspend)."
+        },
+        "learner.downloads.v2AliasUpgradeSummary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a9226abf085d834025a68af5e4be4c8926a70f65c8de8163a27903b6ae925967",
+          "status": "source",
+          "text": "Upgrading from an earlier v2 deck ({count} retired alias notes)"
         },
         "learner.downloads.v2AnkiBtn": {
           "evidence_class": "model_proposed",
@@ -7498,6 +7558,36 @@
           "status": "draft",
           "text": "Oppdaterer en eldre Skandisk 0.1- eller 0.2-kortstokk og beholder historikken din. Ta sikkerhetskopi først og les pakkenotene."
         },
+        "learner.downloads.v2AliasCopied": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3",
+          "status": "draft",
+          "text": "Kopiert"
+        },
+        "learner.downloads.v2AliasCopyBtn": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "deff5ab60bb7c10cb06f31490c55731af1b6da3e138db31a24fa9e33d9e97c36",
+          "status": "draft",
+          "text": "Kopier Anki-søketekst"
+        },
+        "learner.downloads.v2AliasMapLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f872b214ac679b0df3d110587d373c0285e5a66110eed62dc4ee93453ae4a89f",
+          "status": "draft",
+          "text": "Utgåtte alias → kanoniske begreps-ID-er:"
+        },
+        "learner.downloads.v2AliasUpgradeBody": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4bceed722ebbde0452e5bb7ba4d2de6521d19b2c47996df8b03c8d2c19b204d7",
+          "status": "draft",
+          "text": "Når du importerer skandisk-v2.apkg med Ankis standardinnstilling (oppdater nyere notater), oppdateres alle kanoniske notater på stedet mens øvingshistorikken din beholdes. De {count} utgåtte duplikatnotatene (alias) blir værende i samlingen din så ingen læringshistorikk slettes. Slik finner du dem og setter dem på pause (suspend) i stedet for å slette dem: åpne Bla gjennom (Browse), lim inn søket nedenfor, merk alle treff og trykk Ctrl+J."
+        },
+        "learner.downloads.v2AliasUpgradeSummary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a9226abf085d834025a68af5e4be4c8926a70f65c8de8163a27903b6ae925967",
+          "status": "draft",
+          "text": "Oppgradering fra en tidligere v2-kortstokk ({count} utgåtte aliasnotater)"
+        },
         "learner.downloads.v2AnkiBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "088a53eebd0ecaf71c9beafb61c656f4469ac48dbc79ce69d0a911419732ef30",
@@ -10834,6 +10924,36 @@
           "status": "draft",
           "text": "Oppdaterer en eldre Skandisk 0.1- eller 0.2-pakke og beholder historikken. Ta sikkerhetskopi først og les notatene."
         },
+        "learner.downloads.v2AliasCopied": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3",
+          "status": "draft",
+          "text": "Kopiert"
+        },
+        "learner.downloads.v2AliasCopyBtn": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "deff5ab60bb7c10cb06f31490c55731af1b6da3e138db31a24fa9e33d9e97c36",
+          "status": "draft",
+          "text": "Kopier Anki-søketekst"
+        },
+        "learner.downloads.v2AliasMapLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f872b214ac679b0df3d110587d373c0285e5a66110eed62dc4ee93453ae4a89f",
+          "status": "draft",
+          "text": "Utgåtte alias → kanoniske begreps-ID-er:"
+        },
+        "learner.downloads.v2AliasUpgradeBody": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4bceed722ebbde0452e5bb7ba4d2de6521d19b2c47996df8b03c8d2c19b204d7",
+          "status": "draft",
+          "text": "Når du importerer skandisk-v2.apkg med Ankis standardinnstilling (oppdater nyere notater), oppdateres alle kanoniske notater på stedet mens øvingshistorikken din beholdes. De {count} utgåtte duplikatnotatene (alias) blir i samlingen din så ingen læringshistorikk slettes. Slik finner du dem og setter dem på pause (suspend) i stedet for å slette dem: åpne Bla gjennom (Browse), lim inn søket nedenfor, merk alle treff og trykk Ctrl+J."
+        },
+        "learner.downloads.v2AliasUpgradeSummary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a9226abf085d834025a68af5e4be4c8926a70f65c8de8163a27903b6ae925967",
+          "status": "draft",
+          "text": "Oppgradering fra tidligere v2-kort ({count} utgåtte aliasnotater)"
+        },
         "learner.downloads.v2AnkiBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "088a53eebd0ecaf71c9beafb61c656f4469ac48dbc79ce69d0a911419732ef30",
@@ -14169,6 +14289,36 @@
           "source_sha256": "8f0349bc207ed1a0546300816869a05ff3ad2fdc1db25265cde2de1814e1b820",
           "status": "draft",
           "text": "Uppdaterar en äldre Skandisk 0.1- eller 0.2-kortlek utan att tappa din historik. Gör en säkerhetskopia först och läs paketnoterna."
+        },
+        "learner.downloads.v2AliasCopied": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "8d525e5f158b9afe05f3122af363ac67763bdc4e1395b46597b320c289766ce3",
+          "status": "draft",
+          "text": "Kopierad"
+        },
+        "learner.downloads.v2AliasCopyBtn": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "deff5ab60bb7c10cb06f31490c55731af1b6da3e138db31a24fa9e33d9e97c36",
+          "status": "draft",
+          "text": "Kopiera sökfråga för Anki"
+        },
+        "learner.downloads.v2AliasMapLabel": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "f872b214ac679b0df3d110587d373c0285e5a66110eed62dc4ee93453ae4a89f",
+          "status": "draft",
+          "text": "Ersatta alias → kanoniska begrepps-ID:"
+        },
+        "learner.downloads.v2AliasUpgradeBody": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "4bceed722ebbde0452e5bb7ba4d2de6521d19b2c47996df8b03c8d2c19b204d7",
+          "status": "draft",
+          "text": "När du importerar skandisk-v2.apkg med Ankis standardinställning (uppdatera nyare noter) uppdateras alla kanoniska noter på plats medan din repetitionsstatistik bevaras. De {count} ersatta dubblettnoterna (alias) finns kvar i din samling så att ingen inlärningshistorik raderas. Så här hittar du dem och pausar dem (suspend) i stället för att ta bort dem: öppna Bläddra (Browse), klistra in sökfrågan nedan, markera alla träffar och tryck Ctrl+J."
+        },
+        "learner.downloads.v2AliasUpgradeSummary": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "a9226abf085d834025a68af5e4be4c8926a70f65c8de8163a27903b6ae925967",
+          "status": "draft",
+          "text": "Uppgradera från en tidigare v2-kortlek ({count} ersatta aliasnoter)"
         },
         "learner.downloads.v2AnkiBtn": {
           "evidence_class": "model_proposed",

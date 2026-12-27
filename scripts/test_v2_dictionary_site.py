@@ -1128,6 +1128,17 @@ async function checkVariant(audit, expectedSeq, forbidden) {
   await checkVariant({
     auditor: 'GPT-6.2 Sol (independent blind recheck of Round 12)',
     round: 12,
+    initial_review: { rows: 200, error_rows: 22, error_rate: 0.11, passed: false, same_sample: true },
+    previous_rechecks: [
+      { rows: 200, error_rows: 13, error_rate: 0.065, passed: false },
+      { rows: 200, error_rows: 4, error_rate: 0.02, passed: true },
+    ],
+    rows: 200, error_rows: 1, error_rate: 0.005, limit: 0.05,
+  }, '22/200 (11.0%) → 13/200 (6.5%) → 4/200 (2.0%) → 1/200 (0.5%)', []);
+
+  await checkVariant({
+    auditor: 'GPT-6.2 Sol (independent blind recheck of Round 12)',
+    round: 12,
     initial_review: { rows: 200, error_rows: 22, error_rate: 0.11, passed: false, same_sample: true, first_recheck_error_rows: 99 },
     previous_rechecks: [],
     rows: 200, error_rows: 5, error_rate: 0.025, limit: 0.05,
@@ -1300,6 +1311,203 @@ function makeEl(id = '') {
   assert.ok(modalHtml.includes('<dd lang="sv">gift (gift..1)</dd>'), 'sourcesHtml missing lang="sv"');
   assert.ok(modalHtml.includes('<dd lang="da">gift (<code>COR.12345</code> · <span lang="x-skandisk">COR-lemmahenvisning</span> · <span lang="x-skandisk">delvis</span> · <span lang="x-skandisk">brukseksempler: <code>sense-99</code></span>)</dd>'), 'sourcesHtml missing lang="da" with x-skandisk provenance tags');
   assert.ok(modalHtml.includes('<dd lang="nb">gift (19587:2)</dd>'), 'sourcesHtml missing lang="nb"');
+})();
+"""
+        result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_anki_upgrade_constants_and_readme_alias_suspension_and_passing_prior_recheck(self):
+        self.assertGreater(build_v2_anki_and_audio.NOTE_UPDATED, 1798308000)
+        self.assertEqual(build_v2_anki_and_audio.MODEL_ID, 1798243201)
+        self.assertEqual(build_v2_anki_and_audio.DECK_ID, 1798243202)
+
+        with tempfile.TemporaryDirectory() as temp:
+            tmp = Path(temp)
+            aliases = {f"c_old_{24 - i:02d}": f"c_canon_{24 - i:02d}" for i in range(25)}
+            canonical_forms = {f"c_canon_{i:02d}": f"ord{i:02d}" for i in range(24)}
+            readme_path = tmp / "README-aliases.txt"
+            summary = {
+                "concepts": 3225,
+                "audit": {
+                    "auditor": "GPT-6.2 Sol (independent blind recheck of Round 12)",
+                    "round": 12,
+                    "initial_review": {
+                        "rows": 200,
+                        "error_rows": 22,
+                        "error_rate": 0.11,
+                        "passed": False,
+                        "same_sample": True,
+                    },
+                    "previous_rechecks": [
+                        {"rows": 200, "error_rows": 13, "error_rate": 0.065, "passed": False},
+                        {"rows": 200, "error_rows": 4, "error_rate": 0.02, "passed": True},
+                    ],
+                    "rows": 200,
+                    "error_rows": 1,
+                    "error_rate": 0.005,
+                    "limit": 0.05,
+                    "errors_by_criterion": {"sense": 1},
+                },
+            }
+            build_v2_anki_and_audio.write_readme(
+                readme_path,
+                summary,
+                {"notes": 3225, "media_files": 3225},
+                123456,
+                aliases=aliases,
+                canonical_forms=canonical_forms,
+                audit_details={"recheck": True, "borderline_count": 0},
+            )
+            text = readme_path.read_text("utf-8")
+            self.assertIn("Upgrading from an earlier v2 deck (optional alias note suspension):", text)
+            self.assertIn("25 retired duplicate alias notes", text)
+            self.assertIn("suspend (rather than delete)", text)
+            self.assertIn("Ctrl+J (Toggle Suspend)", text)
+            expected_query = " OR ".join(f"ConceptId:c_old_{i:02d}" for i in range(25))
+            self.assertIn(expected_query, text)
+            self.assertIn("c_old_00 -> c_canon_00 (ord00)", text)
+            self.assertIn("c_old_24 -> c_canon_24\n", text)
+            self.assertLess(text.index("c_old_00 -> c_canon_00"), text.index("c_old_23 -> c_canon_23"))
+            self.assertIn("1st recheck found 13 of 200 rows (6.5%)", text)
+            self.assertIn("2nd recheck found 4 of 200 rows (2.0%)", text)
+            self.assertIn("1 of 200 rows (0.5%)", text)
+            self.assertIn("22/200 = 11.0% -> 13/200 = 6.5% -> 4/200 = 2.0% -> 1/200 = 0.5%", text)
+
+    def test_downloads_alias_upgrade_guide_across_all_locales(self):
+        self.assertIsNotNone(shutil.which("node"))
+        script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const catalog = JSON.parse(fs.readFileSync('./learner-site/locales/catalog.json', 'utf8'));
+const loc = require('./learner-site/localization.js');
+const editionContract = require('./learner-site/edition-contract.js');
+const appCode = fs.readFileSync('./learner-site/app.js', 'utf8');
+
+function makeEl(id = '') {
+  return {
+    id, innerHTML: '', textContent: '', value: '', checked: false, open: false, hidden: false,
+    lang: '', dataset: {}, attrs: {}, classList: { add() {}, remove() {}, toggle() {} },
+    listeners: {},
+    addEventListener(k, fn) { (this.listeners[k] ??= []).push(fn); },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    replaceChildren() {},
+    append() {},
+    focus() {},
+  };
+}
+
+function makePayload(aliases) {
+  return {
+    schema: 'skandisk_v2_site_dictionary_v1',
+    source_dictionary_sha256: 'deadbeef12345678',
+    aliases,
+    audit_details: { recheck: true, borderline_count: 0, method: 'Hash draw' },
+    summary: {
+      concepts: 3225,
+      accepted_forms: 3390,
+      labels: { shared: 2900 },
+      morphology: { cells: 24800, null_cells: 0 },
+      ipa: { forms: 3390, null: 0 },
+      coverage: { top_100: { concepts: { found: 98, of: 100, rate: 0.98 } } },
+      conflicts: { entries_with_conflicts: 480 },
+      audit: {
+        auditor: 'GPT-6.2 Sol (independent blind recheck of Round 12)',
+        round: 12,
+        initial_review: { rows: 200, error_rows: 22, error_rate: 0.11, passed: false, same_sample: true },
+        previous_rechecks: [
+          { rows: 200, error_rows: 13, error_rate: 0.065, passed: false },
+          { rows: 200, error_rows: 4, error_rate: 0.02, passed: true },
+        ],
+        rows: 200,
+        error_rows: 1,
+        error_rate: 0.005,
+        limit: 0.05,
+      },
+    },
+    entries: [
+      { id: 'c_canon_1', r: 1, b: 1, p: 'N', m: 'house', f: 'hus', l: 'shared', af: [{ f: 'hus', ipa: 'ˈhʉːs', cl: 'n', sl: { sg_ind: 'hus' } }], ne: { sv: ['hus'], da: ['hus'], nb: ['hus'] }, se: { sv: [], da: [], nb: [] } },
+      { id: 'c_canon_2', r: 2, b: 1, p: 'N', m: 'car', f: 'bil', l: 'shared', af: [{ f: 'bil', ipa: 'ˈbiːl', cl: 'n', sl: { sg_ind: 'bil' } }], ne: { sv: ['bil'], da: ['bil'], nb: ['bil'] }, se: { sv: [], da: [], nb: [] } },
+    ],
+  };
+}
+
+async function runLocale(locale, aliases) {
+  const copyBtn = makeEl('copy-btn');
+  const statusEl = makeEl('copy-status');
+  const appMain = makeEl('main');
+  appMain.querySelector = sel => sel === '.v2-alias-copy' ? copyBtn : sel === '.v2-alias-copy-status' ? statusEl : null;
+  const appDoc = {
+    baseURI: `https://example.invalid/index.html?lang=${locale}#downloads`,
+    documentElement: { dataset: { assetVersion: 'v2-20261227' }, lang: locale },
+    querySelector: sel => sel === 'main' ? appMain : makeEl(sel),
+    querySelectorAll: () => [],
+    createElement: tag => makeEl(tag),
+    addEventListener() {},
+  };
+  const appEnv = {
+    document: appDoc,
+    location: { href: appDoc.baseURI, hash: '#downloads', search: `?lang=${locale}` },
+    history: { state: null, replaceState() {} },
+    navigator: { languages: [locale] },
+    CustomEvent: function(t, i) { this.type = t; this.detail = i?.detail; },
+  };
+  const appCtrl = loc.createController(catalog, appEnv);
+  const copied = [];
+  const curr = { edition_binding: 'successor', edition_status: 'preview', edition_id: 'v2', entries: [], downloads: {} };
+  const payload = makePayload(aliases);
+  const appCtx = {
+    window: { UscanLocalization: { ...loc, ready: async () => appCtrl }, UscanEditionContract: editionContract, addEventListener() {}, scrollTo() {}, __appCtrl: appCtrl },
+    document: appDoc,
+    location: appEnv.location,
+    navigator: { clipboard: { writeText: async text => { copied.push(text); } } },
+    fetch: async () => ({ ok: true, json: async () => curr }),
+    localStorage: { getItem: () => null, setItem() {} },
+    Promise, Map, Set, Number, String, Object, Array, Math, encodeURIComponent,
+  };
+  appCtx.globalThis = appCtx;
+  vm.createContext(appCtx);
+  vm.runInNewContext(appCode, appCtx);
+  vm.runInNewContext(`learnerLocale = window.__appCtrl; state.v2Dict = ${JSON.stringify(payload)}; state.curriculum = ${JSON.stringify(curr)}; downloads();`, appCtx);
+  return { html: appMain.innerHTML, copyBtn, statusEl, copied, msgs: catalog.locales[locale].messages };
+}
+
+(async () => {
+  const aliases = { c_old_z: 'c_canon_2', c_old_a: 'c_canon_1' };
+  const expectedQuery = 'ConceptId:c_old_a OR ConceptId:c_old_z';
+  for (const locale of ['en', 'sv', 'da', 'nb', 'project']) {
+    const res = await runLocale(locale, aliases);
+    const v2SectionMatch = res.html.match(/<section id="v2-downloads"[^>]*>([\s\S]*?)<\/section>/);
+    assert.ok(v2SectionMatch, `${locale} missing #v2-downloads section`);
+    const v2Section = v2SectionMatch[1];
+    assert.ok(v2Section.includes('<details class="v2-alias-upgrade">'), `${locale} missing .v2-alias-upgrade inside #v2-downloads`);
+    assert.ok(v2Section.includes(expectedQuery), `${locale} missing sorted ConceptId OR query`);
+    assert.ok(v2Section.includes('<a href="./dictionary.html?id=c_canon_1"'), `${locale} missing c_canon_1 link`);
+    assert.ok(v2Section.includes('<a href="./dictionary.html?id=c_canon_2"'), `${locale} missing c_canon_2 link`);
+    assert.ok(v2Section.indexOf('c_old_a') < v2Section.indexOf('c_old_z'), `${locale} alias list not sorted`);
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const expectedSummary = res.msgs['learner.downloads.v2AliasUpgradeSummary'].text.replace('{count}', '2');
+    assert.ok(v2Section.includes(esc(expectedSummary)), `${locale} missing localized summary`);
+    assert.ok(v2Section.includes(esc(res.msgs['learner.downloads.v2AliasCopyBtn'].text)), `${locale} missing localized copy button`);
+    assert.ok(v2Section.includes(esc(res.msgs['learner.downloads.v2AliasMapLabel'].text)), `${locale} missing localized map label`);
+    if (locale === 'project') {
+      assert.ok(!v2Section.includes('Upgrading from an earlier v2 deck'), 'project leaked English summary');
+      assert.ok(!v2Section.includes('Copy Anki Browse query'), 'project leaked English copy button');
+    }
+    assert.equal(res.copyBtn.listeners.click?.length, 1, `${locale} copy button listener missing`);
+    res.copyBtn.listeners.click[0]();
+    await new Promise(r => setImmediate(r));
+    assert.deepEqual(res.copied, [expectedQuery], `${locale} clipboard copy mismatch`);
+    assert.equal(res.statusEl.textContent, res.msgs['learner.downloads.v2AliasCopied'].text, `${locale} copied status mismatch`);
+
+    const emptyRes = await runLocale(locale, {});
+    assert.ok(!emptyRes.html.includes('v2-alias-upgrade'), `${locale} should hide alias upgrade when aliases empty`);
+  }
 })();
 """
         result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
