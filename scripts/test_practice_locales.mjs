@@ -331,6 +331,11 @@ for (const lang of selected) {
 
   test(lang + ' models the pattern without revealing the full transfer answer', () => {
     const words = text => ' ' + normalized(text).replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
+    for (const goal of probeGoals) for (const round of rounds) {
+      const {question, answers} = probeTask(data, locale, goal, round, 3);
+      for (const answer of answers) assert.ok(!words(question).includes(words(answer)),
+        goal + ' day ' + round + ' prompt already gives ' + answer);
+    }
     for (const [id, scene] of Object.entries(data.scenes)) {
       const {transfer, challenge, ...before} = route.course[id];
       const sources = {...before, dialogue: scene.dialogue, tiles: scene.build, model: scene.model, reading: scene.reading};

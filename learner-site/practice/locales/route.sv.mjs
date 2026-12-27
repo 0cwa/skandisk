@@ -742,7 +742,7 @@ export const checks = {
   note: {
     recall: 'Skriv uttrycket för «i morgon» på Skandisk.',
     read: ['Vem kommer i morgon?', 'Vem kommer i morgon?', 'Vem kommer i morgon?'],
-    transfer: ['Skriv «I dag kommer Kim».', 'Skriv «I dag kommer Tim».', 'Skriv «I dag kommer Pia».'],
-    limit: 'Börja med dagen och använd komme i presens.',
+    transfer: ['Berätta att Kim kommer i dag.', 'Berätta att Tim kommer i dag.', 'Berätta att Pia kommer i dag.'],
+    limit: 'Skriv fyra ord. Börja med dagen och använd komme i presens.',
   },
 };
