@@ -552,7 +552,7 @@ def write_readme(
     upgrade_section = ""
     if aliases:
         sorted_aliases = sorted(aliases.items())
-        browse_query = " OR ".join(f"ConceptId:{aid}" for aid, _ in sorted_aliases)
+        browse_query = f"-is:suspended ({' OR '.join(f'ConceptId:{aid}' for aid, _ in sorted_aliases)})"
         mapping_lines = "\n".join(
             f"  {old_id} -> {canon_id} ({canonical_forms[canon_id]})"
             if canonical_forms and canon_id in canonical_forms
@@ -561,13 +561,15 @@ def write_readme(
         )
         upgrade_section = f"""
 Upgrading from an earlier v2 deck (optional alias note suspension):
-- Importing skandisk-v2.apkg with Anki's default "Update notes when newer" setting updates all
-  canonical notes in place while keeping your review history.
+- Importing skandisk-v2.apkg with Anki's default "Update notes: if newer" setting updates
+  canonical notes whose deck revision is newer while keeping your review history and preserving
+  any private edits you made more recently in your collection.
 - The {alias_count:,} retired duplicate alias notes remain in your collection so no learner
   history is deleted.
-- To find and optionally suspend (rather than delete) those retired alias notes in Anki:
+- To find and optionally suspend (rather than delete) unsuspended retired alias notes in Anki:
   1. Open Browse in Anki.
-  2. Paste the search query below into the search box and press Enter:
+  2. Paste the search query below into the search box and press Enter (the -is:suspended filter
+     excludes already-suspended notes so repeating this step cannot unsuspend them):
      {browse_query}
   3. Select all matching notes and press Ctrl+J (Toggle Suspend).
 - Retired alias -> canonical concept map:

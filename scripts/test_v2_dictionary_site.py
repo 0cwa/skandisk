@@ -1360,10 +1360,12 @@ function makeEl(id = '') {
             )
             text = readme_path.read_text("utf-8")
             self.assertIn("Upgrading from an earlier v2 deck (optional alias note suspension):", text)
+            self.assertIn('"Update notes: if newer"', text)
+            self.assertIn("preserving\n  any private edits you made more recently", text)
             self.assertIn("25 retired duplicate alias notes", text)
             self.assertIn("suspend (rather than delete)", text)
             self.assertIn("Ctrl+J (Toggle Suspend)", text)
-            expected_query = " OR ".join(f"ConceptId:c_old_{i:02d}" for i in range(25))
+            expected_query = f"-is:suspended ({' OR '.join(f'ConceptId:c_old_{i:02d}' for i in range(25))})"
             self.assertIn(expected_query, text)
             self.assertIn("c_old_00 -> c_canon_00 (ord00)", text)
             self.assertIn("c_old_24 -> c_canon_24\n", text)
@@ -1479,7 +1481,7 @@ async function runLocale(locale, aliases) {
 
 (async () => {
   const aliases = { c_old_z: 'c_canon_2', c_old_a: 'c_canon_1' };
-  const expectedQuery = 'ConceptId:c_old_a OR ConceptId:c_old_z';
+  const expectedQuery = '-is:suspended (ConceptId:c_old_a OR ConceptId:c_old_z)';
   for (const locale of ['en', 'sv', 'da', 'nb', 'project']) {
     const res = await runLocale(locale, aliases);
     const v2SectionMatch = res.html.match(/<section id="v2-downloads"[^>]*>([\s\S]*?)<\/section>/);
