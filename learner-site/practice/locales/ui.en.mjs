@@ -28,7 +28,7 @@ export const ui = {
   transfer: 'A new situation', recall: 'Word recall', challenge: 'Use the pattern', guided: 'Guided practice',
   showCue: 'A hint', showAnswer: 'Show answer', hide: 'Hide', check: 'Check answer', compare: 'Compare with a model',
   yourAnswer: 'Your answer', correct: 'That fits.', rightHelp: 'You got there with help.', again: 'Try this pattern again.',
-  solution: 'One way to say it', alternatives: 'Other accepted forms', feedback: 'Feedback',
+  expected: 'Expected answer', solution: 'One way to say it', alternatives: 'Other accepted forms', feedback: 'Feedback',
   other: 'Compare your wording.', unbounded: 'The dictionary gives these examples. Another translation may also work. This attempt stays in practice.',
   supportNote: 'A hint or a reveal keeps this item in practice.', retryNote: 'This will return for a short review.',
   pronunciation: 'Pronunciation', listenNow: 'Play word', slow: 'Play slowly', replay: 'Play again',

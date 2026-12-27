@@ -1,0 +1,252 @@
+import {htmlLang, languages, makeCatalog} from './course.mjs';
+import {previousLessons, validated, storage, limitBytes} from './progress.mjs';
+import {newProgress, startStudy} from './schedule.mjs';
+import {json, loadLocale} from './locale.mjs';
+import {views, progressPage, settingsPage, preview, button, link, fill} from './views.mjs';
+import {session} from './practice.mjs';
+import {pack, play, register, silence} from './offline.mjs';
+
+const root = document.querySelector('#main');
+const query = new URLSearchParams(location.search);
+const filter = {term: '', page: 1, focus: 'any', band: ''};
+let data, labels, locale, p, db, current, view, candidate, previous;
+let offline = 'offlineWait', saved = 'saved', saveTicket = 0;
+const route = () => (location.hash.slice(1) || 'today').split('/');
+const language = value => value === 'no' ? 'nb' : value === 'x-skandisk' ? 'project' : value;
+const supported = code => Object.hasOwn(languages, code);
+const focus = () => {
+  const heading = root.querySelector('h1') || root;
+  document.title = heading.textContent + ' · Skandisk';
+  heading.tabIndex = -1;
+  heading.focus({preventScroll: true});
+  window.scrollTo(0, 0);
+};
+
+function status() {
+  const u = locale.ui;
+  const warning = document.querySelector('#storage');
+  const state = document.querySelector('#save-state');
+  if (state) state.textContent = u[saved];
+  warning.innerHTML = saved === 'unsaved' || saved === 'transient'
+    ? '<div class="bar">' + u[saved] + (db ? button('retry', u.trySave) : '') + button('export', u.download) + '</div>' : '';
+}
+
+async function save() {
+  if (!db) return;
+  const ticket = ++saveTicket;
+  saved = 'saving';
+  status();
+  try {
+    await db.save(p);
+    if (ticket === saveTicket) saved = 'saved';
+  } catch {
+    if (ticket === saveTicket) saved = 'unsaved';
+  }
+  status();
+}
+
+function show() {
+  silence();
+  current = candidate = null;
+  const [kind, id, skill] = route();
+  const u = locale.ui;
+  view = views(data, locale, p);
+  document.documentElement.lang = htmlLang(locale.lang);
+  document.querySelector('#skip').textContent = u.skip;
+  document.querySelector('#header').innerHTML = view.header(kind);
+  document.querySelector('#footer').innerHTML = view.footer(offline);
+  status();
+  const pages = {today: view.today, course: view.path, words: () => view.words(filter),
+    progress: () => progressPage(view, p, locale, Date.now()), settings: () => settingsPage(view, p, !!db)};
+  const canonical = Object.hasOwn(data.aliases, id) ? data.aliases[id] : id;
+  if (Object.hasOwn(pages, kind)) root.innerHTML = pages[kind]();
+  else if (kind === 'word' && data.entries.has(canonical)) root.innerHTML = view.word(data.entries.get(canonical));
+  else if (['go', 'train', 'review', 'repair', 'new', 'placement', 'check'].includes(kind)) {
+    current = session({data, locale, p, root, view, save, focus, kind, id: canonical, skill,
+      play: (...args) => play(...args, u)});
+  } else root.innerHTML = '<h1>' + u.notFound + '</h1>' + link('today', u.today);
+  if (previous && kind === 'settings') document.querySelector('#previous').hidden = false;
+  focus();
+}
+
+function acceptLocale(next) {
+  locale = next;
+  p.prefs.lang = locale.lang;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', locale.lang);
+  url.searchParams.delete('ortho');
+  history.replaceState(null, '', url);
+}
+
+async function preference(input) {
+  const key = input.name;
+  if (key === 'lang') {
+    try { acceptLocale(await loadLocale(input.value, labels, data.lessons)); }
+    catch { input.value = locale.lang; return failure(locale.ui); }
+    show();
+    document.querySelector('#lang')?.focus();
+  } else if (key === 'spelling') p.prefs.spelling = input.value;
+  else if (key === 'sound') p.prefs.sound = input.checked;
+  else if (['retention', 'reviews', 'fresh'].includes(key)) p.prefs[key] = Number(input.value);
+  save();
+}
+
+function list(page = 1) {
+  filter.page = page;
+  const results = document.querySelector('#results');
+  results.innerHTML = view.list(filter);
+  document.querySelector('#search-status').textContent = results.querySelector('[data-count]')?.textContent || locale.ui.none;
+  return results;
+}
+
+function download(value) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value)], {type: 'application/json'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'skandisk-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+async function inspect(file) {
+  const result = root.querySelector('#restore');
+  candidate = null;
+  if (!file) return;
+  try {
+    if (file.size > limitBytes) throw new RangeError();
+    const backup = validated(JSON.parse(await file.text()), data);
+    if (!result.isConnected) return;
+    candidate = backup;
+    result.innerHTML = preview(view, candidate);
+    root.querySelector('#preview').focus();
+  } catch { result.textContent = locale.ui.badFile; }
+}
+
+async function restore() {
+  if (!candidate || !db) return;
+  const value = candidate;
+  candidate = null;
+  const result = root.querySelector('#restore');
+  result.textContent = locale.ui.saving;
+  // Do not swap the live session until the atomic backup and write succeed.
+  try {
+    const next = await loadLocale(value.prefs.lang, labels, data.lessons);
+    await db.save(value, true);
+    p = value;
+    previous = await db.previous();
+    acceptLocale(next);
+    saved = 'saved';
+    show();
+    root.querySelector('#restore').textContent = locale.ui.restored;
+  } catch {
+    result.textContent = locale.ui.unsaved;
+  }
+}
+
+async function action(key, target) {
+  if (key === 'export') return download(p);
+  if (key === 'retry') return save();
+  if (current) return current.action(key, target);
+  const u = locale.ui;
+  switch (key) {
+    case 'enable':
+      startStudy(p, root.querySelector('#exposure').value, Date.now());
+      save();
+      location.hash = 'check';
+      break;
+    case 'more': list(filter.page + 1).focus(); break;
+    case 'prev': list(filter.page - 1).focus(); break;
+    case 'import': root.querySelector('#backup').click(); break;
+    case 'backup': download(previous); break;
+    case 'restore': await restore(); break;
+    case 'cancel': candidate = null; root.querySelector('#restore').replaceChildren(); break;
+    case 'play':
+    case 'slow': {
+      const player = target.closest('.player');
+      await play(data.entries.get(player.dataset.audio), key === 'slow', player, u);
+      break;
+    }
+    case 'cache':
+      await pack(data.entries, (status, count) => {
+        const text = root.querySelector('#cache-status');
+        const control = root.querySelector('[data-do="cache"]');
+        if (!text || !control) return;
+        text.textContent = status === 'caching' ? fill(u.caching, {count, total: data.entries.size})
+          : status === 'paused' ? '' : u[status];
+        control.textContent = status === 'caching' ? u.pause : u.cacheAudio;
+        control.disabled = status === 'cacheDone';
+      });
+      break;
+  }
+}
+
+function bind() {
+  document.querySelector('#skip').onclick = event => { event.preventDefault(); focus(); };
+  document.addEventListener('click', event => {
+    const target = event.target.closest('button[data-do]');
+    if (target && event.detail <= 1) action(target.dataset.do, target);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.repeat && event.key === 'Enter' && event.target.tagName !== 'TEXTAREA') event.preventDefault();
+    current?.interact();
+  });
+  document.addEventListener('visibilitychange', () => {
+    current?.interact();
+    if (!document.hidden && route()[0] === 'today') show();
+  });
+  root.addEventListener('input', event => {
+    current?.interact();
+    const field = event.target;
+    if (field.id === 'search') { filter.term = field.value; list(); }
+    else if (field.id === 'band' || field.id === 'focus') { filter[field.id] = field.value; list(); }
+  });
+  root.addEventListener('submit', event => event.preventDefault());
+  root.addEventListener('change', event => {
+    const input = event.target;
+    if (input.form?.id === 'preferences') preference(input);
+    if (input.id === 'backup') { inspect(input.files[0]); input.value = ''; }
+  });
+  window.addEventListener('hashchange', show);
+  window.addEventListener('pageshow', event => { if (event.persisted) show(); });
+}
+
+function failure(u) {
+  root.innerHTML = '<section class="panel"><h1>' + u.failure + '</h1><a href="">' + u.reload + '</a></section>';
+  root.querySelector('a').onclick = event => { event.preventDefault(); location.reload(); };
+}
+
+async function start() {
+  let lang = language(query.get('lang'));
+  if (!supported(lang)) {
+    try { lang = language(localStorage.getItem('uscan-ui-locale-v1')); } catch { /* Optional. */ }
+  }
+  try {
+    const [dictionary, evidence, lessons, copy] = await Promise.all([
+      json('../data/v2-dictionary.json'), json('./data/evidence.json'), json('../lessons-v2.json'), json('../locales/catalog.json'),
+    ]);
+    data = makeCatalog(dictionary, evidence, lessons.lessons);
+    labels = copy;
+    try {
+      db = await storage(data);
+      p = db.progress;
+      previous = await db.previous();
+    } catch { p = newProgress(); saved = 'transient'; }
+    previousLessons(p, data.lessons, key => localStorage.getItem(key));
+    if (!query.has('lang') && db && (Object.keys(p.days).length || p.prefs.lang !== 'en')) lang = p.prefs.lang;
+    if (!supported(lang)) lang = p.prefs.lang;
+    const requestedSpelling = query.get('ortho');
+    if (['ae_oe', 'a_o'].includes(requestedSpelling)) p.prefs.spelling = requestedSpelling;
+    acceptLocale(await loadLocale(lang, labels, data.lessons));
+    bind();
+    show();
+    save();
+    register(status => {
+      offline = status;
+      document.querySelector('#offline').textContent = locale.ui[status];
+    });
+  } catch {
+    const {ui} = await import('./locales/ui.' + (supported(lang) ? lang : 'en') + '.mjs');
+    failure(ui);
+  }
+}
+start();

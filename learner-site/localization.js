@@ -182,6 +182,7 @@
       scope.querySelectorAll('[data-locale-href]').forEach(link => {
         const href = withLocale(link.dataset.localeHref, locale, document.baseURI);
         const rawPath = link.dataset.localeHref.split(/[?#]/)[0];
+        if (rawPath === './practice/') { link.href = href; return; }
         const page = rawPath === './translation.html' ? 'translation' : rawPath === './dictionary.html' ? 'dictionary' : 'index';
         link.href = sharePage ? shareAddress(new URL(href), page, locale) : href;
       });

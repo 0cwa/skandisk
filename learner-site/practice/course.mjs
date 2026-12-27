@@ -78,8 +78,8 @@ export function sceneTask(catalog, locale, id, step) {
   const s = scenes[id], c = locale.course[id];
   const base = {id, step, cue: c.cue, memory: c.memory, errors: c.errors, skill: 'write', kind: 'type'};
   switch (step) {
-    case 'read': return {...base, skill: 'read', ...choice(c.read, s.dialogue), lines: c.lines};
-    case 'review': return {...base, skill: 'read', ...choice(c.review, [s.reading])};
+    case 'read': return {...base, reason: c.why[0], skill: 'read', ...choice(c.read, s.dialogue), lines: c.lines};
+    case 'review': return {...base, reason: c.why[1], skill: 'read', ...choice(c.review, [s.reading])};
     case 'listen': return {...base, ...listening(catalog, s.audio, locale.ui, c)};
     case 'build': return {...base, kind: 'build', skill: 'guided', question: c.build,
       answers: [s.build], tokens: s.build.replace(/[,.!?]/gu, '').toLowerCase().split(' ')};

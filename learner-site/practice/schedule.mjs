@@ -76,13 +76,13 @@ export function strong(card, now) {
   return !!card && card.state === State.Review && card.streak >= 2 && card.due > now;
 }
 
-export function plan(p, now) {
+export function plan(p, now, eligible = () => true) {
   const day = p.days[localDay(now)] || emptyDay();
   const remaining = Math.max(0, p.prefs.reviews - day.reviews);
   const items = Object.entries(p.cards).map(([key, card]) => {
     const [skill, id] = key.split('/');
     return {skill, id, card};
-  }).filter(item => item.skill !== 'listen' || p.prefs.sound);
+  }).filter(item => (item.skill !== 'listen' || p.prefs.sound) && eligible(item));
   const due = items.filter(item => item.card.due <= now)
     .sort((a, b) => Number(a.card.streak > 0) - Number(b.card.streak > 0)
       || a.card.due - b.card.due);
@@ -142,6 +142,8 @@ export function nextProbe(p, now) {
 export function observe(p, goal, round, index, result, now) {
   const window = probeWindow(p, goal, round, now);
   if (!window.open || index !== window.done.length) return false;
+  // A manual clock correction between questions must not corrupt the saved round.
+  now = Math.max(now, window.done.at(-1)?.at ?? window.due);
   const skill = probeSkills[index];
   const channel = {recall: 'write', transfer: 'write', listen: 'listen', read: 'read'}[skill];
   record(p, {...result, skill: channel, probe: true}, now);

@@ -60,7 +60,7 @@ export const scenes = {
   sound: {
     lesson: 'spelling', audio: 'c_f727516668',
     dialogue: ['Kan du køre?', 'Ja. Jeg kan køre bil.', 'Jeg kan se et skip.'],
-    build: 'Jeg kan køre bil.', model: 'Jeg kan køre. Jeg kan se et skip.',
+    build: 'Jeg kan køre bil.', model: 'Jeg kan køre bil. Jeg kan se et skip.',
     gap: 'Jeg kan ___ bil.', answer: '{c_f727516668.infinitive}',
     transfer: 'Jeg kører bil.',
     reading: 'Liv kan køre bil. Bo kan ikke køre bil.',
@@ -104,7 +104,7 @@ export const scenes = {
   },
   dare: {
     lesson: 'verbs-time', audio: 'c_50bd3f54b2',
-    dialogue: ['Tør du?', 'Jeg tør ikke.', 'Jeg torde ikke i går.'],
+    dialogue: ['Tør du?', 'Jeg tør ikke.', 'I går torde jeg ikke.'],
     build: 'Jeg har ikke tort.', model: 'I går torde jeg ikke. I dag tør jeg.',
     gap: 'Jeg ___ ikke.', answer: '{c_50bd3f54b2.present:tore}',
     transfer: 'Jeg {c_50bd3f54b2.past:tore} ikke.',
@@ -122,7 +122,7 @@ export const scenes = {
   },
   numbers: {
     lesson: 'numbers', audio: 'c_73f54c4ce3',
-    dialogue: ['Er ni her?', 'Ja. Vi er nio.', 'Vi har tjugo to bøker.'],
+    dialogue: ['Er ni her?', 'Ja. Vi er nio.', 'Vi har tjugo to hus.'],
     build: 'Vi er nio.', model: 'Vi er to. Vi har nio bøker.',
     gap: 'Vi er ___.', answer: '{c_73f54c4ce3}',
     transfer: 'Tjugo to bøker.',
@@ -150,7 +150,7 @@ export const scenes = {
   vis: {
     lesson: 'adjectives', audio: 'c_c0d386cfa2',
     dialogue: ['Han er vis.', 'Vis mig boken!', 'Vi leser på samme vis.'],
-    build: 'Vis mig boken!', model: 'Han er vis. Jeg leser på samme vis.',
+    build: 'Vis mig boken!', model: 'Han er vis. Vis mig en bok!',
     gap: 'Vi leser på samme ___.', answer: '{c_aac73fcfa7}',
     transfer: 'Hun er {c_9944b29ddf}.',
     reading: 'Liv er vis. Bo, vis mig huset! Vi bygger på samme vis.',
@@ -200,13 +200,13 @@ export const scenes = {
 export const probes = {
   hello: {
     answer: 'Jeg', audio: 'c_d9c26afeac',
-    reading: ['Jeg er Ina. Han er Tim.', 'Jeg er Tim. Hun er Pia.', 'Jeg er Pia. Han er Leo.'],
+    reading: ['Jeg er Ina. Han er Tim.', 'Hun er Pia. Jeg er Tim.', 'Jeg er Pia. Han er Leo.'],
     choices: [['Ina', 'Tim'], ['Tim', 'Pia'], ['Pia', 'Leo']],
     transfer: [['Jeg er Noa.', 'Jeg heter Noa.'], ['Jeg er Sol.', 'Jeg heter Sol.'], ['Jeg er Jon.', 'Jeg heter Jon.']],
   },
   cafe: {
     answer: 'Melk', audio: 'c_42f65cdd62',
-    reading: ['Ina vil ha kaffe. Tim vil ha te.', 'Tim vil ha vann. Ina vil ha melk.', 'Ina vil ha te. Tim vil ha vann.'],
+    reading: ['Ina vil ha kaffe. Tim vil ha te.', 'Ina vil ha melk. Tim vil ha vann.', 'Ina vil ha te. Tim vil ha vann.'],
     choices: [['Ina', 'Tim'], ['Tim', 'Ina'], ['Ina', 'Tim']],
     transfer: ['Te og vann, takk.', 'Melk og te, takk.', 'Vann og kaffe, takk.'],
   },

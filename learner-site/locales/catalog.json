@@ -2212,6 +2212,12 @@
           "status": "draft",
           "text": "Oversigt"
         },
+        "nav.practice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3857b12b4cea2bc5d8ea0b8c2ce9cc3d5dc426e0bf3ea06394ddb906e6d60a0",
+          "status": "draft",
+          "text": "Øv dig"
+        },
         "nav.pronunciation": {
           "evidence_class": "model_proposed",
           "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
@@ -5577,6 +5583,12 @@
           "source_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
           "status": "source",
           "text": "Overview"
+        },
+        "nav.practice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3857b12b4cea2bc5d8ea0b8c2ce9cc3d5dc426e0bf3ea06394ddb906e6d60a0",
+          "status": "source",
+          "text": "Practice"
         },
         "nav.pronunciation": {
           "evidence_class": "model_proposed",
@@ -8944,6 +8956,12 @@
           "status": "draft",
           "text": "Oversikt"
         },
+        "nav.practice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3857b12b4cea2bc5d8ea0b8c2ce9cc3d5dc426e0bf3ea06394ddb906e6d60a0",
+          "status": "draft",
+          "text": "Øv deg"
+        },
         "nav.pronunciation": {
           "evidence_class": "model_proposed",
           "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
@@ -12310,6 +12328,12 @@
           "status": "draft",
           "text": "Start"
         },
+        "nav.practice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3857b12b4cea2bc5d8ea0b8c2ce9cc3d5dc426e0bf3ea06394ddb906e6d60a0",
+          "status": "draft",
+          "text": "Trening"
+        },
         "nav.pronunciation": {
           "evidence_class": "model_proposed",
           "source_sha256": "75cb1e131c474ef485a94dc0e934c598b91047bae8d5b7888da1bf3f307d7db7",
@@ -15675,6 +15699,12 @@
           "source_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
           "status": "draft",
           "text": "Översikt"
+        },
+        "nav.practice": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "d3857b12b4cea2bc5d8ea0b8c2ce9cc3d5dc426e0bf3ea06394ddb906e6d60a0",
+          "status": "draft",
+          "text": "Öva"
         },
         "nav.pronunciation": {
           "evidence_class": "model_proposed",

@@ -309,3 +309,11 @@ test('English prompt counts are generated, distinct by direction and separate fr
   assert.ok(counts.form > 2000);
   assert.equal(wordPlan(data, locale, newProgress(), 1).filter(t => t.skill === 'listen').length, 1);
 });
+
+test('a clock correction between probe items does not invalidate a local save', () => {
+  const p = newProgress();
+  startStudy(p, 'none', noon);
+  observe(p, 'hello', 0, 0, hit, noon + 5000);
+  observe(p, 'hello', 0, 1, hit, noon + 4000);
+  assert.deepEqual(validated(p, catalog), p);
+});

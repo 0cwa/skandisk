@@ -1,0 +1,437 @@
+#!/usr/bin/env node
+'use strict';
+
+// SITE_DIR=/path/to/packaged/site QA_OUTPUT=/path/to/scratch
+// PLAYWRIGHT_MODULE=/path/to/playwright node scripts/browser_practice.cjs
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const http = require('node:http');
+const path = require('node:path');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const site = path.resolve(process.env.SITE_DIR || 'work/translation-browser-skandisk');
+const output = process.env.QA_OUTPUT;
+const headers = {html: 'text/html', js: 'text/javascript', mjs: 'text/javascript',
+  png: 'image/png', svg: 'image/svg+xml', webmanifest: 'application/manifest+json',
+  css: 'text/css', mp3: 'audio/mpeg', json: 'application/json'};
+const requests = [];
+let revision = 'old';
+const server = http.createServer(async (req, res) => {
+  try {
+    assert.equal(req.method, 'GET');
+    const {pathname} = new URL(req.url, 'http://localhost');
+    let relative = decodeURIComponent(pathname);
+    if (relative.endsWith('/')) relative += 'index.html';
+    const file = path.resolve(site, '.' + relative);
+    assert.ok(file.startsWith(site + path.sep));
+    requests.push(req.url);
+    let bytes = await fs.readFile(file);
+    if (relative === '/practice/precache.js' && revision !== 'current') {
+      bytes = bytes.toString().replace(/self.courseRevision = ".+?";/, 'self.courseRevision = "' + revision + '";')
+        + (revision === 'broken' ? '\nself.courseFiles.push("./not-yet-published.json");' : '');
+    }
+    res.writeHead(200, {'Content-Type': headers[path.extname(file).slice(1)] || 'application/octet-stream',
+      'Cache-Control': 'no-store'}).end(bytes);
+  } catch { res.writeHead(404).end(); }
+});
+
+const errors = [], external = [];
+let browser, origin, context, page, checks = 0;
+async function screenshot(name) {
+  if (output) await page.screenshot({path: path.join(output, name + '.png'), fullPage: true});
+}
+function monitor(client) {
+  client.on('pageerror', e => errors.push(e.message));
+  client.on('request', req => {
+    if (/^https?:/.test(req.url()) && (new URL(req.url()).origin !== origin || req.method() !== 'GET')) external.push(req.url());
+  });
+  client.setDefaultTimeout(7500);
+}
+async function check(name, run) {
+  await run();
+  assert.deepEqual(errors, []);
+  assert.deepEqual(external, []);
+  console.log('ok', ++checks, name);
+}
+const by = (role, name) => page.getByRole(role, {name, exact: true});
+const click = name => by('button', name).click();
+const action = key => page.locator('[data-do="' + key + '"]').click();
+const text = () => page.locator('main').innerText();
+const wait = name => page.getByText(name, {exact: true}).first().waitFor();
+const go = async route => {
+  await page.goto(origin + '/practice/?lang=en#' + route);
+  await page.waitForFunction(() => !!document.querySelector('main h1'));
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+};
+const fits = async () => {
+  const size = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  assert.ok(size[0] <= size[1] + 1, 'Viewport overflow ' + size);
+  const clipped = await page.locator('a,button,input:not([type=checkbox],[type=file]),select,summary').evaluateAll(nodes =>
+    nodes.filter(e => e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 43)
+      .map(e => e.textContent.trim().slice(0, 40)));
+  assert.deepEqual(clipped, []);
+};
+const enter = async value => {
+  await page.locator('#response').fill(value);
+  await page.locator('#answer [type="submit"]').click();
+};
+async function tiles(sentence) {
+  for (const word of sentence.split(' ')) await page.locator('.tokens').getByRole('button', {name: word, exact: true}).first().click();
+  await click('Check answer');
+}
+async function listen(word) {
+  await action('play');
+  await page.waitForFunction(() => {
+    const a = document.querySelector('#audio');
+    return a.readyState >= 2 && a.currentTime > .04 && a.duration > .1;
+  });
+  await enter(word);
+  await wait('That fits.');
+}
+async function exportFile() {
+  const event = page.waitForEvent('download');
+  await action('export');
+  const download = await event;
+  return JSON.parse(await fs.readFile(await download.path(), 'utf8'));
+}
+
+async function main() {
+  if (output) await fs.mkdir(output, {recursive: true});
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  origin = 'http://127.0.0.1:' + server.address().port;
+  browser = await chromium.launch({headless: true, executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH,
+    args: ['--mute-audio', '--disable-background-networking']});
+  context = await browser.newContext({viewport: {width: 375, height: 812}, reducedMotion: 'reduce', acceptDownloads: true});
+  await context.clock.setFixedTime(new Date(2026, 2, 28, 12, 0));
+  page = await context.newPage();
+  monitor(page);
+
+  await check('the established learner guide opens a scoped, localized course and shares lesson history', async () => {
+    await page.goto(origin + '/?lang=en#learn/first-words');
+    await by('heading', 'Start with people').waitFor();
+    await page.locator('#complete-lesson').click();
+    const key = 'uscan-skandisk-successor-preview-0.4-anki-0.1-learning-v1';
+    assert.ok((await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)).completed.includes('first-words'));
+    await page.locator('nav [data-locale-href="./practice/"]').click();
+    await page.locator('#main h1').waitFor();
+    assert.equal(new URL(page.url()).pathname, '/practice/');
+    assert.equal(new URL(page.url()).searchParams.get('lang'), 'en');
+    assert.match(await text(), /1 of 14 grammar lessons/);
+    await fits();
+    await screenshot('home-phone');
+    await wait('Ready offline');
+  });
+  await check('prior exposure removes just the guided exercise', async () => {
+    await by('link', 'Start practising').click();
+    await wait('Who speaks first?');
+    assert.match(await text(), /already seen/);
+    await screenshot('dialogue-phone');
+    await click('Liv');
+    await wait('That fits.');
+    await action('next');
+    await listen('hej');
+    await action('next');
+    await enter('jeg');
+    await action('next');
+    await enter('Hej! Jeg heter Zoë-Li');
+    await wait('Example');
+    await action('next');
+    await enter('Jeg heter Mia');
+    await action('next');
+    await wait('Session complete');
+    assert.ok(!(await text()).includes('Zoë'));
+  });
+  await check('a café order includes correction, tile building, real sound and independent transfer', async () => {
+    await by('link', 'Order at a café').click();
+    await click('The coffee');
+    await wait('Try this pattern again.');
+    assert.match(await text(), /milk/i);
+    assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H1');
+    assert.match(await page.title(), /Try this pattern again/);
+    await action('next');
+    await click('Check answer');
+    await wait('Use all the words, or reveal the answer.');
+    await tiles('te med melk takk');
+    await action('next');
+    await click('Check answer');
+    await wait('Play the word before checking.');
+    await listen('kaffe');
+    assert.ok(requests.some(req => req.endsWith('skandisk-v2-c_e50b00c360.mp3')));
+    await action('next');
+    await action('hint');
+    await enter('melk');
+    await wait('You got there with help.');
+    await action('next');
+    await enter('Te med melk, takk.');
+    await action('next');
+    await enter('Vann, takk.');
+    await wait('That fits.');
+    await action('next');
+    await wait('Session complete');
+  });
+  await check('a message with verb second, visible focus and keyboard-only input', async () => {
+    await by('link', 'Send a short message').click();
+    await wait('When will the visitor arrive?');
+    await by('button', 'Tomorrow').focus();
+    await page.keyboard.press('Enter');
+    await action('next');
+    await tiles('i morgen kommer jeg');
+    await action('next');
+    await listen('i morgen');
+    await action('next');
+    await page.locator('#response').fill('kommer');
+    await page.keyboard.press('Enter');
+    await wait('That fits.');
+    await action('next');
+    await enter('I dag er jeg hjemme. Jeg kommer i morgen.');
+    await action('next');
+    await enter('I dag kommer jeg.');
+    await action('next');
+    await wait('Session complete');
+    await fits();
+  });
+  await advanced();
+}
+
+main().catch(async error => {
+  process.exitCode = 1;
+  console.error(error, errors, external);
+  if (page && !page.isClosed()) {
+    console.error((await page.locator('body').innerText()).slice(0, 1500));
+    await screenshot('failed');
+  }
+}).finally(async () => {
+  await browser?.close();
+  server.close();
+});
+
+async function advanced() {
+  const update = async () => page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    await registration.update();
+    const worker = registration.installing || registration.waiting;
+    if (!worker) return 'redundant';
+    if (worker.state === 'installing') {
+      await new Promise(resolve => worker.addEventListener('statechange', resolve, {once: true}));
+    }
+    return worker.state;
+  });
+  const shellNames = () => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('skandisk-practice-shell-')));
+  const seed = async value => page.locator('#backup').setInputFiles({
+    name: 'practice.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(value)),
+  });
+  const start = new Date(2026, 2, 28, 12, 0).getTime();
+  const day = 86400000;
+  const setTime = offset => context.clock.setFixedTime(new Date(start + offset));
+  await check('a failed update leaves the last course online, then a new shell takes over cleanly', async () => {
+    assert.ok((await shellNames()).includes('skandisk-practice-shell-old'));
+    revision = 'broken';
+    assert.equal(await update(), 'redundant');
+    const before = await page.evaluate(async () => ({
+      controller: navigator.serviceWorker.controller?.scriptURL,
+      index: !!(await caches.match('/practice/index.html')),
+      current: location.href,
+    }));
+    assert.ok(before.controller && before.index, JSON.stringify(before));
+    await context.setOffline(true);
+    await page.reload();
+    await wait('Who will arrive today?');
+    await wait('Ready offline');
+    await context.setOffline(false);
+    revision = 'current';
+    assert.equal(await update(), 'installed');
+    await page.goto(origin + '/?lang=en#learn/first-words');
+    const activation = Date.now();
+    let shells = await shellNames();
+    while (shells.length > 1 && Date.now() - activation < 7500) {
+      await new Promise(resolve => setTimeout(resolve, 50));
+      shells = await shellNames();
+    }
+    assert.equal(shells.length, 1, JSON.stringify(shells));
+    assert.ok(!shells[0].endsWith('-old'));
+  });
+  await check('offline restart on a deep link retains progress, alias identity and downloaded audio', async () => {
+    await page.close();
+    await context.setOffline(true);
+    page = await context.newPage();
+    monitor(page);
+    await go('word/c_d56f9ad94d');
+    assert.match(await text(), /omtale/);
+    assert.match(await text(), /nevne/);
+    await go('word/c_125a7a241f');
+    assert.match(await text(), /atter/);
+    assert.match(await text(), /igen/);
+    await action('play');
+    await page.waitForFunction(() => document.querySelector('#audio').currentTime > .05);
+    await go('settings');
+    const p = await exportFile();
+    assert.deepEqual(Object.keys(p.goals), ['hello', 'cafe', 'note']);
+    assert.equal(p.cards['read/cafe'].streak, 0);
+    assert.equal(p.cards['write/cafe'].helped, 1);
+    assert.ok(!JSON.stringify(p).includes('Zoë'));
+    await context.setOffline(false);
+  });
+  await check('desktop, phone zoom, search and spelling keep the same target', async () => {
+    await page.setViewportSize({width: 1280, height: 900});
+    await go('today');
+    await fits();
+    await screenshot('today');
+    await go('settings');
+    await page.locator('#spelling').selectOption('a_o');
+    await page.locator('#retention').selectOption('95');
+    await page.locator('#reviews').selectOption('5');
+    await fits();
+    await screenshot('settings');
+    await go('words');
+    await page.locator('#search').fill('no-such-item');
+    assert.match(await page.locator('#search-status').innerText(), /No matches/);
+    await page.locator('#search').fill('bøker');
+    await wait('bok');
+    await page.locator('.entry').first().click();
+    await page.getByText('bok · /ˈbuːk/').click();
+    await wait('böker');
+    await page.setViewportSize({width: 320, height: 800});
+    await fits();
+    await go('course');
+    await fits();
+    await page.addStyleTag({content: ':root {font-size:200%}'});
+    await fits();
+    await page.reload();
+    await page.setViewportSize({width: 1280, height: 900});
+  });
+  await check('transient write failure is visible, retry persists, and import previews before changing anything', async () => {
+    await go('settings');
+    await page.evaluate(() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function(...args) {
+        const result = put.call(this, ...args);
+        IDBObjectStore.prototype.put = put;
+        this.transaction.abort();
+        return result;
+      };
+    });
+    await page.locator('#fresh').selectOption('10');
+    await by('button', 'Try saving again').waitFor();
+    await action('retry');
+    await wait('Saved in this browser');
+    await page.reload();
+    assert.equal(await page.locator('#fresh').inputValue(), '10');
+    const backup = await exportFile();
+    await seed({...backup, schema: 'future'});
+    await page.locator('#restore').getByText(/incomplete/).waitFor();
+    assert.deepEqual(await exportFile(), backup);
+    backup.cards['write/c_125a7a241f'] = backup.cards['write/hello'];
+    backup.prefs.retention = 85;
+    await seed(backup);
+    await wait('Check the backup');
+    assert.equal(await page.locator('#retention').inputValue(), '95');
+    await action('restore');
+    await wait('Backup restored.');
+    assert.equal(await page.locator('#retention').inputValue(), '85');
+    const imported = await exportFile();
+    assert.ok(imported.cards['write/c_42d75ab7ef']);
+    assert.ok(!Object.hasOwn(imported.cards, 'write/c_125a7a241f'));
+    const event = page.waitForEvent('download');
+    await action('backup');
+    const original = JSON.parse(await fs.readFile(await (await event).path(), 'utf8'));
+    assert.equal(original.prefs.retention, 95);
+    await seed(original);
+    await wait('Check the backup');
+    await action('restore');
+    await wait('Backup restored.');
+    assert.deepEqual(await exportFile(), original);
+  });
+  await check('short repair, a late return and double submission preserve the review limit', async () => {
+    await setTime(2 * 60000);
+    await go('repair');
+    await wait('Who gets the tea?');
+    await click('Liv');
+    await action('next');
+    await page.locator('#response').fill('melk');
+    await page.locator('#answer').evaluate(form => { form.requestSubmit(); form.requestSubmit(); });
+    await wait('That fits.');
+    await action('next');
+    await wait('Session complete');
+    await go('settings');
+    assert.equal(Object.values((await exportFile()).days)[0].reviews, 2);
+    await setTime(3 * day);
+    await go('today');
+    await by('link', 'Review now').waitFor();
+    await by('link', 'Review now').click();
+    await wait('Step 1 of 5');
+    await action('reveal');
+    await wait('Try this pattern again.');
+  });
+  await check('placement needs an independent answer in all three skills', async () => {
+    await setTime(4 * day);
+    await go('placement');
+    await action('begin');
+    for (const [option, audio, written] of [['Lea', 'hej', 'Vi er Liv og Bo.'], ['Liv', 'kaffe', 'Vann'],
+      ['Per', 'i morgen', 'I morgen kommer vi.']]) {
+      await click(option);
+      await action('next');
+      await listen(audio);
+      await action('next');
+      await enter(written);
+      await action('next');
+    }
+    await wait('Starting point checked');
+    assert.match(await text(), /2 of 3 topics/);
+    await go('settings');
+    const p = await exportFile();
+    assert.equal(p.goals.cafe.advanced, false);
+    assert.ok(p.goals.hello.advanced && p.goals.note.advanced);
+  });
+  await delayed();
+}
+
+async function delayed() {
+  const start = new Date(2026, 2, 28, 12).getTime() + 5 * 86400000;
+  async function completeFirst(question, name, answer, audio, transfer) {
+    await enter(answer);
+    await action('play');
+    await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+    await enter(audio);
+    await wait(question);
+    await click(name);
+    await enter(transfer);
+    await wait('Private check complete');
+    await page.locator('main a[href="#progress"]').click();
+    await wait('What you’ve practised');
+  }
+  await check('opt-in baseline and fresh 7-day and 30-day checks retain first attempts', async () => {
+    await context.clock.setFixedTime(new Date(start));
+    await go('progress');
+    await page.getByText('Set up private checks', {exact: true}).click();
+    await action('enable');
+    await action('begin');
+    await completeFirst('Who is speaking?', 'Ina', 'jeg', 'du', 'Jeg heter Noa.');
+    for (const answers of [['Who wants coffee?', 'Ina', 'melk', 'te', 'Te og vann, takk.'],
+      ['Who arrives tomorrow?', 'Kim', 'i morgen', 'i dag', 'I dag kommer Kim.']]) {
+      await go('check');
+      await action('begin');
+      await completeFirst(...answers);
+    }
+    await context.clock.setFixedTime(new Date(start + 7 * 86400000));
+    await go('check');
+    await action('begin');
+    await completeFirst('Who is speaking?', 'Tim', 'jeg', 'du', 'Jeg heter Sol.');
+    await context.clock.setFixedTime(new Date(start + 30 * 86400000));
+    await go('check');
+    await action('begin');
+    await page.locator('#helped').check();
+    await enter('jeg');
+    await action('pass');
+    await click('Pia');
+    await enter('Jeg er Jon.');
+    await wait('Private check complete');
+    await go('progress');
+    await fits();
+    await screenshot('progress');
+    await go('settings');
+    const observations = (await exportFile()).study.observations.hello;
+    assert.equal(observations[0].length, 4);
+    assert.ok(observations[7].every(answer => answer.correct && !answer.helped));
+    assert.equal(observations[30][0].helped, true);
+    assert.equal(observations[30][1].skipped, true);
+  });
+}
