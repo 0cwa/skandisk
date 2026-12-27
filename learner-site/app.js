@@ -38,21 +38,67 @@ function interfaceText(key, fallback, params) {
   return esc(interfaceMessage(key, fallback, params).text);
 }
 
-function dictionaryAuditParams() {
-  const summary = state.v2Dict?.summary;
-  if (!summary) return {recheck: true, hasInitial: false, round: '–', errors: '–', rows: '–', sharedPct: '–', auditPct: '–', concepts: '–', initErrors: '–', initRows: '–', initPct: '–'};
-  const {audit} = summary;
+function sameSampleSequence(audit, formatLocale) {
+  if (!audit) return {steps: [], hasSequence: false, text: ''};
   const init = audit.initial_review;
   const hasInitial = Boolean(init && typeof init.error_rows === 'number' && typeof init.rows === 'number');
-  const recheck = (state.v2Dict?.audit_details?.recheck ?? /recheck/i.test(audit.auditor || '')) || hasInitial;
-  const initRate = hasInitial ? (init.error_rate ?? (init.rows ? init.error_rows / init.rows : 0)) : 0;
-  return {recheck, hasInitial, round: audit.round, errors: audit.error_rows, rows: audit.rows,
-    sharedPct: interfaceNumber((100 * summary.labels.shared / summary.concepts).toFixed(1)),
-    auditPct: interfaceNumber((100 * audit.error_rate).toFixed(1)),
+  let prev = [];
+  if (Array.isArray(audit.previous_rechecks)) {
+    prev = audit.previous_rechecks.filter(item => item && typeof item.error_rows === 'number' && typeof item.rows === 'number');
+  } else if (hasInitial && typeof init.first_recheck_error_rows === 'number') {
+    prev = [{
+      rows: init.rows,
+      error_rows: init.first_recheck_error_rows,
+      error_rate: init.rows ? init.first_recheck_error_rows / init.rows : 0,
+      passed: false,
+    }];
+  }
+  const hasCurrent = typeof audit.error_rows === 'number' && typeof audit.rows === 'number';
+  const current = hasCurrent ? [{
+    rows: audit.rows,
+    error_rows: audit.error_rows,
+    error_rate: audit.error_rate,
+    passed: audit.passed,
+  }] : [];
+  const steps = [...(hasInitial ? [init] : []), ...prev, ...current];
+  const loc = formatLocale || window.UscanLocalization?.definitions?.[learnerLocale?.locale]?.formatLocale || 'en';
+  const formatStep = step => {
+    const err = Number(step.error_rows).toLocaleString(loc);
+    const rows = Number(step.rows).toLocaleString(loc);
+    const rate = step.error_rate ?? (step.rows ? step.error_rows / step.rows : 0);
+    const pct = new Intl.NumberFormat(loc, {
+      style: 'percent',
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(rate).replace(/\u00a0/g, ' ');
+    return `${err}/${rows} (${pct})`;
+  };
+  return {
+    steps,
+    hasSequence: steps.length > 1,
+    text: steps.map(formatStep).join(' → '),
+  };
+}
+
+function dictionaryAuditParams() {
+  const summary = state.v2Dict?.summary;
+  if (!summary) return {recheck: true, hasSequence: false, sequence: '', round: '–', errors: '–', rows: '–', sharedPct: '–', auditPct: '–', concepts: '–'};
+  const {audit} = summary;
+  const seq = sameSampleSequence(audit);
+  const recheck = (state.v2Dict?.audit_details?.recheck ?? /recheck/i.test(audit.auditor || '')) || seq.hasSequence;
+  const formatLocale = window.UscanLocalization?.definitions?.[learnerLocale?.locale]?.formatLocale || 'en';
+  const formatPct = rate => Number((100 * rate).toFixed(1)).toLocaleString(formatLocale, {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  return {
+    recheck,
+    hasSequence: seq.hasSequence,
+    sequence: seq.text,
+    round: interfaceNumber(audit.round),
+    errors: interfaceNumber(audit.error_rows),
+    rows: interfaceNumber(audit.rows),
+    sharedPct: formatPct(summary.labels.shared / summary.concepts),
+    auditPct: formatPct(audit.error_rate),
     concepts: interfaceNumber(summary.concepts),
-    initErrors: hasInitial ? init.error_rows : '–',
-    initRows: hasInitial ? init.rows : '–',
-    initPct: hasInitial ? interfaceNumber((100 * initRate).toFixed(1)) : '–'};
+  };
 }
 
 function interfaceCopy(key, fallback, params) {
@@ -818,26 +864,28 @@ function downloads() {
     const countLabel = interfaceNumber(v2Count);
     const mediaVer = v2MediaVersion();
     const sectionBodyKey = auditInfo.recheck
-      ? (auditInfo.hasInitial ? "downloads.v2SectionBodyWithInitial" : "downloads.v2SectionBody")
+      ? (auditInfo.hasSequence ? "downloads.v2SectionBodyWithInitial" : "downloads.v2SectionBody")
       : "downloads.v2SectionBodyFresh";
     const sectionBodyFallback = auditInfo.recheck
-      ? (auditInfo.hasInitial
-          ? "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} initial review found {initErrors}/{initRows} = {initPct}% and independent same-sample recheck found {errors}/{rows} = {auditPct}% residual issues in that sample). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners."
+      ? (auditInfo.hasSequence
+          ? "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} same-sample sequence after fixes: {sequence} — residual issues in that sample only, not fresh validation). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners."
           : "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent same-sample blind recheck at {errors}/{rows} = {auditPct}%). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners.")
       : "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind review at {errors}/{rows} = {auditPct}%). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners.";
-    const summaryLinkKey = auditInfo.recheck ? "downloads.v2LinkSummary" : "downloads.v2LinkSummaryFresh";
+    const summaryLinkKey = auditInfo.recheck
+      ? (auditInfo.hasSequence ? "downloads.v2LinkSummaryWithInitial" : "downloads.v2LinkSummary")
+      : "downloads.v2LinkSummaryFresh";
     const summaryLinkFallback = auditInfo.recheck
-      ? "Build summary & Round {round} same-sample recheck receipt (.json) ↓"
+      ? (auditInfo.hasSequence
+          ? "Build summary & Round {round} same-sample recheck receipt: {sequence} (.json) ↓"
+          : "Build summary & Round {round} same-sample recheck receipt (.json) ↓")
       : "Build summary & Round {round} blind review receipt (.json) ↓";
-    const sectionParams = {
-      sharedPct: auditInfo.sharedPct,
-      round: auditInfo.round,
-      errors: auditInfo.errors,
-      rows: auditInfo.rows,
-      auditPct: auditInfo.auditPct,
-      ...(auditInfo.hasInitial ? {initErrors: auditInfo.initErrors, initRows: auditInfo.initRows, initPct: auditInfo.initPct} : {}),
-    };
-    main.innerHTML = `${heading('Downloads', 'Study offline with Anki', 'Download the Skandisk v2 Anki deck (with embedded Piper audio) or grab the v2 wordlist and structured release files.', "downloads")}<section id="v2-downloads" class="prose"><h2>${interfaceCopy("downloads.v2SectionHeading", `Skandisk v2 (${countLabel} concepts · current release)`)}</h2><p>${interfaceCopy(sectionBodyKey, sectionBodyFallback, sectionParams)}</p></section><section class="grid three"><article class="panel download-card v2-download-card"><span class="eyebrow">${interfaceCopy("downloads.v2RecommendedKind", "Recommended · Spaced repetition")}</span><h2>${interfaceCopy("downloads.v2AnkiTitle", "Skandisk v2 Anki deck")}</h2><p>${interfaceCopy("downloads.v2AnkiDesc", `All ${countLabel} v2 concepts with embedded Piper TTS MP3 audio, å æ ø & å ä ö spellings, full inflections, IPA, and en/da/sv/no false-friend notes.`)}</p><a class="button" href="${esc(assetUrl('./downloads/v2/skandisk-v2.apkg', mediaVer))}" download>${interfaceCopy("downloads.v2AnkiBtn", "Download v2 .apkg ↓")}</a></article><article class="panel download-card v2-download-card"><span class="eyebrow">${interfaceCopy("downloads.tableKind", "Plain text table")}</span><h2>${interfaceCopy("downloads.v2TsvTitle", "Skandisk v2 wordlist (.tsv)")}</h2><p>${interfaceCopy("downloads.v2TsvDesc", `Tab-separated table of all ${countLabel} concepts for spreadsheets or your own flashcard tools.`)}</p><a class="button secondary" href="${esc(assetUrl('./downloads/v2/skandisk-v2-dictionary.tsv', mediaVer))}" download>${interfaceCopy("downloads.v2TsvBtn", "Download v2 .tsv ↓")}</a></article><article class="panel download-card v2-download-card"><span class="eyebrow">${interfaceCopy("downloads.docsKind", "Documentation")}</span><h2>${interfaceCopy("downloads.v2NotesTitle", "Skandisk v2 package notes")}</h2><p>${interfaceCopy("downloads.v2NotesDesc", "Anki import guide, card fields, Piper TTS provenance, and draft caveats.")}</p><a class="button secondary" href="${esc(assetUrl('./downloads/v2/README.txt', mediaVer))}" download>${interfaceCopy("downloads.v2NotesBtn", "Read v2 notes ↓")}</a></article></section><div class="prose"><ul><li><a href="./dictionary.html" data-locale-href="./dictionary.html">${interfaceCopy("downloads.v2LinkDict", "Browse the interactive v2 Dictionary →")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-dictionary.jsonl.gz', mediaVer))}" download>${interfaceCopy("downloads.v2LinkJsonl", "Skandisk v2 full release (.jsonl.gz — inflections, IPA, sense IDs & conflicts) ↓")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-conflicts.json', mediaVer))}" download>${interfaceCopy("downloads.v2LinkConflicts", "Per-language speaker conflict index (.json — English, Danish, Swedish, Norwegian) ↓")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-summary.json', mediaVer))}" download>${interfaceCopy(summaryLinkKey, summaryLinkFallback, {round: auditInfo.round})}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-audio-manifest.json', mediaVer))}" download>${interfaceCopy("downloads.v2LinkAudioManifest", `Piper TTS MP3 audio manifest (.json, ${countLabel} clips) ↓`)}</a></li></ul><h2>${interfaceCopy("downloads.legacyHeading", "Legacy 0.4 preview & upgrade decks")}</h2><p>${interfaceCopy("downloads.legacyDesc", "Kept for learners upgrading an earlier Skandisk 0.1 or 0.2 Anki deck.")}</p></div><section class="grid three legacy-decks">${deckCards}${tsvCard}${readmeCard}</section><div class="prose"><h2>${interfaceCopy("downloads.included", "What’s in the download")}</h2><p>${state.v2Dict ? interfaceCopy("downloads.v2SectionHeading", `Skandisk v2 (${countLabel} concepts · current release)`) : esc(editionLabel())}</p>${manifest}${attribution}<p>${interfaceCopy("downloads.progressDetails", "Progress on this site is stored in your browser and doesn't sync with Anki.")}</p></div>`;
+    const sectionParams = auditInfo.recheck && auditInfo.hasSequence
+      ? {sharedPct: auditInfo.sharedPct, round: auditInfo.round, sequence: auditInfo.sequence}
+      : {sharedPct: auditInfo.sharedPct, round: auditInfo.round, errors: auditInfo.errors, rows: auditInfo.rows, auditPct: auditInfo.auditPct};
+    const summaryLinkParams = auditInfo.recheck && auditInfo.hasSequence
+      ? {round: auditInfo.round, sequence: auditInfo.sequence}
+      : {round: auditInfo.round};
+    main.innerHTML = `${heading('Downloads', 'Study offline with Anki', 'Download the Skandisk v2 Anki deck (with embedded Piper audio) or grab the v2 wordlist and structured release files.', "downloads")}<section id="v2-downloads" class="prose"><h2>${interfaceCopy("downloads.v2SectionHeading", `Skandisk v2 (${countLabel} concepts · current release)`)}</h2><p>${interfaceCopy(sectionBodyKey, sectionBodyFallback, sectionParams)}</p></section><section class="grid three"><article class="panel download-card v2-download-card"><span class="eyebrow">${interfaceCopy("downloads.v2RecommendedKind", "Recommended · Spaced repetition")}</span><h2>${interfaceCopy("downloads.v2AnkiTitle", "Skandisk v2 Anki deck")}</h2><p>${interfaceCopy("downloads.v2AnkiDesc", `All ${countLabel} v2 concepts with embedded Piper TTS MP3 audio, å æ ø & å ä ö spellings, full inflections, IPA, and en/da/sv/no false-friend notes.`)}</p><a class="button" href="${esc(assetUrl('./downloads/v2/skandisk-v2.apkg', mediaVer))}" download>${interfaceCopy("downloads.v2AnkiBtn", "Download v2 .apkg ↓")}</a></article><article class="panel download-card v2-download-card"><span class="eyebrow">${interfaceCopy("downloads.tableKind", "Plain text table")}</span><h2>${interfaceCopy("downloads.v2TsvTitle", "Skandisk v2 wordlist (.tsv)")}</h2><p>${interfaceCopy("downloads.v2TsvDesc", `Tab-separated table of all ${countLabel} concepts for spreadsheets or your own flashcard tools.`)}</p><a class="button secondary" href="${esc(assetUrl('./downloads/v2/skandisk-v2-dictionary.tsv', mediaVer))}" download>${interfaceCopy("downloads.v2TsvBtn", "Download v2 .tsv ↓")}</a></article><article class="panel download-card v2-download-card"><span class="eyebrow">${interfaceCopy("downloads.docsKind", "Documentation")}</span><h2>${interfaceCopy("downloads.v2NotesTitle", "Skandisk v2 package notes")}</h2><p>${interfaceCopy("downloads.v2NotesDesc", "Anki import guide, card fields, Piper TTS provenance, and draft caveats.")}</p><a class="button secondary" href="${esc(assetUrl('./downloads/v2/README.txt', mediaVer))}" download>${interfaceCopy("downloads.v2NotesBtn", "Read v2 notes ↓")}</a></article></section><div class="prose"><ul><li><a href="./dictionary.html" data-locale-href="./dictionary.html">${interfaceCopy("downloads.v2LinkDict", "Browse the interactive v2 Dictionary →")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-dictionary.jsonl.gz', mediaVer))}" download>${interfaceCopy("downloads.v2LinkJsonl", "Skandisk v2 full release (.jsonl.gz — inflections, IPA, sense IDs & conflicts) ↓")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-conflicts.json', mediaVer))}" download>${interfaceCopy("downloads.v2LinkConflicts", "Per-language speaker conflict index (.json — English, Danish, Swedish, Norwegian) ↓")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-summary.json', mediaVer))}" download>${interfaceCopy(summaryLinkKey, summaryLinkFallback, summaryLinkParams)}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-audio-manifest.json', mediaVer))}" download>${interfaceCopy("downloads.v2LinkAudioManifest", `Piper TTS MP3 audio manifest (.json, ${countLabel} clips) ↓`)}</a></li></ul><h2>${interfaceCopy("downloads.legacyHeading", "Legacy 0.4 preview & upgrade decks")}</h2><p>${interfaceCopy("downloads.legacyDesc", "Kept for learners upgrading an earlier Skandisk 0.1 or 0.2 Anki deck.")}</p></div><section class="grid three legacy-decks">${deckCards}${tsvCard}${readmeCard}</section><div class="prose"><h2>${interfaceCopy("downloads.included", "What’s in the download")}</h2><p>${state.v2Dict ? interfaceCopy("downloads.v2SectionHeading", `Skandisk v2 (${countLabel} concepts · current release)`) : esc(editionLabel())}</p>${manifest}${attribution}<p>${interfaceCopy("downloads.progressDetails", "Progress on this site is stored in your browser and doesn't sync with Anki.")}</p></div>`;
     return;
   }
   const total = entries().length.toLocaleString('en');
@@ -864,26 +912,27 @@ function about() {
   const stats = previewStats();
   const frequency = frequencyPreview();
   const editionDescKey = auditInfo.recheck
-    ? (auditInfo.hasInitial ? "about.v2EditionDescWithInitial" : "about.v2EditionDesc")
+    ? (auditInfo.hasSequence ? "about.v2EditionDescWithInitial" : "about.v2EditionDesc")
     : "about.v2EditionDescFresh";
   const editionDescFallback = auditInfo.recheck
-    ? (auditInfo.hasInitial
-        ? `Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} initial review found {initErrors}/{initRows} = {initPct}% and independent same-sample recheck found {errors}/{rows} = {auditPct}% residual issues in that sample) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users.`
+    ? (auditInfo.hasSequence
+        ? `Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} same-sample sequence after fixes: {sequence} — residual issues in that sample only, not fresh validation) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users.`
         : `Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent same-sample blind recheck at {errors}/{rows} = {auditPct}%) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users.`)
     : `Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; passed Round {round} independent blind review at {errors}/{rows} = {auditPct}%) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users.`;
-  const summaryLinkKey = auditInfo.recheck ? "about.v2SummaryLink" : "about.v2SummaryLinkFresh";
+  const summaryLinkKey = auditInfo.recheck
+    ? (auditInfo.hasSequence ? "about.v2SummaryLinkWithInitial" : "about.v2SummaryLink")
+    : "about.v2SummaryLinkFresh";
   const summaryLinkFallback = auditInfo.recheck
-    ? "Skandisk v2 build & Round {round} same-sample recheck summary"
+    ? (auditInfo.hasSequence
+        ? "Skandisk v2 build & Round {round} same-sample recheck summary ({sequence})"
+        : "Skandisk v2 build & Round {round} same-sample recheck summary")
     : "Skandisk v2 build & Round {round} blind review summary";
-  const editionDescParams = {
-    count: countLabel,
-    sharedPct: auditInfo.sharedPct,
-    round: auditInfo.round,
-    errors: auditInfo.errors,
-    rows: auditInfo.rows,
-    auditPct: auditInfo.auditPct,
-    ...(auditInfo.hasInitial ? {initErrors: auditInfo.initErrors, initRows: auditInfo.initRows, initPct: auditInfo.initPct} : {}),
-  };
+  const editionDescParams = auditInfo.recheck && auditInfo.hasSequence
+    ? {count: countLabel, sharedPct: auditInfo.sharedPct, round: auditInfo.round, sequence: auditInfo.sequence}
+    : {count: countLabel, sharedPct: auditInfo.sharedPct, round: auditInfo.round, errors: auditInfo.errors, rows: auditInfo.rows, auditPct: auditInfo.auditPct};
+  const summaryLinkParams = auditInfo.recheck && auditInfo.hasSequence
+    ? {round: auditInfo.round, sequence: auditInfo.sequence}
+    : {round: auditInfo.round};
   const editionDescription = state.v2Dict
     ? `<p>${interfaceCopy(editionDescKey, editionDescFallback, editionDescParams)}</p>`
     : successorEdition() ? `<p>${esc(editionLabel())} is an early preview built from Swedish, Danish, and Norwegian dictionary data. Meanings, examples, and audio are still evolving.</p>` : frequency ? `<p>This is a <strong>local learner preview</strong> with ${frequency.total_entries.toLocaleString('en')} entries. Its ${stats.packageNotes}-card add-on updates ${stats.updated} existing entries and adds ${stats.added} new drafts on top of the 1,960-entry preview.</p>` : state.curriculum?.recommended_meaning_preview ? `<p>This is a <strong>local meaning preview</strong>. It keeps ${stats.retained} earlier preview entries and adds ${stats.added + stats.updated} reviewed meaning updates (${stats.updated} updates to existing entries and ${stats.added} new entries). The ${stats.packageNotes}-card Anki deck is an add-on to Learner Edition 0.2.</p>` : state.curriculum?.context_preview ? '<p>This is a <strong>local context preview</strong>. It keeps Learner Edition 0.2 meanings, entry IDs, study order, and word audio while adding linked example sentences. Unreleased drafts appear on the separate development page.</p>' : isCurrent() ? '<p>This is <strong>Learner Edition 0.2</strong>: a versioned set of meanings, grammar rules, and draft word audio building on the earlier v1.0 preview.</p>' : `<p>${interfaceCopy("about.historicalDescription", "This is the historical v1.0 preview. Its lessons follow v1.0 grammar. Newer editions may change meanings, spellings, grammar, and pronunciation.")}</p>`;
@@ -892,7 +941,7 @@ function about() {
   const manifestUrl = successorEdition() ? successorDownloads().manifest : state.curriculum.site_manifest_path || state.curriculum.site_manifest_url || './site-manifest.json';
   const attributionUrl = successorEdition() ? successorDownloads().attribution : './downloads/SOURCE_ATTRIBUTION.md';
   const attributionLink = attributionUrl ? `<li><a href="${esc(attributionUrl)}">${interfaceCopy("about.attribution", "Source attribution")}</a></li>` : '';
-  main.innerHTML = `${heading('About', 'About Skandisk', state.v2Dict ? `Skandisk v2 (${countLabel} concepts)` : editionLabel(), "about")}<div class="prose"><h2>${interfaceCopy("home.edition", "About this edition")}</h2>${editionDescription}<p>${interfaceCopy("about.skandiskForms", "The lessons cover the grammar and forms in this edition, and every word links back to its source dictionaries.")}</p><p>${interfaceCopy("about.checks", "Automated checks keep the build and dictionary links in sync. Meanings, IPA, and TTS audio are experimental, automated drafts — they have not yet been validated by native listeners, and no comprehension or teaching-effectiveness measurements have been made.")}</p><h2>${interfaceCopy("about.evidence", "Meanings & grammar")}</h2><p>${interfaceCopy("about.meaningDescription", "English definitions and example sentences are here to help you learn. Each word links back to the Swedish, Danish, and Norwegian dictionary entries it came from, including places where the sources disagree.")}</p><h2>${interfaceCopy("about.sounds", "Pronunciation & audio")}</h2><p>${interfaceCopy("about.ipaDescription", "Audio clips are generated from the exact v2 IPA using Piper text-to-speech (Norwegian Talesyntese medium). Rhythm and intonation come from the speech engine.")} ${pronunciationNote}</p><h2>${interfaceCopy("about.progress", "Study order & local progress")}</h2><p>${interfaceCopy("about.studySequence", "The wordlist puts high-frequency everyday vocabulary first — this sequence is an automated starting point, not a tested optimal order. Browser progress stays separate from Anki.")}</p><p>${storageNote()} ${interfaceCopy("about.localOnly", "No account needed. Everything stays in your browser.")}${state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? " " + progressNote : ""}</p><button class="reset-button" id="reset-progress">${interfaceCopy("about.reset", "Reset local progress")}</button><p id="reset-status" class="storage-note" role="status"></p><h2>${interfaceCopy("about.sources", "Sources & manifests")}</h2><p>${interfaceCopy("about.v2SourcesIntro", "Skandisk v2 dictionary files, Anki deck, Piper audio manifest, and audit receipts are published under downloads/v2/ alongside legacy 0.4 upgrade archives.")}</p><ul><li><a href="${esc(assetUrl('./downloads/v2/README.txt', mediaVer))}">${interfaceCopy("downloads.v2NotesTitle", "Skandisk v2 package notes")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-summary.json', mediaVer))}">${interfaceCopy(summaryLinkKey, summaryLinkFallback, {round: auditInfo.round})}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-audio-manifest.json', mediaVer))}">${interfaceCopy("about.v2AudioManifestLink", `Skandisk v2 Piper audio manifest (${countLabel} clips)`)}</a></li><li><a href="${esc(packageUrl('readme'))}">${interfaceCopy("about.legacyNotesLink", "Legacy 0.4 package notes")}</a></li><li><a href="${esc(isCurrent() ? manifestUrl : './downloads/manifest.json')}">${isCurrent() ? interfaceCopy("about.siteManifestLink", "Site file manifest") : interfaceCopy("about.manifestLink", "Edition & file manifest")}</a></li>${attributionLink}<li><a href="${esc(assetUrl('./data/v2-dictionary.json', mediaVer))}" download>${interfaceCopy("about.v2DictJsonLink", "Skandisk v2 dictionary (JSON)")}</a></li><li><a href="https://github.com/0cwa/skandisk/blob/main/PROJECT_STATE.md" target="_blank" rel="noopener noreferrer">${interfaceCopy("about.githubLink", "Project state on GitHub")}</a></li></ul></div>`;
+  main.innerHTML = `${heading('About', 'About Skandisk', state.v2Dict ? `Skandisk v2 (${countLabel} concepts)` : editionLabel(), "about")}<div class="prose"><h2>${interfaceCopy("home.edition", "About this edition")}</h2>${editionDescription}<p>${interfaceCopy("about.skandiskForms", "The lessons cover the grammar and forms in this edition, and every word links back to its source dictionaries.")}</p><p>${interfaceCopy("about.checks", "Automated checks keep the build and dictionary links in sync. Meanings, IPA, and TTS audio are experimental, automated drafts — they have not yet been validated by native listeners, and no comprehension or teaching-effectiveness measurements have been made.")}</p><h2>${interfaceCopy("about.evidence", "Meanings & grammar")}</h2><p>${interfaceCopy("about.meaningDescription", "English definitions and example sentences are here to help you learn. Each word links back to the Swedish, Danish, and Norwegian dictionary entries it came from, including places where the sources disagree.")}</p><h2>${interfaceCopy("about.sounds", "Pronunciation & audio")}</h2><p>${interfaceCopy("about.ipaDescription", "Audio clips are generated from the exact v2 IPA using Piper text-to-speech (Norwegian Talesyntese medium). Rhythm and intonation come from the speech engine.")} ${pronunciationNote}</p><h2>${interfaceCopy("about.progress", "Study order & local progress")}</h2><p>${interfaceCopy("about.studySequence", "The wordlist puts high-frequency everyday vocabulary first — this sequence is an automated starting point, not a tested optimal order. Browser progress stays separate from Anki.")}</p><p>${storageNote()} ${interfaceCopy("about.localOnly", "No account needed. Everything stays in your browser.")}${state.curriculum?.recommended_meaning_preview || state.curriculum?.context_preview ? " " + progressNote : ""}</p><button class="reset-button" id="reset-progress">${interfaceCopy("about.reset", "Reset local progress")}</button><p id="reset-status" class="storage-note" role="status"></p><h2>${interfaceCopy("about.sources", "Sources & manifests")}</h2><p>${interfaceCopy("about.v2SourcesIntro", "Skandisk v2 dictionary files, Anki deck, Piper audio manifest, and audit receipts are published under downloads/v2/ alongside legacy 0.4 upgrade archives.")}</p><ul><li><a href="${esc(assetUrl('./downloads/v2/README.txt', mediaVer))}">${interfaceCopy("downloads.v2NotesTitle", "Skandisk v2 package notes")}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-summary.json', mediaVer))}">${interfaceCopy(summaryLinkKey, summaryLinkFallback, summaryLinkParams)}</a></li><li><a href="${esc(assetUrl('./downloads/v2/skandisk-v2-audio-manifest.json', mediaVer))}">${interfaceCopy("about.v2AudioManifestLink", `Skandisk v2 Piper audio manifest (${countLabel} clips)`)}</a></li><li><a href="${esc(packageUrl('readme'))}">${interfaceCopy("about.legacyNotesLink", "Legacy 0.4 package notes")}</a></li><li><a href="${esc(isCurrent() ? manifestUrl : './downloads/manifest.json')}">${isCurrent() ? interfaceCopy("about.siteManifestLink", "Site file manifest") : interfaceCopy("about.manifestLink", "Edition & file manifest")}</a></li>${attributionLink}<li><a href="${esc(assetUrl('./data/v2-dictionary.json', mediaVer))}" download>${interfaceCopy("about.v2DictJsonLink", "Skandisk v2 dictionary (JSON)")}</a></li><li><a href="https://github.com/0cwa/skandisk/blob/main/PROJECT_STATE.md" target="_blank" rel="noopener noreferrer">${interfaceCopy("about.githubLink", "Project state on GitHub")}</a></li></ul></div>`;
   document.querySelector('#reset-progress').addEventListener('click', () => { state.completed=[]; state.learned=[]; state.quizAnswers={}; progressMigrationComplete = true; saveProgress(); document.querySelector('#reset-status').textContent=interfaceMessage("about.resetDone", "Local progress cleared.").text; });
 }
 function route({focus = true} = {}) {

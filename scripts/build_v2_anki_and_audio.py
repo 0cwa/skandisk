@@ -426,6 +426,47 @@ def build_apkg(entries: list[dict], audio_map: dict[str, tuple[str, bytes]], des
     }
 
 
+def _ordinal(n: int) -> str:
+    if 10 <= (n % 100) <= 20:
+        return f"{n}th"
+    return f"{n}{({1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))}"
+
+
+def _step_rate(step: dict) -> float:
+    rate = step.get("error_rate")
+    if rate is not None:
+        return float(rate)
+    rows = step.get("rows") or 0
+    return (step["error_rows"] / rows) if rows else 0.0
+
+
+def normalize_previous_rechecks(audit: dict) -> list[dict]:
+    """Return prior same-sample recheck steps earliest-to-latest, honoring legacy first_recheck_error_rows."""
+    raw_prev = audit.get("previous_rechecks")
+    if raw_prev is not None:
+        return [
+            {
+                "rows": item["rows"],
+                "error_rows": item["error_rows"],
+                "error_rate": _step_rate(item),
+                "passed": item.get("passed"),
+            }
+            for item in raw_prev
+            if isinstance(item, dict) and "error_rows" in item and "rows" in item
+        ]
+    init = audit.get("initial_review") or {}
+    if "first_recheck_error_rows" in init and "rows" in init:
+        rows = init["rows"]
+        err = init["first_recheck_error_rows"]
+        return [{
+            "rows": rows,
+            "error_rows": err,
+            "error_rate": (err / rows) if rows else 0.0,
+            "passed": False,
+        }]
+    return []
+
+
 def write_readme(
     path: Path,
     summary: dict,
@@ -441,7 +482,11 @@ def write_readme(
     if audit_details is not None and "recheck" in audit_details:
         is_recheck = bool(audit_details["recheck"])
     else:
-        is_recheck = ("recheck" in str(auditor).lower()) or bool(audit.get("initial_review"))
+        is_recheck = (
+            ("recheck" in str(auditor).lower())
+            or bool(audit.get("initial_review"))
+            or bool(audit.get("previous_rechecks"))
+        )
 
     audit_kind = "independent blind recheck" if is_recheck else "independent blind review"
     alias_count = len(aliases or {})
@@ -454,31 +499,37 @@ def write_readme(
 
     if is_recheck:
         init = audit.get("initial_review") or {}
+        prev_rechecks = normalize_previous_rechecks(audit)
         parts = []
+        seq_steps = []
         if init and "error_rows" in init and "rows" in init:
-            init_rate = init.get("error_rate")
-            if init_rate is None:
-                init_rate = (init["error_rows"] / init["rows"]) if init["rows"] else 0.0
+            init_rate = _step_rate(init)
             parts.append(
                 f"The initial Round {round_num} review flagged {init['error_rows']} of {init['rows']} rows "
                 f"({init_rate:.1%})."
             )
-            if "first_recheck_error_rows" in init:
-                first_rows = init["first_recheck_error_rows"]
-                first_rate = (first_rows / init["rows"]) if init["rows"] else 0.0
-                parts.append(
-                    f"The first recheck found {first_rows} of {init['rows']} ({first_rate:.1%})."
-                )
+            seq_steps.append(f"{init['error_rows']}/{init['rows']} = {init_rate:.1%}")
+        for idx, rec in enumerate(prev_rechecks, start=1):
+            rec_rate = _step_rate(rec)
+            parts.append(
+                f"The {_ordinal(idx)} recheck found {rec['error_rows']} of {rec['rows']} rows ({rec_rate:.1%})."
+            )
+            seq_steps.append(f"{rec['error_rows']}/{rec['rows']} = {rec_rate:.1%}")
         criteria = ", ".join(f"{k}: {v}" for k, v in (audit.get("errors_by_criterion") or {}).items())
+        final_rate = _step_rate(audit)
+        seq_steps.append(f"{audit['error_rows']}/{audit['rows']} = {final_rate:.1%}")
         parts.append(
             f"The final Round {round_num} independent blind recheck ({auditor}) found "
-            f"{audit['error_rows']} of {audit['rows']} rows ({audit['error_rate']:.1%}) "
+            f"{audit['error_rows']} of {audit['rows']} rows ({final_rate:.1%}) "
             f"against a {audit.get('limit', 0.05):.0%} limit."
             + (f" Errors by criterion: {criteria}." if criteria else "")
         )
+        if len(seq_steps) > 1:
+            parts.append(f"Same-sample sequence: {' -> '.join(seq_steps)}.")
         parts.append(
-            "Each recheck used the same sample after corrections and a separate model reviewer "
-            "who had not seen the previous findings. The recheck measures residual issues in that sample only."
+            "All checks in this sequence used the same sample after corrections (each recheck by a separate "
+            "model reviewer who had not seen the previous findings) and measure residual issues in that sample only, "
+            "not fresh validation."
         )
         audit_para = " ".join(parts)
     else:

@@ -169,6 +169,7 @@ def export(release_dir: Path, source_commit: str) -> dict:
                 or ("recheck" in str(raw.get("auditor", "")).lower())
                 or ("recheck" in str(audit.get("auditor", "")).lower())
                 or bool(audit.get("initial_review"))
+                or bool(audit.get("previous_rechecks"))
             )
             audit_details = {
                 "recheck": is_recheck,

@@ -558,9 +558,9 @@
         },
         "learner.about.v2EditionDescWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1ee9523da0204037926c501f47aa2eb21e1114576840f4790bb24fcf64e29940",
+          "source_sha256": "c5bd757184a42e063a40af56ccd2de69b31191a2ed5c53f0191ec01c1c05acde",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begreber; {sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; i runde {round} fandt første gennemgang {initErrors}/{initRows} = {initPct} % og uafhængig genkontrol af samme stikprøve fandt {errors}/{rows} = {auditPct} % resterende fejl i samme stikprøve) er den aktuelle udgave på hele siden. Både å æ ø og å ä ö er ligestillet overalt. Ældre 0.4-sæt findes stadig under Downloads til tidligere Anki-brugere."
+          "text": "Skandisk v2 ({count} begreber; {sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; runde {round}, forløb for samme stikprøve efter rettelser: {sequence} — kun resterende fejl i den stikprøve, ikke ny validering) er den aktuelle udgave på hele siden. Både å æ ø og å ä ö er ligestillet overalt. Ældre 0.4-sæt findes stadig under Downloads til tidligere Anki-brugere."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -579,6 +579,12 @@
           "source_sha256": "0259ab0f7a51e7f286a2dbe74589954ff2d4492ad5b854ed4b12834b971db23c",
           "status": "draft",
           "text": "Skandisk v2 bygge- & blind gennemgangsoversigt (runde {round})"
+        },
+        "learner.about.v2SummaryLinkWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "98801040d1e6218f55d7302fba64b799fa296467494afd2e7a34465164a2c786",
+          "status": "draft",
+          "text": "Skandisk v2 bygge- & genkontroloversigt for samme stikprøve (runde {round}: {sequence})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -880,6 +886,12 @@
           "status": "draft",
           "text": "Byggeoversigt & kvittering fra blind gennemgang runde {round} (.json) ↓"
         },
+        "learner.downloads.v2LinkSummaryWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c70283cd104b1b616f128a26bb1a682c3ea0e6610777197dcb3d56f02d4ade21",
+          "status": "draft",
+          "text": "Byggeoversigt & kvittering fra genkontrol af samme stikprøve runde {round}: {sequence} (.json) ↓"
+        },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "0f17bbc748e3bdf314d3949ed220f76a976ece2e1371cceebb6953080809d673",
@@ -918,9 +930,9 @@
         },
         "learner.downloads.v2SectionBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "aff0ade1a29b60e00ba071542b6e1da7972811c99319fb95e4f042ca77d4b272",
+          "source_sha256": "a6dfbc240d9039c77f57a141f3a06a5c8a3ca9c6f3d5881e311130c26e303a89",
           "status": "draft",
-          "text": "Fuld v2-ordbog ({sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; i runde {round} fandt første gennemgang {initErrors}/{initRows} = {initPct} % og uafhængig genkontrol af samme stikprøve fandt {errors}/{rows} = {auditPct} % resterende fejl i samme stikprøve). Betydninger, IPA og Piper TTS-lyd er automatiske udkast og endnu ikke valideret af modersmålstalere."
+          "text": "Fuld v2-ordbog ({sharedPct} % fælles på tværs af svensk, dansk og norsk; 0 % manglende bøjninger eller IPA; runde {round}, forløb for samme stikprøve efter rettelser: {sequence} — kun resterende fejl i den stikprøve, ikke ny validering). Betydninger, IPA og Piper TTS-lyd er automatiske udkast og endnu ikke valideret af modersmålstalere."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
@@ -2670,9 +2682,9 @@
         },
         "v2dict.draftNoticeBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5d721b5a258c67f584061bba9ed35bc2f31639b31661d70fc00fd07582800b7e",
+          "source_sha256": "8b94ac0f3267e724ea15c1855451923b270656e8787a999657350b2e650c461a",
           "status": "draft",
-          "text": "Betydningsvalgene i Skandisk v2 er automatiske udkast (runde {round}: første gennemgang fandt {initErrors}/{initRows} = {initPct} %; efter rettelser fandt en uafhængig genkontrol af samme stikprøve {errors}/{rows} = {pct} % mod en {limit} %-grænse — resterende fejl kun i samme stikprøve). Former, bøjninger, IPA og Piper-lyd er endnu ikke valideret af modersmålstalere."
+          "text": "Betydningsvalgene i Skandisk v2 er automatiske udkast (runde {round}, forløb for samme stikprøve efter rettelser: {sequence} mod en {limit} %-grænse — alle kontroller bruger samme stikprøve og måler kun resterende fejl i den stikprøve, ikke ny validering). Former, bøjninger, IPA og Piper-lyd er endnu ikke valideret af modersmålstalere."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -3156,9 +3168,9 @@
         },
         "v2dict.statAuditWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b4f5f0de351e980a716742afcd57e6c32ac5cf33bc1410f84879ee1acdc57da4",
+          "source_sha256": "57c287e41cf3884436dbcac64ca0cb52463add8bf912cb38f2bc17b3c1dd4da4",
           "status": "draft",
-          "text": "Runde {round} genkontrol af samme stikprøve ({errors}/{rows} BESTÅET; første gennemgang {initErrors}/{initRows} = {initPct} %)"
+          "text": "Runde {round} genkontrol af samme stikprøve · BESTÅET: {sequence}"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -3786,9 +3798,9 @@
         },
         "learner.about.v2EditionDescWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1ee9523da0204037926c501f47aa2eb21e1114576840f4790bb24fcf64e29940",
+          "source_sha256": "c5bd757184a42e063a40af56ccd2de69b31191a2ed5c53f0191ec01c1c05acde",
           "status": "source",
-          "text": "Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} initial review found {initErrors}/{initRows} = {initPct}% and independent same-sample recheck found {errors}/{rows} = {auditPct}% residual issues in that sample) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users."
+          "text": "Skandisk v2 ({count} concepts; {sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} same-sample sequence after fixes: {sequence} — residual issues in that sample only, not fresh validation) is the current release across this site. Both å æ ø and å ä ö spellings are equally accepted everywhere. Legacy 0.4 preview and upgrade decks remain available under Downloads for earlier Anki users."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -3807,6 +3819,12 @@
           "source_sha256": "0259ab0f7a51e7f286a2dbe74589954ff2d4492ad5b854ed4b12834b971db23c",
           "status": "source",
           "text": "Skandisk v2 build & Round {round} blind review summary"
+        },
+        "learner.about.v2SummaryLinkWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "98801040d1e6218f55d7302fba64b799fa296467494afd2e7a34465164a2c786",
+          "status": "source",
+          "text": "Skandisk v2 build & Round {round} same-sample recheck summary ({sequence})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -4108,6 +4126,12 @@
           "status": "source",
           "text": "Build summary & Round {round} blind review receipt (.json) ↓"
         },
+        "learner.downloads.v2LinkSummaryWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c70283cd104b1b616f128a26bb1a682c3ea0e6610777197dcb3d56f02d4ade21",
+          "status": "source",
+          "text": "Build summary & Round {round} same-sample recheck receipt: {sequence} (.json) ↓"
+        },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "0f17bbc748e3bdf314d3949ed220f76a976ece2e1371cceebb6953080809d673",
@@ -4146,9 +4170,9 @@
         },
         "learner.downloads.v2SectionBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "aff0ade1a29b60e00ba071542b6e1da7972811c99319fb95e4f042ca77d4b272",
+          "source_sha256": "a6dfbc240d9039c77f57a141f3a06a5c8a3ca9c6f3d5881e311130c26e303a89",
           "status": "source",
-          "text": "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} initial review found {initErrors}/{initRows} = {initPct}% and independent same-sample recheck found {errors}/{rows} = {auditPct}% residual issues in that sample). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners."
+          "text": "Full v2 release dictionary ({sharedPct}% shared across Swedish, Danish, and Norwegian; 0% missing inflections or IPA; Round {round} same-sample sequence after fixes: {sequence} — residual issues in that sample only, not fresh validation). Meanings, IPA, and Piper TTS audio remain automated drafts and have not yet been validated by native listeners."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
@@ -5898,9 +5922,9 @@
         },
         "v2dict.draftNoticeBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5d721b5a258c67f584061bba9ed35bc2f31639b31661d70fc00fd07582800b7e",
+          "source_sha256": "8b94ac0f3267e724ea15c1855451923b270656e8787a999657350b2e650c461a",
           "status": "source",
-          "text": "Skandisk v2 sense choices are automated drafts (Round {round} initial review found {initErrors}/{initRows} = {initPct}%; after fixes, an independent same-sample recheck found {errors}/{rows} = {pct}% against a {limit}% limit — residual issues in that same sample only). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners."
+          "text": "Skandisk v2 sense choices are automated drafts (Round {round} same-sample sequence after fixes: {sequence} against a {limit}% limit — all checks used the same sample and measure residual issues in that sample only, not fresh validation). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -6384,9 +6408,9 @@
         },
         "v2dict.statAuditWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b4f5f0de351e980a716742afcd57e6c32ac5cf33bc1410f84879ee1acdc57da4",
+          "source_sha256": "57c287e41cf3884436dbcac64ca0cb52463add8bf912cb38f2bc17b3c1dd4da4",
           "status": "source",
-          "text": "Round {round} same-sample recheck ({errors}/{rows} PASS; initial {initErrors}/{initRows} = {initPct}%)"
+          "text": "Round {round} same-sample recheck · PASS: {sequence}"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -7014,9 +7038,9 @@
         },
         "learner.about.v2EditionDescWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1ee9523da0204037926c501f47aa2eb21e1114576840f4790bb24fcf64e29940",
+          "source_sha256": "c5bd757184a42e063a40af56ccd2de69b31191a2ed5c53f0191ec01c1c05acde",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begreper; {sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; i runde {round} fant første kontroll {initErrors}/{initRows} = {initPct} % og ny uavhengig kontroll av samme utvalg fant {errors}/{rows} = {auditPct} % gjenværende feil i samme utvalg) er den gjeldende utgaven på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kortstokker ligger fortsatt under Nedlastinger for tidligere Anki-brukere."
+          "text": "Skandisk v2 ({count} begreper; {sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; runde {round}, forløp for samme utvalg etter rettinger: {sequence} — bare gjenværende feil i det utvalget, ikke ny validering) er den gjeldende utgaven på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kortstokker ligger fortsatt under Nedlastinger for tidligere Anki-brukere."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -7035,6 +7059,12 @@
           "source_sha256": "0259ab0f7a51e7f286a2dbe74589954ff2d4492ad5b854ed4b12834b971db23c",
           "status": "draft",
           "text": "Skandisk v2 bygg- & blind gjennomgangsoversikt (runde {round})"
+        },
+        "learner.about.v2SummaryLinkWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "98801040d1e6218f55d7302fba64b799fa296467494afd2e7a34465164a2c786",
+          "status": "draft",
+          "text": "Skandisk v2 bygg- & ny kontroll av samme utvalgoversikt (runde {round}: {sequence})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -7336,6 +7366,12 @@
           "status": "draft",
           "text": "Byggsammendrag & kvittering fra blind gjennomgang runde {round} (.json) ↓"
         },
+        "learner.downloads.v2LinkSummaryWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c70283cd104b1b616f128a26bb1a682c3ea0e6610777197dcb3d56f02d4ade21",
+          "status": "draft",
+          "text": "Byggsammendrag & kvittering fra ny kontroll av samme utvalg runde {round}: {sequence} (.json) ↓"
+        },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "0f17bbc748e3bdf314d3949ed220f76a976ece2e1371cceebb6953080809d673",
@@ -7374,9 +7410,9 @@
         },
         "learner.downloads.v2SectionBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "aff0ade1a29b60e00ba071542b6e1da7972811c99319fb95e4f042ca77d4b272",
+          "source_sha256": "a6dfbc240d9039c77f57a141f3a06a5c8a3ca9c6f3d5881e311130c26e303a89",
           "status": "draft",
-          "text": "Full v2-ordbok ({sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; i runde {round} fant første kontroll {initErrors}/{initRows} = {initPct} % og ny uavhengig kontroll av samme utvalg fant {errors}/{rows} = {auditPct} % gjenværende feil i samme utvalg). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
+          "text": "Full v2-ordbok ({sharedPct} % felles på tvers av svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; runde {round}, forløp for samme utvalg etter rettinger: {sequence} — bare gjenværende feil i det utvalget, ikke ny validering). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
@@ -9126,9 +9162,9 @@
         },
         "v2dict.draftNoticeBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5d721b5a258c67f584061bba9ed35bc2f31639b31661d70fc00fd07582800b7e",
+          "source_sha256": "8b94ac0f3267e724ea15c1855451923b270656e8787a999657350b2e650c461a",
           "status": "draft",
-          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (runde {round}: første kontroll fant {initErrors}/{initRows} = {initPct} %; etter rettinger fant en ny uavhengig kontroll av samme utvalg {errors}/{rows} = {pct} % mot en {limit} %-grense — gjenværende feil bare i samme utvalg). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
+          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (runde {round}, forløp for samme utvalg etter rettinger: {sequence} mot en {limit} %-grense — alle kontroller bruker samme utvalg og måler bare gjenværende feil i det utvalget, ikke ny validering). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -9612,9 +9648,9 @@
         },
         "v2dict.statAuditWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b4f5f0de351e980a716742afcd57e6c32ac5cf33bc1410f84879ee1acdc57da4",
+          "source_sha256": "57c287e41cf3884436dbcac64ca0cb52463add8bf912cb38f2bc17b3c1dd4da4",
           "status": "draft",
-          "text": "Runde {round} ny kontroll av samme utvalg ({errors}/{rows} BESTÅTT; første kontroll {initErrors}/{initRows} = {initPct} %)"
+          "text": "Runde {round} ny kontroll av samme utvalg · BESTÅTT: {sequence}"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -10242,9 +10278,9 @@
         },
         "learner.about.v2EditionDescWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1ee9523da0204037926c501f47aa2eb21e1114576840f4790bb24fcf64e29940",
+          "source_sha256": "c5bd757184a42e063a40af56ccd2de69b31191a2ed5c53f0191ec01c1c05acde",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begreper; {sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; i runde {round} fant første kontroll {initErrors}/{initRows} = {initPct} % og ny uavhengig kontroll av samme utvalg fant {errors}/{rows} = {auditPct} % gjenværende feil i samme utvalg) er nåværende utgave på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kort ligger ennå under Nedlastinger for tidligere Anki-brukere."
+          "text": "Skandisk v2 ({count} begreper; {sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; runde {round}, forløp for samme utvalg etter rettinger: {sequence} — bare gjenværende feil i det utvalget, ikke ny validering) er nåværende utgave på hele nettstedet. Både å æ ø og å ä ö er likestilt overalt. Eldre 0.4-kort ligger ennå under Nedlastinger for tidligere Anki-brukere."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -10263,6 +10299,12 @@
           "source_sha256": "0259ab0f7a51e7f286a2dbe74589954ff2d4492ad5b854ed4b12834b971db23c",
           "status": "draft",
           "text": "Skandisk v2 bygg- og blind gjennomgangsoversikt (runde {round})"
+        },
+        "learner.about.v2SummaryLinkWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "98801040d1e6218f55d7302fba64b799fa296467494afd2e7a34465164a2c786",
+          "status": "draft",
+          "text": "Skandisk v2 bygg- og ny kontroll av samme utvalgoversikt (runde {round}: {sequence})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -10564,6 +10606,12 @@
           "status": "draft",
           "text": "Byggsammendrag og kvittering fra blind gjennomgang runde {round} (.json) ↓"
         },
+        "learner.downloads.v2LinkSummaryWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c70283cd104b1b616f128a26bb1a682c3ea0e6610777197dcb3d56f02d4ade21",
+          "status": "draft",
+          "text": "Byggsammendrag og kvittering fra ny kontroll av samme utvalg runde {round}: {sequence} (.json) ↓"
+        },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "0f17bbc748e3bdf314d3949ed220f76a976ece2e1371cceebb6953080809d673",
@@ -10602,9 +10650,9 @@
         },
         "learner.downloads.v2SectionBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "aff0ade1a29b60e00ba071542b6e1da7972811c99319fb95e4f042ca77d4b272",
+          "source_sha256": "a6dfbc240d9039c77f57a141f3a06a5c8a3ca9c6f3d5881e311130c26e303a89",
           "status": "draft",
-          "text": "Full v2-ordbok ({sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; i runde {round} fant første kontroll {initErrors}/{initRows} = {initPct} % og ny uavhengig kontroll av samme utvalg fant {errors}/{rows} = {auditPct} % gjenværende feil i samme utvalg). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
+          "text": "Full v2-ordbok ({sharedPct} % felles for svensk, dansk og norsk; 0 % manglende bøyninger eller IPA; runde {round}, forløp for samme utvalg etter rettinger: {sequence} — bare gjenværende feil i det utvalget, ikke ny validering). Betydninger, IPA og Piper TTS-lyd er automatiske utkast og ennå ikke validert av morsmålstalere."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
@@ -12354,9 +12402,9 @@
         },
         "v2dict.draftNoticeBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5d721b5a258c67f584061bba9ed35bc2f31639b31661d70fc00fd07582800b7e",
+          "source_sha256": "8b94ac0f3267e724ea15c1855451923b270656e8787a999657350b2e650c461a",
           "status": "draft",
-          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (runde {round}: første kontroll fant {initErrors}/{initRows} = {initPct} %; etter rettinger fant en ny uavhengig kontroll av samme utvalg {errors}/{rows} = {pct} % mot en {limit} %-grense — gjenværende feil bare i samme utvalg). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
+          "text": "Betydningsvalgene i Skandisk v2 er automatiske utkast (runde {round}, forløp for samme utvalg etter rettinger: {sequence} mot en {limit} %-grense — alle kontroller bruker samme utvalg og måler bare gjenværende feil i det utvalget, ikke ny validering). Former, bøyninger, IPA og Piper-lyd er ennå ikke validert av morsmålstalere."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -12840,9 +12888,9 @@
         },
         "v2dict.statAuditWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b4f5f0de351e980a716742afcd57e6c32ac5cf33bc1410f84879ee1acdc57da4",
+          "source_sha256": "57c287e41cf3884436dbcac64ca0cb52463add8bf912cb38f2bc17b3c1dd4da4",
           "status": "draft",
-          "text": "Runde {round} ny kontroll av samme utvalg ({errors}/{rows} BESTÅTT; første kontroll {initErrors}/{initRows} = {initPct} %)"
+          "text": "Runde {round} ny kontroll av samme utvalg · BESTÅTT: {sequence}"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",
@@ -13470,9 +13518,9 @@
         },
         "learner.about.v2EditionDescWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "1ee9523da0204037926c501f47aa2eb21e1114576840f4790bb24fcf64e29940",
+          "source_sha256": "c5bd757184a42e063a40af56ccd2de69b31191a2ed5c53f0191ec01c1c05acde",
           "status": "draft",
-          "text": "Skandisk v2 ({count} begrepp; {sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; i omgång {round} fann den första granskningen {initErrors}/{initRows} = {initPct} % och oberoende omgranskning av samma urval {errors}/{rows} = {auditPct} % kvarstående fel i samma urval) är den aktuella utgåvan på hela webbplatsen. Både å æ ø och å ä ö godkänns överallt. Äldre 0.4-kortlekar finns kvar under Nedladdningar för tidigare Anki-användare."
+          "text": "Skandisk v2 ({count} begrepp; {sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; omgång {round}, förlopp för samma urval efter rättningar: {sequence} — endast kvarstående fel i det urvalet, inte ny validering) är den aktuella utgåvan på hela webbplatsen. Både å æ ø och å ä ö godkänns överallt. Äldre 0.4-kortlekar finns kvar under Nedladdningar för tidigare Anki-användare."
         },
         "learner.about.v2SourcesIntro": {
           "evidence_class": "model_proposed",
@@ -13491,6 +13539,12 @@
           "source_sha256": "0259ab0f7a51e7f286a2dbe74589954ff2d4492ad5b854ed4b12834b971db23c",
           "status": "draft",
           "text": "Skandisk v2 bygg- & blind granskningsöversikt (omgång {round})"
+        },
+        "learner.about.v2SummaryLinkWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "98801040d1e6218f55d7302fba64b799fa296467494afd2e7a34465164a2c786",
+          "status": "draft",
+          "text": "Skandisk v2 bygg- & omgranskning av samma urvalsöversikt (omgång {round}: {sequence})"
         },
         "learner.about.wordlistLink": {
           "evidence_class": "model_proposed",
@@ -13792,6 +13846,12 @@
           "status": "draft",
           "text": "Byggsammanfattning & kvitto från blind granskning omgång {round} (.json) ↓"
         },
+        "learner.downloads.v2LinkSummaryWithInitial": {
+          "evidence_class": "model_proposed",
+          "source_sha256": "c70283cd104b1b616f128a26bb1a682c3ea0e6610777197dcb3d56f02d4ade21",
+          "status": "draft",
+          "text": "Byggsammanfattning & kvitto från omgranskning av samma urval omgång {round}: {sequence} (.json) ↓"
+        },
         "learner.downloads.v2NotesBtn": {
           "evidence_class": "model_proposed",
           "source_sha256": "0f17bbc748e3bdf314d3949ed220f76a976ece2e1371cceebb6953080809d673",
@@ -13830,9 +13890,9 @@
         },
         "learner.downloads.v2SectionBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "aff0ade1a29b60e00ba071542b6e1da7972811c99319fb95e4f042ca77d4b272",
+          "source_sha256": "a6dfbc240d9039c77f57a141f3a06a5c8a3ca9c6f3d5881e311130c26e303a89",
           "status": "draft",
-          "text": "Fullständig v2-ordbok ({sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; i omgång {round} fann den första granskningen {initErrors}/{initRows} = {initPct} % och oberoende omgranskning av samma urval {errors}/{rows} = {auditPct} % kvarstående fel i samma urval). Betydelser, IPA och Piper TTS-ljud är automatiska utkast och ännu inte granskade av modersmålstalare."
+          "text": "Fullständig v2-ordbok ({sharedPct} % gemensamt för svenska, danska och norska; 0 % saknade böjningar eller IPA; omgång {round}, förlopp för samma urval efter rättningar: {sequence} — endast kvarstående fel i det urvalet, inte ny validering). Betydelser, IPA och Piper TTS-ljud är automatiska utkast och ännu inte granskade av modersmålstalare."
         },
         "learner.downloads.v2SectionHeading": {
           "evidence_class": "model_proposed",
@@ -15582,9 +15642,9 @@
         },
         "v2dict.draftNoticeBodyWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "5d721b5a258c67f584061bba9ed35bc2f31639b31661d70fc00fd07582800b7e",
+          "source_sha256": "8b94ac0f3267e724ea15c1855451923b270656e8787a999657350b2e650c461a",
           "status": "draft",
-          "text": "Betydelsevalen i Skandisk v2 är automatiska utkast (omgång {round}: den första granskningen fann {initErrors}/{initRows} = {initPct} %; efter rättningar fann en oberoende omgranskning av samma urval {errors}/{rows} = {pct} % mot en {limit} %-gräns — kvarstående fel endast i samma urval). Former, böjningar, IPA och Piper-ljud har ännu inte granskats av modersmålstalare."
+          "text": "Betydelsevalen i Skandisk v2 är automatiska utkast (omgång {round}, förlopp för samma urval efter rättningar: {sequence} mot en {limit} %-gräns — alla kontroller avser samma urval och mäter endast kvarstående fel i det urvalet, inte en ny validering). Former, böjningar, IPA och Piper-ljud har ännu inte granskats av modersmålstalare."
         },
         "v2dict.draftNoticeTitle": {
           "evidence_class": "model_proposed",
@@ -16068,9 +16128,9 @@
         },
         "v2dict.statAuditWithInitial": {
           "evidence_class": "model_proposed",
-          "source_sha256": "b4f5f0de351e980a716742afcd57e6c32ac5cf33bc1410f84879ee1acdc57da4",
+          "source_sha256": "57c287e41cf3884436dbcac64ca0cb52463add8bf912cb38f2bc17b3c1dd4da4",
           "status": "draft",
-          "text": "Omgång {round} omgranskning av samma urval ({errors}/{rows} GODKÄND; initialt {initErrors}/{initRows} = {initPct} %)"
+          "text": "Omgång {round} omgranskning av samma urval · GODKÄND: {sequence}"
         },
         "v2dict.statConcepts": {
           "evidence_class": "model_proposed",

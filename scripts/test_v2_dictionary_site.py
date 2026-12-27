@@ -241,6 +241,92 @@ class V2DictionarySiteTests(unittest.TestCase):
                 "method": "Hash draw release-11",
             })
 
+    def test_export_preserves_initial_review_and_previous_rechecks_verbatim(self):
+        sample_entry = {
+            "id": "c_canon_1",
+            "release_rank": 1,
+            "band": 1,
+            "pos": "N",
+            "meaning_en": "house",
+            "primary_form": "hus",
+            "label": "shared",
+            "orthographies": {"a_o": "hus"},
+            "accepted_forms": [{
+                "form": "hus",
+                "project_ipa": "ˈhʉːs",
+                "orthographies": {"a_o": "hus"},
+                "morphology": {"class": "n_neuter", "slots": {"sg_ind": "hus"}},
+            }],
+            "native_equivalents": {"sv": ["hus"], "da": ["hus"], "nb": ["hus"]},
+            "sense_evidence": {"sv": [], "da": [], "nb": []},
+        }
+        audit_payload = {
+            "auditor": "GPT-6.2 Sol (independent blind recheck of Round 12)",
+            "independent": True,
+            "round": 12,
+            "initial_review": {
+                "rows": 200,
+                "error_rows": 22,
+                "error_rate": 0.11,
+                "passed": False,
+                "same_sample": True,
+            },
+            "previous_rechecks": [
+                {"rows": 200, "error_rows": 13, "error_rate": 0.065, "passed": False},
+            ],
+            "rows": 200,
+            "error_rows": 6,
+            "error_rate": 0.03,
+            "limit": 0.05,
+            "passed": True,
+            "stale_rows": [],
+            "errors_by_criterion": {"sense": 3, "form": 2, "ipa": 1},
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            release_dir = base / "release"
+            data_dir = base / "data"
+            release_dir.mkdir()
+            data_dir.mkdir()
+            (release_dir / "dictionary.jsonl.gz").write_bytes(
+                gzip.compress((json.dumps(sample_entry) + "\n").encode("utf-8"))
+            )
+            (release_dir / "conflicts.json").write_text("{}", encoding="utf-8")
+            (release_dir / "summary.json").write_text(json.dumps({
+                "concepts": 1,
+                "accepted_forms": 1,
+                "concepts_with_several_forms": 0,
+                "labels": {"shared": 1},
+                "morphology": {"cells": 1, "null_cells": 0},
+                "ipa": {"forms": 1, "null": 0, "outside_inventory": 0},
+                "coverage": {"top_100": {"concepts": {"found": 1, "of": 1, "rate": 1.0}}},
+                "conflicts": {"entries_with_conflicts": 0},
+                "audit": audit_payload,
+                "evidence": {"human_validated": False},
+            }), encoding="utf-8")
+            (data_dir / "release_audit.json").write_text(json.dumps({
+                "round": 12,
+                "auditor": "GPT-6.2 Sol (independent blind recheck of Round 12)",
+                "method": "Hash draw release-12",
+                "borderline_not_counted": [],
+            }), encoding="utf-8")
+
+            orig_data_out = export_v2_site_data.DATA_OUT
+            orig_downloads = export_v2_site_data.DOWNLOADS_DIR
+            try:
+                export_v2_site_data.DATA_OUT = base / "out" / "v2-dictionary.json"
+                export_v2_site_data.DOWNLOADS_DIR = base / "out" / "downloads"
+                export_v2_site_data.export(release_dir, "cafebabe")
+                exported = json.loads(export_v2_site_data.DATA_OUT.read_text("utf-8"))
+                summary_out = json.loads((export_v2_site_data.DOWNLOADS_DIR / "skandisk-v2-summary.json").read_text("utf-8"))
+            finally:
+                export_v2_site_data.DATA_OUT = orig_data_out
+                export_v2_site_data.DOWNLOADS_DIR = orig_downloads
+
+            self.assertEqual(exported["summary"]["audit"], audit_payload)
+            self.assertEqual(summary_out["audit"], audit_payload)
+            self.assertTrue(exported["audit_details"]["recheck"])
+
     def test_write_readme_branches_fresh_blind_review_vs_round8_recheck(self):
         with tempfile.TemporaryDirectory() as temp:
             tmp = Path(temp)
@@ -307,6 +393,8 @@ class V2DictionarySiteTests(unittest.TestCase):
             self.assertIn("Round 8 independent blind recheck (5/200 = 2.5%)", r8_text)
             self.assertIn("16 of 200", r8_text)
             self.assertIn("15 of 200", r8_text)
+            self.assertIn("1st recheck found 15 of 200 rows (7.5%)", r8_text)
+            self.assertIn("16/200 = 8.0% -> 15/200 = 7.5% -> 5/200 = 2.5%", r8_text)
             self.assertIn("same sample", r8_text)
 
             r12_path = tmp / "README-r12.txt"
@@ -322,11 +410,14 @@ class V2DictionarySiteTests(unittest.TestCase):
                         "passed": False,
                         "same_sample": True,
                     },
+                    "previous_rechecks": [
+                        {"rows": 200, "error_rows": 13, "error_rate": 0.065, "passed": False},
+                    ],
                     "rows": 200,
-                    "error_rows": 4,
-                    "error_rate": 0.02,
+                    "error_rows": 6,
+                    "error_rate": 0.03,
                     "limit": 0.05,
-                    "errors_by_criterion": {"sense": 2, "form": 1, "ipa": 1},
+                    "errors_by_criterion": {"sense": 3, "form": 2, "ipa": 1},
                 },
             }
             build_v2_anki_and_audio.write_readme(
@@ -337,13 +428,86 @@ class V2DictionarySiteTests(unittest.TestCase):
                 audit_details={"recheck": True, "borderline_count": 0},
             )
             r12_text = r12_path.read_text("utf-8")
-            self.assertIn("Round 12 independent blind recheck (4/200 = 2.0%)", r12_text)
+            self.assertIn("Round 12 independent blind recheck (6/200 = 3.0%)", r12_text)
             self.assertIn("22 of 200 rows (11.0%)", r12_text)
-            self.assertIn("4 of 200 rows (2.0%)", r12_text)
+            self.assertIn("1st recheck found 13 of 200 rows (6.5%)", r12_text)
+            self.assertIn("6 of 200 rows (3.0%)", r12_text)
+            self.assertIn("22/200 = 11.0% -> 13/200 = 6.5% -> 6/200 = 3.0%", r12_text)
+            self.assertLess(r12_text.index("22 of 200"), r12_text.index("13 of 200"))
+            self.assertLess(r12_text.index("13 of 200"), r12_text.index("6 of 200"))
             self.assertIn("same sample", r12_text)
             self.assertIn("residual issues in that sample only", r12_text)
+            self.assertIn("not fresh validation", r12_text)
             self.assertNotIn("15 of 200", r12_text)
             self.assertNotIn("fresh independent blind review", r12_text)
+
+            r12_multi_path = tmp / "README-r12-multi.txt"
+            r12_multi_summary = {
+                "concepts": 3220,
+                "audit": {
+                    "auditor": "GPT-6.2 Sol (independent blind recheck of Round 12)",
+                    "round": 12,
+                    "initial_review": {
+                        "rows": 200,
+                        "error_rows": 22,
+                        "error_rate": 0.11,
+                        "passed": False,
+                        "same_sample": True,
+                    },
+                    "previous_rechecks": [
+                        {"rows": 200, "error_rows": 13, "error_rate": 0.065, "passed": False},
+                        {"rows": 200, "error_rows": 11, "error_rate": 0.055, "passed": False},
+                    ],
+                    "rows": 200,
+                    "error_rows": 4,
+                    "error_rate": 0.02,
+                    "limit": 0.05,
+                },
+            }
+            build_v2_anki_and_audio.write_readme(
+                r12_multi_path,
+                r12_multi_summary,
+                {"notes": 3220, "media_files": 3220},
+                123456,
+                audit_details={"recheck": True, "borderline_count": 0},
+            )
+            r12_multi_text = r12_multi_path.read_text("utf-8")
+            self.assertIn("1st recheck found 13 of 200 rows (6.5%)", r12_multi_text)
+            self.assertIn("2nd recheck found 11 of 200 rows (5.5%)", r12_multi_text)
+            self.assertIn("22/200 = 11.0% -> 13/200 = 6.5% -> 11/200 = 5.5% -> 4/200 = 2.0%", r12_multi_text)
+
+            r12_empty_path = tmp / "README-r12-empty.txt"
+            r12_empty_summary = {
+                "concepts": 3220,
+                "audit": {
+                    "auditor": "GPT-6.2 Sol (independent blind recheck of Round 12)",
+                    "round": 12,
+                    "initial_review": {
+                        "rows": 200,
+                        "error_rows": 22,
+                        "error_rate": 0.11,
+                        "passed": False,
+                        "same_sample": True,
+                        "first_recheck_error_rows": 99,
+                    },
+                    "previous_rechecks": [],
+                    "rows": 200,
+                    "error_rows": 5,
+                    "error_rate": 0.025,
+                    "limit": 0.05,
+                },
+            }
+            build_v2_anki_and_audio.write_readme(
+                r12_empty_path,
+                r12_empty_summary,
+                {"notes": 3220, "media_files": 3220},
+                123456,
+                audit_details={"recheck": True, "borderline_count": 0},
+            )
+            r12_empty_text = r12_empty_path.read_text("utf-8")
+            self.assertIn("22/200 = 11.0% -> 5/200 = 2.5%", r12_empty_text)
+            self.assertNotIn("1st recheck", r12_empty_text)
+            self.assertNotIn("99 of 200", r12_empty_text)
 
     def test_v2_dictionary_js_alias_lookup_and_top100_rate_handling(self):
         self.assertIsNotNone(shutil.which("node"))
@@ -651,9 +815,10 @@ const payload = {
       auditor: 'GPT-6.2 Sol (independent blind recheck of Round 12)',
       round: 12,
       initial_review: { rows: 200, error_rows: 22, error_rate: 0.11, passed: false, same_sample: true },
+      previous_rechecks: [{ rows: 200, error_rows: 13, error_rate: 0.065, passed: false }],
       rows: 200,
-      error_rows: 4,
-      error_rate: 0.02,
+      error_rows: 6,
+      error_rate: 0.03,
       limit: 0.05,
     },
   },
@@ -750,10 +915,20 @@ async function runLocaleChecks(locale) {
   await new Promise(r => setImmediate(r));
 
   const mainHtml = byElId['v2-main'].innerHTML;
-  assert.ok(mainHtml.includes('22/200'), `${locale} v2-main missing initial 22/200`);
-  assert.ok(mainHtml.includes('11.0'), `${locale} v2-main missing initial 11.0%`);
-  assert.ok(mainHtml.includes('4/200'), `${locale} v2-main missing recheck 4/200`);
-  assert.ok(mainHtml.includes('2.0'), `${locale} v2-main missing recheck 2.0%`);
+  const expectedSeq = ['sv', 'da', 'nb'].includes(locale)
+    ? '22/200 (11,0 %) → 13/200 (6,5 %) → 6/200 (3,0 %)'
+    : '22/200 (11.0%) → 13/200 (6.5%) → 6/200 (3.0%)';
+  assert.ok(mainHtml.includes(expectedSeq), `${locale} v2-main missing sequence ${expectedSeq}`);
+  assert.ok(mainHtml.indexOf('22/200') < mainHtml.indexOf('13/200'), `${locale} v2-main order 22 < 13`);
+  assert.ok(mainHtml.indexOf('13/200') < mainHtml.indexOf('6/200'), `${locale} v2-main order 13 < 6`);
+  const sameSamplePhrase = {
+    en: 'same-sample',
+    sv: 'samma urval',
+    da: 'samme stikprøve',
+    nb: 'samme utvalg',
+    project: 'samme utvalg',
+  }[locale];
+  assert.ok(mainHtml.includes(sameSamplePhrase), `${locale} v2-main missing same-sample wording`);
   assert.ok(!/independent blind review/i.test(mainHtml), `${locale} v2-main must not claim fresh blind review`);
 
   const ngModal = byElId['v2-dialog-content'].innerHTML;
@@ -821,14 +996,22 @@ async function runLocaleChecks(locale) {
     downloads();
   `, appCtx);
   const dlHtml = appMain.innerHTML;
-  assert.ok(dlHtml.includes('22/200'), `${locale} downloads missing initial 22/200`);
-  assert.ok(dlHtml.includes('4/200'), `${locale} downloads missing recheck 4/200`);
+  assert.ok(dlHtml.includes(expectedSeq), `${locale} downloads missing sequence ${expectedSeq}`);
+  assert.ok(dlHtml.includes(sameSamplePhrase), `${locale} downloads missing same-sample wording`);
+  assert.ok(dlHtml.indexOf('22/200') < dlHtml.indexOf('13/200'), `${locale} downloads order 22 < 13`);
+  assert.ok(dlHtml.indexOf('13/200') < dlHtml.indexOf('6/200'), `${locale} downloads order 13 < 6`);
+  const dlSummaryMatch = dlHtml.match(/skandisk-v2-summary\.json[^>]*>([\s\S]*?)<\/a>/);
+  assert.ok(dlSummaryMatch && dlSummaryMatch[1].includes(expectedSeq), `${locale} v2LinkSummary missing sequence`);
   assert.ok(!/independent blind review/i.test(dlHtml), `${locale} downloads must not claim fresh blind review`);
 
   vm.runInContext(`about();`, appCtx);
   const aboutHtml = appMain.innerHTML;
-  assert.ok(aboutHtml.includes('22/200'), `${locale} about missing initial 22/200`);
-  assert.ok(aboutHtml.includes('4/200'), `${locale} about missing recheck 4/200`);
+  assert.ok(aboutHtml.includes(expectedSeq), `${locale} about missing sequence ${expectedSeq}`);
+  assert.ok(aboutHtml.includes(sameSamplePhrase), `${locale} about missing same-sample wording`);
+  assert.ok(aboutHtml.indexOf('22/200') < aboutHtml.indexOf('13/200'), `${locale} about order 22 < 13`);
+  assert.ok(aboutHtml.indexOf('13/200') < aboutHtml.indexOf('6/200'), `${locale} about order 13 < 6`);
+  const aboutSummaryMatch = aboutHtml.match(/skandisk-v2-summary\.json[^>]*>([\s\S]*?)<\/a>/);
+  assert.ok(aboutSummaryMatch && aboutSummaryMatch[1].includes(expectedSeq), `${locale} v2SummaryLink missing sequence`);
   assert.ok(!/independent blind review/i.test(aboutHtml), `${locale} about must not claim fresh blind review`);
 }
 
@@ -836,6 +1019,126 @@ async function runLocaleChecks(locale) {
   for (const locale of ['en', 'sv', 'da', 'nb', 'project']) {
     await runLocaleChecks(locale);
   }
+})();
+"""
+        result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_js_same_sample_sequence_variants(self):
+        self.assertIsNotNone(shutil.which("node"))
+        script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const catalog = JSON.parse(fs.readFileSync('./learner-site/locales/catalog.json', 'utf8'));
+const loc = require('./learner-site/localization.js');
+const editionContract = require('./learner-site/edition-contract.js');
+const v2DictCode = fs.readFileSync('./learner-site/v2-dictionary.js', 'utf8');
+const appCode = fs.readFileSync('./learner-site/app.js', 'utf8');
+
+function makeEl(id = '') {
+  return {
+    id, innerHTML: '', textContent: '', value: '', checked: false, open: false, hidden: false,
+    dataset: {}, attrs: {}, classList: { add() {}, remove() {}, toggle() {} },
+    listeners: {},
+    addEventListener(k, fn) { (this.listeners[k] ??= []).push(fn); },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    replaceChildren() {},
+    append() {},
+    showModal() { this.open = true; },
+    close() { this.open = false; },
+    focus() {},
+    getBoundingClientRect() { return { left: 0, right: 100, top: 0, bottom: 100 }; },
+  };
+}
+
+function makePayload(audit) {
+  return {
+    schema: 'skandisk_v2_site_dictionary_v1',
+    source_dictionary_sha256: 'deadbeef12345678',
+    audit_details: { recheck: true, borderline_count: 0, method: 'Hash draw' },
+    summary: {
+      concepts: 3220,
+      accepted_forms: 3390,
+      labels: { shared: 2900 },
+      morphology: { cells: 24800, null_cells: 0 },
+      ipa: { forms: 3390, null: 0 },
+      coverage: { top_100: { concepts: { found: 98, of: 100, rate: 0.98 } } },
+      conflicts: { entries_with_conflicts: 480 },
+      audit,
+    },
+    entries: [{
+      id: 'c_1', r: 1, b: 1, p: 'N', m: 'house', f: 'hus', l: 'shared',
+      af: [{ f: 'hus', ipa: 'ˈhʉːs', cl: 'n', sl: { sg_ind: 'hus' } }],
+      ne: { sv: ['hus'], da: ['hus'], nb: ['hus'] },
+      se: { sv: ['hus'], da: ['hus'], nb: ['hus'] },
+    }],
+  };
+}
+
+async function checkVariant(audit, expectedSeq, forbidden) {
+  const payload = makePayload(audit);
+  const byElId = { 'v2-main': makeEl('v2-main'), 'v2-dialog': makeEl('v2-dialog'), 'v2-dialog-content': makeEl('v2-dialog-content'), 'v2-results': makeEl('v2-results'), 'v2-close': makeEl('v2-close'), 'v2-ortho-ae': makeEl('v2-ortho-ae'), 'v2-ortho-ao': makeEl('v2-ortho-ao'), 'v2-speaker': makeEl('v2-speaker'), 'v2-conflicts-only': makeEl('v2-conflicts-only'), 'v2-search': makeEl('v2-search'), 'v2-pos': makeEl('v2-pos'), 'v2-band': makeEl('v2-band'), 'v2-label': makeEl('v2-label') };
+  const doc = { baseURI: 'https://example.invalid/dictionary.html?lang=en', documentElement: { dataset: { assetVersion: 'v2' }, lang: 'en' }, getElementById: id => byElId[id] || makeEl(id), querySelector: () => null, querySelectorAll: () => [], createElement: tag => makeEl(tag), addEventListener() {}, dispatchEvent() {} };
+  const env = { document: doc, location: { href: doc.baseURI, search: '?lang=en', hash: '' }, history: { state: null, replaceState() {} }, navigator: { languages: ['en'] }, CustomEvent: function(t, i) { this.type = t; this.detail = i?.detail; } };
+  const ctrl = loc.createController(catalog, env);
+  const ctx = { window: { UscanLocalization: { ...loc, ready: async () => ctrl }, addEventListener() {} }, document: doc, location: env.location, fetch: async () => ({ ok: true, json: async () => payload }), Audio: function() { return { play: async () => {}, pause: () => {} }; }, addEventListener() {}, URLSearchParams, Promise, Map, Set, Number, String, Object, Array, Math, encodeURIComponent };
+  ctx.globalThis = ctx;
+  vm.runInNewContext(v2DictCode, ctx);
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+  const v2Html = byElId['v2-main'].innerHTML;
+  assert.ok(v2Html.includes(expectedSeq), `v2-dictionary.js missing ${expectedSeq}`);
+  for (const bad of forbidden) assert.ok(!v2Html.includes(bad), `v2-dictionary.js unexpectedly had ${bad}`);
+
+  const appMain = makeEl('main');
+  const appDoc = { baseURI: 'https://example.invalid/index.html?lang=en#downloads', documentElement: { dataset: { assetVersion: 'v2' }, lang: 'en' }, querySelector: sel => sel === 'main' ? appMain : makeEl(sel), querySelectorAll: () => [], createElement: tag => makeEl(tag), addEventListener() {} };
+  const appEnv = { document: appDoc, location: { href: appDoc.baseURI, hash: '#downloads', search: '?lang=en' }, history: { state: null, replaceState() {} }, navigator: { languages: ['en'] }, CustomEvent: function(t, i) { this.type = t; this.detail = i?.detail; } };
+  const appCtrl = loc.createController(catalog, appEnv);
+  const curr = { edition_binding: 'successor', edition_status: 'preview', edition_id: 'v2', entries: [], downloads: {} };
+  const appCtx = { window: { UscanLocalization: { ...loc, ready: async () => appCtrl }, UscanEditionContract: editionContract, addEventListener() {}, scrollTo() {}, __appCtrl: appCtrl }, document: appDoc, location: appEnv.location, fetch: async () => ({ ok: true, json: async () => curr }), localStorage: { getItem: () => null, setItem() {} }, Promise, Map, Set, Number, String, Object, Array, Math, encodeURIComponent };
+  appCtx.globalThis = appCtx;
+  vm.createContext(appCtx);
+  vm.runInNewContext(appCode, appCtx);
+  vm.runInContext(`learnerLocale = window.__appCtrl; state.v2Dict = ${JSON.stringify(payload)}; state.curriculum = ${JSON.stringify(curr)}; downloads();`, appCtx);
+  assert.ok(appMain.innerHTML.includes(expectedSeq), `downloads missing ${expectedSeq}`);
+  for (const bad of forbidden) assert.ok(!appMain.innerHTML.includes(bad), `downloads unexpectedly had ${bad}`);
+  vm.runInContext(`about();`, appCtx);
+  assert.ok(appMain.innerHTML.includes(expectedSeq), `about missing ${expectedSeq}`);
+  for (const bad of forbidden) assert.ok(!appMain.innerHTML.includes(bad), `about unexpectedly had ${bad}`);
+}
+
+(async () => {
+  await checkVariant({
+    auditor: 'GPT-6.2 Sol (independent blind recheck of Round 12)',
+    round: 12,
+    initial_review: { rows: 200, error_rows: 22, error_rate: 0.11, passed: false, same_sample: true },
+    previous_rechecks: [
+      { rows: 200, error_rows: 13, error_rate: 0.065, passed: false },
+      { rows: 200, error_rows: 11, error_rate: 0.055, passed: false },
+    ],
+    rows: 200, error_rows: 4, error_rate: 0.02, limit: 0.05,
+  }, '22/200 (11.0%) → 13/200 (6.5%) → 11/200 (5.5%) → 4/200 (2.0%)', []);
+
+  await checkVariant({
+    auditor: 'GPT-6.2 Sol (independent blind recheck of Round 12)',
+    round: 12,
+    initial_review: { rows: 200, error_rows: 22, error_rate: 0.11, passed: false, same_sample: true, first_recheck_error_rows: 99 },
+    previous_rechecks: [],
+    rows: 200, error_rows: 5, error_rate: 0.025, limit: 0.05,
+  }, '22/200 (11.0%) → 5/200 (2.5%)', ['99/200']);
+
+  await checkVariant({
+    auditor: 'Claude Opus 5.6 (independent blind recheck of Round 8)',
+    round: 8,
+    initial_review: { rows: 200, error_rows: 16, error_rate: 0.08, passed: false, same_sample: true, first_recheck_error_rows: 15 },
+    rows: 200, error_rows: 5, error_rate: 0.025, limit: 0.05,
+  }, '16/200 (8.0%) → 15/200 (7.5%) → 5/200 (2.5%)', []);
 })();
 """
         result = subprocess.run(["node", "-e", script], cwd=ROOT, text=True, capture_output=True, timeout=20)

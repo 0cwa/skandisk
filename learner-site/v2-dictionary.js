@@ -405,12 +405,60 @@
     document.getElementById('v2-next')?.addEventListener('click', () => { state.page++; renderResults(); });
   }
 
+  function formatAuditStep(step, formatLocale) {
+    const err = Number(step.error_rows).toLocaleString(formatLocale);
+    const rows = Number(step.rows).toLocaleString(formatLocale);
+    const rate = step.error_rate ?? (step.rows ? step.error_rows / step.rows : 0);
+    const pct = new Intl.NumberFormat(formatLocale, {
+      style: 'percent',
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(rate).replace(/\u00a0/g, ' ');
+    return `${err}/${rows} (${pct})`;
+  }
+
+  function sameSampleSequence(audit) {
+    if (!audit) return { steps: [], hasSequence: false, text: '' };
+    const init = audit.initial_review;
+    const hasInitial = Boolean(init && typeof init.error_rows === 'number' && typeof init.rows === 'number');
+    let prev = [];
+    if (Array.isArray(audit.previous_rechecks)) {
+      prev = audit.previous_rechecks.filter(item => item && typeof item.error_rows === 'number' && typeof item.rows === 'number');
+    } else if (hasInitial && typeof init.first_recheck_error_rows === 'number') {
+      prev = [{
+        rows: init.rows,
+        error_rows: init.first_recheck_error_rows,
+        error_rate: init.rows ? init.first_recheck_error_rows / init.rows : 0,
+        passed: false,
+      }];
+    }
+    const hasCurrent = typeof audit.error_rows === 'number' && typeof audit.rows === 'number';
+    const current = hasCurrent ? [{
+      rows: audit.rows,
+      error_rows: audit.error_rows,
+      error_rate: audit.error_rate,
+      passed: audit.passed,
+    }] : [];
+    const steps = [...(hasInitial ? [init] : []), ...prev, ...current];
+    const formatLocale = window.UscanLocalization?.definitions?.[localeController?.locale]?.formatLocale || 'en';
+    return {
+      steps,
+      hasSequence: steps.length > 1,
+      text: steps.map(step => formatAuditStep(step, formatLocale)).join(' → '),
+    };
+  }
+
   function renderPage() {
     if (!state.data) return;
     const s = state.data.summary;
+    const formatLocale = window.UscanLocalization?.definitions?.[localeController?.locale]?.formatLocale || 'en';
+    const pctNum = rate => Number((rate * 100).toFixed(1)).toLocaleString(formatLocale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
     const shared = s.labels.shared || 0;
-    const sharedPct = ((shared / s.concepts) * 100).toFixed(1);
-    const auditPct = (s.audit.error_rate * 100).toFixed(1);
+    const sharedPct = pctNum(shared / s.concepts);
+    const auditPct = pctNum(s.audit.error_rate);
     const top100Rate = typeof s.coverage.top_100.concepts === 'number'
       ? s.coverage.top_100.concepts
       : s.coverage.top_100.concepts.rate;
@@ -420,45 +468,31 @@
     const missingPct = totalMorphIpa
       ? ((missingMorphIpa / totalMorphIpa) * 100).toFixed(missingMorphIpa ? 1 : 0)
       : '0';
-    const init = s.audit.initial_review;
-    const hasInitial = Boolean(init && typeof init.error_rows === 'number' && typeof init.rows === 'number');
-    const isRecheck = (state.data.audit_details?.recheck ?? /recheck/i.test(s.audit.auditor || '')) || hasInitial;
+    const seq = sameSampleSequence(s.audit);
+    const isRecheck = (state.data.audit_details?.recheck ?? /recheck/i.test(s.audit.auditor || '')) || seq.hasSequence;
     const auditLimitPct = Math.round((s.audit.limit || 0.05) * 100);
-    const initErrors = hasInitial ? num(init.error_rows) : '–';
-    const initRows = hasInitial ? num(init.rows) : '–';
-    const initPct = hasInitial
-      ? ((init.error_rate ?? (init.rows ? init.error_rows / init.rows : 0)) * 100).toFixed(1)
-      : '–';
     const statAuditKey = isRecheck
-      ? (hasInitial ? 'v2dict.statAuditWithInitial' : 'v2dict.statAudit')
+      ? (seq.hasSequence ? 'v2dict.statAuditWithInitial' : 'v2dict.statAudit')
       : 'v2dict.statAuditFresh';
     const statAuditFallback = isRecheck
-      ? (hasInitial
-          ? 'Round {round} same-sample recheck ({errors}/{rows} PASS; initial {initErrors}/{initRows} = {initPct}%)'
+      ? (seq.hasSequence
+          ? 'Round {round} same-sample recheck · PASS: {sequence}'
           : 'Round {round} same-sample blind recheck ({errors}/{rows} PASS)')
       : 'Round {round} independent blind review ({errors}/{rows} PASS)';
-    const statAuditParams = {
-      round: num(s.audit.round),
-      errors: num(s.audit.error_rows),
-      rows: num(s.audit.rows),
-      ...(hasInitial ? { initErrors, initRows, initPct } : {}),
-    };
+    const statAuditParams = isRecheck && seq.hasSequence
+      ? { round: num(s.audit.round), sequence: seq.text }
+      : { round: num(s.audit.round), errors: num(s.audit.error_rows), rows: num(s.audit.rows) };
     const draftBodyKey = isRecheck
-      ? (hasInitial ? 'v2dict.draftNoticeBodyWithInitial' : 'v2dict.draftNoticeBody')
+      ? (seq.hasSequence ? 'v2dict.draftNoticeBodyWithInitial' : 'v2dict.draftNoticeBody')
       : 'v2dict.draftNoticeBodyFresh';
     const draftBodyFallback = isRecheck
-      ? (hasInitial
-          ? 'Skandisk v2 sense choices are automated drafts (Round {round} initial review found {initErrors}/{initRows} = {initPct}%; after fixes, an independent same-sample recheck found {errors}/{rows} = {pct}% against a {limit}% limit — residual issues in that same sample only). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.'
+      ? (seq.hasSequence
+          ? 'Skandisk v2 sense choices are automated drafts (Round {round} same-sample sequence after fixes: {sequence} against a {limit}% limit — all checks used the same sample and measure residual issues in that sample only, not fresh validation). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.'
           : 'Skandisk v2 sense choices are automated drafts (cross-checked by Round {round} independent same-sample blind recheck at {errors}/{rows} = {pct}% against a {limit}% limit — residual issues in that same sample only). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.')
       : 'Skandisk v2 sense choices are automated drafts (checked by Round {round} independent blind review at {errors}/{rows} = {pct}% against a {limit}% limit). Forms, inflections, IPA, and Piper audio have not yet been validated by native listeners.';
-    const draftBodyParams = {
-      round: num(s.audit.round),
-      errors: num(s.audit.error_rows),
-      rows: num(s.audit.rows),
-      pct: auditPct,
-      limit: num(auditLimitPct),
-      ...(hasInitial ? { initErrors, initRows, initPct } : {}),
-    };
+    const draftBodyParams = isRecheck && seq.hasSequence
+      ? { round: num(s.audit.round), sequence: seq.text, limit: num(auditLimitPct) }
+      : { round: num(s.audit.round), errors: num(s.audit.error_rows), rows: num(s.audit.rows), pct: auditPct, limit: num(auditLimitPct) };
     const mediaVer = v2MediaVersion();
     const posList = [...new Set(state.data.entries.map(e => e.p))].sort();
     const labelList = Object.keys(s.labels).sort();
