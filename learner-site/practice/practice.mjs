@@ -1,8 +1,8 @@
-import {sceneTask, placementTask, probeTask, place, routeSteps, canonicalStep, wordTask,
+import {sceneTask, placementTask, probeTask, place, courseOrder, routeSteps, canonicalStep, wordTask,
   wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants, teachingText} from './course.mjs';
 import {playPhrases, silence} from './offline.mjs';
 import {cardKey, observe, record, probeSkills} from './schedule.mjs';
-import {placements, stages} from './progress.mjs';
+import {placements} from './progress.mjs';
 import {scenes} from './scenes.mjs';
 import {button, esc, fill, icon, link, stats} from './views.mjs';
 
@@ -45,7 +45,7 @@ function contents(data, locale, p, view, kind, id, skill) {
       let index = steps.findIndex(step => canonicalStep(step) === resume);
       if (resume === 'listen' && !p.prefs.sound) {
         // Continue after listening if sound was disabled during a pause.
-        const order = locale.course[id].steps || stages;
+        const order = courseOrder(id, locale);
         index = steps.findIndex(step => order.indexOf(canonicalStep(step)) > order.indexOf(resume));
       }
       return {title: locale.course[id].title, tasks: steps.map(step => sceneTask(data, locale, id, step)),

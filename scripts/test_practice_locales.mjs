@@ -368,7 +368,7 @@ test('switching courses restarts only paused positions in every language pair an
       if (from.lang !== to.lang) {
         for (const [id, goal] of Object.entries(expected.goals)) {
           const order = to.course[id].steps || stages;
-          if (goal.resume) goal.resume = order.find(step => sound || step !== 'listen');
+          if (goal.resume) goal.resume = order[0];
         }
       }
       switchCourse(p, to);

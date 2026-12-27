@@ -862,6 +862,36 @@ async function pausedTopic(fresh) {
     await resumeBreakfast();
     await wait(danishPrompt);
   });
+  await check('Bokmål numbers uses the sound setting at resume, even after a muted course switch', async () => {
+    for (const [atSwitch, atResume] of [[false, true], [false, false], [true, false], [true, true]]) {
+      await fresh({serviceWorkers: 'block'});
+      await page.goto(origin + '/practice/?lang=sv#go/numbers');
+      await click('Nio');
+      await action('next');
+      await page.locator('#tiles').waitFor();
+      await page.locator('nav a[href="#settings"]').click();
+      const sound = page.locator('[name=sound]');
+      await sound.setChecked(atSwitch);
+      await page.locator('#lang').selectOption('nb');
+      await wait('Lagret i denne nettleseren');
+      await sound.setChecked(atResume);
+      await wait('Lagret i denne nettleseren');
+      await page.reload();
+      await page.locator('nav a[href="#today"]').click();
+      await page.locator('.hero a[href="#go/numbers"]').click();
+      await page.locator('#answer').waitFor();
+      assert.equal(await page.locator('.meter').innerText(), atResume ? 'Trinn 1 av 7' : 'Trinn 1 av 6');
+      assert.equal(await page.locator('#answer .player').count(), Number(atResume));
+      if (atResume) {
+        await action('play');
+        await page.waitForFunction(() => document.querySelector('#audio').currentTime > .04);
+        await enter('nio');
+        await wait('Det stemmer!');
+        await action('next');
+      }
+      await wait('Hvor mange er det i gruppen som svarer?');
+    }
+  });
   await check('a spelling-only change preserves both the Swedish extra and the later tiles', async () => {
     await fresh({serviceWorkers: 'block'});
     await page.goto(origin + '/practice/?lang=sv#go/ask');

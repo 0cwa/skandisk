@@ -156,13 +156,19 @@ export function sceneTask(catalog, locale, id, step) {
 
 export const canonicalStep = step => ({review: 'read', challenge: 'transfer'})[step] || step;
 
+export function courseOrder(id, locale) {
+  const c = locale?.course[id];
+  return c?.steps || (c?.extra ? [...stages.slice(0, 4), 'extra', ...stages.slice(4)] : stages);
+}
+
 export function switchCourse(p, locale) {
   // A step name only identifies a position within its original course.
   // Compare with the saved language so startup links and restored records
   // follow the same rule as Settings, including older backups.
   if (p.prefs.lang === locale.lang) return;
   for (const [id, goal] of Object.entries(p.goals)) {
-    if (goal.resume) goal.resume = canonicalStep(routeSteps(p, id, locale)[0]);
+    // Apply the sound preference when opening the topic. It can still change.
+    if (goal.resume) goal.resume = courseOrder(id, locale)[0];
   }
   p.prefs.lang = locale.lang;
 }
@@ -170,9 +176,7 @@ export function switchCourse(p, locale) {
 export function routeSteps(p, id, locale) {
   const status = p.goals[id];
   const prior = p.history.includes(scenes[id].lesson);
-  const c = locale?.course[id];
-  const sequence = c?.steps || (c?.extra ? [...stages.slice(0, 4), 'extra', ...stages.slice(4)] : stages);
-  const steps = sequence.filter(step => {
+  const steps = courseOrder(id, locale).filter(step => {
     if (step === 'listen') return p.prefs.sound;
     // A correct gap can fade tiles on a later visit. Keep them through a
     // first conversation even if a language-specific task comes in between.
