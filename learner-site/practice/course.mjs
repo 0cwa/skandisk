@@ -1,0 +1,229 @@
+import {scenes, probes} from './scenes.mjs';
+import {stages, placements} from './progress.mjs';
+import {rounds, skills} from './schedule.mjs';
+
+export const languages = {en: 'English'};
+export const htmlLang = lang => lang === 'project' ? 'x-skandisk' : lang;
+export const audience = lang => lang === 'nb' ? 'no' : lang;
+export const spelling = (text, set) => set === 'a_o'
+  ? text.replaceAll('æ', 'ä').replaceAll('ø', 'ö').replaceAll('Æ', 'Ä').replaceAll('Ø', 'Ö')
+  : text;
+export const normalized = (text, project = true) => {
+  const clean = text.normalize('NFC').trim().toLowerCase().replace(/\s+/gu, ' ')
+    .replace(/[.!?]+$/u, '').replace(/,\s+/gu, ' ').replaceAll('’', "'");
+  return project ? clean.replaceAll('ä', 'æ').replaceAll('ö', 'ø') : clean;
+};
+export const clip = entry => '../media/v2/skandisk-v2-' + entry.id + '.mp3';
+
+export function makeCatalog(dictionary, evidence, lessons) {
+  if (dictionary.source_commit !== evidence.source_commit ||
+      dictionary.entries.length !== Object.keys(evidence.entries).length) throw new Error('Release mismatch');
+  const entries = new Map(), sounds = new Map(), paradigms = new Map();
+  for (const entry of dictionary.entries) {
+    const screen = evidence.entries[entry.id];
+    if (!screen || entry.f !== entry.af[0].f) throw new Error('Missing head');
+    const words = [entry.id, ...entry.al || [], entry.m, ...Object.values(entry.ne).flat(),
+      ...entry.af.flatMap(a => [a.f, ...Object.values(a.sl)])];
+    const search = normalized(words.join('\n'));
+    entries.set(entry.id, {...entry, screen, search});
+    for (const af of entry.af) {
+      const head = normalized(af.f);
+      if (!paradigms.has(head)) paradigms.set(head, []);
+      paradigms.get(head).push(af.sl);
+      // Syllable dots are stripped in the actual Piper input.
+      const key = af.ipa.replaceAll('.', '');
+      if (!sounds.has(key)) sounds.set(key, new Set());
+      sounds.get(key).add(af.f);
+    }
+  }
+  return {entries, sounds, paradigms, scenes, lessons, languages: Object.keys(languages), aliases: dictionary.aliases};
+}
+
+export function expand(catalog, expression) {
+  const answers = [expression].flat().flatMap(line => {
+    const match = /\{(c_[a-f0-9]+)(?:\.([a-z_]+))?(?::([^}]+))?\}/.exec(line);
+    if (!match) return [line];
+    const [tag, id, slot, lemma] = match;
+    const forms = catalog.entries.get(id)?.af.filter(a => !lemma || a.f === lemma) || [];
+    const words = forms.map(a => slot ? a.sl[slot] : a.f).filter(Boolean);
+    if (!words.length) throw new Error('Unknown answer ' + tag);
+    return words.flatMap(word => expand(catalog, line.replace(tag, word)));
+  });
+  return [...new Set(answers)];
+}
+
+export function judge(task, input) {
+  const normalize = value => normalized(value, !task.native);
+  const answer = normalize(input);
+  const correct = task.answers.some(value => normalize(value) === answer);
+  return {correct, other: !correct && !!task.open, error: task.errors?.[answer]};
+}
+
+function listening(catalog, concept, ui, scene = null) {
+  const audio = catalog.entries.get(concept);
+  const ipa = audio.af[0].ipa;
+  const alternatives = catalog.sounds.get(ipa.replaceAll('.', ''));
+  return {
+    kind: 'type', skill: 'listen', audio, question: ui.dictate, answers: [...new Set([audio.f, ...alternatives])],
+    cue: ui.firstLetter.replace('{letter}', audio.f[0]), memory: scene?.sound || '/' + ipa + '/',
+  };
+}
+
+function choice(copy, passage) {
+  const [question, ...options] = copy;
+  return {kind: 'choice', question, options, answers: [options[0]], passage};
+}
+
+export function sceneTask(catalog, locale, id, step) {
+  const s = scenes[id], c = locale.course[id];
+  const base = {id, step, cue: c.cue, memory: c.memory, errors: c.errors, skill: 'write', kind: 'type'};
+  switch (step) {
+    case 'read': return {...base, skill: 'read', ...choice(c.read, s.dialogue), lines: c.lines};
+    case 'review': return {...base, skill: 'read', ...choice(c.review, [s.reading])};
+    case 'listen': return {...base, ...listening(catalog, s.audio, locale.ui, c)};
+    case 'build': return {...base, kind: 'build', skill: 'guided', question: c.build,
+      answers: [s.build], tokens: s.build.replace(/[,.!?]/gu, '').toLowerCase().split(' ')};
+    case 'write': return {...base, question: c.gap, passage: [s.gap], answers: expand(catalog, s.answer)};
+    case 'self': return {...base, kind: 'self', skill: 'self', question: c.open, criteria: c.criteria, model: s.model};
+    case 'transfer':
+    case 'challenge': return {...base, question: c[step], answers: expand(catalog, s[step])};
+    default: throw new Error('Unknown scene step');
+  }
+}
+
+export function routeSteps(p, id) {
+  const status = p.goals[id];
+  const prior = p.history.includes(scenes[id].lesson);
+  const steps = stages.filter(step => {
+    if (step === 'listen') return p.prefs.sound;
+    if (step === 'build') return !status?.advanced && !prior && !p.cards['write/' + id]?.streak;
+    return true;
+  });
+  return steps.map(step => {
+    if (step === 'read' && status?.rounds) return 'review';
+    if (step === 'transfer' && status?.rounds) return 'challenge';
+    return step;
+  });
+}
+
+export function nextGoal(p, order) {
+  return order.find(id => p.goals[id]?.resume)
+    || order.find(id => !p.goals[id]?.completed && !p.goals[id]?.advanced)
+    || order.find(id => !p.goals[id]?.completed) || null;
+}
+
+export function placementTask(catalog, locale, index) {
+  const {id, skill} = placements[index];
+  return sceneTask(catalog, locale, id, {read: 'review', listen: 'listen', write: 'challenge'}[skill]);
+}
+
+export function place(p, outcome) {
+  p.placement.push(outcome);
+  const index = p.placement.length - 1;
+  if (index % skills.length !== skills.length - 1) return;
+  const {id} = placements[index];
+  const goal = p.goals[id] ??= {completed: null, rounds: 0, resume: null, advanced: false};
+  goal.advanced = p.placement.slice(-skills.length).every(value => value === 'correct');
+}
+
+export function probeTask(catalog, locale, goal, round, index) {
+  const data = probes[goal], copy = locale.checks[goal], r = rounds.indexOf(round);
+  const base = {id: goal, kind: 'type', skill: 'write', memory: locale.course[goal].memory,
+    cue: locale.course[goal].cue};
+  switch (index) {
+    case 0: return {...base, question: copy.recall, answers: [data.answer]};
+    case 1: return {...base, ...listening(catalog, data.audio, locale.ui)};
+    case 2: return {...base, skill: 'read', ...choice([copy.read[r], ...data.choices[r]], [data.reading[r]])};
+    case 3: return {...base, question: copy.transfer[r] + ' ' + copy.limit, answers: [data.transfer[r]].flat()};
+    default: throw new Error('Unknown probe');
+  }
+}
+
+export function notices(entry, lang) {
+  const code = audience(lang);
+  return (entry.screen.roles[code] || []).map(role => ({
+    ...role,
+    type: role.scope !== 'accepted' ? 'avoid' : role.where === 'all' ? 'context'
+      : role.where === code ? 'listener' : 'speaker',
+  }));
+}
+
+export function meaning(entry, lang) {
+  if (lang === 'project') return entry.af.map(a => a.f);
+  if (lang === 'en') return [entry.m];
+  return entry.ne[lang] || [];
+}
+
+function formFor(catalog, entry, turn) {
+  const forms = [];
+  for (const af of entry.af) {
+    const siblings = catalog.paradigms.get(normalized(af.f));
+    for (const [slot, value] of Object.entries(af.sl)) {
+      if (value === af.f || slot.startsWith('gen_') || slot.startsWith('passive_')) continue;
+      if (siblings.some(sl => sl[slot] && normalized(sl[slot]) !== normalized(value))) continue;
+      forms.push({head: af.f, slot, value});
+    }
+  }
+  return forms[turn % forms.length];
+}
+
+// An open translation cannot be invalidated by an incomplete dictionary.
+// Exact attested responses can be credited. An unmatched response is sent
+// to the learner for comparison and marked as practice with support.
+export function wordTask(catalog, locale, entry, skill, turn = 0) {
+  const {ui, lang} = locale;
+  const {screen, af, id} = entry;
+  const base = {id, kind: 'type', skill, cue: ui.firstLetter.replace('{letter}', entry.f[0]),
+    memory: af.map(a => a.f + ' /' + a.ipa + '/').join(' · ')};
+  if (skill === 'listen') return {...base, ...listening(catalog, id, ui)};
+  if (screen.hold || entry.l === 'check') return null;
+  if (skill === 'form') {
+    const form = formFor(catalog, entry, turn);
+    if (!form) return null;
+    const {head, slot, value} = form;
+    return {...base, skill: 'guided', form: slot, passage: [head],
+      question: ui.transform.replace('{slot}', ui.slots[slot]),
+      answers: [value], cue: ui.firstLetter.replace('{letter}', value[0])};
+  }
+  if (skill === 'read' && screen.read[lang]?.length) {
+    const heads = screen.read[lang];
+    const answers = lang === 'en' ? [entry.m] : screen.native[lang];
+    return {...base, native: true, open: true, question: ui.recallMeaning,
+      passage: [heads[turn % heads.length]], answers,
+      cue: ui.firstLetter.replace('{letter}', answers[0][0])};
+  }
+  if (skill === 'write' && screen.write[lang]?.length) {
+    const prompts = screen.write[lang];
+    return {...base, open: true, question: ui.recallHead.replace('{pos}', ui.pos[entry.p]),
+      nativePrompt: prompts[turn % prompts.length], answers: af.map(a => a.f)};
+  }
+  return null;
+}
+
+export function reviewTask(catalog, locale, item) {
+  const {id, skill, card} = item;
+  if (catalog.entries.has(id)) return wordTask(catalog, locale, catalog.entries.get(id), skill, card.reps);
+  const step = skill === 'write' ? (!card.streak ? 'write' : card.reps % 2 ? 'challenge' : 'transfer')
+    : skill === 'read' ? (card.reps % 2 ? 'review' : 'read') : 'listen';
+  return sceneTask(catalog, locale, id, step);
+}
+
+export function wordPlan(catalog, locale, p, count) {
+  const visited = new Set(Object.keys(p.cards).map(k => k.split('/')[1]));
+  const pool = [...catalog.entries.values()].filter(e => !visited.has(e.id)
+    && (wordTask(catalog, locale, e, 'read') || wordTask(catalog, locale, e, 'write')));
+  const priority = entry => entry.b * 10
+    - Number(entry.l === 'learn:' + audience(locale.lang)) * 3
+    - Number(notices(entry, locale.lang).some(n => n.type === 'listener')) * 2;
+  pool.sort((a, b) => priority(a) - priority(b) || a.r - b.r);
+  const selected = pool.slice(0, Math.min(3, count));
+  const tasks = [];
+  for (const skill of ['read', 'listen', 'write']) {
+    if (skill === 'listen' && !p.prefs.sound) continue;
+    for (const entry of selected) {
+      const task = wordTask(catalog, locale, entry, skill);
+      if (task) tasks.push(task);
+    }
+  }
+  return tasks;
+}

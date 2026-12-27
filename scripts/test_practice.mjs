@@ -175,3 +175,137 @@ test('duplicate submissions, date rollover and damaged evidence cannot advance p
     assert.equal(studySummary(p, noon + 30 * DAY)[2].counts[0].correct, 0);
   }
 });
+
+import * as route from '../learner-site/practice/locales/route.en.mjs';
+import {ui} from '../learner-site/practice/locales/ui.en.mjs';
+import {combine} from '../learner-site/practice/locale.mjs';
+import {makeCatalog, expand, sceneTask, probeTask, placementTask, routeSteps, nextGoal, place,
+  normalized, spelling, notices, judge, wordTask, wordPlan, reviewTask} from '../learner-site/practice/course.mjs';
+import {scenes, probes} from '../learner-site/practice/scenes.mjs';
+import {placements} from '../learner-site/practice/progress.mjs';
+
+const locale = combine('en', route, ui, json('locales/catalog.json'), lessons);
+const data = makeCatalog(dictionary, json('practice/data/evidence.json'), lessons);
+const audio = new Map(json('downloads/v2/skandisk-v2-audio-manifest.json').entries.map(row => [row.id, row]));
+const exercise = (id, step) => sceneTask(data, locale, id, step);
+
+test('authored material covers the grammar and uses released forms, with held-out exam contexts', () => {
+  assert.deepEqual(new Set(route.order), new Set(Object.keys(scenes)));
+  assert.deepEqual(new Set(Object.values(scenes).map(s => s.lesson)), new Set(lessons.map(l => l.id)));
+  const lexicon = new Set(dictionary.entries.flatMap(e => e.af.flatMap(a =>
+    [a.f, ...Object.values(a.sl)].flatMap(word => normalized(word).split(' ')))));
+  const names = new Set('Liv Bo Ada Mia Lea Per Anna Oslo Ina Tim Pia Leo Sol Noa Jon Kim'.toLowerCase().split(' '));
+  // Definite superlatives are formed by adding e (lesson comparison).
+  const licensed = new Set(['beste', 'største']);
+  function checkText(words) {
+    for (const line of words) {
+      for (const token of normalized(line).match(/\p{L}+/gu) || []) {
+        assert.ok(lexicon.has(token) || names.has(token) || licensed.has(token), line + ' · ' + token);
+      }
+    }
+  }
+  for (const [id, s] of Object.entries(scenes)) {
+    assert.equal(s.dialogue.length, route.course[id].lines.length);
+    checkText([...s.dialogue, s.reading, s.build, s.model, s.gap]);
+    const tasks = ['read', 'review', 'build', 'listen', 'write', 'transfer', 'challenge'].map(step => exercise(id, step));
+    for (const task of tasks) {
+      assert.ok(task.question && task.memory && task.cue && task.answers.length, id);
+      assert.ok(judge(task, task.answers[0]).correct);
+      if (task.kind !== 'choice') checkText(task.answers);
+      if (task.tokens) assert.ok(judge(task, task.tokens.join(' ')).correct);
+    }
+    assert.equal(audio.get(s.audio).form, exercise(id, 'listen').audio.f);
+    assert.ok(exercise(id, 'self').criteria.length >= 2);
+  }
+  for (const goal of probeGoals) {
+    for (const line of probes[goal].reading) {
+      checkText([line]);
+      assert.ok(!JSON.stringify(scenes).includes(line));
+    }
+    for (const round of [0, 7, 30]) {
+      for (let i = 0; i < 4; i++) {
+        const task = probeTask(data, locale, goal, round, i);
+        assert.ok(task.question && task.answers.length);
+        checkText(task.answers);
+      }
+    }
+  }
+});
+
+test('grade explicit slots, contextual choices and Nordic variants, retaining meaningful accents', () => {
+  assert.deepEqual(expand(data, '{c_50bd3f54b2.present}'), ['våger', 'tør']);
+  assert.deepEqual(exercise('dare', 'transfer').answers, ['Jeg torde ikke.']);
+  assert.deepEqual(exercise('dare', 'challenge').answers, ['Jeg har ikke tort.']);
+  assert.ok(judge(exercise('dare', 'write'), 'TO\u0308R').correct);
+  assert.ok(!judge(exercise('dare', 'write'), 'tor').correct);
+  assert.ok(!judge(exercise('ask', 'write'), 'hvor').correct);
+  assert.ok(judge(exercise('ask', 'write'), 'Na\u030ar').correct);
+  assert.ok(judge(exercise('home', 'transfer'), 'To böker og et hus').correct);
+  assert.ok(!judge(exercise('home', 'write'), 'ett').correct);
+  assert.deepEqual(exercise('morning', 'write').answers, ['morgenmad', 'frukost']);
+  assert.ok(!judge(exercise('morning', 'write'), 'frokost').correct);
+  assert.ok(judge(exercise('again', 'challenge'), 'Jeg nevnte prisen igen').correct);
+  assert.ok(judge(exercise('again', 'challenge'), 'Jeg omtalte prisen atter').correct);
+  assert.ok(judge(exercise('pass', 'write'), 'rakte').correct);
+  assert.ok(!judge(exercise('pass', 'write'), 'rakk').correct);
+  assert.ok(!judge(exercise('pass', 'write'), 'sendte').correct);
+  assert.ok(judge(exercise('pass', 'transfer'), 'Kaffen rakk til alle.').correct);
+  assert.deepEqual(exercise('row', 'write').answers, ['serie', 'rekke']);
+  assert.deepEqual(exercise('row', 'transfer').answers, ['En rad stoler.', 'En rekke stoler.']);
+  assert.ok(judge(exercise('vis', 'transfer'), 'Hun er klok').correct);
+  assert.ok(!judge(exercise('vis', 'transfer'), 'Hun er viss').correct);
+  assert.equal(spelling('Å æ ø', 'a_o'), 'Å ä ö');
+  assert.equal(normalized('å ä ö', false), 'å ä ö');
+  assert.equal(notices(data.entries.get('c_9b333fe90f'), 'en')[0].type, 'listener');
+  assert.ok(notices(data.entries.get('c_d5ff0da277'), 'sv').some(note => note.type === 'speaker'));
+});
+
+test('diagnostic and recall change support without turning recognition into mastery', () => {
+  const p = newProgress();
+  p.placement = [];
+  placements.forEach(({id, skill}, i) => {
+    assert.equal(placementTask(data, locale, i).skill, skill);
+    place(p, id === 'cafe' && skill === 'write' ? 'miss' : 'correct');
+  });
+  assert.equal(nextGoal(p, locale.order), 'cafe');
+  assert.deepEqual(p.cards, {});
+  assert.ok(routeSteps(p, 'cafe').includes('build'));
+  assert.ok(!routeSteps(p, 'hello').includes('build'));
+  p.history.push('simple-clauses');
+  assert.ok(!routeSteps(p, 'cafe').includes('build'));
+  const missed = record(p, {...hit, correct: false}, noon);
+  assert.equal(reviewTask(data, locale, {id: 'hello', skill: 'write', card: missed}).step, 'write');
+  const fixed = record(p, hit, missed.due);
+  assert.equal(reviewTask(data, locale, {id: 'hello', skill: 'write', card: fixed}).step, 'transfer');
+});
+
+test('English prompt counts are generated, distinct by direction and separate from rubrics', t => {
+  const counts = {read: 0, write: 0, listen: 0, form: 0};
+  for (const entry of data.entries.values()) {
+    const clip = audio.get(entry.id);
+    assert.equal(clip.form, entry.f);
+    assert.equal(clip.ipa, entry.af[0].ipa);
+    for (const skill of Object.keys(counts)) {
+      const task = wordTask(data, locale, entry, skill);
+      if (entry.screen.hold && skill !== 'listen') assert.equal(task, null);
+      if (!task) continue;
+      assert.ok(task.question && !task.question.includes('undefined'));
+      assert.ok(task.answers.length && task.answers.every(a => judge(task, a).correct));
+      if (skill === 'write') assert.deepEqual(task.answers, entry.af.map(af => af.f));
+      if (skill === 'listen') assert.equal(task.answers[0], clip.form);
+      if (skill === 'form') {
+        for (const sl of data.paradigms.get(normalized(task.passage[0]))) {
+          if (sl[task.form]) assert.equal(normalized(sl[task.form]), normalized(task.answers[0]));
+        }
+      }
+      if (task.open) assert.equal(judge(task, 'unlisted alternative').other, true);
+      counts[skill]++;
+    }
+  }
+  t.diagnostic(JSON.stringify(counts));
+  assert.equal(counts.read, 1397);
+  assert.equal(counts.write, 1527);
+  assert.equal(counts.listen, 3201);
+  assert.ok(counts.form > 2000);
+  assert.equal(wordPlan(data, locale, newProgress(), 1).filter(t => t.skill === 'listen').length, 1);
+});
