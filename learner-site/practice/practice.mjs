@@ -1,7 +1,7 @@
 import {sceneTask, placementTask, probeTask, place, courseOrder, routeSteps, canonicalStep, wordTask,
   wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants, teachingText} from './course.mjs';
 import {playPhrases, silence} from './offline.mjs';
-import {cardKey, observe, record, probeSkills} from './schedule.mjs';
+import {cardKey, localDay, observe, record, probeSkills} from './schedule.mjs';
 import {placements} from './progress.mjs';
 import {scenes} from './scenes.mjs';
 import {button, esc, fill, icon, link, stats} from './views.mjs';
@@ -219,6 +219,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
     const now = Date.now();
     const event = {...result, seconds: touch(), skill: task.skill, id: task.id, step: task.step,
       diagnostic, review: kind === 'review' || kind === 'repair'};
+    // Placement can choose a different key once record() has seeded a card.
+    const key = !assessment && cardKey(p, event);
     touch = null;
     if (assessment) {
       const {goal, round} = view.pending;
@@ -236,7 +238,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       }
     }
     results.push({...result, task});
-    save();
+    save(localDay(now), key);
     return true;
   }
 
