@@ -217,6 +217,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
 
   function progress(result) {
     const now = Date.now();
+    let recordedAt = now;
     const event = {...result, seconds: touch(), skill: task.skill, id: task.id, step: task.step,
       diagnostic, review: kind === 'review' || kind === 'repair'};
     // Placement can choose a different key once record() has seeded a card.
@@ -228,6 +229,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         panel('<h1>' + u.completeChecks + '</h1>' + link('progress', u.progress));
         return false;
       }
+      // A clock correction can put this answer on a later day than the clock shows.
+      recordedAt = p.study.observations[goal][round][index].at;
     } else {
       record(p, event, now);
       if (diagnostic) place(p, result.skipped ? 'skipped' : result.helped ? 'helped' : result.correct ? 'correct' : 'miss');
@@ -238,7 +241,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       }
     }
     results.push({...result, task});
-    save(localDay(now), key);
+    save(localDay(recordedAt), key);
     return true;
   }
 

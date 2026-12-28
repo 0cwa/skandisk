@@ -744,6 +744,26 @@ async function backupJourneys(fresh) {
     await page.goto(origin + '/practice/#course');
     assert.match(await page.locator('a[href="#go/hello"] small').innerText(), /Genomfört/);
   });
+  await check('a pending private check keeps its recorded day after the clock moves back across midnight', async () => {
+    await fresh({timezoneId: 'UTC', serviceWorkers: 'block'});
+    await context.clock.setFixedTime(new Date('2026-03-27T23:50:00Z'));
+    await go('progress');
+    await page.getByText('Set up private checks', {exact: true}).click();
+    await action('enable');
+    await action('begin');
+    await context.clock.setFixedTime(new Date('2026-03-28T00:05:00Z'));
+    await enter('jeg');
+    await action('pass');
+    await wait('Saved in this browser');
+    await context.clock.setFixedTime(new Date('2026-03-27T23:55:00Z'));
+    await holdWrites();
+    await click('Ina');
+    await wait('Saving…');
+    await page.reload();
+    await wait('Saved in this browser');
+    await go('progress');
+    assert.match(await text(), /Reading\s+1\s+1\s+0/);
+  });
   await check('immediate reload retains settings while the database write is still waiting', async () => {
     await load();
     await holdWrites();
