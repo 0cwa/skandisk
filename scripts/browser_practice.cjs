@@ -745,17 +745,23 @@ async function backupJourneys(fresh) {
     assert.match(await page.locator('a[href="#go/hello"] small').innerText(), /Genomfört/);
   });
   await check('a pending private check keeps its recorded day after the clock moves back across midnight', async () => {
-    await fresh({timezoneId: 'UTC', serviceWorkers: 'block'});
-    await context.clock.setFixedTime(new Date('2026-03-27T23:50:00Z'));
+    await fresh({timezoneId: 'UTC'});
     await go('progress');
+    await wait('Ready offline');
+    await context.setOffline(true);
+    // Playwright's clock also hides the navigation timing entry used to recognize reloads.
+    const setNow = time => { Date.now = () => time; };
+    await page.evaluate(setNow, Date.parse('2026-03-27T23:50:00Z'));
     await page.getByText('Set up private checks', {exact: true}).click();
     await action('enable');
     await action('begin');
-    await context.clock.setFixedTime(new Date('2026-03-28T00:05:00Z'));
+    await page.evaluate(setNow, Date.parse('2026-03-28T00:05:00Z'));
     await enter('jeg');
     await action('pass');
     await wait('Saved in this browser');
-    await context.clock.setFixedTime(new Date('2026-03-27T23:55:00Z'));
+    const corrected = Date.parse('2026-03-27T23:55:00Z');
+    await page.evaluate(setNow, corrected);
+    await page.addInitScript(setNow, corrected);
     await holdWrites();
     await click('Ina');
     await wait('Saving…');
@@ -763,6 +769,10 @@ async function backupJourneys(fresh) {
     await wait('Saved in this browser');
     await go('progress');
     assert.match(await text(), /Reading\s+1\s+1\s+0/);
+    await page.goto(origin + '/practice/#settings');
+    await wait('Saved in this browser');
+    const {days} = await exportFile();
+    assert.deepEqual(days['2026-03-28'].read, {attempts: 1, correct: 1, helped: 0});
   });
   await check('immediate reload retains settings while the database write is still waiting', async () => {
     await load();
