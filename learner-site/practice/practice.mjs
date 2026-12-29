@@ -1,7 +1,7 @@
 import {sceneTask, placementTask, probeTask, place, courseOrder, routeSteps, canonicalStep, wordTask,
   wordPlan, reviewTask, judge, phraseTasks, soundTasks, variants, teachingText} from './course.mjs';
 import {playPhrases, silence} from './offline.mjs';
-import {cardKey, observe, record, probeSkills} from './schedule.mjs';
+import {cardKey, localDay, observe, record, probeSkills} from './schedule.mjs';
 import {placements} from './progress.mjs';
 import {scenes} from './scenes.mjs';
 import {button, esc, fill, icon, link, stats} from './views.mjs';
@@ -217,8 +217,11 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
 
   function progress(result) {
     const now = Date.now();
+    let recordedAt = now;
     const event = {...result, seconds: touch(), skill: task.skill, id: task.id, step: task.step,
       diagnostic, review: kind === 'review' || kind === 'repair'};
+    // Placement can choose a different key once record() has seeded a card.
+    const key = !assessment && cardKey(p, event);
     touch = null;
     if (assessment) {
       const {goal, round} = view.pending;
@@ -226,6 +229,8 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
         panel('<h1>' + u.completeChecks + '</h1>' + link('progress', u.progress));
         return false;
       }
+      // A clock correction can put this answer on a later day than the clock shows.
+      recordedAt = p.study.observations[goal][round][index].at;
     } else {
       record(p, event, now);
       if (diagnostic) place(p, result.skipped ? 'skipped' : result.helped ? 'helped' : result.correct ? 'correct' : 'miss');
@@ -236,7 +241,7 @@ export function session({data, locale, p, root, view, save, play, kind, id, skil
       }
     }
     results.push({...result, task});
-    save();
+    save(localDay(recordedAt), key);
     return true;
   }
 

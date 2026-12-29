@@ -1,6 +1,6 @@
 import {readings} from './readings.mjs';
 import {htmlLang, makeCatalog, switchCourse} from './course.mjs';
-import {previousLessons, validated, validatedPrefs, storage, limitBytes} from './progress.mjs';
+import {previousLessons, validated, storage, limitBytes} from './progress.mjs';
 import {newProgress, startStudy} from './schedule.mjs';
 import {json, loadLocale, selectLanguage} from './locale.mjs';
 import {views, progressPage, settingsPage, preview, button, link, fill} from './views.mjs';
@@ -9,11 +9,11 @@ import {pack, play, register, silence} from './offline.mjs';
 
 const root = document.querySelector('#main');
 const query = new URLSearchParams(location.search);
-const settingsDraftKey = 'skandisk-practice-pending-settings';
+const draftKey = 'skandisk-practice-pending-progress';
 const filter = {term: '', page: 1, focus: 'any', band: ''};
 let data, labels, locale, p, db, current, view, candidate, previous;
 let offline = 'offlineWait', saved = 'saved', restoring = false;
-let settingsPending = false;
+let pending = {cards: {}, days: {}};
 let saveTicket = 0, languageTicket = 0, previewTicket = 0;
 const route = () => (location.hash.slice(1) || 'today').split('/');
 const focus = () => {
@@ -34,8 +34,10 @@ function status() {
     ? '<div class="bar">' + u[saved] + (db ? button('retry', u.trySave) : '') + button('export', u.download) + '</div>' : '';
 }
 
-async function save() {
+async function save(day, key) {
   if (!db || restoring) return;
+  if (day && p.days[day]) pending.days[day] = p.days[day];
+  if (key && p.cards[key]) pending.cards[key] = p.cards[key];
   const ticket = ++saveTicket;
   saved = 'saving';
   status();
@@ -43,7 +45,7 @@ async function save() {
     await db.save(p);
     if (ticket === saveTicket) {
       saved = 'saved';
-      if (settingsPending) clearSettingsDraft();
+      clearDraft();
     }
   } catch {
     if (ticket === saveTicket) saved = 'unsaved';
@@ -90,30 +92,29 @@ function syncAddress() {
 }
 
 // Reload can interrupt IndexedDB before the revision check finishes. Keep
-// just the settings absent from the URL for this tab's immediate reload.
-function rememberSettings(event) {
-  if (event.persisted || restoring || !settingsPending || saved !== 'saving') return;
-  const {sound, retention, reviews, fresh} = p.prefs;
+// only touched days and cards alongside the bounded course state for this tab.
+function rememberDraft(event) {
+  if (event.persisted || restoring || saved !== 'saving') return;
   try {
     const {revision, writer} = db;
-    sessionStorage.setItem(settingsDraftKey, JSON.stringify({revision, writer, sound, retention, reviews, fresh}));
+    sessionStorage.setItem(draftKey, JSON.stringify({revision, writer, progress: {...p, ...pending}}));
   } catch { /* Optional when browser storage is restricted. */ }
 }
 
-function clearSettingsDraft() {
-  settingsPending = false;
-  try { sessionStorage.removeItem(settingsDraftKey); } catch { /* Optional. */ }
+function clearDraft() {
+  pending = {cards: {}, days: {}};
+  try { sessionStorage.removeItem(draftKey); } catch { /* Optional. */ }
 }
 
-function recoverSettings() {
+function recoverDraft() {
   try {
-    const raw = sessionStorage.getItem(settingsDraftKey);
+    const raw = sessionStorage.getItem(draftKey);
     if (!raw) return;
-    if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return clearSettingsDraft();
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return clearDraft();
     if (!db) return;
-    const {revision, writer, sound, retention, reviews, fresh} = JSON.parse(raw);
-    if (!Number.isSafeInteger(revision) || revision < 0) return clearSettingsDraft();
-    const prefs = validatedPrefs({...p.prefs, sound, retention, reviews, fresh}, data);
+    const {revision, writer, progress} = JSON.parse(raw);
+    if (!Number.isSafeInteger(revision) || revision < 0) return clearDraft();
+    const draft = validated(progress, data);
     // Writes are serialized. At most one can have committed before its
     // completion event reached the departing tab.
     const ownCommit = writer && writer === db.openedWriter && db.revision === revision + 1;
@@ -125,12 +126,13 @@ function recoverSettings() {
       const url = new URL(location.href);
       url.search = query;
       history.replaceState(null, '', url);
-      return clearSettingsDraft();
+      return clearDraft();
     }
-    p.prefs = prefs;
+    pending = {cards: draft.cards, days: draft.days};
+    p = {...draft, cards: {...p.cards, ...draft.cards}, days: {...p.days, ...draft.days}};
     // Keep the draft through startup errors until the replay is durable.
-    settingsPending = true;
-  } catch { clearSettingsDraft(); }
+    return true;
+  } catch { clearDraft(); }
 }
 
 function acceptLocale(next) {
@@ -164,7 +166,6 @@ async function preference(input) {
     refreshLinks();
   } else if (key === 'sound') p.prefs.sound = input.checked;
   else if (['retention', 'reviews', 'fresh'].includes(key)) p.prefs[key] = Number(input.value);
-  settingsPending = true;
   save();
 }
 
@@ -224,7 +225,7 @@ async function restore() {
   restoring = false;
   for (const control of controls) control.inert = false;
   if (next) {
-    clearSettingsDraft();
+    clearDraft();
     p = db.progress;
     acceptLocale(next);
     saved = 'saved';
@@ -308,7 +309,7 @@ function bind() {
     if (input.id === 'backup') { inspect(input.files[0]); input.value = ''; }
   });
   window.addEventListener('hashchange', () => { languageTicket++; show(); });
-  window.addEventListener('pagehide', rememberSettings);
+  window.addEventListener('pagehide', rememberDraft);
   window.addEventListener('pageshow', event => { if (event.persisted) show(); });
 }
 
@@ -339,7 +340,7 @@ async function start() {
     // The optional undo copy must never replace a valid current record.
     if (db) previous = await db.previous().catch(() => undefined);
     const before = {history: p.history.length, ...p.prefs};
-    recoverSettings();
+    const recovered = recoverDraft();
     previousLessons(p, data.lessons, key => localStorage.getItem(key));
     if (db?.existing) lang = selectLanguage(query.get('lang'), p.prefs.lang, lang);
     document.documentElement.lang = htmlLang(lang);
@@ -349,10 +350,9 @@ async function start() {
     bind();
     show();
     // Opening another tab to read a word should not invalidate the first
-    // tab's revision. Only write a new preference or imported history here.
-    if (!db?.existing || before.history !== p.history.length ||
+    // tab's revision. Only write changes or interrupted saves here.
+    if (recovered || !db?.existing || before.history !== p.history.length ||
         Object.keys(p.prefs).some(key => before[key] !== p.prefs[key])) save();
-    else if (settingsPending) clearSettingsDraft();
     register(status => {
       if (offline === status) return;
       offline = status;
