@@ -111,7 +111,10 @@ export function validated(value, catalog) {
     const [skill, id, ...extra] = key.split('/');
     const canonical = Object.hasOwn(catalog.aliases, id) ? catalog.aliases[id] : id;
     const scene = Object.hasOwn(catalog.scenes, canonical);
-    requireValid(skills.includes(skill) && (catalog.entries.has(canonical) || scene));
+    // A word can disappear before its replacement alias ships. Keep its
+    // schedule for a later release without invalidating the entire record.
+    const word = catalog.entries.has(canonical) || /^c_[0-9a-f]{10}$/.test(canonical);
+    requireValid(skills.includes(skill) && (word || scene));
     if (extra.length) {
       const [step, lang] = extra;
       requireValid(scene && (

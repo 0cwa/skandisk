@@ -51,7 +51,8 @@ export function views(data, locale, p, now = Date.now()) {
   const title = (kicker, headline, text = '') => overline(kicker) + '<h1>' + headline + '</h1>' + (text ? note(text) : '');
   function recommendations(at) {
     const review = plan(p, at, ({skill, id, step}) => data.entries.has(id)
-      ? wordTask(data, locale, data.entries.get(id), skill) : step !== 'extra' || course[id].extra);
+      ? wordTask(data, locale, data.entries.get(id), skill)
+      : Object.hasOwn(course, id) && (step !== 'extra' || course[id].extra));
     const upcoming = nextGoal(p, order, review.fresh);
     const extension = order.find(id => variants(p, id, at).length);
     return {review, upcoming, extension};

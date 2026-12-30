@@ -25,14 +25,23 @@ const server = http.createServer(async (req, res) => {
     assert.ok(file.startsWith(site + path.sep));
     requests.push(req.url);
     let bytes = await fs.readFile(file);
+    if (relative === '/data/v2-dictionary.json' && revision === 'mixed') {
+      bytes = JSON.stringify({...JSON.parse(bytes), source_commit: 'previous-release'});
+    }
+    if (relative === '/practice/app.mjs' && revision === 'empty-script') bytes = '';
+    if (relative === '/practice/index.html' && revision === 'empty-page') bytes = '';
+    if (relative === '/practice/index.html' && revision === 'empty-body') {
+      bytes = bytes.toString().replace(/<body>.*<\/body>/s, '<body></body>');
+    }
     if (relative === '/practice/index.html' && revision === 'old') {
       bytes = bytes.toString().replace('<body>', '<body data-package="prior">');
     }
     if (relative === '/practice/precache.js' && revision !== 'current') {
       bytes = bytes.toString().replace(/self.courseRevision = ".+?";/, 'self.courseRevision = "' + revision + '";')
-        + (revision === 'broken' ? '\nself.courseFiles.push("./not-yet-published.json");' : '');
+        + (revision === 'broken' ? '\nself.courseAssets.push("./not-yet-published.json");' : '');
     }
-    res.writeHead(200, {'Content-Type': headers[path.extname(file).slice(1)] || 'application/octet-stream',
+    const plain = revision === 'plain-script' && relative === '/practice/app.mjs';
+    res.writeHead(200, {'Content-Type': plain ? 'text/plain' : headers[path.extname(file).slice(1)] || 'application/octet-stream',
       'Cache-Control': 'no-store'}).end(bytes);
   } catch { res.writeHead(404).end(); }
 });
@@ -196,6 +205,7 @@ async function main() {
     await wait('Session complete');
   });
   await check('a message with verb second, visible focus and keyboard-only input', async () => {
+    await context.setOffline(true);
     await by('link', 'Send a short message').click();
     await wait('When will the visitor arrive?');
     await by('button', 'Tomorrow').focus();
@@ -215,6 +225,7 @@ async function main() {
     await action('next');
     await wait('Session complete');
     await fits();
+    await context.setOffline(false);
   });
   await advanced();
 }
@@ -249,10 +260,13 @@ async function advanced() {
   const start = new Date(2026, 2, 28, 12, 0).getTime();
   const day = 86400000;
   const setTime = offset => context.clock.setFixedTime(new Date(start + offset));
-  await check('a failed update leaves the last course online, then a new shell takes over cleanly', async () => {
+  await check('incomplete updates leave the last course available offline until a complete update arrives', async () => {
     assert.ok((await shellNames()).includes('skandisk-practice-shell-old'));
-    revision = 'broken';
-    assert.equal(await update(), 'redundant');
+    for (const version of ['broken', 'mixed', 'empty-script', 'empty-page', 'empty-body', 'plain-script']) {
+      revision = version;
+      assert.equal(await update(), 'redundant', version);
+      assert.deepEqual(await shellNames(), ['skandisk-practice-shell-old']);
+    }
     const before = await page.evaluate(async () => ({
       controller: navigator.serviceWorker.controller?.scriptURL,
       index: !!(await caches.match('/practice/index.html')),
@@ -264,6 +278,12 @@ async function advanced() {
     await wait('Who will arrive today?');
     assert.equal(await page.locator('body').getAttribute('data-package'), 'prior');
     await wait('Ready offline');
+    await go('settings');
+    await page.locator('#lang').selectOption('sv');
+    await wait('Sparat i den här webbläsaren');
+    const saved = await exportFile();
+    assert.equal(saved.goals.note.rounds, 1);
+    assert.equal(saved.prefs.lang, 'sv');
     await context.setOffline(false);
     revision = 'current';
     assert.equal(await update(), 'installed');
@@ -276,6 +296,11 @@ async function advanced() {
     }
     assert.equal(shells.length, 1, JSON.stringify(shells));
     assert.ok(!shells[0].endsWith('-old'));
+    await context.setOffline(true);
+    await page.goto(origin + '/practice/#settings');
+    await wait('Sparat i den här webbläsaren');
+    assert.deepEqual(await exportFile(), saved);
+    await context.setOffline(false);
   });
   await check('offline restart on a deep link retains progress, alias identity and downloaded audio', async () => {
     await page.close();
@@ -349,14 +374,18 @@ async function advanced() {
     await page.locator('#restore').getByText(/incomplete/).waitFor();
     assert.deepEqual(await exportFile(), backup);
     backup.cards['write/c_125a7a241f'] = backup.cards['write/hello'];
+    backup.cards['write/c_0123456789'] = backup.cards['write/hello'];
     backup.prefs.retention = 85;
     await seed(backup);
     await wait('Check the backup');
     assert.equal(await page.locator('#retention').inputValue(), '95');
     await action('restore');
     await wait('Backup restored.');
+    await page.reload();
+    await wait('Saved in this browser');
     assert.equal(await page.locator('#retention').inputValue(), '85');
     const imported = await exportFile();
+    assert.deepEqual(imported.cards['write/c_0123456789'], backup.cards['write/hello']);
     assert.ok(imported.cards['write/c_42d75ab7ef']);
     assert.ok(!Object.hasOwn(imported.cards, 'write/c_125a7a241f'));
     const event = page.waitForEvent('download');
