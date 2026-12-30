@@ -10,7 +10,7 @@ import {languages, makeCatalog, sceneTask, probeTask, routeSteps, switchCourse, 
 import {readings} from '../learner-site/practice/readings.mjs';
 import {probes} from '../learner-site/practice/scenes.mjs';
 import {newProgress, probeGoals, rounds, record} from '../learner-site/practice/schedule.mjs';
-import {stages} from '../learner-site/practice/progress.mjs';
+import {stages, validated} from '../learner-site/practice/progress.mjs';
 import {ui as englishUI} from '../learner-site/practice/locales/ui.en.mjs';
 import * as english from '../learner-site/practice/locales/route.en.mjs';
 
@@ -48,6 +48,27 @@ test('example spelling keeps IPA, explicit contrasts and source-language prose i
   assert.equal(convert('Køre og köre. Skriv bøker eller böker.'), 'Køre og köre. Skriv bøker eller böker.');
   assert.equal(convert('Bøkerne er de to du ser.'), 'Bökerne er de to du ser.');
   assert.equal(teachingText('Skriv bøger og æble.', 'da', 'a_o'), 'Skriv bøger og æble.');
+});
+
+test('a removed word keeps its schedule and lesson history until a replacement alias arrives', () => {
+  const locale = combine('en', english, englishUI, labels, lessons);
+  const now = Date.UTC(2026, 9, 1);
+  const id = 'c_0123456789', replacement = 'c_42d75ab7ef';
+  const p = newProgress();
+  p.goals.hello = {completed: now, rounds: 1, advanced: false, resume: null};
+  const card = record(p, {id, skill: 'listen', correct: true, helped: false, seconds: 1}, now);
+  const saved = validated(JSON.parse(JSON.stringify(p)), data);
+  assert.deepEqual(saved, p);
+  const paused = views(data, locale, saved, card.due);
+  assert.equal(paused.review.due, 0);
+  assert.equal(paused.review.next, null);
+  assert.throws(() => validated({...p, cards: {['listen/' + id]: {...card, reps: -1}}}, data));
+  assert.throws(() => validated({...p, cards: {['write/' + id + '/transfer']: card}}, data));
+
+  const updated = {...data, aliases: {...data.aliases, [id]: replacement}};
+  const restored = validated(saved, updated);
+  assert.deepEqual(restored.cards, {['listen/' + replacement]: card});
+  assert.deepEqual(views(updated, locale, restored, card.due).review.queue.map(item => item.id), [replacement]);
 });
 
 for (const lang of selected) {
